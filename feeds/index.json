@@ -3,6 +3,7 @@
  "children": "/feeds/children.xml",
  "countries": {
   "Afghanistan": "/feeds/afghanistan.xml",
+  "Albania": "/feeds/albania.xml",
   "Bahrain": "/feeds/bahrain.xml",
   "Bangladesh": "/feeds/bangladesh.xml",
   "Burkina Faso": "/feeds/burkina-faso.xml",
@@ -20,6 +21,7 @@
   "Iraq": "/feeds/iraq.xml",
   "Israel": "/feeds/israel.xml",
   "Jordan": "/feeds/jordan.xml",
+  "Kuwait": "/feeds/kuwait.xml",
   "Lebanon": "/feeds/lebanon.xml",
   "Mexico": "/feeds/mexico.xml",
   "Mozambique": "/feeds/mozambique.xml",
