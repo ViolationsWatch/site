@@ -6,15 +6,16 @@
 <description>New incidents reported in Haiti. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/haiti.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Thu, 12 Nov 2026 11:03:01 GMT</pubDate>
+<pubDate>Sun, 08 Nov 2026 03:43:44 GMT</pubDate>
 <item>
-<title>UN: more than 1,000 killed in Haiti between July and September</title>
-<link>https://violationswatch.org/#VW-2026-0488</link>
-<guid isPermaLink="false">VW-2026-0488</guid>
-<pubDate>Thu, 12 Nov 2026 11:03:01 GMT</pubDate>
+<title>Security operation in the Boston area of Cité Soleil on 5 Nov kills Boston gang leader Mathias Saintil; rights group RNDDH says an explosive drone struck his vehicle and reports civilian casualties from drone attacks, while police say he died of gunshot wounds (Al Jazeera, Reuters, Miami Herald)</title>
+<link>https://violationswatch.org/#VW-2026-0151</link>
+<guid isPermaLink="false">VW-2026-0151</guid>
+<pubDate>Sun, 08 Nov 2026 03:43:44 GMT</pubDate>
 <category>Haiti</category>
+<category>Air / drone / artillery strike</category>
 <category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Haiti. Types: Killing of civilians. Alleged perpetrator: Gangs and security forces. Reported casualties: 1000 killed. Grave violations against children: Killing and maiming. Disputed or caveats: UN quarterly figures. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0488</description>
+<description>Unverified lead (Medium priority). Boston, Cité Soleil, Port-au-Prince, Haiti. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Haitian security forces (police-led operation; RNDDH says explosive drones were used). Reported casualties: 6+ killed, 15+ injured. Disputed or caveats: Possible IHL/IHRL violation, not established. The target was an armed gang leader; whether Haiti's gang violence amounts to an armed conflict is contested, so the strike may fall under human rights law on the use of force by police rather than IHL. Civilian casualties are reported (Miami Herald; RNDDH raised concerns) but no figure is given. Under IHL, incidental harm is unlawful only if excessive or the attack indiscriminate; under human rights law, lethal force must be strictly necessary. The reports do not establish either. Accounts differ: police say gunshot wounds, RNDDH says a drone strike. Casualty figures (5 gang members killed, about 15 injured) come only from RNDDH. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0151</description>
 </item>
 </channel>
 </rss>
