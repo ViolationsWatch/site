@@ -183,6 +183,7 @@ nav.tabs .n{font:11px var(--mono);color:var(--dim);margin-left:5px}
 .vwbar a{color:var(--muted);text-decoration:none}.vwbar a:hover{color:var(--text)}
 .vwbar .vwb{color:var(--text);font-weight:800;letter-spacing:.06em;font-family:var(--sans)}
 .vwbar .sp{flex:1}
+.vwbar a[aria-current]{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
 <body class="light">
@@ -193,7 +194,7 @@ nav.tabs .n{font:11px var(--mono);color:var(--dim);margin-left:5px}
   or switch on "Autosave on this device".
 -->
 <div class="app">
-<nav class="vwbar" aria-label="Violations Watch"><a class="vwb" href="/">VIOLATIONS WATCH</a><a href="/">Incident log</a><a href="/archive">Archive</a><a href="/children">Children</a><a href="/mechanisms">Mechanisms</a><a href="/#method">Method</a><a href="/blog/">Blog</a><a href="/toolkit/">Toolkit</a><span class="sp"></span><a id="vwThis" href="/" hidden>← Back to this incident</a></nav>
+<nav class="vwbar" aria-label="Violations Watch"><a class="vwb" href="/">VIOLATIONS WATCH</a><a href="/">Incident log</a><a href="/archive">Archive</a><a href="/children">Children</a><a href="/mechanisms">Mechanisms</a><a href="/toolkit/">Toolkit</a><a href="/triage/" aria-current="page">Triage</a><a href="/#method">Method</a><a href="/blog/">Blog</a><span class="sp"></span><a id="vwThis" href="/" hidden>← Back to this incident</a></nav>
 <header>
   <div class="brand">
     <svg width="34" height="34" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="var(--panel)" stroke="var(--line)"/><path d="M14 46 L32 14 L50 46 Z" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="36" r="5" fill="var(--accent2)"/></svg>

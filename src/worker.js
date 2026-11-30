@@ -105,7 +105,7 @@ ${extraHead}</head>
 <div class="sysbar">
   <div class="wrap">
     <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1f5e8c"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="16" cy="16" r="2.8" fill="#fff"/></svg>VIOLATIONS WATCH</a>
-    <nav aria-label="Sections"><a href="/">Latest 28 days</a><a href="/archive">Archive</a><a href="/#method">Method</a><a href="/mechanisms">Mechanisms</a><a href="/blog/">Blog</a></nav>
+    <nav class="mainnav" aria-label="Main menu"><a href="/" aria-current="page">Incident log</a><a href="/archive">Archive</a><a href="/children">Children</a><a href="/mechanisms">Mechanisms</a><a href="/toolkit/">Toolkit</a><a href="/triage/">Triage</a><a href="/#method">Method</a><a href="/blog/">Blog</a></nav>
   </div>
 </div>
 ${body}
