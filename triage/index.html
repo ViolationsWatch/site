@@ -180,6 +180,18 @@ nav.tabs .n{font:11px var(--mono);color:var(--dim);margin-left:5px}
 .tcard .ta a:hover,.tcard .ta button:hover{border-color:var(--accent)}
 .tcard .rec{font:600 10.5px var(--mono);color:var(--accent);letter-spacing:.04em}
 .moretools{background:none;border:1px solid var(--line);color:var(--accent);border-radius:8px;font-size:12.5px;padding:5px 10px;margin-top:8px}
+.nearby{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.nearby .why{color:var(--muted);font-size:12.5px;margin:0 0 10px;max-width:90ch}
+.nbctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:12.5px;color:var(--muted);margin-bottom:10px}
+.nbctl select{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:4px 8px;font:12.5px var(--sans);margin-left:4px}
+.nbctl .ck{display:flex;gap:6px;align-items:center}
+.nbbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.btn.sm{padding:5px 10px;font-size:12.5px;border-radius:8px}
+.nblist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px;max-height:560px;overflow:auto}
+.nblist li{background:var(--bg2);border:1px solid var(--line);border-radius:11px;padding:10px 12px;display:flex;flex-direction:column;gap:5px}
+.nblist li.added{border-color:var(--accent)}
+.nbm{display:flex;flex-wrap:wrap;gap:5px}.nbh{font-weight:600;font-size:13.5px;line-height:1.35}.nbs{font-size:12px;color:var(--muted)}
+.nba{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:auto;font-size:12.5px}.nba a{color:var(--muted)}.nba .ok{color:var(--accent);font-weight:600}
 .vwtop{background-color:#0b1d33;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:32px 32px;color:#eaf2fb;font:12px "IBM Plex Mono",ui-monospace,Menlo,monospace}
 header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;backdrop-filter:none;background-color:#0b1d33}
 .vwtop .vwin{background:rgba(4,13,26,.55);border-bottom:1px solid rgba(255,255,255,.1)}
@@ -853,6 +865,7 @@ function renderIncident(){const box=$("#incPanel");const inc=S.incident;if(!inc)
    <div><p class="lbl">Automated assessment</p><ul class="alist">${a.notes.map(n=>`<li class="${n[0]}">${esc(n[1])}</li>`).join("")}</ul></div>
    <div><p class="lbl">Follow-up playbook (ranked)</p><ol class="play">${pb.map(s=>`<li><b>${esc(s.t)}</b><div class="why">${esc(s.w)}</div><div class="lk">${s.l.map(x=>`<a class="op-${x.op}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.n)} ↗</a>`).join("")}</div></li>`).join("")}</ol></div>
   </div>
+  ${nearbyHTML(inc)}
   <p class="hint childnote">Automated triage ranks what to check next. It doesn't verify the incident. Selectors extracted from the record and its sources are listed below as leads.</p>
  </div>`;}
 function renderLoadBox(msg){$("#incPanel").innerHTML=`<div class="inc loadbox"><h2>${esc(msg)}</h2><p class="meta">Open this toolkit from an incident's <b>OSINT Triage Toolkit</b> button on violationswatch.org, or paste an incident ID or the incident's JSON below.</p>
@@ -860,6 +873,50 @@ function renderLoadBox(msg){$("#incPanel").innerHTML=`<div class="inc loadbox"><
  <textarea id="incJson" placeholder='Or paste incident JSON: {"id":"VW-…","headline":"…","links":[…]}' style="margin-top:8px"></textarea><div class="row"><button class="btn ghost" id="incJsonGo">Triage pasted JSON</button></div></div>`;}
 $("#incPanel").addEventListener("click",e=>{if(e.target.id==="incGo"){const v=$("#incId").value.trim();if(v){location.hash=v;}}
  if(e.target.id==="incJsonGo"){try{const o=JSON.parse($("#incJson").value);ingestIncident(o.incidents?o.incidents[0]:o);}catch(x){toast("That isn't valid incident JSON");}}});
+
+/* ---- Incidents in the same area: list, filter, add to this case ---- */
+const NB={all:null,loading:false,km:50,days:0,perp:false,scope:"km",forId:null};
+async function loadAllIncidents(){if(NB.all||NB.loading)return;NB.loading=true;const out=[];
+ for(const [f,arch] of [["/data.json",false],["/archive.json",true]]){try{const r=await fetch(f,{cache:"no-store"});if(!r.ok)continue;const j=await r.json();(Array.isArray(j)?j:(j.incidents||j.records||[])).forEach(x=>{if(x&&x.id){if(arch)x._archived=true;out.push(x);}});}catch(e){}}
+ const seen=new Set();NB.all=out.filter(x=>!seen.has(x.id)&&seen.add(x.id));NB.loading=false;renderIncident();}
+function kmBetween(a,b,c,d){const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
+const perpKey=p=>(p||"").toLowerCase().replace(/\(.*?\)/g,"").split(/[,;]| and /)[0].replace(/\b(the|forces?|army|military|militia|fighters|troops)\b/g," ").trim().split(/\s+/).map(w=>w.replace(/s$/,"")).join(" ");
+const GENERIC=/^(border|state|region|province|district|governorate|city|town|village|area|north|south|east|west|northern|southern|eastern|western|central|upper|lower|the|and|near)$/i;
+function areaTokens(inc){return[...new Set(((inc.subregion||"")+" "+(inc.place||"")).replace(/\(.*?\)/g," ").split(/[\s,\/–-]+/).map(w=>w.trim()).filter(w=>w.length>3&&!GENERIC.test(w)))];}
+function autoScope(inc){if(NB.forId===inc.id)return;NB.forId=inc.id;const has=inc.lat!=null&&inc.lon!=null;NB.scope=has&&(inc.precision==="town"||inc.precision==="district")?"km":(areaTokens(inc).length?"region":"country");}
+function nearby(inc){if(!NB.all)return[];autoScope(inc);const has=inc.lat!=null&&inc.lon!=null;const t0=Date.parse(inc.incident_date||inc.first_reported||"");const pk=perpKey(inc.perpetrator);
+ const toks=areaTokens(inc).map(w=>w.toLowerCase());
+ return NB.all.filter(o=>o.id!==inc.id&&o.location===inc.location).map(o=>{let km=null;
+   if(has&&o.lat!=null&&o.lon!=null&&o.precision!=="country"&&inc.precision!=="country")km=kmBetween(+inc.lat,+inc.lon,+o.lat,+o.lon);
+   const hay=((o.subregion||"")+" "+(o.place||"")+" "+(o.headline||"")).toLowerCase();
+   const reg=(inc.subregion&&o.subregion&&o.subregion===inc.subregion)||toks.some(w=>hay.includes(w));
+   const t=Date.parse(o.incident_date||o.first_reported||"");
+   return{o,km,reg,dd:isNaN(t)||isNaN(t0)?null:Math.round((t-t0)/864e5),sp:!!pk&&!/unidentified/.test(pk)&&perpKey(o.perpetrator)===pk};})
+  .filter(r=>(NB.scope==="km"?(r.km!=null&&r.km<=NB.km):NB.scope==="region"?r.reg:true)&&(!NB.days||(r.dd!=null&&Math.abs(r.dd)<=NB.days))&&(!NB.perp||r.sp))
+  .sort((a,b)=>NB.scope==="km"?(a.km-b.km):(Math.abs(a.dd??1e9)-Math.abs(b.dd??1e9)));}
+function nearbyHTML(inc){const inCase=new Set(S.related||[]);const has=inc.lat!=null&&inc.lon!=null;
+ autoScope(inc);const toks=areaTokens(inc);const areaName=esc(inc.subregion||toks.join(" / ")||"this region");
+ const ctl=`<div class="nbctl"><label>Area <select data-nb="scope">${(has?[["km","Distance"]]:[]).concat(toks.length||inc.subregion?[["region","Same region: "+areaName]]:[]).concat([["country","All of "+esc(inc.location||"this country")]]).map(([v,l])=>`<option value="${v}"${v===NB.scope?" selected":""}>${l}</option>`).join("")}</select></label>${NB.scope==="km"?`<label>Within <select data-nb="km">${[10,25,50,100,250].map(k=>`<option value="${k}"${k===NB.km?" selected":""}>${k} km</option>`).join("")}</select></label>`:""}
+  <label>Dates <select data-nb="days">${[[0,"any time"],[7,"± 7 days"],[30,"± 30 days"],[90,"± 90 days"],[365,"± 1 year"]].map(([v,l])=>`<option value="${v}"${v===NB.days?" selected":""}>${l}</option>`).join("")}</select></label>
+  <label class="ck"><input type="checkbox" data-nb="perp"${NB.perp?" checked":""}> Same alleged perpetrator</label></div>`;
+ let body;if(!NB.all){body=`<p class="hint">Loading incidents from the log and archive…</p>`;loadAllIncidents();}
+ else{const L=nearby(inc);const todo=L.filter(r=>!inCase.has(r.o.id));
+  body=L.length?`<div class="nbbar"><span>${L.length} incident${L.length===1?"":"s"} ${NB.scope==="km"?"within "+NB.km+" km":NB.scope==="region"?"in "+areaName:"in "+esc(inc.location||"this country")}${NB.days?" ("+(NB.days<365?"± "+NB.days+" days":"± 1 year")+")":""}${(S.related||[]).length?` · <b>${S.related.length} added to this case</b>`:""}</span>${todo.length>1?`<button class="btn ghost sm" data-nbaddall="1">Add all ${Math.min(todo.length,20)}${todo.length>20?" nearest":""}</button>`:""}</div>
+  <ul class="nblist">${L.slice(0,40).map(r=>{const o=r.o,added=inCase.has(o.id);return`<li class="${added?"added":""}"><div class="nbm"><span class="flag">${esc(o.id)}</span>${r.km!=null?`<span class="flag">${r.km<1?"<1":Math.round(r.km)} km</span>`:""}${r.dd!=null?`<span class="flag">${r.dd===0?"same day":(r.dd>0?"+":"")+r.dd+" d"}</span>`:""}${r.sp?'<span class="flag hot">same perpetrator</span>':""}${o.precision&&o.precision!=="town"?`<span class="flag">${esc(o.precision)}-level</span>`:""}${o._archived?'<span class="flag">archive</span>':""}</div>
+   <div class="nbh">${esc(o.headline)}</div><div class="nbs">${esc([o.place,o.subregion].filter(Boolean).join(", "))} · ${esc(o.incident_date||(o.first_reported||"").slice(0,10)||"date unknown")}${o.perpetrator?" · alleged: "+esc(o.perpetrator):""}</div>
+   <div class="nba">${added?'<span class="ok">✓ In this case</span>':`<button class="btn sm" data-nbadd="${esc(o.id)}">+ Add to case</button>`}<a href="/i/${esc(o.id)}/" target="_blank" rel="noopener">View record ↗</a><a href="/triage/#${esc(o.id)}" target="_blank" rel="noopener">Triage separately ↗</a></div></li>`;}).join("")}</ul>${L.length>40?`<p class="hint">Showing the 40 nearest. Narrow the distance or dates to see others.</p>`:""}`
+  :`<p class="hint">No other incidents ${NB.scope==="km"?"within "+NB.km+" km":NB.scope==="region"?"in "+areaName:"in "+esc(inc.location||"this country")}${NB.days?" in that date range":""}${NB.perp?" with the same alleged perpetrator":""}. Try a wider area or date range.</p>`;}
+ return`<section class="nearby"><p class="lbl">Incidents in the same area</p><p class="why">Pull related incidents into this case to look for patterns: repeated strikes on one place, the same unit operating nearby, or one event reported twice. Their sources and selectors join the leads, timeline and link graph.${inc.precision&&inc.precision!=="town"?" This incident's location is only "+esc(inc.precision)+"-level, so it's matched by place name rather than exact distance. Distances only use town- and district-level points.":""}</p>${ctl}${body}</section>`;}
+function addRelated(id,quiet){const o=(NB.all||[]).find(x=>x.id===id);if(!o)return false;S.related=S.related||[];if(S.related.includes(id))return false;S.related.push(id);
+ const lines=["Related incident "+o.id+": "+o.headline];if(o.place||o.subregion||o.location)lines.push("Location: "+[o.place,o.subregion,o.location].filter(Boolean).join(", "));
+ if(o.lat!=null&&o.lon!=null)lines.push("Coordinates ("+(o.precision||"unknown")+" level): "+o.lat+", "+o.lon);if(o.incident_date)lines.push("Incident date: "+o.incident_date);if(o.perpetrator)lines.push("Alleged perpetrator: "+o.perpetrator);
+ ingestTextQuiet(lines.join("\n"),"Violations Watch record (related incident)","F","Related incident "+o.id);
+ const arch={};(o.archives||[]).forEach(a=>{arch[a.url]=a;});
+ (o.links||[]).forEach(u=>{ingestTextQuiet(u,hostOf(u)+" (via "+o.id+")","F",hostOf(u)+" · "+o.id);const e=S.ents[key("url",u)];if(e&&arch[u]&&!e.status){e.status="Preserved";e.facts.push(["Archived copy",arch[u].archived_url]);}});
+ log("Added related incident "+o.id+" ("+(o.links||[]).length+" source links)");if(!quiet){recompute();render();toast("Added "+o.id+" to this case");}return true;}
+$("#incPanel").addEventListener("change",e=>{const k=e.target.dataset&&e.target.dataset.nb;if(!k)return;NB[k]=k==="perp"?e.target.checked:k==="scope"?e.target.value:+e.target.value;renderIncident();});
+$("#incPanel").addEventListener("click",e=>{const a=e.target.closest("[data-nbadd]");if(a){addRelated(a.dataset.nbadd);return;}
+ if(e.target.closest("[data-nbaddall]")){const ids=nearby(S.incident).filter(r=>!(S.related||[]).includes(r.o.id)).slice(0,20).map(r=>r.o.id);let n=0;ids.forEach(id=>{if(addRelated(id,true))n++;});recompute();render();toast("Added "+n+" incidents to this case");}});
 const _render=render;render=function(){_render();renderIncident();};
 const _report=report;report=function(){let r=_report();const inc=S.incident;if(!inc)return r;const a=assessIncident(inc);
  const head=`## Incident\n\n- ID: ${inc.id} (${inc.status||"lead"}, ${inc.priority})\n- Headline: ${inc.headline}\n- Location: ${[inc.place,inc.subregion,inc.location].filter(Boolean).join(", ")} (${inc.precision||"?"}-level)\n- Incident date: ${inc.incident_date||"unknown"} · first reported ${(inc.first_reported||"").slice(0,10)}\n- Lead strength: ${a.band[0]} · Suggested grade F${a.cred} (${a.credTxt})\n- Sources archived: ${a.archived}/${(inc.links||[]).length}\n\n### Automated assessment\n\n${a.notes.map(n=>"- "+n[1]).join("\n")}\n\n### Follow-up playbook\n\n${playbook(inc,a).map((s,i)=>(i+1)+". "+s.t+": "+s.w).join("\n")}\n\n`;
