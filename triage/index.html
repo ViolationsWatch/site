@@ -16,7 +16,7 @@
   --danger:#ff6b7a;--ok:#4ade80;--warn:#fbbf24;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
-  --t-url:#60a5fa;--t-domain:#a78bfa;--t-ip:#c084fc;--t-email:#f472b6;--t-handle:#38bdf8;--t-coords:#34d399;
+  --t-url:#60a5fa;--t-source:#facc15;--t-domain:#a78bfa;--t-ip:#c084fc;--t-email:#f472b6;--t-handle:#38bdf8;--t-coords:#34d399;
   --t-hash:#94a3b8;--t-btc:#f59e0b;--t-eth:#818cf8;--t-tron:#ef4444;--t-phone:#fb7185;--t-imo:#22d3ee;--t-mmsi:#2dd4bf;
   --t-icao:#7dd3fc;--t-cve:#f87171;--t-asn:#d8b4fe;--t-company:#fbbf24;--t-name:#e2e8f0;--c-social:#60a5fa;--c-image:#f472b6;--c-geo:#34d399;--c-transport:#38bdf8;--c-infra:#a78bfa;--c-entities:#fbbf24;--c-archive:#94a3b8;--c-conflict:#f87171;--c-disinfo:#fb923c;--c-lang:#2dd4bf;--c-learn:#e879f9;--c-weapons:#ef4444;--c-ai:#c084fc;--c-analysis:#22d3ee;--c-dd:#a3e635;--c-actors:#f97316;--c-legal:#0ea5e9;--c-ethics:#14b8a6;--t-unit:#f97316;--t-target:#e11d48;
 }
@@ -137,6 +137,7 @@ nav.tabs .n{font:11px var(--mono);color:var(--dim);margin-left:5px}
 .empty{border:1px dashed var(--line);border-radius:14px;padding:50px 20px;text-align:center;color:var(--muted)}
 .empty b{color:var(--text)}
 .glegend .gk{display:inline-flex;align-items:center;gap:6px}.glegend .gk i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-style:normal;font-size:10px;font-weight:700;color:#0b1220}.glegend .gk b{color:var(--text)}.glegend .gk0{opacity:.45}.glegend .chk{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+#v-graph{position:relative} .gpanel{position:absolute;right:34px;top:96px;width:340px;max-height:calc(100vh - 240px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:2} .gph{display:flex;align-items:center;justify-content:space-between;border-left:3px solid var(--tc);padding-left:8px} .gpv{font:600 14px var(--mono);word-break:break-word;margin:6px 0 2px} .gprel{font-size:12px;color:var(--muted);margin:6px 0} .gpanel .pv .why{display:none}
 #graph{width:100%;height:calc(100vh - 170px);min-height:480px;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:block}
 .glegend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-bottom:10px}
 .tl{position:relative;padding-left:26px}
@@ -319,6 +320,7 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
     <div class="view" id="v-graph">
       <div class="glegend" id="glegend"></div>
       <svg id="graph"></svg>
+      <div class="gpanel" id="gpanel" hidden></div>
     </div>
     <div class="view" id="v-tl"><div class="tl" id="tl"></div></div>
     <div class="view" id="v-tools">
@@ -363,7 +365,7 @@ const refang=s=>s.replace(/hxxp/gi,"http").replace(/\[\.\]|\(\.\)|\{\.\}|\[dot\]
 const defang=s=>String(s).replace(/^http/i,"hxxp").replace(/\./g,"[.]");
 
 /* ---------------- reference data ---------------- */
-const TYPES={
+const TYPES={source:{n:"Source / claimant",spec:6},
  url:{n:"URL",spec:6},domain:{n:"Domain",spec:6},ip:{n:"IP address",spec:6},email:{n:"Email",spec:8},handle:{n:"Username",spec:5},
  coords:{n:"Coordinates",spec:7},hash:{n:"File hash",spec:9},btc:{n:"Bitcoin address",spec:8},eth:{n:"Ethereum/EVM address",spec:8},
  tron:{n:"TRON address",spec:8},phone:{n:"Phone",spec:7},imo:{n:"Ship IMO",spec:9},mmsi:{n:"Ship MMSI",spec:8},icao:{n:"Aircraft ICAO hex",spec:8},
@@ -569,6 +571,7 @@ function enrich(t,v,x){
  if(t==="cve"){const y=+v.split("-")[1];f.push(["Year",y]);}
  if(t==="btc"){f.push(["Format",v.startsWith("bc1")?"Bech32 (SegWit/Taproot)":v.startsWith("3")?"P2SH (often exchange/multisig)":"Legacy P2PKH"]);}
  if(t==="handle"&&x.platform)f.push(["Seen on",x.platform]);
+ if(t==="source"){if(x.party)f.push(["Affiliation","Linked to "+x.party+" (party to the conflict)"]);if(x.said)f.push(["In the record",x.said]);}
  if(t==="unit"){if(x.aka)f.push(["Reported as",x.aka]);if(x.terms&&x.terms.length>1)f.push(["Searched as",x.terms.join(" · ")]);}
  return{f,time,volatile,platform,warn};
 }
@@ -609,6 +612,13 @@ function pivots(e){const v=e.v,t=e.t;const L=(n,u,why,op)=>({n,u,why,op:op||"low
  case"asn":{const n=v.replace(/^AS/i,"");return[L("Network owner (HE BGP)","https://bgp.he.net/AS"+n,"Who operates it"),L("ASN overview (ipinfo)","https://ipinfo.io/AS"+n,"Prefixes and hosting type"),L("Hosts on ASN (Shodan)","https://www.shodan.io/search?query=asn%3AAS"+n,"Infrastructure spread")];}
  case"company":return[L("Companies House record","https://find-and-update.company-information.service.gov.uk/company/"+E(v),"Officers, PSCs, filings"),L("OpenCorporates","https://opencorporates.com/companies/gb/"+E(v),"Network and other jurisdictions"),L("Sanctions / PEP (OpenSanctions)","https://www.opensanctions.org/search/?q="+E(v),"Designations"),L("Leaks and records (Aleph)","https://aleph.occrp.org/search?q="+E(v),"Leaks and court records")];
  case"unit":{const T=(e.x&&e.x.terms)||[v],Sn=(e.x&&e.x.sanc)||[v],q=orq(T);const out=[];Sn.slice(0,2).forEach((s,i)=>out.push(L(i?"Sanctions: "+s:"Sanctions & designations: "+s+" (OpenSanctions)","https://www.opensanctions.org/search/?q="+E(s),i?"Ministry / related entity":"Listed units, commanders, fronts")));((e.x&&e.x.ex)||[]).forEach(z=>out.push(L(z[0],z[1],"Dedicated resource")));out.push(L("Commanders & chain of command (WhoWasInCommand)","https://www.google.com/search?q="+E("site:whowasincommand.com ("+q+")"),"Units, postings, areas of operation"),L("Armed-group profile (Mapping Militants)","https://www.google.com/search?q="+E("site:mappingmilitants.org ("+q+")"),"History, leadership, alliances"),L("Conflict actor record (UCDP)","https://www.google.com/search?q="+E("site:ucdp.uu.se ("+q+")"),"Conflicts and fatalities since 1989"),L("Conflict classification & parties (RULAC)","https://www.google.com/search?q="+E("site:rulac.org ("+q+")"),"Which law applies to this party"),L("Actor profiles (ACLED)","https://www.google.com/search?q="+E("site:acleddata.com ("+q+")"),"Recent activity analysis"),L("Insignia & uniforms","https://www.google.com/search?q="+E("site:uniforminsignia.org ("+q+")"),"Match patches seen in footage"),L("Other incidents by this actor (Violations Watch)","/?q="+E((e.x&&e.x.aka)||v),"Pattern of conduct"),L("Adverse media & reports","https://www.google.com/search?q="+E("("+q+") (abuses OR atrocities OR \"human rights\" OR commander)"),"NGO and UN reporting"));return out;}
+ case"source":{const inc=S.incident||{};const pl=inc.place||inc.subregion||inc.location||"";const dt=inc.incident_date?new Date(Date.parse(inc.incident_date)):null;const mo=dt&&!isNaN(dt)?dt.toLocaleString("en-GB",{month:"long",year:"numeric",timeZone:"UTC"}):"";
+   const out=[L("Their reporting on this incident","https://www.google.com/search?q="+E("\""+v+"\" "+pl+" "+mo),"What exactly did they say, and when?"),
+    L("Who runs it: ownership, funding, affiliation","https://www.google.com/search?q="+E("\""+v+"\" (owned OR funded OR affiliated OR mouthpiece OR spokesperson OR \"media wing\")"),"Independent, state, or party to the conflict?"),
+    L("Track record: fact-checks and corrections","https://www.google.com/search?q="+E("\""+v+"\" (\"fact check\" OR false OR misleading OR retracted OR correction)"),"Past reliability"),
+    L("Their channels (Telegram, X, Facebook)","https://www.google.com/search?q="+E("\""+v+"\" (site:t.me OR site:x.com OR site:facebook.com)"),"First-hand posts, photos and timestamps","med")];
+   if(e.x&&e.x.party)out.splice(1,0,L("Party profile: "+e.x.party+" (RULAC)","https://www.google.com/search?q="+E("site:rulac.org \""+e.x.party+"\""),"Conflict party: weigh its figures as claims"));
+   return out;}
  case"target":return[L("Find the site (OpenStreetMap)","https://www.openstreetmap.org/search?query="+E(v),"Geolocate it first"),L("Satellite search (Google Maps)","https://www.google.com/maps/search/"+E(v),"Damage visible? Compare dates"),L("Earlier reports of attacks","https://www.google.com/search?q=%22"+E(v)+"%22+(strike+OR+attack+OR+shelling+OR+airstrike+OR+bombed)","Pattern of attacks on this site"),L("Humanitarian reporting (ReliefWeb)","https://reliefweb.int/updates?search="+E(v),"UN / NGO situation reports"),L("Civilian harm (Airwars)","https://www.google.com/search?q="+E("site:airwars.org \""+v+"\""),"Casualty records"),L("Conflict events (ACLED)","https://acleddata.com/","Search the event dataset for this place","low")];
  case"name":return[L("Sanctions / PEP (OpenSanctions)","https://www.opensanctions.org/search/?q="+E(v),"Screen first"),L("Leaks and records (OCCRP Aleph)","https://aleph.occrp.org/search?q="+E(v),"Leaks, registries, courts"),L("Offshore Leaks (ICIJ)","https://offshoreleaks.icij.org/search?q="+E(v),"Offshore entities"),L("Officers (OpenCorporates)","https://opencorporates.com/officers?q="+E(v),"Directorships"),L("Adverse media","https://www.google.com/search?q=%22"+E(v)+"%22+(fraud+OR+sanctions+OR+investigation+OR+arrested)","Risk terms"),L("Screening (dilisense, paste name)","https://dilisense.com/en","Watchlists","med")];
  }return[];}
@@ -630,6 +640,7 @@ function nextAction(e){const t=e.t;
   target:"<b>Geolocate the site and establish its status at the time:</b> was it functioning as a hospital, school, shelter, etc.? Look for any claimed military use, warnings given, and earlier strikes on the same site. Check damage on dated satellite imagery.",
   unit:"<b>Pin down exactly which unit or faction:</b> confirm the chain of command and commanders for the date, then check sanctions and prior conduct. Allegations aren't attribution.",
   company:"<b>Pull officers and persons with significant control</b>, then screen each of them.",name:"<b>Screen against sanctions and PEP lists first</b>, then leaks and adverse media. Confirm identity using a date of birth or registry number."};
+ if(t==="source")return e.x&&e.x.party?{u:1,m:"<b>Corroborate independently:</b> linked to "+esc(e.x.party)+", a party to the conflict. Treat its figures as claims until an independent source confirms them."}:{u:0,m:"<b>Check what they actually reported</b>: were they on the ground, citing witnesses or officials, or repeating another outlet?"};
  return{u:0,m:M[t]||"Review."};}
 
 /* ---------------- scoring ---------------- */
@@ -966,6 +977,7 @@ function renderGraph(){const svg=$("#graph");const W=svg.clientWidth||900,H=svg.
  Object.values(S.ents).forEach(e=>{const key=KEY_T.has(e.t);if(gOpt.keyOnly&&!key)return;const lim=key?34:30;
    idx["e:"+e.k]=nodes.push({id:"e:"+e.k,kind:"ent",t:e.t,k:e.k,key,v:e.v,ocr:!!e.ocrOnly,prio:e.prio,src:sourcesOf(e),label:(()=>{const lv=e.t==="coords"&&e.place?e.place:e.v;return lv.length>lim?lv.slice(0,lim-2)+"…":lv;})(),r:key?Math.max(14,9+e.score/2):3.5+e.score/4,x:W/2+(Math.random()-.5)*400,y:H/2+(Math.random()-.5)*300})-1;
    e.items.forEach(id=>{if(idx["i:"+id]!=null)links.push([idx["i:"+id],idx["e:"+e.k]]);});});
+ Object.values(S.ents).forEach(e=>(e.rel||[]).forEach(k=>{const a=idx["e:"+e.k],b=idx["e:"+k];if(a!=null&&b!=null)links.push([a,b,1]);}));
  if(!nodes.length){svg.innerHTML=`<text x="50%" y="50%" text-anchor="middle" fill="var(--muted)">Add evidence to see how selectors connect across items.</text>`;return;}
  for(let it=0;it<260;it++){const a=.9*(1-it/260);
   for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const A=nodes[i],B=nodes[j];let dx=A.x-B.x,dy=A.y-B.y,d=Math.sqrt(dx*dx+dy*dy)||1;if(d<400){const f=6000/(d*d)*a;A.x+=dx/d*f;A.y+=dy/d*f;B.x-=dx/d*f;B.y-=dy/d*f;}}
@@ -975,17 +987,17 @@ function renderGraph(){const svg=$("#graph");const W=svg.clientWidth||900,H=svg.
  const sx=(W-260)/Math.max(1,x1-x0),sy=(H-80)/Math.max(1,y1-y0),sc=Math.min(sx,sy,3);nodes.forEach(n=>{n.x=40+(n.x-x0)*sc+((W-260)-(x1-x0)*sc)/2;n.y=40+(n.y-y0)*sc+((H-80)-(y1-y0)*sc)/2;});
  G={nodes,links};draw();}
 // Key indicators: what a violations investigation turns on (where, who, which unit, what was hit). Drawn larger, labelled and on top.
-const KEY_T=new Set(["coords","handle","name","unit","target"]);
-const KEY_GLYPH={coords:"📍",handle:"@",name:"👤",unit:"⚔",target:"🎯"};
-const KEY_LABEL={coords:"Location",handle:"Username",name:"Person / org",unit:"Military unit / armed group",target:"Target / protected site"};
+const KEY_T=new Set(["coords","target","unit","source","handle","name"]);
+const KEY_GLYPH={source:"❝",coords:"📍",handle:"@",name:"👤",unit:"⚔",target:"🎯"};
+const KEY_LABEL={source:"Source / claimant",coords:"Location",handle:"Username",name:"Person / org",unit:"Military unit / armed group",target:"Target / protected site"};
 const gOpt={keyOnly:false,allLabels:false};
 function renderGLegend(){const el=$("#glegend");if(!el)return;const all=Object.values(S.ents);
  el.innerHTML=[...KEY_T].map(t=>{const n=all.filter(e=>e.t===t).length;return`<span class="gk${n?"":" gk0"}"><i style="background:var(--t-${t})">${KEY_GLYPH[t]}</i>${esc(KEY_LABEL[t])} <b>${n}</b></span>`;}).join("")+
  `<span>■ evidence item · ● other selectors (small, labels hidden)</span><span>Ring = in 2+ independent sources · dashed = read by OCR, unconfirmed</span>`+
- `<label class="chk"><input type="checkbox" id="gKeyOnly"${gOpt.keyOnly?" checked":""}> Key indicators only</label><label class="chk"><input type="checkbox" id="gAllLab"${gOpt.allLabels?" checked":""}> Label every selector</label><span>Drag nodes · click a selector to open its lead card</span>`;
+ `<label class="chk"><input type="checkbox" id="gKeyOnly"${gOpt.keyOnly?" checked":""}> Key indicators only</label><label class="chk"><input type="checkbox" id="gAllLab"${gOpt.allLabels?" checked":""}> Label every selector</label><span>Drag nodes · click a selector for its pivots</span>`;
  $("#gKeyOnly").onchange=e=>{gOpt.keyOnly=e.target.checked;renderGraph();};$("#gAllLab").onchange=e=>{gOpt.allLabels=e.target.checked;draw();};}
 function draw(){const svg=$("#graph");const{nodes,links}=G;
- const lk=links.map(([i,j])=>{const B=nodes[j];return B.key?`<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${B.x}" y2="${B.y}" stroke="var(--t-${B.t})" stroke-opacity=".55" stroke-width="2"/>`:`<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${B.x}" y2="${B.y}" stroke="var(--line)" stroke-opacity=".7" stroke-width="1"/>`;});
+ const lk=links.map(([i,j,r])=>{const B=nodes[j];if(r)return`<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${B.x}" y2="${B.y}" stroke="var(--t-${nodes[i].t})" stroke-opacity=".9" stroke-width="2" stroke-dasharray="5 4"/>`;return B.key?`<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${B.x}" y2="${B.y}" stroke="var(--t-${B.t})" stroke-opacity=".55" stroke-width="2"/>`:`<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${B.x}" y2="${B.y}" stroke="var(--line)" stroke-opacity=".7" stroke-width="1"/>`;});
  const lab=(n,x,y,big)=>`<text x="${x}" y="${y}" font-size="${big?12.5:10}" ${big?'font-weight="700" fill="var(--text)"':'fill="var(--dim)"'} font-family="ui-monospace,Menlo,monospace" stroke="var(--panel)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">${esc(n.label)}</text>`;
  const node=(n,i)=>{if(n.kind==="item")return`<g data-n="${i}" style="cursor:grab"><rect x="${n.x-9}" y="${n.y-9}" width="18" height="18" rx="4" fill="var(--panel2)" stroke="var(--accent)" stroke-width="2"/><text x="${n.x}" y="${n.y-14}" text-anchor="middle" font-size="11" fill="var(--muted)" font-weight="600" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${esc(n.label)}</text><title>${esc(n.label)}</title></g>`;
   const tip=`<title>${esc(TYPES[n.t].n)}: ${esc(n.v)} · ${esc(n.prio)} · ${n.src} source${n.src===1?"":"s"}${n.ocr?" · read by OCR, unconfirmed":""}</title>`;
@@ -996,7 +1008,22 @@ function draw(){const svg=$("#graph");const{nodes,links}=G;
 (function(){let drag=null,moved=false;const svg=document.getElementById("graph");
  svg.addEventListener("mousedown",e=>{const g=e.target.closest("[data-n]");if(!g)return;drag=G.nodes[+g.dataset.n];moved=false;});
  window.addEventListener("mousemove",e=>{if(!drag)return;const r=svg.getBoundingClientRect();drag.x=e.clientX-r.left;drag.y=e.clientY-r.top;moved=true;draw();});
- window.addEventListener("mouseup",()=>{if(drag&&!moved&&drag.kind==="ent"){selKey=drag.k;showView("ents");renderEnts();const el=[...document.querySelectorAll(".ent.sel")][0];if(el)el.scrollIntoView({behavior:"smooth",block:"center"});}drag=null;});})();
+ window.addEventListener("mouseup",()=>{if(drag&&!moved&&drag.kind==="ent")gPanel(drag.k);drag=null;});
+ document.getElementById("gpanel").addEventListener("click",e=>{const p=$("#gpanel");if(e.target.closest("[data-gclose]")){p.hidden=true;return;}
+   const o=e.target.closest("[data-gopen]");if(o){p.hidden=true;selKey=o.dataset.gopen;openK[selKey]=true;showView("ents");renderEnts();const el=[...document.querySelectorAll(".ent.sel")][0];if(el)el.scrollIntoView({behavior:"smooth",block:"center"});return;}
+   const c=e.target.closest("[data-gcopy]");if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.gcopy);toast("Copied");}});})();
+function gPanel(k){const e=S.ents[k],p=$("#gpanel");if(!e||!p)return;const pv=pivots(e).slice(0,6),na=nextAction(e),src=sourcesOf(e);
+ const rel=Object.values(S.ents).filter(o=>o.k!==e.k&&((o.rel||[]).includes(e.k)||(e.rel||[]).includes(o.k))).map(o=>esc(TYPES[o.t].n)+": "+esc(o.v));
+ const ff=e.facts.slice(0,5);
+ p.innerHTML=`<div class="gph" style="--tc:var(--t-${e.t})"><span class="tb">${esc(TYPES[e.t].n)}</span><button class="xbtn" data-gclose title="Close">×</button></div>
+  <div class="gpv">${esc(e.v)} <button class="more" data-gcopy="${esc(e.v)}">copy</button></div>
+  <div class="meta">${e.score}/20 · in ${e.items.length} item${e.items.length>1?"s":""} from ${src} source${src>1?"s":""}${e.status!=="New"?" · "+esc(e.status):""}</div>
+  ${ff.length?`<dl class="facts">${ff.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("")}</dl>`:""}
+  ${rel.length?`<p class="gprel">Linked to ${rel.join(" · ")}</p>`:""}
+  <div class="nba${na.u?" urgent":""}">→ ${na.m}</div>
+  <div class="pivots">${pv.map((x,i)=>`<a class="pv op-${x.op}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><span class="rk">${i+1}</span><span>${esc(x.n)}</span></a>`).join("")}</div>
+  <button class="moretools" data-gopen="${esc(e.k)}">Open full lead card →</button>`;
+ p.hidden=false;}
 
 /* ---------------- persistence ---------------- */
 const LS="osint-triage-case";
@@ -1099,12 +1126,55 @@ try{PKS.add={country:"",q:""};}catch(x){}
     if(inc.precision==="country")e.warn="Country centre point only, not where it happened: find the actual site";
     else if(inc.precision&&inc.precision!=="town")e.warn="Approximate "+inc.precision+"-level point: geolocate the actual site before using it";}}
  if(inc.perpetrator&&inc.actor_type&&!/unidentified/i.test(inc.actor_type)){const it=rec;inc.perpetrator.replace(/\s*\(.*$/,"").split(/;|,| and | or /).map(s=>s.trim()).filter(s=>s.length>2&&s.length<80).slice(0,3).forEach(n=>it.ents.push(addEntity("unit",n,{},it.id)));}
+ try{incidentExtras(inc,rec);}catch(x){console.warn(x);}
  const arch={};(inc.archives||[]).forEach(a=>{arch[a.url]=a;});
- (inc.links||[]).forEach(u=>{const it=ingestTextQuiet(u,hostOf(u),"F",hostOf(u));const k=key("url",u);const e=S.ents[k];
+ (inc.links||[]).forEach(u=>{const it=ingestTextQuiet(u,hostOf(u),"F",hostOf(u));try{slugTargets(u,it,inc);}catch(x){}const k=key("url",u);const e=S.ents[k];
    if(e&&arch[u]){e.status="Preserved";e.facts.push(["Archived copy",arch[u].archived_url]);if(arch[u].at)e.facts.push(["Archived at",fmtT(Date.parse(arch[u].at))]);}
    if(e&&!arch[u])e.facts.push(["Archive","No archived copy yet"]);});
  try{rec.cred=assessIncident(inc).cred;}catch(x){}
  log((keep?"Linked incident ":"Loaded incident ")+inc.id+" from Violations Watch ("+(inc.links||[]).length+" source links)"+(keep?" to the case in progress":""));recompute();render();showView("ents");if(keep)toast("Linked "+inc.id+" to this case. Your evidence is kept");}
+// ---- extra extraction for incident records: who said what, which areas and sites were hit ----
+const KNOWN_SRC={ap:"apnews.com",afp:"afp.com",reuters:"reuters.com",trt:"trtworld.com",bbc:"bbc.co.uk","al jazeera":"aljazeera.com",ocha:"unocha.org",unicef:"unicef.org",who:"who.int",hrw:"hrw.org","human rights watch":"hrw.org","amnesty international":"amnesty.org",acled:"acleddata.com",airwars:"airwars.org",rfa:"rfa.org",dvb:"dvb.no",irrawaddy:"irrawaddy.com",narinjara:"narinjara.com"};
+const SRC_STOP=/^(The|A|An|On|In|At|By|And|Or|But|Also|Both|Some|Other|Local|Two|Three|Several|Residents|Witnesses|Officials?|Police|Rescue|Medics|Doctors|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/;
+const normS=x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,"");
+function linkEnts(a,b){const A=S.ents[a],B=S.ents[b];if(!A||!B||a===b)return;A.rel=A.rel||[];if(!A.rel.includes(b))A.rel.push(b);}
+function incidentExtras(inc,rec){const text=[inc.headline,inc.disputed,inc.verification,inc.victims].filter(Boolean).join(". ");if(!text)return;
+ const hosts=(inc.links||[]).map(hostOf);const srcs={};const parties={};
+ const okSrc=c=>{c=c.trim().replace(/^the\s+/i,"");const w=c.split(/\s+/);while(w.length&&SRC_STOP.test(w[0]))w.shift();c=w.join(" ");
+   if(!c||c.length<2||c.length>40||/\d/.test(c)||w.length>4||!/^[A-Z]/.test(c))return null;const n=normS(c);
+   const known=Object.keys(KNOWN_SRC).some(k=>normS(k)===n)||hosts.some(h=>normS(h.split(".")[0])===n)||/^[A-Z]{2,6}$/.test(c)||/\b(Desk|News|Agency|Times|Post|Radio|Ministry|Office|Committee|Council|Network|Monitor|Observatory|Mission|Command|Spokes\w+)\b/.test(c);
+   return known?c:null;};
+ const addSrc=(c,said)=>{const v=okSrc(c);if(!v)return;srcs[v]=srcs[v]||{said:[]};if(said)srcs[v].said.push(said);};
+ // affiliations: "the Arakan Army-linked AA Info Desk"
+ let m;const reAff=/([A-Z][\w’'-]*(?:\s+[A-Z][\w’'-]*){0,3})[-‑\s](?:linked|affiliated|backed|run|aligned|controlled|allied)\s+((?:[A-Z][\w’'-]*\s*){1,4})/g;
+ while((m=reAff.exec(text))){const party=m[1].trim(),src=m[2].trim().replace(/\s+(gives|says|said|reports|reported|puts|claims|cites|told)$/,"");const v=okSrc(src);if(v){addSrc(v,"Linked to "+party);parties[v]=party;}}
+ // attributions in brackets: "(Narinjara, AFP)", "(TRT/AFP)"
+ const reP=/\(([^()]{2,80})\)/g;while((m=reP.exec(text)))m[1].split(/,|;|\/|\band\b/).forEach(c=>addSrc(c));
+ // attribution verbs: "AP cites", "Narinjara put the toll at"
+ const reV=/((?:[A-Z][\w.&’'-]*\s+){0,3}[A-Z][\w.&’'-]*)\s+(?:cites|cited|says|said|reports|reported|gives|gave|puts|put|claims|claimed|told|confirms|confirmed|denies|denied)\b([^.;]{0,90})/g;
+ while((m=reV.exec(text))){let c=m[1];c=c.replace(/^.*[-‑](?:linked|affiliated|backed|run|aligned|controlled|allied)\s+/,"");addSrc(c,(c+" "+m[0].slice(m[1].length)).trim().slice(0,140));}
+ Object.entries(srcs).forEach(([v,o])=>{const x={said:o.said.find(s=>!/^Linked to/.test(s))||null};if(parties[v])x.party=parties[v];
+   const k=addEntity("source",v,x,rec.id);if(!rec.ents.includes(k))rec.ents.push(k);const e=S.ents[k];
+   if(parties[v]){let uk=Object.values(S.ents).find(u=>u.t==="unit"&&(normS(u.v).includes(normS(parties[v]))||((u.x&&u.x.terms)||[]).some(t=>normS(t)===normS(parties[v]))));
+     if(!uk){const k2=addEntity("unit",parties[v],{},rec.id);if(!rec.ents.includes(k2))rec.ents.push(k2);uk=S.ents[k2];}if(uk)linkEnts(k,uk.k);}
+   const dom=KNOWN_SRC[v.toLowerCase()];Object.values(S.ents).filter(d=>d.t==="domain"&&(normS(d.v.split(".")[0])===normS(v)||d.v===dom)).forEach(d=>linkEnts(k,d.k));});
+ // areas named as hit: "Mro Thit (New Town) ward"
+ const reA=/((?:[A-Z][\w’'-]*\s+){0,3}[A-Z][\w’'-]*(?:\s*\([^)]{1,30}\))?)\s+(ward|village|quarter|neighbou?rhood|camp|hamlet|settlement)\b/g;
+ while((m=reA.exec(text))){const w=m[1].split(/\s+/);while(w.length&&SRC_STOP.test(w[0]))w.shift();if(!w.length)continue;const nm=w.join(" ")+" "+m[2]+(inc.place?", "+inc.place:"");
+   const k=addEntity("target",nm,{},rec.id);if(!rec.ents.includes(k))rec.ents.push(k);const e=S.ents[k];if(e&&!e.facts.some(f=>f[0]==="From"))e.facts.push(["From","Named as a strike location in the incident record"]);}
+ // sites mentioned without a name ("and a market"): place them in the incident area so they can be found
+ if(inc.place){const named=()=>Object.values(S.ents).filter(e=>e.t==="target").map(e=>e.v.toLowerCase());const reT=new RegExp("\\b("+TARGET_KW+")s?\\b","gi");const seen=new Set();
+   while((m=reT.exec(text))){const kw=m[1].toLowerCase();if(seen.has(kw)||named().some(n=>n.includes(kw)))continue;seen.add(kw);
+     const k=addEntity("target",kw+" in "+inc.place,{},rec.id);if(!rec.ents.includes(k))rec.ents.push(k);const e=S.ents[k];if(e&&!e.facts.some(f=>f[0]==="Unnamed"))e.facts.push(["Unnamed","Reports say only \u201c"+kw+"\u201d: find which one, then rename this lead"]);}}}
+// site names in article URLs: ".../wedding-mrauk-u-market-sinbaungwe-school-..." -> "Sinbaungwe School"
+const SLUG_STOP=new Set("the and for with from into near after over under this that their its has have had was were are been being amid says said kill kills killed killing dozens scores people civilians children strike strikes airstrike airstrikes air attack attacks attacked bomb bombs bombed bombing shelling drone drones raid raids junta military army forces rebel rebels news story article detail world roundup update live latest local central main old new another".split(" "));
+function slugTargets(u,it,inc){let path;try{path=decodeURIComponent(new URL(u).pathname);}catch(x){return;}const seg=path.split("/").filter(Boolean).sort((a,b)=>b.length-a.length)[0]||"";
+ if(!/-/.test(seg))return;const tk=seg.toLowerCase().replace(/\.\w+$/,"").split(/[-_]+/);const placeW=new Set([inc.place,inc.subregion,inc.location].filter(Boolean).join(" ").toLowerCase().split(/[^a-z]+/).filter(Boolean));
+ const KW=new Set(["hospital","clinic","school","university","kindergarten","mosque","church","cathedral","synagogue","monastery","temple","market","marketplace","bakery","shelter","camp","dam","museum","cemetery"]);
+ tk.forEach((w,i)=>{if(!KW.has(w))return;const nm=[];for(let j=i-1;j>=0&&nm.length<2;j--){const p=tk[j];if(p.length<3||!/^[a-z]+$/.test(p)||SLUG_STOP.has(p)||placeW.has(p)||KW.has(p)||/^\d/.test(p))break;nm.unshift(p);}
+   if(!nm.length)return;const v=nm.map(x=>x[0].toUpperCase()+x.slice(1)).join(" ")+" "+w[0].toUpperCase()+w.slice(1);
+   if(Object.values(S.ents).some(e=>e.t==="target"&&e.v.toLowerCase().includes(nm.join(" "))))return;
+   const k=addEntity("target",v,{},it.id);if(!it.ents.includes(k))it.ents.push(k);const e=S.ents[k];if(e&&!e.facts.some(f=>f[0]==="From"))e.facts.push(["From","Article URL wording ("+hostOf(u)+"): confirm the name and spelling in the article"]);});}
 function ingestTextQuiet(raw,source,rel,label){const it={id:uid(),kind:"text",label:label||raw.slice(0,70),raw,source:source||"",rel:rel||"F",cred:"",credS:"6",added:Date.now(),ents:[],flags:[]};
  S.items.push(it);const ex=extract(raw);ex.forEach(o=>it.ents.push(addEntity(o.t,o.v,o.x,it.id)));flagUnnamed(it,refang(raw),ex);return it;}
 function assessIncident(inc){const links=inc.links||[];const outlets=[...new Set(links.map(hostOf))];const archived=links.filter(u=>(inc.archives||[]).some(a=>a.url===u)).length;
@@ -1278,7 +1348,7 @@ const HCATS=[
 const HREG={global:"Global",mena:"MENA / Levant",ree:"Russia / Ukraine / E. Europe",eas:"China / Taiwan / E. Asia",afr:"Africa",lat:"Latin America",ssa:"South & SE Asia"};
 const COUNTRY_REG={mena:"Israel|Palestine|Gaza|West Bank|Lebanon|Syria|Iraq|Iran|Yemen|Saudi Arabia|Kuwait|Bahrain|Qatar|UAE|United Arab Emirates|Oman|Jordan|Egypt|Libya|Tunisia|Algeria|Morocco|Turkey",ree:"Ukraine|Russia|Belarus|Moldova|Georgia|Armenia|Azerbaijan|Albania|Serbia|Kosovo|Bosnia|Poland|Lithuania|Latvia|Estonia|Kazakhstan|Kyrgyzstan|Tajikistan|Uzbekistan|Turkmenistan",eas:"China|Taiwan|Hong Kong|Japan|South Korea|North Korea|Mongolia|Macau",afr:"Nigeria|Sudan|South Sudan|DR Congo|Congo|Ethiopia|Eritrea|Somalia|Kenya|Uganda|Rwanda|Burundi|Tanzania|Mozambique|Chad|Niger|Mali|Burkina Faso|Guinea|Cameroon|Central African|Senegal|Ghana|Togo|Benin|Ivory Coast|Côte d'Ivoire|Sierra Leone|Liberia|Zimbabwe|Zambia|Malawi|Angola|South Africa|Madagascar|Mauritania|Gambia",lat:"Mexico|Colombia|Ecuador|Peru|Venezuela|Brazil|Bolivia|Chile|Argentina|Paraguay|Uruguay|Haiti|Honduras|Guatemala|El Salvador|Nicaragua|Costa Rica|Panama|Cuba|Dominican Republic|Jamaica",ssa:"Myanmar|India|Pakistan|Bangladesh|Afghanistan|Nepal|Sri Lanka|Bhutan|Maldives|Philippines|Thailand|Indonesia|Malaysia|Vietnam|Cambodia|Laos|Timor"};
 function regionOf(loc){if(!loc)return null;for(const[k,v]of Object.entries(COUNTRY_REG))if(new RegExp("\\b("+v+")","i").test(loc))return k;return null;}
-const TYPE_CATS={url:["archive","image","social"],domain:["infra","archive"],ip:["infra"],email:["entities","social","dd"],handle:["social","learn"],coords:["geo","conflict","image"],hash:["infra","image"],btc:["dd","entities"],eth:["dd","entities"],tron:["dd","entities"],phone:["entities","social"],imo:["transport","dd"],mmsi:["transport"],icao:["transport"],cve:["infra"],asn:["infra"],company:["entities","dd"],name:["dd","entities","actors"],unit:["actors","weapons","conflict"]};
+const TYPE_CATS={source:["disinfo","conflict","social"],target:["geo","conflict","image"],url:["archive","image","social"],domain:["infra","archive"],ip:["infra"],email:["entities","social","dd"],handle:["social","learn"],coords:["geo","conflict","image"],hash:["infra","image"],btc:["dd","entities"],eth:["dd","entities"],tron:["dd","entities"],phone:["entities","social"],imo:["transport","dd"],mmsi:["transport"],icao:["transport"],cve:["infra"],asn:["infra"],company:["entities","dd"],name:["dd","entities","actors"],unit:["actors","weapons","conflict"]};
 const VTYPE_CATS=[[/strike|indiscriminate|destruction/i,["weapons","geo","conflict"]],[/healthcare|aid|education/i,["conflict","geo"]],[/journalist/i,["disinfo","conflict"]],[/detention|disappear|torture|execution|persecution/i,["conflict","actors"]],[/displacement|starvation|siege/i,["conflict","geo"]],[/sexual/i,["conflict"]]];
 let tLeadKey="",tCatForce="";
 function caseContext(){const cats={};const add=(c,w)=>{cats[c]=(cats[c]||0)+w;};const inc=S.incident;
