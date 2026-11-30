@@ -84,6 +84,8 @@ textarea:focus,input.f:focus,select.f:focus{border-color:var(--accent)}
 .flag{font-size:11px;padding:2px 7px;border-radius:5px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
 .flag.hot{color:var(--accent2);border-color:rgba(245,177,76,.4)}
 .flag.bad{color:var(--danger);border-color:rgba(255,107,122,.4)}
+.trbox{margin-top:10px;display:grid;gap:6px}.trbox textarea{min-height:70px}
+.flagbtn{cursor:pointer;font:inherit;font-size:11px;background:var(--panel2)}.flagbtn:hover{border-color:var(--accent2);color:var(--text)}
 .flag.good{color:var(--ok);border-color:rgba(74,222,128,.35)}
 .xbtn{background:none;border:0;color:var(--dim);font-size:15px;padding:0 4px}
 .xbtn:hover{color:var(--danger)}
@@ -284,14 +286,7 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
       <div class="row"><button class="btn" id="analyse">Analyse evidence</button></div>
       <div class="drop" id="drop" style="margin-top:10px">⬇ Drop files here or click: images, video, documents<br><span class="hint">Hashed (SHA-256) and metadata-checked locally. Text and QR codes in images are read in this browser too. Nothing is uploaded.</span></div>
       <input type="file" id="fileIn" multiple hidden>
-      <div class="row" style="margin-top:8px"><select class="f" id="ocrLang" title="Read text in images (OCR). Runs in this browser; the language data is downloaded once from violationswatch.org.">
-          <option value="eng">Read text in images: English</option>
-          <option value="eng+ara">Read text in images: English + Arabic</option>
-          <option value="eng+heb">Read text in images: English + Hebrew</option>
-          <option value="eng+rus+ukr">Read text in images: English + Russian + Ukrainian</option>
-          <option value="eng+fra">Read text in images: English + French</option>
-          <option value="off">Don't read text in images (QR codes only)</option>
-        </select></div>
+      <div class="row" style="margin-top:8px"><select class="f" id="ocrLang" title="Read text in images (OCR). Runs in this browser; the language data is downloaded once from violationswatch.org. Text that isn't English is then translated on this device where Chrome supports it."></select></div>
     </div>
     <div class="box">
       <p class="lbl">Evidence log <span id="itemCount"></span></p>
@@ -451,6 +446,11 @@ function phoneCC(num){const d=num.replace(/\D/g,"");for(let l=3;l>=1;l--){const 
 function dmsToDec(d,m,s,h){let v=(+d)+(+m||0)/60+(+s||0)/3600;if(/[SW]/i.test(h))v=-v;return+v.toFixed(6);}
 
 /* ---------------- extraction ---------------- */
+const TARGET_KW="hospital|clinic|medical cent(?:re|er)|health cent(?:re|er)|maternity ward|school|university|kindergarten|mosque|church|cathedral|synagogue|monastery|temple|market|marketplace|bakery|shelter|refugee camp|IDP camp|displacement camp|camp|aid convoy|humanitarian convoy|food distribution (?:point|site|centre|center)|aid distribution (?:point|site|centre|center)|water (?:plant|station|treatment plant)|desalination plant|power (?:plant|station)|dam|museum|heritage site|cemetery";
+// Protected sites mentioned without a name ("bombs hospital, kills 30"): not added as targets (a bare "hospital" would falsely link unrelated reports), but the item is flagged so the analyst can name it.
+function unnamedSites(text,ex){return(ex&&ex.unnamed)||[];} // filled in by extract(): mentions it could not name
+function setUnnamedFlag(it,u){it.flags=it.flags.filter(f=>f[2]!=="nametarget");if(u.length)it.flags.push(["Mentions "+(u.length>3?u.slice(0,3).join(", ")+"…":u.join(", "))+" without a name: click to name "+(u.length>1?"them":"it")+" as a target","hot","nametarget",u.join("|")]);}
+function flagUnnamed(it,text,ex){setUnnamedFlag(it,unnamedSites(text,ex));}
 function extract(raw){
  const text=refang(raw);const out=[];const add=(t,v,x)=>out.push({t,v,x:x||{}});
  const urls=[];
@@ -498,16 +498,17 @@ function extract(raw){
    else if(/bsky\.app$/.test(h)&&p[0]==="profile"&&p[1])add("handle",p[1],{platform:"Bluesky"});
  }catch(e){}});
  // targets: named protected sites and civilian objects ("Al-Shifa Hospital", "hospital in Mrauk-U")
- const TK="hospital|clinic|medical cent(?:re|er)|health cent(?:re|er)|maternity ward|school|university|kindergarten|mosque|church|cathedral|synagogue|monastery|temple|market|marketplace|bakery|shelter|refugee camp|IDP camp|displacement camp|camp|aid convoy|humanitarian convoy|food distribution (?:point|site|centre|center)|aid distribution (?:point|site|centre|center)|water (?:plant|station|treatment plant)|desalination plant|power (?:plant|station)|dam|museum|heritage site|cemetery";
- const reT=new RegExp("\\b("+TK+")s?\\b","gi");const NAME_BEFORE=/((?:(?:al|el|Al|El|Ar|As|An|ad|Ad)[-‑])?[A-Z][\w'’‑-]*(?:\s+(?:(?:al|el|Al|El)[-‑])?[A-Z][\w'’‑-]*){0,3})\s+$/;
- const NAME_AFTER=/^\s+(?:in|at|near|of)\s+((?:(?:al|el|Al|El)[-‑])?[A-Z][\w'’‑-]*(?:\s+[A-Z][\w'’‑-]*){0,2})/;
+ const TK=TARGET_KW;
+ const unnamed=[];const reT=new RegExp("\\b("+TK+")s?\\b","gi");const NAME_BEFORE=/((?:(?:al|el|Al|El|Ar|As|An|ad|Ad)[-‑])?[A-Z][\w'’‑-]*(?:[ \t]+(?:(?:al|el|Al|El)[-‑])?[A-Z][\w'’‑-]*){0,3})[ \t]+$/;
+ const NAME_AFTER=/^[ \t]+(?:in|at|near|of)[ \t]+((?:(?:al|el|Al|El)[-‑])?[A-Z][\w'’‑-]*(?:[ \t]+[A-Z][\w'’‑-]*){0,2})/;
  const T_STOP=/^(The|A|An|In|At|On|Of|Near|And|By|From|Its|Their|This|That|Local|Main|Central|Old|New|Nearby|Another|Second|Third|Hits?|Strikes?|Struck|Attacks?|Attacked|Shells?|Shelled|Bombs?|Bombed|Raids?|Raided|Targets?|Targeted|Destroys?|Destroyed|Damaged|Burns?|Burned|Besieges?|Besieged|Storms?|Stormed|Evacuates?|Evacuated|Surrounds?|Surrounded|Inside|Outside|Toward|Towards|Into|Says|Said|Killed|Kills?)$/;
  while((m=reT.exec(text))){const kw=m[1];const before=text.slice(Math.max(0,m.index-60),m.index);const after=text.slice(m.index+m[0].length,m.index+m[0].length+50);
    let nm=(NAME_BEFORE.exec(before)||[])[1]||"";const w=nm.split(/\s+/).filter(Boolean);while(w.length&&T_STOP.test(w[0]))w.shift();nm=w.join(" ");
    if(nm){add("target",nm+" "+kw.replace(/\b\w/g,c=>c.toUpperCase()));continue;}
-   const af=NAME_AFTER.exec(after);if(af){const pl=af[1].split(/\s+/);while(pl.length&&T_STOP.test(pl[pl.length-1]))pl.pop();if(pl.length)add("target",kw.toLowerCase()+" in "+pl.join(" "));}}
+   const af=NAME_AFTER.exec(after);if(af){const pl=af[1].split(/\s+/);while(pl.length&&T_STOP.test(pl[pl.length-1]))pl.pop();if(pl.length){add("target",kw.toLowerCase()+" in "+pl.join(" "));continue;}}
+   unnamed.push(kw.toLowerCase());}
  // de-dup
- const seen=new Set();return out.filter(o=>{const k=key(o.t,o.v);if(seen.has(k))return false;seen.add(k);return true;});
+ const seen=new Set();const res=out.filter(o=>{const k=key(o.t,o.v);if(seen.has(k))return false;seen.add(k);return true;});res.unnamed=[...new Set(unnamed)];return res;
 }
 
 /* ---------------- enrichment (local only) ---------------- */
@@ -625,14 +626,14 @@ function weight(it){const r=RELV[it.rel],c=CREDV[it.cred||it.credS];const w=r+c;
 function addEntity(t,v,x,itemId){if(t==="unit"){const R=resolveUnit(v);v=R.name;x=Object.assign({},x||{},{terms:R.terms,sanc:R.sanc,ex:R.ex,aka:R.raw!==R.name?R.raw:null});}const k=key(t,v);let e=S.ents[k];
  const fromOcr=!!(x&&x.ocr);
  if(!e){const en=enrich(t,v,x||{});e=S.ents[k]={k,t,v,x:x||{},items:[],status:"New",note:"",facts:en.f,time:en.time,volatile:en.volatile,platform:en.platform||(x&&x.platform)||null,warn:en.warn,added:Date.now(),ocrOnly:fromOcr};
-   if(fromOcr)e.facts.push(["Read by OCR","From "+x.ocr+(x.ocrConf!=null?" (word confidence "+x.ocrConf+"%)":"")+". Not yet confirmed: check every character against the image."]);}
+   if(fromOcr)e.facts.push(["Read by OCR",x.mt?"From "+x.ocr+", machine-translated from "+x.mt+". Not yet confirmed: check it against the original text and a human translation.":"From "+x.ocr+(x.ocrConf!=null?" (word confidence "+x.ocrConf+"%)":"")+". Not yet confirmed: check every character against the image."]);}
  else{if(x&&x.platform&&!e.platform)e.platform=x.platform;
    if(!fromOcr&&e.ocrOnly){e.ocrOnly=false;e.facts=e.facts.filter(f=>f[0]!=="Read by OCR");e.facts.push(["Read by OCR","Also found in non-OCR evidence, so the reading is confirmed."]);}
    else if(fromOcr&&!e.ocrOnly&&!e.facts.some(f=>f[0]==="Read by OCR"))e.facts.push(["Read by OCR","Also read from "+x.ocr+", matching other evidence."]);}
  if(!e.items.includes(itemId))e.items.push(itemId);return k;}
 function ingestText(raw,source,rel,label){if(!raw.trim())return;
  const it={id:uid(),kind:"text",label:label||(raw.trim().split("\n")[0].slice(0,70)),raw,source:source||"",rel:rel||"F",cred:"",credS:"6",added:Date.now(),ents:[],flags:[]};
- S.items.push(it);const ex=extract(raw);ex.forEach(o=>{it.ents.push(addEntity(o.t,o.v,o.x,it.id));});
+ S.items.push(it);const ex=extract(raw);ex.forEach(o=>{it.ents.push(addEntity(o.t,o.v,o.x,it.id));});flagUnnamed(it,refang(raw),ex);
  log("Added text evidence '"+it.label+"' with "+ex.length+" selectors");recompute();render();return it;}
 
 /* EXIF parser (JPEG) */
@@ -706,29 +707,91 @@ function ocrHandles(text){const out=[];const plat=/instagram\.com/i.test(text)?"
 function wordsOf(d){if(d.words&&d.words.length)return d.words;const w=[];(d.blocks||[]).forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>(l.words||[]).forEach(x=>w.push(x)))));return w;}
 function ocrConfFor(v,words){const lv=v.toLowerCase();const hits=words.filter(w=>{const t=(w.text||"").toLowerCase().replace(/^[@#(]+|[).,;:!?]+$/g,"");return t.length>1&&(lv.includes(t)||t.includes(lv));});
  return hits.length?Math.round(Math.min(...hits.map(w=>w.confidence))):null;}
-function readImage(it,file){
- // QR first: exact decode, no guessing involved
+// Languages the OCR can read (language data self-hosted under /vendor/tessdata). Tesseract code -> ISO code for translation.
+const OCR_LANGS=[["eng","English"],["eng+ara","English + Arabic"],["eng+fas","English + Persian"],["eng+heb","English + Hebrew"],["eng+rus+ukr","English + Russian + Ukrainian"],["eng+mya","English + Burmese"],["eng+chi_sim","English + Chinese (simplified)"],["eng+fra","English + French"]];
+const TESS2ISO={ara:"ar",fas:"fa",heb:"he",rus:"ru",ukr:"uk",mya:"my",chi_sim:"zh",fra:"fr"};
+const LANG_NAMES={en:"English",ar:"Arabic",fa:"Persian",he:"Hebrew",ru:"Russian",uk:"Ukrainian",my:"Burmese",zh:"Chinese",fr:"French",es:"Spanish",de:"German",tr:"Turkish",pt:"Portuguese",it:"Italian",id:"Indonesian",hi:"Hindi",bn:"Bengali",th:"Thai",vi:"Vietnamese",ja:"Japanese",ko:"Korean"};
+const langName=c=>LANG_NAMES[c]||c;
+const FILES=new Map(); // item id -> original File, this session only (not saved), so an image can be re-read
+const OCR_FLAGS=new Set(["ocr","tr","nametarget","reread","trdl","trpaste"]);
+function readImage(it,file){FILES.set(it.id,file);
  const job=async()=>{let canvas;try{canvas=await imageCanvas(file);}catch(e){it.flags.push(["Couldn't decode the image to read text (format not supported by this browser)","bad"]);render();return;}
+  // QR first: exact decode, no guessing involved
   try{await loadScript(VENDOR+"jsqr/jsQR.js");const g=canvas.getContext("2d");const img=g.getImageData(0,0,canvas.width,canvas.height);const q=jsQR(img.data,img.width,img.height,{inversionAttempts:"attemptBoth"});
    if(q&&q.data&&S.items.includes(it)){it.qr=q.data;it.flags.push(["QR code: "+(q.data.length>60?q.data.slice(0,58)+"…":q.data),"hot"]);
     let ex=extract(q.data.replace(OCR_LINK,"$1https://$2"));ex.forEach(o=>{o.x=Object.assign({},o.x,{qr:file.name});it.ents.push(addEntity(o.t,o.v,o.x,it.id));});
     log("Decoded QR code in '"+file.name+"': "+ex.length+" selectors");recompute();render();}}catch(e){}
-  const lang=ocrLang();if(lang==="off"){canvas=null;return;}
-  const fl=["Reading text in image (OCR)…",""];it.flags.push(fl);render();
-  try{const w=await getOcrWorker(lang);const r=await w.recognize(canvas,{},{text:true,blocks:true});const d=r.data;
-   if(!S.items.includes(it)){canvas=null;return;} // item removed or case cleared while reading
-   const text=(d.text||"").trim();const words=wordsOf(d);it.ocr={text,conf:Math.round(d.confidence||0),lang};
-   it.flags.splice(it.flags.indexOf(fl),1);
-   if(!text){it.flags.push(["OCR: no text found","" ]);recompute();render();return;}
-   const ex=extract(text.replace(OCR_LINK,"$1https://$2")).filter(o=>o.t!=="hash"||o.v!==it.file.sha256);
-   ocrHandles(text).forEach(h=>{if(!ex.some(o=>o.t==="handle"&&o.v.toLowerCase()===h.v.toLowerCase()))ex.push(h);});
-   let low=0;ex.forEach(o=>{const c=ocrConfFor(o.v,words);if(c!=null&&c<75)low++;o.x=Object.assign({},o.x,{ocr:file.name,ocrConf:c});it.ents.push(addEntity(o.t,o.v,o.x,it.id));});
-   it.flags.push(["OCR: "+ex.length+" selector"+(ex.length===1?"":"s")+" read from image text. Check before pivoting",ex.length?"hot":""]);
-   if(low)it.flags.push([low+" low-confidence OCR reading"+(low===1?"":"s"),"bad"]);
-   log("Read text in '"+file.name+"' by OCR ("+lang+", "+it.ocr.conf+"% mean confidence): "+ex.length+" selectors, marked unconfirmed");}
-  catch(e){const i=it.flags.indexOf(fl);if(i>=0)it.flags.splice(i,1);it.flags.push(["OCR failed: "+(e&&e.message?e.message:e),"bad"]);}
-  canvas=null;recompute();render();};
+  const lang=ocrLang();if(lang!=="off")await ocrImage(it,file.name,canvas,lang);canvas=null;};
  ocrQueue=ocrQueue.then(job,job);}
+function rereadImage(it,lang){const file=FILES.get(it.id);if(!file){toast("Drop the image in again to re-read it (originals aren't kept after the page reloads)");return;}
+ const job=async()=>{let canvas;try{canvas=await imageCanvas(file);}catch(e){return;}clearOcr(it);await ocrImage(it,file.name,canvas,lang);canvas=null;};ocrQueue=ocrQueue.then(job,job);}
+// Remove what OCR and translation added to this item (before a re-read). Selectors confirmed elsewhere stay.
+function clearOcr(it){it.ents.forEach(k=>{const e=S.ents[k];if(!e)return;if(e.ocrOnly&&e.x&&(e.x.ocr||e.x.mt)){e.items=e.items.filter(id=>id!==it.id);if(!e.items.length)delete S.ents[k];}});
+ it.ents=it.ents.filter(k=>S.ents[k]&&S.ents[k].items.includes(it.id));it.flags=it.flags.filter(f=>!OCR_FLAGS.has(f[2]));it.ocr=null;it.tr=null;it.unnamedOcr=[];}
+// Which language is the text in? Non-Latin scripts by Unicode block; otherwise Chrome's on-device language detector if present.
+function scriptGuess(t){const c=r=>(t.match(r)||[]).length;const letters=c(/\p{L}/gu)||1;
+ const sc=[["my",c(/[က-႟]/g)],["zh",c(/[一-鿿]/g)],["he",c(/[֐-׿]/g)],["ar",c(/[؀-ۿݐ-ݿ]/g)],["ru",c(/[Ѐ-ӿ]/g)]].sort((a,b)=>b[1]-a[1])[0];
+ if(sc[1]/letters<.12)return null;let l=sc[0];if(l==="ar"&&/[پچژگ]/.test(t))l="fa";if(l==="ru"&&/[іїєґІЇЄҐ]/.test(t))l="uk";return l;}
+const withTimeout=(p,ms,what)=>Promise.race([p,new Promise((_,rej)=>setTimeout(()=>rej(new Error(what+" didn't respond")),ms))]);
+async function detectLang(text){const g=scriptGuess(text);if(g)return g;
+ try{if("LanguageDetector" in self&&(await withTimeout(LanguageDetector.availability(),4000,"language detector"))==="available"){const d=await withTimeout(LanguageDetector.create(),10000,"language detector");const r=await withTimeout(d.detect(text.slice(0,2000)),10000,"language detector");d.destroy&&d.destroy();if(r&&r[0]&&r[0].confidence>.6&&r[0].detectedLanguage!=="und")return r[0].detectedLanguage.split("-")[0];}}catch(e){}
+ return"en";}
+// Share of real words (3+ letters) read with low confidence: high when the text is in a language/script the OCR wasn't set for
+function poorShare(words){const w=words.filter(x=>(x.text||"").replace(/[^\p{L}]/gu,"").length>=3);if(w.length<3)return 0;return w.filter(x=>x.confidence<60).length/w.length;}
+const SCRIPT2OCR={ru:"eng+rus+ukr",uk:"eng+rus+ukr",ar:"eng+ara",fa:"eng+fas",he:"eng+heb",my:"eng+mya",zh:"eng+chi_sim"};
+// Identify the script by reading once with all non-Latin language packs, on a smaller copy for speed
+async function guessScript(canvas){const sc=Math.min(1,1600/Math.max(canvas.width,canvas.height));const c=document.createElement("canvas");c.width=Math.round(canvas.width*sc);c.height=Math.round(canvas.height*sc);c.getContext("2d").drawImage(canvas,0,0,c.width,c.height);
+ const w=await getOcrWorker("rus+ara+heb+mya+chi_sim");const r=await w.recognize(c);return scriptGuess(r.data.text||"");}
+async function ocrImage(it,name,canvas,lang,auto){
+ const fl=["Reading text in image (OCR, "+lang.split("+").map(x=>langName(TESS2ISO[x]||"en")).join(" + ")+")…","","ocr"];it.flags.push(fl);render();
+ try{const w=await getOcrWorker(lang);const r=await w.recognize(canvas,{},{text:true,blocks:true});const d=r.data;
+  if(!S.items.includes(it))return; // item removed or case cleared while reading
+  const text=(d.text||"").trim();const words=wordsOf(d);it.ocr={text,conf:Math.round(d.confidence||0),lang};
+  it.flags.splice(it.flags.indexOf(fl),1);
+  if(!text){it.flags.push(["OCR: no text found","","ocr"]);recompute();render();return;}
+  const ex=extract(text.replace(OCR_LINK,"$1https://$2")).filter(o=>o.t!=="hash"||o.v!==it.file.sha256);
+  ocrHandles(text).forEach(h=>{if(!ex.some(o=>o.t==="handle"&&o.v.toLowerCase()===h.v.toLowerCase()))ex.push(h);});
+  let low=0;ex.forEach(o=>{const c=ocrConfFor(o.v,words);if(c!=null&&c<75)low++;o.x=Object.assign({},o.x,{ocr:name,ocrConf:c});it.ents.push(addEntity(o.t,o.v,o.x,it.id));});
+  it.flags.push(["OCR: "+ex.length+" selector"+(ex.length===1?"":"s")+" read from image text. Check before pivoting",ex.length?"hot":"","ocr"]);
+  it.unnamedOcr=ex.unnamed||[];setUnnamedFlag(it,it.unnamedOcr);
+  if(low)it.flags.push([low+" low-confidence OCR reading"+(low===1?"":"s"),"bad","ocr"]);
+  log("Read text in '"+name+"' by OCR ("+lang+", "+it.ocr.conf+"% mean confidence): "+ex.length+" selectors, marked unconfirmed");
+  // Poor read: probably a language or script the OCR wasn't set for. Try to identify the script and re-read automatically.
+  const poor=poorShare(words);it.ocr.poor=Math.round(poor*100);
+  if(poor>=.3&&!auto&&!/\+/.test(lang)){const pf=["Text read poorly: checking which script it's in…","","ocr"];it.flags.push(pf);recompute();render();
+   let g=null;try{g=await guessScript(canvas);}catch(e){}it.flags.splice(it.flags.indexOf(pf),1);
+   if(g&&SCRIPT2OCR[g]&&S.items.includes(it)){log("Text in '"+name+"' looks like "+langName(g)+": re-reading as "+SCRIPT2OCR[g]);clearOcr(it);return ocrImage(it,name,canvas,SCRIPT2OCR[g],true);}}
+  if(poor>=.3||it.ocr.conf<55)it.flags.push(["Text read poorly ("+Math.round(poor*100)+"% of words unclear): it may be in a language not selected. Click to re-read it in another language","bad","reread"]);
+  // Translate anything that isn't English
+  const src=await detectLang(text);it.ocr.srcLang=src;
+  if(src!=="en"){log("Text in '"+name+"' looks like "+langName(src));await translateItem(it,false);}
+ }catch(e){const i=it.flags.indexOf(fl);if(i>=0)it.flags.splice(i,1);it.flags.push(["OCR failed: "+(e&&e.message?e.message:e),"bad","ocr"]);}
+ recompute();render();}
+function setTrFlag(it,f){it.flags=it.flags.filter(x=>x[2]!=="tr"&&x[2]!=="trdl"&&x[2]!=="trpaste");if(f)it.flags.push(f);}
+// Translate the OCR text to English with Chrome's built-in, on-device translator (nothing is uploaded).
+// Where that isn't possible, flag the item so it's never silently left untranslated.
+async function translateItem(it,fromClick){const o=it.ocr;if(!o||!o.text)return;const src=o.srcLang||"en";const L=langName(src);
+ const paste=why=>{setTrFlag(it,["Text in "+L+" not translated: "+why+". Click to paste a translation, which will be checked for leads","bad","trpaste"]);recompute();render();};
+ if(!("Translator" in self))return paste("this browser has no on-device translator (needs desktop Chrome 138+ or Edge)");
+ let av;try{av=await withTimeout(Translator.availability({sourceLanguage:src,targetLanguage:"en"}),8000,"translator");}catch(e){return paste("the on-device translator didn't respond");}
+ if(av==="unavailable")return paste("on-device translation from "+L+" isn't supported");
+ if(av!=="available"&&!fromClick){setTrFlag(it,["Text in "+L+": click to translate it on this device (downloads the "+L+" model once)","hot","trdl"]);recompute();render();return;}
+ setTrFlag(it,["Translating from "+L+" on this device…","","tr"]);recompute();render();
+ try{const tr=await withTimeout(Translator.create({sourceLanguage:src,targetLanguage:"en"}),fromClick?300000:30000,"translator");
+  const parts=[];let cur="";o.text.split("\n").forEach(l=>{if((cur+l).length>1500){parts.push(cur);cur="";}cur+=l+"\n";});if(cur)parts.push(cur);
+  const out=[];for(const p of parts)out.push(p.trim()?await withTimeout(tr.translate(p),60000,"translator"):p);try{tr.destroy&&tr.destroy();}catch(x){}
+  applyTranslation(it,out.join("").trim(),"mt");}
+ catch(e){paste("translation failed ("+(e&&e.message?e.message:e)+")");}}
+// Check a translation (machine or analyst) for leads and link them to the image.
+function applyTranslation(it,text,how){if(!text.trim())return;const src=it.ocr&&it.ocr.srcLang||"";const name=it.file?it.file.name:it.label;
+ // drop leads from an earlier translation of this item
+ it.ents.forEach(k=>{const e=S.ents[k];if(e&&e.x&&e.x.tr&&e.items.length===1&&e.items[0]===it.id&&e.x.trItem===it.id)delete S.ents[k];});it.ents=it.ents.filter(k=>S.ents[k]);
+ it.tr={text,how,from:src,at:Date.now()};
+ const ex=extract(text.replace(OCR_LINK,"$1https://$2")).filter(o=>!it.file||o.t!=="hash"||o.v!==it.file.sha256);
+ ex.forEach(o=>{o.x=Object.assign({},o.x,{tr:true,trItem:it.id},how==="mt"?{ocr:name,mt:langName(src)}:{});it.ents.push(addEntity(o.t,o.v,o.x,it.id));});
+ setTrFlag(it,[(how==="mt"?"Translated from "+langName(src)+" on this device":"Translation added")+": "+ex.length+" selector"+(ex.length===1?"":"s")+(how==="mt"?". Machine translation: check names against the original":""),ex.length?"hot":"","tr"]);
+ setUnnamedFlag(it,[...new Set([...(it.unnamedOcr||[]),...(ex.unnamed||[])])].filter(k=>!ex.some(o=>o.t==="target"&&o.v.toLowerCase().includes(k))));
+ log((how==="mt"?"Machine-translated text in '":"Added a translation for '")+name+"'"+(src?" from "+langName(src):"")+": "+ex.length+" selectors");recompute();render();}
 function ocrLang(){try{return localStorage.getItem(OCR_KEY)||"eng";}catch(e){return"eng";}}
 
 function recompute(){S.items.forEach(it=>{it.credS=suggestCred(it);});Object.values(S.ents).forEach(e=>{e.score=score(e);e.prio=prio(e.score);});save();}
@@ -746,10 +809,11 @@ function renderItems(){const box=$("#items");$("#itemCount").textContent=S.items
    <div class="im">${esc(it.source||"no source")} · ${fmtT(it.added)}</div>
    <div class="igrid"><select data-rel="${it.id}" title="Source reliability">${"ABCDEF".split("").map(r=>`<option${r===it.rel?" selected":""}>${r}</option>`).join("")}</select>
    <select data-cred="${it.id}" title="Information credibility (suggested: ${it.credS} ${CREDN[it.credS]})"><option value="">Auto: ${it.credS} ${CREDN[it.credS]}</option>${"123456".split("").map(c=>`<option value="${c}"${c===it.cred?" selected":""}>${c} ${CREDN[c]}</option>`).join("")}</select></div>
-   ${it.flags&&it.flags.length?`<div class="flags">${it.flags.map(f=>`<span class="flag ${f[1]||""}">${esc(f[0])}</span>`).join("")}</div>`:""}
+   ${it.flags&&it.flags.length?`<div class="flags">${it.flags.map(f=>f[2]==="reread"||f[2]==="trdl"||f[2]==="trpaste"?`<button type="button" class="flag ${f[1]||""} flagbtn" data-flagact="${f[2]}" data-item="${it.id}">${f[2]==="trdl"?"🌐 ":f[2]==="trpaste"?"✍ ":"↻ "}${esc(f[0])}</button>`:f[2]==="nametarget"?`<button type="button" class="flag ${f[1]||""} flagbtn" data-nametarget="${it.id}" data-kw="${esc(f[3]||"")}">🎯 ${esc(f[0])}</button>`:`<span class="flag ${f[1]||""}">${esc(f[0])}</span>`).join("")}</div>`:""}
    <div class="flags">${chips}</div>
    ${it.thumb?`<img class="thumb" src="${it.thumb}" alt="">`:""}
-   <details><summary>${it.kind==="file"?"File details":"Raw text"}</summary>${it.kind==="file"?`<dl class="facts"><dt>SHA-256</dt><dd style="font-family:var(--mono);font-size:11px">${it.file.sha256}</dd><dt>Size</dt><dd>${(it.file.size/1024).toFixed(1)} KB</dd><dt>Type</dt><dd>${esc(it.file.type)}</dd><dt>File modified</dt><dd>${fmtT(it.file.modified)}</dd>${it.qr?`<dt>QR code</dt><dd style="font-family:var(--mono);font-size:11px">${esc(it.qr)}</dd>`:""}</dl>${ex}${it.ocr&&it.ocr.text?`<p class="hint">Text read by OCR (${esc(it.ocr.lang)}, ${it.ocr.conf}% mean confidence). Unconfirmed: check against the image.</p><pre>${esc(it.ocr.text)}</pre>`:""}`:`<pre>${esc(it.raw)}</pre>`}</details>
+   <details data-det="${it.id}"${openDet.has(it.id)?" open":""}><summary>${it.kind==="file"?"File details":"Raw text"}</summary>${it.kind==="file"?`<dl class="facts"><dt>SHA-256</dt><dd style="font-family:var(--mono);font-size:11px">${it.file.sha256}</dd><dt>Size</dt><dd>${(it.file.size/1024).toFixed(1)} KB</dd><dt>Type</dt><dd>${esc(it.file.type)}</dd><dt>File modified</dt><dd>${fmtT(it.file.modified)}</dd>${it.qr?`<dt>QR code</dt><dd style="font-family:var(--mono);font-size:11px">${esc(it.qr)}</dd>`:""}</dl>${ex}${it.ocr&&it.ocr.text?`<p class="hint">Text read by OCR (${esc(it.ocr.lang)}, ${it.ocr.conf}% mean confidence${it.ocr.srcLang&&it.ocr.srcLang!=="en"?", looks like "+esc(langName(it.ocr.srcLang)):""}). Unconfirmed: check against the image.</p><pre>${esc(it.ocr.text)}</pre>`:""}${it.tr?`<p class="hint">${it.tr.how==="mt"?"Machine translation"+(it.tr.from?" from "+esc(langName(it.tr.from)):"")+", made on this device. Check names and numbers against the original.":"Translation / transcription added by analyst"}</p><pre>${esc(it.tr.text)}</pre>`:""}${/^image\//.test(it.file.type)?`<div class="trbox">${FILES.has(it.id)?`<div class="row"><select class="f" data-rereadsel="${it.id}" aria-label="OCR language">${OCR_LANGS.map(([v,n])=>`<option value="${v}"${it.ocr&&it.ocr.lang===v?" selected":""}>${esc(n)}</option>`).join("")}</select><button class="btn ghost sm" type="button" data-rereadgo="${it.id}">Re-read text</button></div>`:""}
+     <textarea class="f" data-trtext="${it.id}" placeholder="Paste a translation or transcription of the text in this image. It's checked for usernames, places, units and targets, which are linked to this image."></textarea><div class="row"><button class="btn sm" type="button" data-tradd="${it.id}">Add translation</button></div></div>`:""}`:`<pre>${esc(it.raw)}</pre>`}</details>
   </div>`;}).join("");}
 function hav(a,b){const R=6371e3,r=x=>x*Math.PI/180;const[la1,lo1]=a,[la2,lo2]=b;const d1=r(la2-la1),d2=r(lo2-lo1);const s=Math.sin(d1/2)**2+Math.cos(r(la1))*Math.cos(r(la2))*Math.sin(d2/2)**2;return 2*R*Math.asin(Math.sqrt(s));}
 function nearFacts(e){if(e.t!=="coords")return[];const p=e.v.split(",").map(Number);return Object.values(S.ents).filter(o=>o.t==="coords"&&o.k!==e.k).map(o=>[o,hav(p,o.v.split(",").map(Number))]).filter(x=>x[1]<2000).map(([o,d])=>["Nearby point",o.v+" is "+(d<1000?Math.round(d)+" m":(d/1000).toFixed(1)+" km")+" away"+(d<150?": likely the same location (independent corroboration)":"")]);}
@@ -853,12 +917,29 @@ $("#fileIn").addEventListener("change",async e=>{for(const f of e.target.files)a
 ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
 ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
 drop.addEventListener("drop",async e=>{for(const f of e.dataTransfer.files)await ingestFile(f);toast("File(s) hashed and checked");});
+let nameTargetFor=null;const openDet=new Set();
+$("#items").addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.det){if(d.open)openDet.add(d.dataset.det);else openDet.delete(d.dataset.det);}},true);
+function openItemDetails(id,sel){openDet.add(id);const d=document.querySelector(`[data-det="${id}"]`);if(d)d.open=true;const el=sel&&document.querySelector(sel);if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.focus();}}
+$("#items").addEventListener("click",e=>{const b=e.target.closest("[data-flagact],[data-rereadgo],[data-tradd]");if(!b)return;
+ if(b.dataset.flagact){const id=b.dataset.item,it=S.items.find(i=>i.id===id);if(!it)return;const a=b.dataset.flagact;
+   if(a==="trdl"){translateItem(it,true);return;}
+   if(a==="reread"){if(!FILES.has(id)){toast("Drop the image in again to re-read it (originals aren't kept after the page reloads)");return;}openItemDetails(id,`[data-rereadsel="${id}"]`);toast("Pick the language of the text, then Re-read");return;}
+   if(a==="trpaste"){openItemDetails(id,`[data-trtext="${id}"]`);return;}}
+ if(b.dataset.rereadgo){const id=b.dataset.rereadgo,it=S.items.find(i=>i.id===id);const sel=document.querySelector(`[data-rereadsel="${id}"]`);if(it&&sel){rereadImage(it,sel.value);toast("Re-reading the image…");}return;}
+ if(b.dataset.tradd){const id=b.dataset.tradd,it=S.items.find(i=>i.id===id);const ta=document.querySelector(`[data-trtext="${id}"]`);if(it&&ta&&ta.value.trim()){applyTranslation(it,ta.value.trim(),"human");toast("Translation added and checked for leads");}}});
+$("#items").addEventListener("click",e=>{const b=e.target.closest("[data-nametarget]");if(!b)return;nameTargetFor=b.dataset.nametarget;showView("ents");
+ const t=$("#addT"),v=$("#addV");if(!t||!v)return;t.value="target";const kw=(b.dataset.kw||"").split("|")[0];v.value=kw?kw.replace(/^./,c=>c.toUpperCase())+" in ":"";v.placeholder="e.g. Mrauk-U General Hospital, or hospital in Mrauk-U";v.focus();v.scrollIntoView({behavior:"smooth",block:"center"});
+ toast("Type the site's name or place, then press Add. It will be linked to this evidence item");});
 $("#items").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;const id=d.dataset.del;S.items=S.items.filter(i=>i.id!==id);
  Object.values(S.ents).forEach(en=>{en.items=en.items.filter(x=>x!==id);if(!en.items.length)delete S.ents[en.k];});log("Removed an evidence item");recompute();render();});
 $("#items").addEventListener("change",e=>{const r=e.target.dataset.rel,c=e.target.dataset.cred;if(r){const it=S.items.find(i=>i.id===r);it.rel=e.target.value;log("Set reliability "+it.rel+" on '"+it.label+"'");}
- if(c!=null&&e.target.matches("[data-cred]")){const it=S.items.find(i=>i.id===c);it.cred=e.target.value;log("Set credibility "+(it.cred||"auto")+" on '"+it.label+"'");}recompute();render();});
+ if(c!=null&&e.target.matches("[data-cred]")){const it=S.items.find(i=>i.id===c);it.cred=e.target.value;log("Set credibility "+(it.cred||"auto")+" on '"+it.label+"'");}if(r||(c!=null&&e.target.matches("[data-cred]"))){recompute();render();}});
 $("#filters").addEventListener("click",e=>{const c=e.target.closest("[data-ft]");if(c){const t=c.dataset.ft;filt.has(t)?filt.delete(t):filt.add(t);renderEnts();}
- if(e.target.id==="addB"){const v=$("#addV").value.trim(),t=$("#addT").value;if(!v)return;let it=S.items.find(i=>i.label==="Manual selectors");
+ if(e.target.id==="addB"){const v=$("#addV").value.trim(),t=$("#addT").value;if(!v)return;
+   // naming a site flagged on an evidence item: link the target to that item, and clear the flag
+   const src=t==="target"&&nameTargetFor&&S.items.find(i=>i.id===nameTargetFor);nameTargetFor=null;
+   if(src){src.ents.push(addEntity("target",v,{named:true},src.id));const fl=src.flags.find(f=>f[2]==="nametarget");const rest=fl?fl[3].split("|"):[];const lv=v.toLowerCase();const k=rest.find(x=>lv.includes(x))||rest[0];setUnnamedFlag(src,rest.filter(x=>x!==k));log("Named target '"+v+"' on '"+src.label+"'");recompute();render();return;}
+   let it=S.items.find(i=>i.label==="Manual selectors");
    if(!it){it={id:uid(),kind:"text",label:"Manual selectors",raw:"",source:"Analyst",rel:"F",cred:"",credS:"6",added:Date.now(),ents:[],flags:[]};S.items.push(it);}
    it.raw+=(it.raw?"\n":"")+TYPES[t].n+": "+v;it.ents.push(addEntity(t,t==="handle"?v.replace(/^@/,""):v,{},it.id));log("Added "+TYPES[t].n+" by hand: "+v);recompute();render();}});
 $("#filters").addEventListener("keydown",e=>{if(e.target.id==="addV"&&e.key==="Enter")$("#addB").click();});
@@ -878,6 +959,7 @@ $("#importBtn").addEventListener("click",()=>$("#importFile").click());
 $("#importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{load(JSON.parse(await f.text()));toast("Case opened");}catch(x){toast("That file isn't a valid case");}e.target.value="";});
 $("#newBtn").addEventListener("click",()=>{if(S.items.length&&!confirm("Start a new case? Unsaved work will be lost (save the case first)."))return;S=fresh();try{localStorage.removeItem(LS);}catch(e){}render();});
 $("#themeBtn").addEventListener("click",()=>document.body.classList.toggle("light"));
+$("#ocrLang").innerHTML=OCR_LANGS.map(([v,n])=>`<option value="${v}">Read text in images: ${esc(n)}</option>`).join("")+`<option value="off">Don't read text in images (QR codes only)</option>`;
 $("#ocrLang").value=ocrLang();
 $("#ocrLang").addEventListener("change",e=>{try{localStorage.setItem(OCR_KEY,e.target.value);}catch(x){}toast(e.target.value==="off"?"Text in images won't be read. QR codes still will.":"New images will be read with this language setting");});
 {const _na=nextAction;nextAction=function(e){const r=_na(e);if(e.ocrOnly&&e.status!=="Checked"&&e.status!=="Preserved")return Object.assign({},r,{m:"<b>Check this against the image first.</b> It was read by OCR, which confuses look-alike characters (l/1/I, O/0, rn/m). Set the status to Checked once confirmed. Then: "+r.m});return r;};}
@@ -921,7 +1003,7 @@ try{PKS.add={country:"",q:""};}catch(x){}
  try{rec.cred=assessIncident(inc).cred;}catch(x){}
  log((keep?"Linked incident ":"Loaded incident ")+inc.id+" from Violations Watch ("+(inc.links||[]).length+" source links)"+(keep?" to the case in progress":""));recompute();render();showView("ents");if(keep)toast("Linked "+inc.id+" to this case. Your evidence is kept");}
 function ingestTextQuiet(raw,source,rel,label){const it={id:uid(),kind:"text",label:label||raw.slice(0,70),raw,source:source||"",rel:rel||"F",cred:"",credS:"6",added:Date.now(),ents:[],flags:[]};
- S.items.push(it);extract(raw).forEach(o=>it.ents.push(addEntity(o.t,o.v,o.x,it.id)));return it;}
+ S.items.push(it);const ex=extract(raw);ex.forEach(o=>it.ents.push(addEntity(o.t,o.v,o.x,it.id)));flagUnnamed(it,refang(raw),ex);return it;}
 function assessIncident(inc){const links=inc.links||[];const outlets=[...new Set(links.map(hostOf))];const archived=links.filter(u=>(inc.archives||[]).some(a=>a.url===u)).length;
  const named=((inc.headline.match(/\(([^()]*)\)\s*$/)||[])[1]||"").split(/,\s*/).filter(s=>s&&s.length<40);
  const notes=[];let cred,credTxt;
