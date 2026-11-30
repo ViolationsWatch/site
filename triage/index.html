@@ -964,7 +964,7 @@ function renderGraph(){const svg=$("#graph");const W=svg.clientWidth||900,H=svg.
  S.items.forEach(it=>{idx["i:"+it.id]=nodes.push({id:"i:"+it.id,kind:"item",label:it.label.slice(0,28),x:W/2+(Math.random()-.5)*200,y:H/2+(Math.random()-.5)*200})-1;});
  renderGLegend();
  Object.values(S.ents).forEach(e=>{const key=KEY_T.has(e.t);if(gOpt.keyOnly&&!key)return;const lim=key?34:30;
-   idx["e:"+e.k]=nodes.push({id:"e:"+e.k,kind:"ent",t:e.t,k:e.k,key,v:e.v,ocr:!!e.ocrOnly,prio:e.prio,src:sourcesOf(e),label:e.v.length>lim?e.v.slice(0,lim-2)+"…":e.v,r:key?Math.max(14,9+e.score/2):3.5+e.score/4,x:W/2+(Math.random()-.5)*400,y:H/2+(Math.random()-.5)*300})-1;
+   idx["e:"+e.k]=nodes.push({id:"e:"+e.k,kind:"ent",t:e.t,k:e.k,key,v:e.v,ocr:!!e.ocrOnly,prio:e.prio,src:sourcesOf(e),label:(()=>{const lv=e.t==="coords"&&e.place?e.place:e.v;return lv.length>lim?lv.slice(0,lim-2)+"…":lv;})(),r:key?Math.max(14,9+e.score/2):3.5+e.score/4,x:W/2+(Math.random()-.5)*400,y:H/2+(Math.random()-.5)*300})-1;
    e.items.forEach(id=>{if(idx["i:"+id]!=null)links.push([idx["i:"+id],idx["e:"+e.k]]);});});
  if(!nodes.length){svg.innerHTML=`<text x="50%" y="50%" text-anchor="middle" fill="var(--muted)">Add evidence to see how selectors connect across items.</text>`;return;}
  for(let it=0;it<260;it++){const a=.9*(1-it/260);
@@ -1091,8 +1091,13 @@ try{PKS.add={country:"",q:""};}catch(x){}
  if(inc.perpetrator)lines.push("Alleged perpetrator: "+inc.perpetrator);if(inc.disputed)lines.push("Disputed / caveats: "+inc.disputed);
  const rec=ingestTextQuiet(lines.join("\n"),"Violations Watch record (aggregated lead)","F","Violations Watch record "+inc.id);
  // precision warning on coordinates
- if(inc.lat!=null){const k=key("coords",(+inc.lat).toFixed(6).replace(/0+$/,"").replace(/\.$/,"")+", "+(+inc.lon).toFixed(6).replace(/0+$/,"").replace(/\.$/,""));const e=S.ents[k]||Object.values(S.ents).find(x=>x.t==="coords");
-   if(e){e.facts.push(["Precision",(inc.precision||"unknown")+" level"]);if(inc.precision&&inc.precision!=="town"){e.warn="Approximate "+inc.precision+"-level point: geolocate the actual site before using it";}}}
+ // the incident's own point always becomes a Location lead, however few decimals it has (text extraction needs 3+ to avoid false matches)
+ if(inc.lat!=null&&inc.lon!=null&&!isNaN(+inc.lat)&&!isNaN(+inc.lon)){const f=n=>(+n).toFixed(6).replace(/0+$/,"").replace(/\.$/,"");
+   const k=addEntity("coords",f(inc.lat)+", "+f(inc.lon),{},rec.id);if(rec.ents&&!rec.ents.includes(k))rec.ents.push(k);const e=S.ents[k];
+   if(e&&!e.facts.some(x=>x[0]==="Precision")){const pl=[inc.place,inc.subregion,inc.location].filter(Boolean);e.place=pl[0]||null;
+    if(pl.length)e.facts.unshift(["Place",pl.join(", ")]);e.facts.push(["Precision",(inc.precision||"unknown")+" level"]);
+    if(inc.precision==="country")e.warn="Country centre point only, not where it happened: find the actual site";
+    else if(inc.precision&&inc.precision!=="town")e.warn="Approximate "+inc.precision+"-level point: geolocate the actual site before using it";}}
  if(inc.perpetrator&&inc.actor_type&&!/unidentified/i.test(inc.actor_type)){const it=rec;inc.perpetrator.replace(/\s*\(.*$/,"").split(/;|,| and | or /).map(s=>s.trim()).filter(s=>s.length>2&&s.length<80).slice(0,3).forEach(n=>it.ents.push(addEntity("unit",n,{},it.id)));}
  const arch={};(inc.archives||[]).forEach(a=>{arch[a.url]=a;});
  (inc.links||[]).forEach(u=>{const it=ingestTextQuiet(u,hostOf(u),"F",hostOf(u));const k=key("url",u);const e=S.ents[k];
