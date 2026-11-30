@@ -106,6 +106,8 @@ def candidates(place):
         parts += [q for q in re.split(r",|;", p) if not REGION_RE.search(q)]
     seen, res = set(), []
     for c in parts:
+        if re.search(r"\b(neighbou?rhood|quarter|ward|area|camp|block|street|road|highway|square|market|hospital|school|mosque|site)\b", c, re.I):
+            continue   # a neighbourhood or site inside a town, not a town: let the town or region named alongside it decide
         n = norm(c)
         if len(n) >= 3 and n not in seen:
             seen.add(n)
