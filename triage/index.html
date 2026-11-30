@@ -238,6 +238,67 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
 .vwtop .vwnav{align-items:center}.vwtop .vwnav a.two{font-size:12px;line-height:1.1;padding:3px 13px;text-align:center}
 .vwtop .vwnav a[aria-current]{background:#8cc4f2;border-color:#8cc4f2;color:#0b1d33}
 @media(max-width:720px){.vwtop .vwnav{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
+/* playbook steps: tick off */
+.play.ck>li>b::before{display:none}
+.stck{flex:none;display:inline-grid;place-items:center;width:22px;height:22px;margin:0 8px 0 0;padding:0;vertical-align:-5px;border-radius:50%;border:2px solid var(--accent);background:transparent;color:#fff;font:700 13px/1 var(--sans);cursor:pointer;position:relative}
+.stck::after{content:"";position:absolute;inset:-10px}
+.stck:hover{background:rgba(62,224,197,.15)} body.light .stck:hover{background:rgba(27,92,150,.1)}
+.stck.on{background:var(--ok);border-color:var(--ok)} .stck[aria-disabled]{cursor:help}
+.play.mini.ck>li>b{flex:1 1 60%}
+.play .sauto{display:block;flex-basis:100%;font-size:11.5px;color:var(--dim);margin-left:30px}
+.play.ck:not(.mini) .why,.play.ck:not(.mini) .lk{margin-left:30px}
+.play .lk .lkdone{font-size:12.5px;color:var(--ok);padding:4px 2px}
+.play .lk .lkmark{font-size:12px;background:none;border:1px dashed var(--line);color:var(--muted);border-radius:8px;padding:3px 8px;margin-left:-2px}
+.play .lk .lkmark:hover{border-color:var(--ok);color:var(--ok)}
+.dcount{color:var(--ok);letter-spacing:.06em}
+.alldone{margin:0;padding:10px 12px;border-radius:11px;border:1px solid rgba(74,222,128,.4);background:rgba(74,222,128,.08);font-size:13px}
+.donel{margin-top:8px;font-size:12.5px;color:var(--muted)} .donel summary{cursor:pointer;padding:4px 0}
+.donel ul,ul.donel{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:4px}
+.donel li{display:flex;align-items:center;gap:0;padding:5px 10px;border-radius:9px;background:var(--bg2);border:1px solid var(--line)}
+.donel .stck{width:18px;height:18px;font-size:11px;vertical-align:0}
+.donel .dt{flex:1;text-decoration:line-through;text-decoration-color:var(--dim)}
+.donel .when{font:11px var(--mono);color:var(--dim);margin-left:8px;white-space:nowrap}
+
+.mobonly{display:none}
+/* phones and small tablets: one scrolling page, nothing wider than the screen */
+@media(max-width:760px){
+ .app{height:auto;min-height:100vh;grid-template-columns:minmax(0,1fr)}
+ main{grid-template-columns:minmax(0,1fr);display:flex;flex-direction:column}
+ .right{order:1;overflow:visible} .left{order:2;overflow:visible;border-right:0;border-top:1px solid var(--line);padding:14px 12px}
+ header{padding:10px 12px;gap:8px} .mobonly{display:inline-block}
+ .brand h1{font-size:16px} .brand small{font-size:10px;letter-spacing:.05em}
+ .case{margin-left:0;flex:1 1 100%} .case input{width:100%;font-size:16px}
+ .hsp{display:none}
+ header .hbtn{padding:8px 10px}
+ header .chk{flex:1 1 100%;order:9}
+ .cmbar{padding:8px 12px;gap:6px 14px}
+ .mgw{margin-left:0;flex:1 1 100%;min-width:0} .mgtop{max-width:none;flex:1;min-width:0}
+ .mgaps{left:0;right:auto;width:auto;max-width:none;min-width:min(420px,calc(100vw - 24px))}
+ nav.tabs{padding:0 6px;overflow-x:auto;scrollbar-width:none;white-space:nowrap} nav.tabs::-webkit-scrollbar{display:none}
+ nav.tabs button{padding:12px 10px;flex:none}
+ .view{padding:12px 10px 40px}
+ .inc{padding:14px 12px 14px 16px;border-radius:14px} .inc h2{font-size:16px}
+ .igrid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} .ib{padding:8px 10px} .ib b{font-size:16px} .ib small{font-size:11px}
+ .play.mini.ck>li>b{flex-basis:calc(100% - 40px)}
+ .play .lk a,.play .lk .lkmark{padding:7px 10px}
+ .play .sauto,.play.ck:not(.mini) .why,.play.ck:not(.mini) .lk{margin-left:0}
+ .play.mini .lk{flex-basis:100%}
+ .donel .when{display:none}
+ .filters{gap:6px} .addsel{margin-left:0;flex:1 1 100%;flex-wrap:wrap;min-width:0} .addsel select{flex:1 1 100%;min-width:0;font-size:16px} .addsel input{flex:1 1 0;min-width:0;font-size:16px}
+ .lh{padding:10px 10px 10px 12px;gap:6px} .lh .tb{width:64px;font-size:9.5px} .lh .flag{display:none} .lh .lsrc{width:28px} .lh .pri{width:44px}
+ .ef{flex-wrap:wrap} .ef select,.ef input{font-size:16px} .ef input{flex:1 1 100%}
+ .pv{padding:10px} .pv .why{display:none}
+ .assess{grid-template-columns:minmax(0,1fr)}
+ .nblist,.tgrid{grid-template-columns:minmax(0,1fr)}
+ .tbar input[type=search]{min-width:0;flex:1 1 100%}
+ #graph{height:65vh;min-height:360px}
+ .gpanel{position:static;width:auto;max-height:none;margin-top:10px}
+ .rep{max-height:none}
+ textarea,input.f,select.f,.picker select,.picker input{font-size:16px}
+ #vw-cb-banner .in{padding:8px 36px 8px 12px;gap:6px 10px}
+ #vw-cb-banner input[type=email]{width:auto;flex:1;min-width:0;max-width:none} #vw-cb-banner form{flex:1 1 100%}
+ .vwtop .vwmeta{gap:10px}
+}
 </style>
 </head>
 <body class="light">
@@ -269,6 +330,7 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
   <label class="chk" title="Stores the case in this browser on this device only"><input type="checkbox" id="autosave"> Autosave on this device</label>
   <a class="hbtn" id="vwThis2" href="/" style="text-decoration:none">← Incident log</a>
   <button class="hbtn" id="sampleBtn" hidden>Load sample</button>
+  <button class="hbtn mobonly" id="jumpAdd" type="button">+ Add evidence</button>
   <button class="hbtn" id="importBtn">Open case…</button>
   <button class="hbtn" id="exportBtn">Save case (.json)</button>
   <button class="hbtn" id="newBtn">New case</button>
@@ -440,7 +502,7 @@ const orq=terms=>terms.map(t=>'"'+t+'"').join(" OR ");
 
 /* ---------------- state ---------------- */
 let S=fresh();
-function fresh(){return{name:"Untitled case",items:[],ents:{},log:[],created:Date.now()};}
+function fresh(){return{name:"Untitled case",items:[],ents:{},log:[],steps:{},created:Date.now()};}
 const key=(t,v)=>t+"|"+v.toLowerCase();
 function log(m){S.log.push({t:Date.now(),m});}
 
@@ -1147,6 +1209,7 @@ $("#exportBtn").addEventListener("click",()=>{dl(slug()+".case.json",JSON.string
 $("#importBtn").addEventListener("click",()=>$("#importFile").click());
 $("#importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{load(JSON.parse(await f.text()));toast("Case opened");}catch(x){toast("That file isn't a valid case");}e.target.value="";});
 $("#newBtn").addEventListener("click",()=>{if(S.items.length&&!confirm("Start a new case? Unsaved work will be lost (save the case first)."))return;S=fresh();try{localStorage.removeItem(LS);}catch(e){}render();});
+$("#jumpAdd").addEventListener("click",()=>{const t=$("#intake");t.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>t.focus({preventScroll:true}),400);});
 $("#themeBtn").addEventListener("click",()=>document.body.classList.toggle("light"));
 $("#ocrLang").innerHTML=OCR_LANGS.map(([v,n])=>`<option value="${v}">Read text in images: ${esc(n)}</option>`).join("")+`<option value="off">Don't read text in images (QR codes only)</option>`;
 $("#ocrLang").value=ocrLang();
@@ -1276,16 +1339,16 @@ function playbook(inc,a){const P=[];const L=(n,u,op)=>({n,u,op:op||"low"});const
  const la=inc.lat,lo=inc.lon,hasLL=la!=null&&lo!=null;const d=inc.incident_date||inc.first_reported;const from=d?dISO(d,-3):null,to=d?dISO(d,4):null,d0=d?dISO(d,-1):null,d1=d?dISO(d,2):null;
  const place=[inc.place,inc.location].filter(Boolean).join(" ").replace(/\(.*?\)/g,"").trim();const placeShort=(inc.place||inc.subregion||inc.location||"").replace(/\(.*?\)/g,"").trim();
  const unarch=(inc.links||[]).filter(u=>!(inc.archives||[]).some(x=>x.url===u));
- if(unarch.length)P.push({t:"Preserve the remaining sources",w:"Reports get edited or deleted. Capture each one before anything else.",l:unarch.slice(0,6).map(u=>L("Save "+hostOf(u),"https://web.archive.org/save/"+u))});
+ if(unarch.length)P.push({id:"preserve",all:unarch,t:"Preserve the remaining sources",w:"Reports get edited or deleted. Capture each one before anything else.",l:unarch.slice(0,6).map(u=>Object.assign(L("Save "+hostOf(u),"https://web.archive.org/save/"+u),{src:u}))});
  P.push({t:"Read the original reports side by side",w:"Note who is the primary witness or source, what each outlet adds, and where figures differ.",l:(inc.links||[]).slice(0,8).map(u=>L(hostOf(u),u))});
- P.push({t:"Find first-hand footage and posts",w:"Search the place name around the date, including in local languages and scripts, and look for the earliest upload.",l:[
+ P.push({id:"firsthand",t:"Find first-hand footage and posts",w:"Search the place name around the date, including in local languages and scripts, and look for the earliest upload.",l:[
    L("X (latest, date-bounded)","https://x.com/search?q="+E(placeShort+(d0?" since:"+d0+" until:"+d1:""))+"&f=live","med"),
    L("Telegram (via Google)","https://www.google.com/search?q="+E("site:t.me \""+placeShort+"\"")),
    L("YouTube","https://www.youtube.com/results?search_query="+E(placeShort)+"&sp=CAI%253D"),
    L("Google News (date range)","https://www.google.com/search?q="+E("\""+placeShort+"\"")+"&tbm=nws"+(d0?"&tbs=cdr:1,cd_min:"+d0.split("-").slice(1).concat(d0.split("-")[0]).join("/")+",cd_max:"+d1.split("-").slice(1).concat(d1.split("-")[0]).join("/"):"")),
    L("GeoConfirmed (geolocated footage)","https://geoconfirmed.org")]});
  if(hasLL){const strike=/strike|indiscriminate|destruction|healthcare|education/.test(types);
-   P.push({t:inc.precision==="town"?"Check the site in satellite imagery":"Geolocate, then check imagery",w:(inc.precision!=="town"?"The point is only "+inc.precision+"-level. Find the actual village or building first (OSM search, local maps). ":"")+(strike?"Compare imagery before and after the date. Radar (Sentinel-1) sees through cloud and smoke.":"Look for visible changes around the date (burned structures, displacement camps)."),l:[
+   P.push({id:inc.precision==="town"?"imagery":"geo",t:inc.precision==="town"?"Check the site in satellite imagery":"Geolocate, then check imagery",w:(inc.precision!=="town"?"The point is only "+inc.precision+"-level. Find the actual village or building first (OSM search, local maps). ":"")+(strike?"Compare imagery before and after the date. Radar (Sentinel-1) sees through cloud and smoke.":"Look for visible changes around the date (burned structures, displacement camps)."),l:[
     L("Copernicus Browser (Sentinel, date window)","https://browser.dataspace.copernicus.eu/?zoom="+(inc.precision==="town"?14:10)+"&lat="+la+"&lng="+lo+(from?"&fromTime="+from+"T00%3A00%3A00.000Z&toTime="+to+"T23%3A59%3A59.999Z":"")),
     L("NASA FIRMS (fires/thermal, date window)","https://firms.modaps.eosdis.nasa.gov/map/#d:"+(d0&&d1?d0+".."+d1:"24hrs")+";@"+lo+","+la+",11z"),
     L("Google Earth (historical)","https://earth.google.com/web/@"+la+","+lo+",0a,"+(inc.precision==="town"?3000:40000)+"d,35y,0h,0t,0r"),
@@ -1299,9 +1362,33 @@ function playbook(inc,a){const P=[];const L=(n,u,op)=>({n,u,op:op||"low"});const
  if(/displacement|starvation|siege/.test(types))P.push({t:"Check humanitarian data",w:"Displacement tracking and food-security phases help corroborate scale.",l:[L("IOM DTM","https://dtm.iom.int"),L("IPC","https://www.ipcinfo.org"),L("ReliefWeb","https://reliefweb.int/updates?search="+E(placeShort))]});
  if(inc.children)P.push({t:"Children: follow the six grave violations framework",w:"Compare with UN reporting. Never record child victims' names or identifiable images.",l:[L("UN CAAC","https://childrenandarmedconflict.un.org")]});
  P.push({t:"Check event datasets for the same incident",w:"Independent coding of the event (date, actor, fatalities) helps corroborate or contradict it.",l:[L("ACLED","https://acleddata.com"),L("CrisisWatch","https://www.crisisgroup.org/crisiswatch")]});
- if(inc.perpetrator&&!/unidentified/i.test(inc.actor_type||"")){const R=resolveUnit(inc.perpetrator.replace(/\s*\(.*$/,"").split(/[,;]| and /)[0].trim());const pn=R.raw;const q=orq(R.terms);const G=s=>"https://www.google.com/search?q="+E("site:"+s+" ("+q+")");P.push({t:"Profile the alleged perpetrator: "+R.name,w:"Identify the specific unit or faction, its commanders at the time and its record. "+(/state/i.test(inc.actor_type||"")?"For state forces, chain-of-command data matters for responsibility.":"For armed groups, check alliances, splits and designations.")+(R.name!==pn?" Searched under its formal names: "+R.terms.join(", ")+".":""),l:[L("Other incidents: "+pn,"/?q="+E(pn)),...R.sanc.slice(0,2).map(s=>L("Sanctions: "+s,"https://www.opensanctions.org/search/?q="+E(s))),...R.ex.map(z=>L(z[0],z[1])),L("WhoWasInCommand",G("whowasincommand.com")),L("Mapping Militants",G("mappingmilitants.org")),L("UCDP actor",G("ucdp.uu.se")),L("RULAC (conflict parties)",G("rulac.org")),L("ACLED actor profiles",G("acleddata.com"))]});}
- return P;}
-function renderIncident(){const box=$("#incPanel");const inc=S.incident;if(!inc){if(S.items.length)renderLinkBox();else if(!getIncidentId()){if(!document.querySelector('#incPanel .picker[data-mode="load"]'))renderLoadBox("Choose an incident to triage");}else box.innerHTML="";return;}const a=assessIncident(inc);const pb=playbook(inc,a);
+ if(inc.perpetrator&&!/unidentified/i.test(inc.actor_type||"")){const R=resolveUnit(inc.perpetrator.replace(/\s*\(.*$/,"").split(/[,;]| and /)[0].trim());const pn=R.raw;const q=orq(R.terms);const G=s=>"https://www.google.com/search?q="+E("site:"+s+" ("+q+")");P.push({id:"perp",t:"Profile the alleged perpetrator: "+R.name,w:"Identify the specific unit or faction, its commanders at the time and its record. "+(/state/i.test(inc.actor_type||"")?"For state forces, chain-of-command data matters for responsibility.":"For armed groups, check alliances, splits and designations.")+(R.name!==pn?" Searched under its formal names: "+R.terms.join(", ")+".":""),l:[L("Other incidents: "+pn,"/?q="+E(pn)),...R.sanc.slice(0,2).map(s=>L("Sanctions: "+s,"https://www.opensanctions.org/search/?q="+E(s))),...R.ex.map(z=>L(z[0],z[1])),L("WhoWasInCommand",G("whowasincommand.com")),L("Mapping Militants",G("mappingmilitants.org")),L("UCDP actor",G("ucdp.uu.se")),L("RULAC (conflict parties)",G("rulac.org")),L("ACLED actor profiles",G("acleddata.com"))]});}
+ return P.map(s=>{if(!s.id)s.id=s.t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");return s;});}
+/* ---- playbook steps: ticked by hand, or detected from the case (and un-detected if that changes) ---- */
+let curPB=[];
+const urlPreserved=u=>{const e=S.ents[key("url",u)];return!!(e&&e.status==="Preserved");};
+function stepAuto(s){if(s.id==="preserve")return(s.all||[]).every(urlPreserved);
+ if(s.id==="firsthand")return S.items.some(i=>i.kind==="file"||i.ents.some(k=>S.ents[k]&&S.ents[k].volatile));
+ if(s.id==="geo")return Object.values(S.ents).some(e=>e.t==="coords"&&e.status==="Checked");
+ return false;}
+const STEP_AUTO_HINT={preserve:"Ticks itself when every source is marked Preserved",firsthand:"Ticks itself when you add a photo, video or social post",geo:"Ticks itself when a location lead is marked Checked"};
+function syncSteps(pb){S.steps=S.steps||{};let ch=false;pb.forEach(s=>{const a=stepAuto(s),r=S.steps[s.id];
+  if(a&&!r){S.steps[s.id]={at:Date.now(),by:"auto",t:s.t};log("Step done (detected): "+s.t);ch=true;}
+  else if(!a&&r&&r.by==="auto"){delete S.steps[s.id];log("Step reopened: "+s.t);ch=true;}});
+ if(ch)save();}
+const stepDone=s=>!!(S.steps&&S.steps[s.id]);
+function stepLinks(s,max){return(max?s.l.slice(0,max):s.l).map(x=>{const p=x.src&&urlPreserved(x.src);const en=x.src&&S.ents[key("url",x.src)];
+  return p?`<span class="lkdone">✓ ${esc(hostOf(x.src))} preserved</span>`:`<a class="op-${x.op}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.n)} ↗</a>${en?`<button type="button" class="lkmark" data-pres="${esc(x.src)}" title="Mark ${esc(hostOf(x.src))} as Preserved once the archive copy is saved">Mark saved</button>`:""}`;}).join("");}
+function stepLi(s,mini){const h=STEP_AUTO_HINT[s.id];
+ return `<li data-step="${esc(s.id)}"><button type="button" class="stck" data-tick="${esc(s.id)}" title="Mark as done" aria-label="Mark as done: ${esc(s.t)}"></button><b>${esc(s.t)}</b>${mini?"":`<div class="why">${esc(s.w)}</div>`}${h?`<span class="sauto">${esc(h)}, or tick it yourself</span>`:""}<span class="lk">${stepLinks(s,mini?3:0)}</span></li>`;}
+function doneLi(s){const r=S.steps[s.id];const auto=r.by==="auto";
+ return `<li><button type="button" class="stck on" data-undo="${esc(s.id)}" title="${auto?"Detected from your case. Change the lead statuses to reopen it":"Mark as not done"}" aria-label="Reopen: ${esc(s.t)}"${auto?" aria-disabled=\"true\"":""}>✓</button><span class="dt">${esc(s.t)}</span><span class="when">${auto?"detected":"ticked"} ${esc(fmtT(r.at).slice(0,16))}</span></li>`;}
+$("#incPanel").addEventListener("click",e=>{const b=e.target.closest("[data-tick],[data-undo],[data-pres]");if(!b)return;S.steps=S.steps||{};
+ if(b.dataset.tick){const id=b.dataset.tick,s=curPB.find(x=>x.id===id);S.steps[id]={at:Date.now(),by:"you",t:s?s.t:id};log("Step done: "+(s?s.t:id));toast("Step done");}
+ else if(b.dataset.undo){const id=b.dataset.undo,r=S.steps[id];if(!r)return;if(r.by==="auto"){toast("Detected from your case: change the lead statuses to reopen it");return;}delete S.steps[id];log("Step reopened: "+(r.t||id));toast("Step reopened");}
+ else if(b.dataset.pres){const en=S.ents[key("url",b.dataset.pres)];if(!en)return;en.status="Preserved";log("Marked "+en.v+" as Preserved");toast(hostOf(en.v)+" marked Preserved");}
+ recompute();render();});
+function renderIncident(){const box=$("#incPanel");const inc=S.incident;if(!inc){if(S.items.length)renderLinkBox();else if(!getIncidentId()){if(!document.querySelector('#incPanel .picker[data-mode="load"]'))renderLoadBox("Choose an incident to triage");}else box.innerHTML="";return;}const a=assessIncident(inc);const pb=playbook(inc,a);syncSteps(pb);curPB=pb;const pOpen=pb.filter(x=>!stepDone(x)),pDone=pb.filter(stepDone);
  const k=inc.killed||[],ij=inc.injured||[];const rng=x=>x&&x[0]!=null?(x[1]!=null&&x[1]!==x[0]?x[0]+"–"+x[1]:x[0]):"–";
  box.innerHTML=`<div class="inc" style="--pc:${PRI_C[inc.priority]||"var(--accent)"}">
   <div class="tags"><span class="flag">${esc(inc.id)}</span><span class="flag" style="color:${PRI_C[inc.priority]}">${esc(inc.priority||"")}</span><span class="flag">${esc(inc.status||"lead")}</span>${inc.children?'<span class="flag hot">Children</span>':""}${inc._archived?'<span class="flag">Archived incident</span>':""}${(inc.types||[]).map(t=>`<span class="flag">${esc(t)}</span>`).join("")}</div>
@@ -1315,11 +1402,12 @@ function renderIncident(){const box=$("#incPanel");const inc=S.incident;if(!inc)
    <div class="ib"><b>${rng(k)}</b><span>Reported killed</span><small>injured ${rng(ij)}</small></div>
    <div class="ib"><b>F${a.cred}</b><span>Suggested Admiralty grade</span><small>${esc(a.credTxt)}</small></div>
   </div>
-  <div class="topacts"><p class="lbl">Do next</p><ol class="play mini">${pb.slice(0,3).map(s=>`<li><b>${esc(s.t)}</b><span class="lk">${s.l.slice(0,3).map(x=>`<a class="op-${x.op}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.n)} ↗</a>`).join("")}</span></li>`).join("")}</ol></div>
-  <details class="fold" data-fold="assess"${FOLD.assess?" open":""}><summary>Full assessment and playbook <span class="fc">${a.notes.filter(n=>n[0]==="bad").length?`<span class="bad">${a.notes.filter(n=>n[0]==="bad").length} problem${a.notes.filter(n=>n[0]==="bad").length>1?"s":""}</span> · `:""}${a.notes.length} checks · ${pb.length} steps</span></summary>
+  <div class="topacts"><p class="lbl">Do next${pDone.length?` <span class="dcount">· ${pDone.length} of ${pb.length} done</span>`:""}</p>${pOpen.length?`<ol class="play mini ck">${pOpen.slice(0,3).map(s=>stepLi(s,true)).join("")}</ol>`:`<p class="alldone">✓ All ${pb.length} playbook steps are done. Work the remaining leads below, then write up the report.</p>`}
+  ${pDone.length?`<details class="donel" data-fold="done"${FOLD.done?" open":""}><summary>Done (${pDone.length})</summary><ul>${pDone.map(doneLi).join("")}</ul></details>`:""}</div>
+  <details class="fold" data-fold="assess"${FOLD.assess?" open":""}><summary>Full assessment and playbook <span class="fc">${a.notes.filter(n=>n[0]==="bad").length?`<span class="bad">${a.notes.filter(n=>n[0]==="bad").length} problem${a.notes.filter(n=>n[0]==="bad").length>1?"s":""}</span> · `:""}${a.notes.length} checks · ${pb.length} steps${pDone.length?" ("+pDone.length+" done)":""}</span></summary>
   <div class="assess">
    <div><p class="lbl">Automated assessment</p><ul class="alist">${a.notes.map(n=>`<li class="${n[0]}">${esc(n[1])}</li>`).join("")}</ul></div>
-   <div><p class="lbl">Follow-up playbook (ranked)</p><ol class="play">${pb.map(s=>`<li><b>${esc(s.t)}</b><div class="why">${esc(s.w)}</div><div class="lk">${s.l.map(x=>`<a class="op-${x.op}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.n)} ↗</a>`).join("")}</div></li>`).join("")}</ol></div>
+   <div><p class="lbl">Follow-up playbook (ranked)</p>${pOpen.length?`<ol class="play ck">${pOpen.map(s=>stepLi(s,false)).join("")}</ol>`:`<p class="alldone">✓ All steps done.</p>`}${pDone.length?`<ul class="donel flat">${pDone.map(doneLi).join("")}</ul>`:""}</div>
   </div></details>
   <details class="fold" data-fold="nearby"${FOLD.nearby||(S.related||[]).length?" open":""}><summary>Incidents in the same area <span class="fc">${NB.all?(()=>{try{const n=nearby(inc).length;return n+" nearby"+((S.related||[]).length?" · "+S.related.length+" in this case":"");}catch(x){return"";}})():"loading…"}</span></summary>${nearbyHTML(inc)}</details>
   <p class="hint childnote">Automated triage ranks what to check next. It doesn't verify the incident. Selectors extracted from the record and its sources are listed below as leads.</p>
@@ -1403,9 +1491,9 @@ $("#incPanel").addEventListener("input",e=>{if(e.target.dataset&&e.target.datase
 $("#incPanel").addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.pk==="country"){PKS[e.target.closest(".picker").dataset.mode].country=e.target.value;refreshPickers();}});
 $("#incPanel").addEventListener("click",e=>{const b=e.target.closest("[data-pkgo]");if(!b)return;const sel=b.closest(".picker").querySelector('[data-pk="pick"]');const id=sel&&sel.value;if(!id)return;
  if(b.dataset.pkgo==="add")addRelated(id);else if(b.dataset.pkgo==="link")linkIncident(id);else location.hash=id;});
-const _render=render;render=function(){_render();renderIncident();};
+const _render=render;render=function(){_render();renderIncident();if(S.incident)renderRep();}; // renderIncident updates the playbook steps the report lists
 const _report=report;report=function(){let r=_report();const inc=S.incident;if(!inc)return r;const a=assessIncident(inc);
- const head=`## Incident\n\n- ID: ${inc.id} (${inc.status||"lead"}, ${inc.priority})\n- Headline: ${inc.headline}\n- Location: ${[inc.place,inc.subregion,inc.location].filter(Boolean).join(", ")} (${inc.precision||"?"}-level)\n- Incident date: ${inc.incident_date||"unknown"} · first reported ${(inc.first_reported||"").slice(0,10)}\n- Lead strength: ${a.band[0]} · Suggested grade F${a.cred} (${a.credTxt})\n- Sources archived: ${a.archived}/${(inc.links||[]).length}\n\n### Automated assessment\n\n${a.notes.map(n=>"- "+n[1]).join("\n")}\n\n### Follow-up playbook\n\n${playbook(inc,a).map((s,i)=>(i+1)+". "+s.t+": "+s.w).join("\n")}\n\n`;
+ const head=`## Incident\n\n- ID: ${inc.id} (${inc.status||"lead"}, ${inc.priority})\n- Headline: ${inc.headline}\n- Location: ${[inc.place,inc.subregion,inc.location].filter(Boolean).join(", ")} (${inc.precision||"?"}-level)\n- Incident date: ${inc.incident_date||"unknown"} · first reported ${(inc.first_reported||"").slice(0,10)}\n- Lead strength: ${a.band[0]} · Suggested grade F${a.cred} (${a.credTxt})\n- Sources archived: ${a.archived}/${(inc.links||[]).length}\n\n### Automated assessment\n\n${a.notes.map(n=>"- "+n[1]).join("\n")}\n\n### Follow-up playbook\n\n${playbook(inc,a).map(s=>{const r=S.steps&&S.steps[s.id];return "- ["+(r?"x":" ")+"] "+s.t+": "+s.w+(r?" _(done "+fmtT(r.at).slice(0,16)+" UTC, "+(r.by==="auto"?"detected from the case":"marked by analyst")+")_":"");}).join("\n")}\n\n`;
  return r.replace("## Evidence log",head+"## Evidence log");};
 async function bootIncident(){const id=getIncidentId();if(!id){if(!S.items.length)renderLoadBox("Choose an incident to triage");return;}
  if(S.incident&&S.incident.id===id){render();return;} // already in this case (e.g. restored by autosave)
