@@ -22,6 +22,7 @@ Most entries are **unverified leads, not findings**. Each one records what was r
 | `legal.js`, `legal_types.json`, `legal_contexts.json`, `treaty.js`, `treaty_status.json` | The "what the law says" and treaty status panels |
 | `blog/` | The blog (posts in `blog/posts/`) |
 | `world.json`, `world-50m.json` | Country outlines for the map (Natural Earth via world-atlas, public domain) |
+| `scripts/geocode.py` | Places incidents at the centre of the town (or failing that, the region) they name, instead of the country centre. Runs offline on the GeoNames gazetteer (places of 1,000+ people, CC BY 4.0, geonames.org) bundled with the `reverse_geocoder` Python package. Used by the daily refresh for incidents without their own coordinates. |
 | `src/worker.js` | The Worker: renders the incident pages and the incident sitemap (see below) |
 | `_headers`, `_redirects` | Security and caching headers, and redirects, for the static files |
 | `wrangler.jsonc` | Cloudflare Workers settings and the build command |
