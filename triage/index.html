@@ -640,7 +640,7 @@ function nextAction(e){const t=e.t;
   target:"<b>Geolocate the site and establish its status at the time:</b> was it functioning as a hospital, school, shelter, etc.? Look for any claimed military use, warnings given, and earlier strikes on the same site. Check damage on dated satellite imagery.",
   unit:"<b>Pin down exactly which unit or faction:</b> confirm the chain of command and commanders for the date, then check sanctions and prior conduct. Allegations aren't attribution.",
   company:"<b>Pull officers and persons with significant control</b>, then screen each of them.",name:"<b>Screen against sanctions and PEP lists first</b>, then leaks and adverse media. Confirm identity using a date of birth or registry number."};
- if(t==="source")return e.x&&e.x.party?{u:1,m:"<b>Corroborate independently:</b> linked to "+esc(e.x.party)+", a party to the conflict. Treat its figures as claims until an independent source confirms them."}:{u:0,m:"<b>Check what they actually reported</b>: were they on the ground, citing witnesses or officials, or repeating another outlet?"};
+ if(t==="source")return e.x&&e.x.party?{u:1,m:"<b>Corroborate independently:</b> linked to "+esc(e.x.party)+", a party to the conflict. Treat its figures as claims until an independent source confirms them."}:{u:0,m:"<b>Check what they actually reported.</b> Were they on the ground, citing witnesses or officials, or repeating another outlet?"};
  return{u:0,m:M[t]||"Review."};}
 
 /* ---------------- scoring ---------------- */
@@ -970,18 +970,21 @@ function renderRep(){$("#rep").textContent=report();}
 
 /* ---------------- graph ---------------- */
 let G=null;
-function renderGraph(){const svg=$("#graph");const W=svg.clientWidth||900,H=svg.clientHeight||600;
+let gSel=null;
+function renderGraph(){gSel=null;const svg=$("#graph");const W=svg.clientWidth||900,H=svg.clientHeight||600;
  const nodes=[],links=[];const idx={};
  S.items.forEach(it=>{idx["i:"+it.id]=nodes.push({id:"i:"+it.id,kind:"item",label:it.label.slice(0,28),x:W/2+(Math.random()-.5)*200,y:H/2+(Math.random()-.5)*200})-1;});
  renderGLegend();
  Object.values(S.ents).forEach(e=>{const key=KEY_T.has(e.t);if(gOpt.keyOnly&&!key)return;const lim=key?34:30;
    idx["e:"+e.k]=nodes.push({id:"e:"+e.k,kind:"ent",t:e.t,k:e.k,key,v:e.v,ocr:!!e.ocrOnly,prio:e.prio,src:sourcesOf(e),label:(()=>{const lv=e.t==="coords"&&e.place?e.place:e.v;return lv.length>lim?lv.slice(0,lim-2)+"…":lv;})(),r:key?Math.max(14,9+e.score/2):3.5+e.score/4,x:W/2+(Math.random()-.5)*400,y:H/2+(Math.random()-.5)*300})-1;
    e.items.forEach(id=>{if(idx["i:"+id]!=null)links.push([idx["i:"+id],idx["e:"+e.k]]);});});
- Object.values(S.ents).forEach(e=>(e.rel||[]).forEach(k=>{const a=idx["e:"+e.k],b=idx["e:"+k];if(a!=null&&b!=null)links.push([a,b,1]);}));
+ Object.values(S.ents).forEach(e=>(e.rel||[]).forEach(k=>{const a=idx["e:"+e.k],b=idx["e:"+k];if(a!=null&&b!=null)links.push([a,b,"rel",(e.relL||{})[k]||""]);}));
+ S.items.forEach(it=>(it.eRel||[]).forEach(r=>{const a=idx["e:"+r.k],b=idx["i:"+it.id];if(a!=null&&b!=null)links.push([a,b,"rel",r.l]);}));
+ S.items.forEach(it=>(it.iRel||[]).forEach(r=>{const a=idx["i:"+it.id],b=idx["i:"+r.to];if(a!=null&&b!=null)links.push([a,b,"item",r.l]);}));
  if(!nodes.length){svg.innerHTML=`<text x="50%" y="50%" text-anchor="middle" fill="var(--muted)">Add evidence to see how selectors connect across items.</text>`;return;}
  for(let it=0;it<260;it++){const a=.9*(1-it/260);
-  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const A=nodes[i],B=nodes[j];let dx=A.x-B.x,dy=A.y-B.y,d=Math.sqrt(dx*dx+dy*dy)||1;if(d<400){const f=6000/(d*d)*a;A.x+=dx/d*f;A.y+=dy/d*f;B.x-=dx/d*f;B.y-=dy/d*f;}}
-  links.forEach(([i,j])=>{const A=nodes[i],B=nodes[j];const dx=B.x-A.x,dy=B.y-A.y,d=Math.sqrt(dx*dx+dy*dy)||1;const f=(d-130)*.035*a;A.x+=dx/d*f;A.y+=dy/d*f;B.x-=dx/d*f;B.y-=dy/d*f;});
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const A=nodes[i],B=nodes[j];let dx=A.x-B.x,dy=A.y-B.y,d=Math.sqrt(dx*dx+dy*dy)||1;if(d<460){const f=9000/(d*d)*a;A.x+=dx/d*f;A.y+=dy/d*f;B.x-=dx/d*f;B.y-=dy/d*f;}}
+  links.forEach(([i,j,r])=>{const A=nodes[i],B=nodes[j];const dx=B.x-A.x,dy=B.y-A.y,d=Math.sqrt(dx*dx+dy*dy)||1;const f=(d-(r?170:130))*.035*a;A.x+=dx/d*f;A.y+=dy/d*f;B.x-=dx/d*f;B.y-=dy/d*f;});
   nodes.forEach(n=>{n.x+=(W/2-n.x)*.01*a;n.y+=(H/2-n.y)*.01*a;n.x=Math.max(30,Math.min(W-30,n.x));n.y=Math.max(20,Math.min(H-20,n.y));});}
  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;nodes.forEach(n=>{x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y);});
  const sx=(W-260)/Math.max(1,x1-x0),sy=(H-80)/Math.max(1,y1-y0),sc=Math.min(sx,sy,3);nodes.forEach(n=>{n.x=40+(n.x-x0)*sc+((W-260)-(x1-x0)*sc)/2;n.y=40+(n.y-y0)*sc+((H-80)-(y1-y0)*sc)/2;});
@@ -994,22 +997,29 @@ const gOpt={keyOnly:false,allLabels:false};
 function renderGLegend(){const el=$("#glegend");if(!el)return;const all=Object.values(S.ents);
  el.innerHTML=[...KEY_T].map(t=>{const n=all.filter(e=>e.t===t).length;return`<span class="gk${n?"":" gk0"}"><i style="background:var(--t-${t})">${KEY_GLYPH[t]}</i>${esc(KEY_LABEL[t])} <b>${n}</b></span>`;}).join("")+
  `<span>■ evidence item · ● other selectors (small, labels hidden)</span><span>Ring = in 2+ independent sources · dashed = read by OCR, unconfirmed</span>`+
- `<label class="chk"><input type="checkbox" id="gKeyOnly"${gOpt.keyOnly?" checked":""}> Key indicators only</label><label class="chk"><input type="checkbox" id="gAllLab"${gOpt.allLabels?" checked":""}> Label every selector</label><span>Drag nodes · click a selector for its pivots</span>`;
+ `<label class="chk"><input type="checkbox" id="gKeyOnly"${gOpt.keyOnly?" checked":""}> Key indicators only</label><label class="chk"><input type="checkbox" id="gAllLab"${gOpt.allLabels?" checked":""}> Label every selector</label><span>Solid lines: the incident record and its source articles · dashed: labelled relationships · click any node to highlight what it connects to (and see its pivots) · drag to rearrange</span>`;
  $("#gKeyOnly").onchange=e=>{gOpt.keyOnly=e.target.checked;renderGraph();};$("#gAllLab").onchange=e=>{gOpt.allLabels=e.target.checked;draw();};}
 function draw(){const svg=$("#graph");const{nodes,links}=G;
- const lk=links.map(([i,j,r])=>{const B=nodes[j];if(r)return`<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${B.x}" y2="${B.y}" stroke="var(--t-${nodes[i].t})" stroke-opacity=".9" stroke-width="2" stroke-dasharray="5 4"/>`;return B.key?`<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${B.x}" y2="${B.y}" stroke="var(--t-${B.t})" stroke-opacity=".55" stroke-width="2"/>`:`<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${B.x}" y2="${B.y}" stroke="var(--line)" stroke-opacity=".7" stroke-width="1"/>`;});
+ const sel=gSel!=null?gSel:null;const nb=new Set();if(sel!=null){nb.add(sel);links.forEach(([i,j])=>{if(i===sel)nb.add(j);if(j===sel)nb.add(i);});}
+ const fade=(i,j)=>sel!=null&&i!==sel&&j!==sel;const elab=[];
+ const lk=links.map(([i,j,r,l])=>{const A=nodes[i],B=nodes[j];const f=fade(i,j);const op=f?.08:1;
+  if(r==="rel"||r==="item"){const c=r==="item"?"var(--accent)":"var(--t-"+A.t+")";if(l&&(r==="rel"||(sel!=null&&!f)))elab.push(`<text x="${(A.x+B.x)/2}" y="${(A.y+B.y)/2-3}" text-anchor="middle" font-size="10" fill="var(--muted)" stroke="var(--panel)" stroke-width="3" paint-order="stroke" opacity="${f?0:1}" style="pointer-events:none">${esc(l)}</text>`);
+   return`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="${c}" stroke-opacity="${.85*op}" stroke-width="${r==="item"?2.5:2}"${r==="rel"?' stroke-dasharray="5 4"':""}/>`;}
+  if(f)return`<line x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="var(--line)" stroke-opacity=".06" stroke-width="1"/>`;
+  return B.key?`<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${B.x}" y2="${B.y}" stroke="var(--t-${B.t})" stroke-opacity=".55" stroke-width="2"/>`:`<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${B.x}" y2="${B.y}" stroke="var(--line)" stroke-opacity=".7" stroke-width="1"/>`;});
  const lab=(n,x,y,big)=>`<text x="${x}" y="${y}" font-size="${big?12.5:10}" ${big?'font-weight="700" fill="var(--text)"':'fill="var(--dim)"'} font-family="ui-monospace,Menlo,monospace" stroke="var(--panel)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">${esc(n.label)}</text>`;
  const node=(n,i)=>{if(n.kind==="item")return`<g data-n="${i}" style="cursor:grab"><rect x="${n.x-9}" y="${n.y-9}" width="18" height="18" rx="4" fill="var(--panel2)" stroke="var(--accent)" stroke-width="2"/><text x="${n.x}" y="${n.y-14}" text-anchor="middle" font-size="11" fill="var(--muted)" font-weight="600" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${esc(n.label)}</text><title>${esc(n.label)}</title></g>`;
   const tip=`<title>${esc(TYPES[n.t].n)}: ${esc(n.v)} · ${esc(n.prio)} · ${n.src} source${n.src===1?"":"s"}${n.ocr?" · read by OCR, unconfirmed":""}</title>`;
   if(!n.key)return`<g data-n="${i}" style="cursor:pointer"><circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="var(--t-${n.t})" fill-opacity=".45"/>${gOpt.allLabels?lab(n,n.x+n.r+3,n.y+3.5,false):""}${tip}</g>`;
   return`<g data-n="${i}" style="cursor:pointer">${n.src>1?`<circle cx="${n.x}" cy="${n.y}" r="${n.r+5}" fill="none" stroke="var(--t-${n.t})" stroke-width="2.5" stroke-opacity=".8"/>`:""}<circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="var(--t-${n.t})" stroke="${n.ocr?"var(--text)":"var(--panel)"}" stroke-width="2" ${n.ocr?'stroke-dasharray="3 2"':""}/><text x="${n.x}" y="${n.y+n.r*.36}" text-anchor="middle" font-size="${Math.round(n.r*1.15)}" font-weight="700" fill="#0b1220" style="pointer-events:none">${KEY_GLYPH[n.t]}</text>${lab(n,n.x+n.r+(n.src>1?9:5),n.y+4.5,true)}${tip}</g>`;};
  const order=nodes.map((n,i)=>[n,i]).sort((a,b)=>(a[0].kind==="ent"&&a[0].key?2:a[0].kind==="item"?1:0)-(b[0].kind==="ent"&&b[0].key?2:b[0].kind==="item"?1:0));
- svg.innerHTML=lk.join("")+order.map(([n,i])=>node(n,i)).join("");}
+ svg.innerHTML=lk.join("")+order.map(([n,i])=>sel!=null&&!nb.has(i)?node(n,i).replace(/^<g /,'<g opacity=".15" '):node(n,i)).join("")+elab.join("");}
 (function(){let drag=null,moved=false;const svg=document.getElementById("graph");
  svg.addEventListener("mousedown",e=>{const g=e.target.closest("[data-n]");if(!g)return;drag=G.nodes[+g.dataset.n];moved=false;});
  window.addEventListener("mousemove",e=>{if(!drag)return;const r=svg.getBoundingClientRect();drag.x=e.clientX-r.left;drag.y=e.clientY-r.top;moved=true;draw();});
- window.addEventListener("mouseup",()=>{if(drag&&!moved&&drag.kind==="ent")gPanel(drag.k);drag=null;});
- document.getElementById("gpanel").addEventListener("click",e=>{const p=$("#gpanel");if(e.target.closest("[data-gclose]")){p.hidden=true;return;}
+ svg.addEventListener("click",e=>{if(!e.target.closest("[data-n]")&&gSel!=null){gSel=null;$("#gpanel").hidden=true;draw();}});
+ window.addEventListener("mouseup",()=>{if(drag&&!moved){const i=G.nodes.indexOf(drag);gSel=gSel===i?null:i;if(drag.kind==="ent"&&gSel!=null)gPanel(drag.k);else $("#gpanel").hidden=true;draw();}drag=null;});
+ document.getElementById("gpanel").addEventListener("click",e=>{const p=$("#gpanel");if(e.target.closest("[data-gclose]")){p.hidden=true;gSel=null;draw();return;}
    const o=e.target.closest("[data-gopen]");if(o){p.hidden=true;selKey=o.dataset.gopen;openK[selKey]=true;showView("ents");renderEnts();const el=[...document.querySelectorAll(".ent.sel")][0];if(el)el.scrollIntoView({behavior:"smooth",block:"center"});return;}
    const c=e.target.closest("[data-gcopy]");if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.gcopy);toast("Copied");}});})();
 function gPanel(k){const e=S.ents[k],p=$("#gpanel");if(!e||!p)return;const pv=pivots(e).slice(0,6),na=nextAction(e),src=sourcesOf(e);
@@ -1125,26 +1135,39 @@ try{PKS.add={country:"",q:""};}catch(x){}
     if(pl.length)e.facts.unshift(["Place",pl.join(", ")]);e.facts.push(["Precision",(inc.precision||"unknown")+" level"]);
     if(inc.precision==="country")e.warn="Country centre point only, not where it happened: find the actual site";
     else if(inc.precision&&inc.precision!=="town")e.warn="Approximate "+inc.precision+"-level point: geolocate the actual site before using it";}}
- if(inc.perpetrator&&inc.actor_type&&!/unidentified/i.test(inc.actor_type)){const it=rec;inc.perpetrator.replace(/\s*\(.*$/,"").split(/;|,| and | or /).map(s=>s.trim()).filter(s=>s.length>2&&s.length<80).slice(0,3).forEach(n=>it.ents.push(addEntity("unit",n,{},it.id)));}
+ if(inc.perpetrator&&inc.actor_type&&!/unidentified/i.test(inc.actor_type)){const it=rec;inc.perpetrator.replace(/\s*\(.*$/,"").split(/;|,| and | or /).map(s=>s.trim()).filter(s=>s.length>2&&s.length<80).slice(0,3).forEach(n=>{const k=addEntity("unit",n,{},it.id);it.ents.push(k);(rec.perp=rec.perp||[]).push(k);});}
  try{incidentExtras(inc,rec);}catch(x){console.warn(x);}
  const arch={};(inc.archives||[]).forEach(a=>{arch[a.url]=a;});
- (inc.links||[]).forEach(u=>{const it=ingestTextQuiet(u,hostOf(u),"F",hostOf(u));try{slugTargets(u,it,inc);}catch(x){}const k=key("url",u);const e=S.ents[k];
+ const LI=[];const hostN={};(inc.links||[]).forEach(u=>{const h=hostOf(u);hostN[h]=(hostN[h]||0)+1;});const hostI={};
+ (inc.links||[]).forEach(u=>{const h=hostOf(u);hostI[h]=(hostI[h]||0)+1;const it=ingestTextQuiet(u,h,"F",articleLabel(u,h,hostN[h]>1?hostI[h]:0));LI.push([u,it]);try{slugTargets(u,it,inc);}catch(x){}const k=key("url",u);const e=S.ents[k];
    if(e&&arch[u]){e.status="Preserved";e.facts.push(["Archived copy",arch[u].archived_url]);if(arch[u].at)e.facts.push(["Archived at",fmtT(Date.parse(arch[u].at))]);}
    if(e&&!arch[u])e.facts.push(["Archive","No archived copy yet"]);});
+ try{incidentLinks(inc,rec,LI);}catch(x){console.warn(x);}
  try{rec.cred=assessIncident(inc).cred;}catch(x){}
  log((keep?"Linked incident ":"Loaded incident ")+inc.id+" from Violations Watch ("+(inc.links||[]).length+" source links)"+(keep?" to the case in progress":""));recompute();render();showView("ents");if(keep)toast("Linked "+inc.id+" to this case. Your evidence is kept");}
 // ---- extra extraction for incident records: who said what, which areas and sites were hit ----
 const KNOWN_SRC={ap:"apnews.com",afp:"afp.com",reuters:"reuters.com",trt:"trtworld.com",bbc:"bbc.co.uk","al jazeera":"aljazeera.com",ocha:"unocha.org",unicef:"unicef.org",who:"who.int",hrw:"hrw.org","human rights watch":"hrw.org","amnesty international":"amnesty.org",acled:"acleddata.com",airwars:"airwars.org",rfa:"rfa.org",dvb:"dvb.no",irrawaddy:"irrawaddy.com",narinjara:"narinjara.com"};
 const SRC_STOP=/^(The|A|An|On|In|At|By|And|Or|But|Also|Both|Some|Other|Local|Two|Three|Several|Residents|Witnesses|Officials?|Police|Rescue|Medics|Doctors|Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec|January|February|March|April|June|July|August|September|October|November|December|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/;
 const normS=x=>String(x).toLowerCase().replace(/[^a-z0-9]/g,"");
-function linkEnts(a,b){const A=S.ents[a],B=S.ents[b];if(!A||!B||a===b)return;A.rel=A.rel||[];if(!A.rel.includes(b))A.rel.push(b);}
+function linkEnts(a,b,l){const A=S.ents[a],B=S.ents[b];if(!A||!B||a===b)return;A.rel=A.rel||[];if(!A.rel.includes(b))A.rel.push(b);if(l){A.relL=A.relL||{};A.relL[b]=l;}}
+function articleLabel(u,h,n){let seg="";try{seg=decodeURIComponent(new URL(u).pathname).split("/").filter(Boolean).sort((a,b)=>b.length-a.length)[0]||"";}catch(x){}
+ const w=seg.replace(/\.\w+$/,"").split(/[-_]+/).filter(x=>/^[a-z]{3,}$/i.test(x));return w.length>=3?h+" · "+w.slice(0,4).join(" ")+"…":h+(n?" #"+n:"");}
+// how the pieces of an incident hang together: record → articles → outlets; claimants → parties; perpetrator → sites → location
+function incidentLinks(inc,rec,LI){const E=Object.values(S.ents);
+ LI.forEach(([u,it])=>{rec.iRel=rec.iRel||[];if(!rec.iRel.some(r=>r.to===it.id))rec.iRel.push({to:it.id,l:"reported in"});});
+ const outletOf=h=>{const n=normS(h.split(".")[0]);return E.find(e=>e.t==="source"&&(normS(e.v)===n||KNOWN_SRC[e.v.toLowerCase()]===h));};
+ LI.forEach(([u,it])=>{const h=hostOf(u);const d=E.find(e=>e.t==="domain"&&(e.v===h||h.endsWith("."+e.v)));const so=outletOf(h);
+   if(so){it.eRel=it.eRel||[];if(!it.eRel.some(r=>r.k===so.k))it.eRel.push({k:so.k,l:"published"});}});
+ const loc=E.find(e=>e.t==="coords"&&e.place);const tg=E.filter(e=>e.t==="target");const perp=(rec.perp||[]).filter(k=>S.ents[k]);
+ tg.forEach(t=>{if(loc)linkEnts(t.k,loc.k,"in");});
+ perp.forEach(k=>{if(tg.length)tg.forEach(t=>linkEnts(k,t.k,"alleged strike"));else if(loc)linkEnts(k,loc.k,"alleged attack");});}
 function incidentExtras(inc,rec){const text=[inc.headline,inc.disputed,inc.verification,inc.victims].filter(Boolean).join(". ");if(!text)return;
  const hosts=(inc.links||[]).map(hostOf);const srcs={};const parties={};
  const okSrc=c=>{c=c.trim().replace(/^the\s+/i,"");const w=c.split(/\s+/);while(w.length&&SRC_STOP.test(w[0]))w.shift();c=w.join(" ");
    if(!c||c.length<2||c.length>40||/\d/.test(c)||w.length>4||!/^[A-Z]/.test(c))return null;const n=normS(c);
    const known=Object.keys(KNOWN_SRC).some(k=>normS(k)===n)||hosts.some(h=>normS(h.split(".")[0])===n)||/^[A-Z]{2,6}$/.test(c)||/\b(Desk|News|Agency|Times|Post|Radio|Ministry|Office|Committee|Council|Network|Monitor|Observatory|Mission|Command|Spokes\w+)\b/.test(c);
    return known?c:null;};
- const addSrc=(c,said)=>{const v=okSrc(c);if(!v)return;srcs[v]=srcs[v]||{said:[]};if(said)srcs[v].said.push(said);};
+ const addSrc=(c,said)=>{const v=okSrc(c);if(!v)return;if(said&&said.indexOf(v)>0&&!/^Linked to/.test(said))said=said.slice(said.indexOf(v));srcs[v]=srcs[v]||{said:[]};if(said)srcs[v].said.push(said);};
  // affiliations: "the Arakan Army-linked AA Info Desk"
  let m;const reAff=/([A-Z][\w’'-]*(?:\s+[A-Z][\w’'-]*){0,3})[-‑\s](?:linked|affiliated|backed|run|aligned|controlled|allied)\s+((?:[A-Z][\w’'-]*\s*){1,4})/g;
  while((m=reAff.exec(text))){const party=m[1].trim(),src=m[2].trim().replace(/\s+(gives|says|said|reports|reported|puts|claims|cites|told)$/,"");const v=okSrc(src);if(v){addSrc(v,"Linked to "+party);parties[v]=party;}}
@@ -1156,7 +1179,7 @@ function incidentExtras(inc,rec){const text=[inc.headline,inc.disputed,inc.verif
  Object.entries(srcs).forEach(([v,o])=>{const x={said:o.said.find(s=>!/^Linked to/.test(s))||null};if(parties[v])x.party=parties[v];
    const k=addEntity("source",v,x,rec.id);if(!rec.ents.includes(k))rec.ents.push(k);const e=S.ents[k];
    if(parties[v]){let uk=Object.values(S.ents).find(u=>u.t==="unit"&&(normS(u.v).includes(normS(parties[v]))||((u.x&&u.x.terms)||[]).some(t=>normS(t)===normS(parties[v]))));
-     if(!uk){const k2=addEntity("unit",parties[v],{},rec.id);if(!rec.ents.includes(k2))rec.ents.push(k2);uk=S.ents[k2];}if(uk)linkEnts(k,uk.k);}
+     if(!uk){const k2=addEntity("unit",parties[v],{},rec.id);if(!rec.ents.includes(k2))rec.ents.push(k2);uk=S.ents[k2];}if(uk)linkEnts(k,uk.k,"linked to");}
    const dom=KNOWN_SRC[v.toLowerCase()];Object.values(S.ents).filter(d=>d.t==="domain"&&(normS(d.v.split(".")[0])===normS(v)||d.v===dom)).forEach(d=>linkEnts(k,d.k));});
  // areas named as hit: "Mro Thit (New Town) ward"
  const reA=/((?:[A-Z][\w’'-]*\s+){0,3}[A-Z][\w’'-]*(?:\s*\([^)]{1,30}\))?)\s+(ward|village|quarter|neighbou?rhood|camp|hamlet|settlement)\b/g;
