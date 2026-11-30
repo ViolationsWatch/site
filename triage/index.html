@@ -84,6 +84,7 @@ textarea:focus,input.f:focus,select.f:focus{border-color:var(--accent)}
 .flag{font-size:11px;padding:2px 7px;border-radius:5px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
 .flag.hot{color:var(--accent2);border-color:rgba(245,177,76,.4)}
 .flag.bad{color:var(--danger);border-color:rgba(255,107,122,.4)}
+.flagbtn{cursor:pointer;font:inherit;font-size:11px;background:var(--panel2)}.flagbtn:hover{border-color:var(--accent2);color:var(--text)}
 .flag.good{color:var(--ok);border-color:rgba(74,222,128,.35)}
 .xbtn{background:none;border:0;color:var(--dim);font-size:15px;padding:0 4px}
 .xbtn:hover{color:var(--danger)}
@@ -451,6 +452,11 @@ function phoneCC(num){const d=num.replace(/\D/g,"");for(let l=3;l>=1;l--){const 
 function dmsToDec(d,m,s,h){let v=(+d)+(+m||0)/60+(+s||0)/3600;if(/[SW]/i.test(h))v=-v;return+v.toFixed(6);}
 
 /* ---------------- extraction ---------------- */
+const TARGET_KW="hospital|clinic|medical cent(?:re|er)|health cent(?:re|er)|maternity ward|school|university|kindergarten|mosque|church|cathedral|synagogue|monastery|temple|market|marketplace|bakery|shelter|refugee camp|IDP camp|displacement camp|camp|aid convoy|humanitarian convoy|food distribution (?:point|site|centre|center)|aid distribution (?:point|site|centre|center)|water (?:plant|station|treatment plant)|desalination plant|power (?:plant|station)|dam|museum|heritage site|cemetery";
+// Protected sites mentioned without a name ("bombs hospital, kills 30"): not added as targets (a bare "hospital" would falsely link unrelated reports), but the item is flagged so the analyst can name it.
+function unnamedSites(text,ex){return(ex&&ex.unnamed)||[];} // filled in by extract(): mentions it could not name
+function setUnnamedFlag(it,u){it.flags=it.flags.filter(f=>f[2]!=="nametarget");if(u.length)it.flags.push(["Mentions "+(u.length>3?u.slice(0,3).join(", ")+"…":u.join(", "))+" without a name: click to name "+(u.length>1?"them":"it")+" as a target","hot","nametarget",u.join("|")]);}
+function flagUnnamed(it,text,ex){setUnnamedFlag(it,unnamedSites(text,ex));}
 function extract(raw){
  const text=refang(raw);const out=[];const add=(t,v,x)=>out.push({t,v,x:x||{}});
  const urls=[];
@@ -498,16 +504,17 @@ function extract(raw){
    else if(/bsky\.app$/.test(h)&&p[0]==="profile"&&p[1])add("handle",p[1],{platform:"Bluesky"});
  }catch(e){}});
  // targets: named protected sites and civilian objects ("Al-Shifa Hospital", "hospital in Mrauk-U")
- const TK="hospital|clinic|medical cent(?:re|er)|health cent(?:re|er)|maternity ward|school|university|kindergarten|mosque|church|cathedral|synagogue|monastery|temple|market|marketplace|bakery|shelter|refugee camp|IDP camp|displacement camp|camp|aid convoy|humanitarian convoy|food distribution (?:point|site|centre|center)|aid distribution (?:point|site|centre|center)|water (?:plant|station|treatment plant)|desalination plant|power (?:plant|station)|dam|museum|heritage site|cemetery";
- const reT=new RegExp("\\b("+TK+")s?\\b","gi");const NAME_BEFORE=/((?:(?:al|el|Al|El|Ar|As|An|ad|Ad)[-‑])?[A-Z][\w'’‑-]*(?:\s+(?:(?:al|el|Al|El)[-‑])?[A-Z][\w'’‑-]*){0,3})\s+$/;
+ const TK=TARGET_KW;
+ const unnamed=[];const reT=new RegExp("\\b("+TK+")s?\\b","gi");const NAME_BEFORE=/((?:(?:al|el|Al|El|Ar|As|An|ad|Ad)[-‑])?[A-Z][\w'’‑-]*(?:\s+(?:(?:al|el|Al|El)[-‑])?[A-Z][\w'’‑-]*){0,3})\s+$/;
  const NAME_AFTER=/^\s+(?:in|at|near|of)\s+((?:(?:al|el|Al|El)[-‑])?[A-Z][\w'’‑-]*(?:\s+[A-Z][\w'’‑-]*){0,2})/;
  const T_STOP=/^(The|A|An|In|At|On|Of|Near|And|By|From|Its|Their|This|That|Local|Main|Central|Old|New|Nearby|Another|Second|Third|Hits?|Strikes?|Struck|Attacks?|Attacked|Shells?|Shelled|Bombs?|Bombed|Raids?|Raided|Targets?|Targeted|Destroys?|Destroyed|Damaged|Burns?|Burned|Besieges?|Besieged|Storms?|Stormed|Evacuates?|Evacuated|Surrounds?|Surrounded|Inside|Outside|Toward|Towards|Into|Says|Said|Killed|Kills?)$/;
  while((m=reT.exec(text))){const kw=m[1];const before=text.slice(Math.max(0,m.index-60),m.index);const after=text.slice(m.index+m[0].length,m.index+m[0].length+50);
    let nm=(NAME_BEFORE.exec(before)||[])[1]||"";const w=nm.split(/\s+/).filter(Boolean);while(w.length&&T_STOP.test(w[0]))w.shift();nm=w.join(" ");
    if(nm){add("target",nm+" "+kw.replace(/\b\w/g,c=>c.toUpperCase()));continue;}
-   const af=NAME_AFTER.exec(after);if(af){const pl=af[1].split(/\s+/);while(pl.length&&T_STOP.test(pl[pl.length-1]))pl.pop();if(pl.length)add("target",kw.toLowerCase()+" in "+pl.join(" "));}}
+   const af=NAME_AFTER.exec(after);if(af){const pl=af[1].split(/\s+/);while(pl.length&&T_STOP.test(pl[pl.length-1]))pl.pop();if(pl.length){add("target",kw.toLowerCase()+" in "+pl.join(" "));continue;}}
+   unnamed.push(kw.toLowerCase());}
  // de-dup
- const seen=new Set();return out.filter(o=>{const k=key(o.t,o.v);if(seen.has(k))return false;seen.add(k);return true;});
+ const seen=new Set();const res=out.filter(o=>{const k=key(o.t,o.v);if(seen.has(k))return false;seen.add(k);return true;});res.unnamed=[...new Set(unnamed)];return res;
 }
 
 /* ---------------- enrichment (local only) ---------------- */
@@ -632,7 +639,7 @@ function addEntity(t,v,x,itemId){if(t==="unit"){const R=resolveUnit(v);v=R.name;
  if(!e.items.includes(itemId))e.items.push(itemId);return k;}
 function ingestText(raw,source,rel,label){if(!raw.trim())return;
  const it={id:uid(),kind:"text",label:label||(raw.trim().split("\n")[0].slice(0,70)),raw,source:source||"",rel:rel||"F",cred:"",credS:"6",added:Date.now(),ents:[],flags:[]};
- S.items.push(it);const ex=extract(raw);ex.forEach(o=>{it.ents.push(addEntity(o.t,o.v,o.x,it.id));});
+ S.items.push(it);const ex=extract(raw);ex.forEach(o=>{it.ents.push(addEntity(o.t,o.v,o.x,it.id));});flagUnnamed(it,refang(raw),ex);
  log("Added text evidence '"+it.label+"' with "+ex.length+" selectors");recompute();render();return it;}
 
 /* EXIF parser (JPEG) */
@@ -724,6 +731,7 @@ function readImage(it,file){
    ocrHandles(text).forEach(h=>{if(!ex.some(o=>o.t==="handle"&&o.v.toLowerCase()===h.v.toLowerCase()))ex.push(h);});
    let low=0;ex.forEach(o=>{const c=ocrConfFor(o.v,words);if(c!=null&&c<75)low++;o.x=Object.assign({},o.x,{ocr:file.name,ocrConf:c});it.ents.push(addEntity(o.t,o.v,o.x,it.id));});
    it.flags.push(["OCR: "+ex.length+" selector"+(ex.length===1?"":"s")+" read from image text. Check before pivoting",ex.length?"hot":""]);
+   flagUnnamed(it,text,ex);
    if(low)it.flags.push([low+" low-confidence OCR reading"+(low===1?"":"s"),"bad"]);
    log("Read text in '"+file.name+"' by OCR ("+lang+", "+it.ocr.conf+"% mean confidence): "+ex.length+" selectors, marked unconfirmed");}
   catch(e){const i=it.flags.indexOf(fl);if(i>=0)it.flags.splice(i,1);it.flags.push(["OCR failed: "+(e&&e.message?e.message:e),"bad"]);}
@@ -746,7 +754,7 @@ function renderItems(){const box=$("#items");$("#itemCount").textContent=S.items
    <div class="im">${esc(it.source||"no source")} · ${fmtT(it.added)}</div>
    <div class="igrid"><select data-rel="${it.id}" title="Source reliability">${"ABCDEF".split("").map(r=>`<option${r===it.rel?" selected":""}>${r}</option>`).join("")}</select>
    <select data-cred="${it.id}" title="Information credibility (suggested: ${it.credS} ${CREDN[it.credS]})"><option value="">Auto: ${it.credS} ${CREDN[it.credS]}</option>${"123456".split("").map(c=>`<option value="${c}"${c===it.cred?" selected":""}>${c} ${CREDN[c]}</option>`).join("")}</select></div>
-   ${it.flags&&it.flags.length?`<div class="flags">${it.flags.map(f=>`<span class="flag ${f[1]||""}">${esc(f[0])}</span>`).join("")}</div>`:""}
+   ${it.flags&&it.flags.length?`<div class="flags">${it.flags.map(f=>f[2]==="nametarget"?`<button type="button" class="flag ${f[1]||""} flagbtn" data-nametarget="${it.id}" data-kw="${esc(f[3]||"")}">🎯 ${esc(f[0])}</button>`:`<span class="flag ${f[1]||""}">${esc(f[0])}</span>`).join("")}</div>`:""}
    <div class="flags">${chips}</div>
    ${it.thumb?`<img class="thumb" src="${it.thumb}" alt="">`:""}
    <details><summary>${it.kind==="file"?"File details":"Raw text"}</summary>${it.kind==="file"?`<dl class="facts"><dt>SHA-256</dt><dd style="font-family:var(--mono);font-size:11px">${it.file.sha256}</dd><dt>Size</dt><dd>${(it.file.size/1024).toFixed(1)} KB</dd><dt>Type</dt><dd>${esc(it.file.type)}</dd><dt>File modified</dt><dd>${fmtT(it.file.modified)}</dd>${it.qr?`<dt>QR code</dt><dd style="font-family:var(--mono);font-size:11px">${esc(it.qr)}</dd>`:""}</dl>${ex}${it.ocr&&it.ocr.text?`<p class="hint">Text read by OCR (${esc(it.ocr.lang)}, ${it.ocr.conf}% mean confidence). Unconfirmed: check against the image.</p><pre>${esc(it.ocr.text)}</pre>`:""}`:`<pre>${esc(it.raw)}</pre>`}</details>
@@ -853,12 +861,20 @@ $("#fileIn").addEventListener("change",async e=>{for(const f of e.target.files)a
 ["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
 ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
 drop.addEventListener("drop",async e=>{for(const f of e.dataTransfer.files)await ingestFile(f);toast("File(s) hashed and checked");});
+let nameTargetFor=null;
+$("#items").addEventListener("click",e=>{const b=e.target.closest("[data-nametarget]");if(!b)return;nameTargetFor=b.dataset.nametarget;showView("ents");
+ const t=$("#addT"),v=$("#addV");if(!t||!v)return;t.value="target";const kw=(b.dataset.kw||"").split("|")[0];v.value=kw?kw.replace(/^./,c=>c.toUpperCase())+" in ":"";v.placeholder="e.g. Mrauk-U General Hospital, or hospital in Mrauk-U";v.focus();v.scrollIntoView({behavior:"smooth",block:"center"});
+ toast("Type the site's name or place, then press Add. It will be linked to this evidence item");});
 $("#items").addEventListener("click",e=>{const d=e.target.closest("[data-del]");if(!d)return;const id=d.dataset.del;S.items=S.items.filter(i=>i.id!==id);
  Object.values(S.ents).forEach(en=>{en.items=en.items.filter(x=>x!==id);if(!en.items.length)delete S.ents[en.k];});log("Removed an evidence item");recompute();render();});
 $("#items").addEventListener("change",e=>{const r=e.target.dataset.rel,c=e.target.dataset.cred;if(r){const it=S.items.find(i=>i.id===r);it.rel=e.target.value;log("Set reliability "+it.rel+" on '"+it.label+"'");}
  if(c!=null&&e.target.matches("[data-cred]")){const it=S.items.find(i=>i.id===c);it.cred=e.target.value;log("Set credibility "+(it.cred||"auto")+" on '"+it.label+"'");}recompute();render();});
 $("#filters").addEventListener("click",e=>{const c=e.target.closest("[data-ft]");if(c){const t=c.dataset.ft;filt.has(t)?filt.delete(t):filt.add(t);renderEnts();}
- if(e.target.id==="addB"){const v=$("#addV").value.trim(),t=$("#addT").value;if(!v)return;let it=S.items.find(i=>i.label==="Manual selectors");
+ if(e.target.id==="addB"){const v=$("#addV").value.trim(),t=$("#addT").value;if(!v)return;
+   // naming a site flagged on an evidence item: link the target to that item, and clear the flag
+   const src=t==="target"&&nameTargetFor&&S.items.find(i=>i.id===nameTargetFor);nameTargetFor=null;
+   if(src){src.ents.push(addEntity("target",v,{named:true},src.id));const fl=src.flags.find(f=>f[2]==="nametarget");const rest=fl?fl[3].split("|"):[];const lv=v.toLowerCase();const k=rest.find(x=>lv.includes(x))||rest[0];setUnnamedFlag(src,rest.filter(x=>x!==k));log("Named target '"+v+"' on '"+src.label+"'");recompute();render();return;}
+   let it=S.items.find(i=>i.label==="Manual selectors");
    if(!it){it={id:uid(),kind:"text",label:"Manual selectors",raw:"",source:"Analyst",rel:"F",cred:"",credS:"6",added:Date.now(),ents:[],flags:[]};S.items.push(it);}
    it.raw+=(it.raw?"\n":"")+TYPES[t].n+": "+v;it.ents.push(addEntity(t,t==="handle"?v.replace(/^@/,""):v,{},it.id));log("Added "+TYPES[t].n+" by hand: "+v);recompute();render();}});
 $("#filters").addEventListener("keydown",e=>{if(e.target.id==="addV"&&e.key==="Enter")$("#addB").click();});
@@ -921,7 +937,7 @@ try{PKS.add={country:"",q:""};}catch(x){}
  try{rec.cred=assessIncident(inc).cred;}catch(x){}
  log((keep?"Linked incident ":"Loaded incident ")+inc.id+" from Violations Watch ("+(inc.links||[]).length+" source links)"+(keep?" to the case in progress":""));recompute();render();showView("ents");if(keep)toast("Linked "+inc.id+" to this case. Your evidence is kept");}
 function ingestTextQuiet(raw,source,rel,label){const it={id:uid(),kind:"text",label:label||raw.slice(0,70),raw,source:source||"",rel:rel||"F",cred:"",credS:"6",added:Date.now(),ents:[],flags:[]};
- S.items.push(it);extract(raw).forEach(o=>it.ents.push(addEntity(o.t,o.v,o.x,it.id)));return it;}
+ S.items.push(it);const ex=extract(raw);ex.forEach(o=>it.ents.push(addEntity(o.t,o.v,o.x,it.id)));flagUnnamed(it,refang(raw),ex);return it;}
 function assessIncident(inc){const links=inc.links||[];const outlets=[...new Set(links.map(hostOf))];const archived=links.filter(u=>(inc.archives||[]).some(a=>a.url===u)).length;
  const named=((inc.headline.match(/\(([^()]*)\)\s*$/)||[])[1]||"").split(/,\s*/).filter(s=>s&&s.length<40);
  const notes=[];let cred,credTxt;
