@@ -281,8 +281,16 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
         </select>
       </div>
       <div class="row"><button class="btn" id="analyse">Analyse evidence</button></div>
-      <div class="drop" id="drop" style="margin-top:10px">⬇ Drop files here or click: images, video, documents<br><span class="hint">Hashed (SHA-256) and metadata-checked locally. Nothing is uploaded.</span></div>
+      <div class="drop" id="drop" style="margin-top:10px">⬇ Drop files here or click: images, video, documents<br><span class="hint">Hashed (SHA-256) and metadata-checked locally. Text and QR codes in images are read in this browser too. Nothing is uploaded.</span></div>
       <input type="file" id="fileIn" multiple hidden>
+      <div class="row" style="margin-top:8px"><select class="f" id="ocrLang" title="Read text in images (OCR). Runs in this browser; the language data is downloaded once from violationswatch.org.">
+          <option value="eng">Read text in images: English</option>
+          <option value="eng+ara">Read text in images: English + Arabic</option>
+          <option value="eng+heb">Read text in images: English + Hebrew</option>
+          <option value="eng+rus+ukr">Read text in images: English + Russian + Ukrainian</option>
+          <option value="eng+fra">Read text in images: English + French</option>
+          <option value="off">Don't read text in images (QR codes only)</option>
+        </select></div>
     </div>
     <div class="box">
       <p class="lbl">Evidence log <span id="itemCount"></span></p>
@@ -291,7 +299,7 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
     <div class="box how">
       <p class="lbl">How it weighs evidence</p>
       <ol>
-        <li><b>Extracts</b> every selector and decodes what it can offline (post timestamps from IDs, EXIF/GPS, IMO checksums, MMSI flags, IP ranges, tracking parameters).</li>
+        <li><b>Extracts</b> every selector and decodes what it can offline (post timestamps from IDs, EXIF/GPS, QR codes, text in screenshots by OCR, IMO checksums, MMSI flags, IP ranges, tracking parameters).</li>
         <li><b>Grades</b> each item on the Admiralty scale. You set source reliability, and it suggests information credibility from independent corroboration across your case.</li>
         <li><b>Scores</b> each lead by specificity, corroboration, volatility and your status, then gives the <b>next best action</b> and ranked pivots.</li>
       </ol>
@@ -592,7 +600,7 @@ function nextAction(e){const t=e.t;
 
 /* ---------------- scoring ---------------- */
 function sourcesOf(e){const s=new Set();e.items.forEach(id=>{const it=S.items.find(i=>i.id===id);if(it)s.add((it.source||it.label||id).toLowerCase());});return s.size;}
-function score(e){let sc=TYPES[e.t].spec;const src=sourcesOf(e);sc+=Math.min(9,(src-1)*3);if(e.volatile&&e.status!=="Preserved")sc+=2;if(e.status==="Lead")sc+=3;if(e.status==="Dead end")sc-=8;if(e.warn)sc-=2;
+function score(e){let sc=TYPES[e.t].spec;const src=sourcesOf(e);sc+=Math.min(9,(src-1)*3);if(e.volatile&&e.status!=="Preserved")sc+=2;if(e.status==="Lead")sc+=3;if(e.status==="Dead end")sc-=8;if(e.warn)sc-=2;if(e.ocrOnly&&e.status!=="Checked"&&e.status!=="Preserved")sc-=3;
  return Math.max(0,Math.min(20,sc));}
 const prio=s=>s>=10?"High":s>=7?"Medium":"Low";
 function suggestCred(it){const others=new Set();it.ents.forEach(k=>{const e=S.ents[k];if(!e)return;e.items.forEach(id=>{if(id===it.id)return;const o=S.items.find(i=>i.id===id);if(o&&(o.source||"").toLowerCase()!==(it.source||"").toLowerCase())others.add((o.source||o.id).toLowerCase());});});
@@ -603,8 +611,12 @@ function weight(it){const r=RELV[it.rel],c=CREDV[it.cred||it.credS];const w=r+c;
 
 /* ---------------- ingest ---------------- */
 function addEntity(t,v,x,itemId){if(t==="unit"){const R=resolveUnit(v);v=R.name;x=Object.assign({},x||{},{terms:R.terms,sanc:R.sanc,ex:R.ex,aka:R.raw!==R.name?R.raw:null});}const k=key(t,v);let e=S.ents[k];
- if(!e){const en=enrich(t,v,x||{});e=S.ents[k]={k,t,v,x:x||{},items:[],status:"New",note:"",facts:en.f,time:en.time,volatile:en.volatile,platform:en.platform||(x&&x.platform)||null,warn:en.warn,added:Date.now()};}
- else if(x&&x.platform&&!e.platform)e.platform=x.platform;
+ const fromOcr=!!(x&&x.ocr);
+ if(!e){const en=enrich(t,v,x||{});e=S.ents[k]={k,t,v,x:x||{},items:[],status:"New",note:"",facts:en.f,time:en.time,volatile:en.volatile,platform:en.platform||(x&&x.platform)||null,warn:en.warn,added:Date.now(),ocrOnly:fromOcr};
+   if(fromOcr)e.facts.push(["Read by OCR","From "+x.ocr+(x.ocrConf!=null?" (word confidence "+x.ocrConf+"%)":"")+". Not yet confirmed: check every character against the image."]);}
+ else{if(x&&x.platform&&!e.platform)e.platform=x.platform;
+   if(!fromOcr&&e.ocrOnly){e.ocrOnly=false;e.facts=e.facts.filter(f=>f[0]!=="Read by OCR");e.facts.push(["Read by OCR","Also found in non-OCR evidence, so the reading is confirmed."]);}
+   else if(fromOcr&&!e.ocrOnly&&!e.facts.some(f=>f[0]==="Read by OCR"))e.facts.push(["Read by OCR","Also read from "+x.ocr+", matching other evidence."]);}
  if(!e.items.includes(itemId))e.items.push(itemId);return k;}
 function ingestText(raw,source,rel,label){if(!raw.trim())return;
  const it={id:uid(),kind:"text",label:label||(raw.trim().split("\n")[0].slice(0,70)),raw,source:source||"",rel:rel||"F",cred:"",credS:"6",added:Date.now(),ents:[],flags:[]};
@@ -652,7 +664,50 @@ async function ingestFile(file){const buf=await file.arrayBuffer();const hash=aw
  else if(/^image\//.test(file.type))it.flags.push(["No EXIF: stripped (normal for social media downloads)","hot"]);
  scanMarkers(buf).forEach(f=>it.flags.push(f));
  if(/^image\//.test(file.type)&&file.size<6e6){it.thumb=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file);});}
- log("Added file '"+file.name+"' (SHA-256 "+hash.slice(0,12)+"…)");recompute();render();}
+ log("Added file '"+file.name+"' (SHA-256 "+hash.slice(0,12)+"…)");recompute();render();
+ if(/^image\//.test(file.type))readImage(it,file);}
+
+/* Reading text and QR codes in images. Runs in this browser only: the OCR engine, language data and QR decoder are served from violationswatch.org/vendor/. */
+const OCR_KEY="vw-triage-ocr-lang";
+const VENDOR="/vendor/";
+let ocrWorker=null,ocrWorkerLang=null,ocrQueue=Promise.resolve();
+function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector('script[data-src="'+src+'"]'))return res();const s=document.createElement("script");s.src=src;s.dataset.src=src;s.onload=res;s.onerror=()=>rej(new Error("Could not load "+src));document.head.appendChild(s);});}
+async function imageCanvas(file){const bmp=await createImageBitmap(file);let w=bmp.width,h=bmp.height;
+ let sc=1;if(Math.max(w,h)>3000)sc=3000/Math.max(w,h);else if(w<1000)sc=Math.min(2,1600/w); // upscale small screenshots: Tesseract misreads tiny text
+ const c=document.createElement("canvas");c.width=Math.round(w*sc);c.height=Math.round(h*sc);const g=c.getContext("2d",{willReadFrequently:true});g.imageSmoothingQuality="high";g.drawImage(bmp,0,0,c.width,c.height);bmp.close&&bmp.close();return c;}
+async function getOcrWorker(lang){if(ocrWorker&&ocrWorkerLang===lang)return ocrWorker;
+ if(ocrWorker){try{await ocrWorker.terminate();}catch(e){}ocrWorker=null;}
+ await loadScript(VENDOR+"tesseract/tesseract.min.js");
+ ocrWorker=await Tesseract.createWorker(lang.split("+"),1,{workerPath:VENDOR+"tesseract/worker.min.js",corePath:VENDOR+"tesseract/core/",langPath:VENDOR+"tessdata",workerBlobURL:false,cacheMethod:"none",gzip:true});
+ ocrWorkerLang=lang;return ocrWorker;}
+// OCR text often shows links without the scheme (t.me/name). Add it so the extractor treats them as URLs.
+const OCR_LINK=/(^|[\s(])((?:t\.me|telegram\.me|x\.com|twitter\.com|instagram\.com|tiktok\.com|vk\.com|youtube\.com|youtu\.be|bsky\.app|facebook\.com|fb\.com)\/[^\s<>"')\]]+)/gi;
+function wordsOf(d){if(d.words&&d.words.length)return d.words;const w=[];(d.blocks||[]).forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>(l.words||[]).forEach(x=>w.push(x)))));return w;}
+function ocrConfFor(v,words){const lv=v.toLowerCase();const hits=words.filter(w=>{const t=(w.text||"").toLowerCase().replace(/^[@#(]+|[).,;:!?]+$/g,"");return t.length>1&&(lv.includes(t)||t.includes(lv));});
+ return hits.length?Math.round(Math.min(...hits.map(w=>w.confidence))):null;}
+function readImage(it,file){
+ // QR first: exact decode, no guessing involved
+ const job=async()=>{let canvas;try{canvas=await imageCanvas(file);}catch(e){it.flags.push(["Couldn't decode the image to read text (format not supported by this browser)","bad"]);render();return;}
+  try{await loadScript(VENDOR+"jsqr/jsQR.js");const g=canvas.getContext("2d");const img=g.getImageData(0,0,canvas.width,canvas.height);const q=jsQR(img.data,img.width,img.height,{inversionAttempts:"attemptBoth"});
+   if(q&&q.data&&S.items.includes(it)){it.qr=q.data;it.flags.push(["QR code: "+(q.data.length>60?q.data.slice(0,58)+"…":q.data),"hot"]);
+    let ex=extract(q.data.replace(OCR_LINK,"$1https://$2"));ex.forEach(o=>{o.x=Object.assign({},o.x,{qr:file.name});it.ents.push(addEntity(o.t,o.v,o.x,it.id));});
+    log("Decoded QR code in '"+file.name+"': "+ex.length+" selectors");recompute();render();}}catch(e){}
+  const lang=ocrLang();if(lang==="off"){canvas=null;return;}
+  const fl=["Reading text in image (OCR)…",""];it.flags.push(fl);render();
+  try{const w=await getOcrWorker(lang);const r=await w.recognize(canvas,{},{text:true,blocks:true});const d=r.data;
+   if(!S.items.includes(it)){canvas=null;return;} // item removed or case cleared while reading
+   const text=(d.text||"").trim();const words=wordsOf(d);it.ocr={text,conf:Math.round(d.confidence||0),lang};
+   it.flags.splice(it.flags.indexOf(fl),1);
+   if(!text){it.flags.push(["OCR: no text found","" ]);recompute();render();return;}
+   const ex=extract(text.replace(OCR_LINK,"$1https://$2")).filter(o=>o.t!=="hash"||o.v!==it.file.sha256);
+   let low=0;ex.forEach(o=>{const c=ocrConfFor(o.v,words);if(c!=null&&c<75)low++;o.x=Object.assign({},o.x,{ocr:file.name,ocrConf:c});it.ents.push(addEntity(o.t,o.v,o.x,it.id));});
+   it.flags.push(["OCR: "+ex.length+" selector"+(ex.length===1?"":"s")+" read from image text. Check before pivoting",ex.length?"hot":""]);
+   if(low)it.flags.push([low+" low-confidence OCR reading"+(low===1?"":"s"),"bad"]);
+   log("Read text in '"+file.name+"' by OCR ("+lang+", "+it.ocr.conf+"% mean confidence): "+ex.length+" selectors, marked unconfirmed");}
+  catch(e){const i=it.flags.indexOf(fl);if(i>=0)it.flags.splice(i,1);it.flags.push(["OCR failed: "+(e&&e.message?e.message:e),"bad"]);}
+  canvas=null;recompute();render();};
+ ocrQueue=ocrQueue.then(job,job);}
+function ocrLang(){try{return localStorage.getItem(OCR_KEY)||"eng";}catch(e){return"eng";}}
 
 function recompute(){S.items.forEach(it=>{it.credS=suggestCred(it);});Object.values(S.ents).forEach(e=>{e.score=score(e);e.prio=prio(e.score);});save();}
 
@@ -672,7 +727,7 @@ function renderItems(){const box=$("#items");$("#itemCount").textContent=S.items
    ${it.flags&&it.flags.length?`<div class="flags">${it.flags.map(f=>`<span class="flag ${f[1]||""}">${esc(f[0])}</span>`).join("")}</div>`:""}
    <div class="flags">${chips}</div>
    ${it.thumb?`<img class="thumb" src="${it.thumb}" alt="">`:""}
-   <details><summary>${it.kind==="file"?"File details":"Raw text"}</summary>${it.kind==="file"?`<dl class="facts"><dt>SHA-256</dt><dd style="font-family:var(--mono);font-size:11px">${it.file.sha256}</dd><dt>Size</dt><dd>${(it.file.size/1024).toFixed(1)} KB</dd><dt>Type</dt><dd>${esc(it.file.type)}</dd><dt>File modified</dt><dd>${fmtT(it.file.modified)}</dd></dl>${ex}`:`<pre>${esc(it.raw)}</pre>`}</details>
+   <details><summary>${it.kind==="file"?"File details":"Raw text"}</summary>${it.kind==="file"?`<dl class="facts"><dt>SHA-256</dt><dd style="font-family:var(--mono);font-size:11px">${it.file.sha256}</dd><dt>Size</dt><dd>${(it.file.size/1024).toFixed(1)} KB</dd><dt>Type</dt><dd>${esc(it.file.type)}</dd><dt>File modified</dt><dd>${fmtT(it.file.modified)}</dd>${it.qr?`<dt>QR code</dt><dd style="font-family:var(--mono);font-size:11px">${esc(it.qr)}</dd>`:""}</dl>${ex}${it.ocr&&it.ocr.text?`<p class="hint">Text read by OCR (${esc(it.ocr.lang)}, ${it.ocr.conf}% mean confidence). Unconfirmed: check against the image.</p><pre>${esc(it.ocr.text)}</pre>`:""}`:`<pre>${esc(it.raw)}</pre>`}</details>
   </div>`;}).join("");}
 function hav(a,b){const R=6371e3,r=x=>x*Math.PI/180;const[la1,lo1]=a,[la2,lo2]=b;const d1=r(la2-la1),d2=r(lo2-lo1);const s=Math.sin(d1/2)**2+Math.cos(r(la1))*Math.cos(r(la2))*Math.sin(d2/2)**2;return 2*R*Math.asin(Math.sqrt(s));}
 function nearFacts(e){if(e.t!=="coords")return[];const p=e.v.split(",").map(Number);return Object.values(S.ents).filter(o=>o.t==="coords"&&o.k!==e.k).map(o=>[o,hav(p,o.v.split(",").map(Number))]).filter(x=>x[1]<2000).map(([o,d])=>["Nearby point",o.v+" is "+(d<1000?Math.round(d)+" m":(d/1000).toFixed(1)+" km")+" away"+(d<150?": likely the same location (independent corroboration)":"")]);}
@@ -784,6 +839,9 @@ $("#importBtn").addEventListener("click",()=>$("#importFile").click());
 $("#importFile").addEventListener("change",async e=>{const f=e.target.files[0];if(!f)return;try{load(JSON.parse(await f.text()));toast("Case opened");}catch(x){toast("That file isn't a valid case");}e.target.value="";});
 $("#newBtn").addEventListener("click",()=>{if(S.items.length&&!confirm("Start a new case? Unsaved work will be lost (save the case first)."))return;S=fresh();try{localStorage.removeItem(LS);}catch(e){}render();});
 $("#themeBtn").addEventListener("click",()=>document.body.classList.toggle("light"));
+$("#ocrLang").value=ocrLang();
+$("#ocrLang").addEventListener("change",e=>{try{localStorage.setItem(OCR_KEY,e.target.value);}catch(x){}toast(e.target.value==="off"?"Text in images won't be read. QR codes still will.":"New images will be read with this language setting");});
+{const _na=nextAction;nextAction=function(e){const r=_na(e);if(e.ocrOnly&&e.status!=="Checked"&&e.status!=="Preserved")return Object.assign({},r,{m:"<b>Check this against the image first.</b> It was read by OCR, which confuses look-alike characters (l/1/I, O/0, rn/m). Set the status to Checked once confirmed. Then: "+r.m});return r;};}
 $("#autosave").addEventListener("change",e=>{if(e.target.checked){save();toast("Autosave on: stored in this browser only");}else{try{localStorage.removeItem(LS);}catch(x){}toast("Autosave off: local copy cleared");}});
 window.addEventListener("beforeunload",e=>{if(S.items.length&&!$("#autosave").checked){e.preventDefault();e.returnValue="";}});
 $("#sampleBtn").addEventListener("click",()=>{S=fresh();S.name="SAMPLE: Fake 'aid portal' scam case";

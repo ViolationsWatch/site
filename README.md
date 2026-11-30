@@ -15,7 +15,8 @@ Most entries are **unverified leads, not findings**. Each one records what was r
 | `archive.json`, `archive.csv` | Every archived incident (incidents move here 28 days after they were last reported) |
 | `feed.xml`, `feeds/` | RSS feeds: all new incidents, grave violations against children, and one per country |
 | `sources.json`, `sources.js` | Source types (news agency, state media, rights group, social media…) by domain, shown next to each original report |
-| `triage/index.html` | The OSINT Triage Toolkit: opened from an incident's button at `/triage/#VW-YYYY-NNNN`, it reads that incident from `data.json` (or `archive.json`) in the browser and gives selectors, preservation status, an automated assessment and a ranked follow-up plan. Nothing is sent to a server. |
+| `triage/index.html` | The OSINT Triage Toolkit: opened from an incident's button at `/triage/#VW-YYYY-NNNN`, it reads that incident from `data.json` (or `archive.json`) in the browser and gives selectors, preservation status, an automated assessment and a ranked follow-up plan. Text and QR codes in dropped images are read in the browser, and OCR-read selectors are marked unconfirmed until checked. Nothing is sent to a server. |
+| `vendor/` | Self-hosted OCR (tesseract.js + language data) and QR decoder (jsQR) used by the triage toolkit to read text and QR codes in images in the browser. See `vendor/README.md`. |
 | `toolkit/index.html` | The public OSINT Toolkit at `/toolkit/`: 280+ open-source investigation tools by region and capability, with quick pivots and workflow guides. Linked from the triage toolkit. The tool list is the JSON block inside the page. |
 | `mechanisms.html` | Where to take evidence: accountability mechanisms |
 | `legal.js`, `legal_types.json`, `legal_contexts.json`, `treaty.js`, `treaty_status.json` | The "what the law says" and treaty status panels |
