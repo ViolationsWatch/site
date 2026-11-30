@@ -39,7 +39,7 @@ button{font:inherit;cursor:pointer}
 #vw-cb-banner input[type=submit]{padding:5px 12px;border:0;border-radius:5px;background:#1f5f99;color:#fff;font:inherit;font-weight:600;cursor:pointer}
 #vw-cb-banner .pn{font-size:11.5px;color:#4a6683;flex-basis:100%;text-align:center}
 #vw-cb-banner .x{position:absolute;right:10px;top:7px;background:none;border:0;font-size:18px;line-height:1;color:#4a6683;cursor:pointer}
-.app{display:grid;grid-template-rows:auto auto auto 1fr;height:100vh;position:relative}
+.app{display:grid;grid-template-rows:auto auto auto auto 1fr;height:100vh;position:relative}
 header{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap;background:rgba(10,15,28,.6);backdrop-filter:blur(6px)}
 body.light header{background:rgba(255,255,255,.7)}
 .brand{display:flex;align-items:center;gap:11px}
@@ -90,9 +90,15 @@ textarea:focus,input.f:focus,select.f:focus{border-color:var(--accent)}
 .xbtn{background:none;border:0;color:var(--dim);font-size:15px;padding:0 4px}
 .xbtn:hover{color:var(--danger)}
 .thumb{max-width:100%;max-height:140px;border-radius:8px;margin-top:8px;display:block}
-#caseMetrics{padding:12px 22px 0} .cmet>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none} .cmet>summary::-webkit-details-marker{display:none} .cmet>summary .lbl{margin:0} .cmet>summary b{font:700 15px var(--mono)} .mmeta{font-size:12px;color:var(--dim)} .mgapn{margin-left:auto;font-size:12px;color:var(--accent2);border:1px solid rgba(245,177,76,.4);border-radius:999px;padding:1px 9px} .cmet>summary::after{content:"▾";color:var(--dim);font-size:11px} .cmet:not([open])>summary::after{content:"▸"}
-.mgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-top:10px} @media(max-width:1200px){.mgrid{grid-template-columns:repeat(3,minmax(0,1fr))}} .mc{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:8px 11px;display:flex;flex-direction:column;gap:1px;min-width:0} .mc .ms{font:600 10px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--dim)} .mc b{font:700 18px var(--mono)} .mc>span:not(.ms){font-size:12px;color:var(--muted)} .mc small{font-size:11.5px;color:var(--dim);margin-top:3px} .mc .bad,.mgaps .bad{color:var(--danger)} .mbar{height:4px;border-radius:3px;background:var(--panel2);overflow:hidden;margin-top:4px} .mbar i{display:block;height:100%}
-.mgaps{list-style:none;margin:8px 0 2px;padding:0;display:flex;flex-wrap:wrap;gap:6px} .mgaps li{font-size:12px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:2px 10px;color:var(--muted)} .mgaps li[data-mgo]{cursor:pointer} .mgaps li[data-mgo]:hover{border-color:var(--accent)} .mgaps li.s0{border-color:rgba(255,107,122,.45);color:var(--danger)} .mgaps li.s1{border-color:rgba(251,191,36,.45);color:var(--warn)} .mgaps .more2{border-style:dashed}
+#caseMetrics{border-bottom:1px solid var(--line);background:var(--panel)} #caseMetrics:empty{display:none}
+.cmbar{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:6px 22px;font-size:12.5px;min-height:36px}
+.cmbar .mi{display:inline-flex;align-items:center;gap:6px;white-space:nowrap} .cmbar .ml{font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--dim)} .cmbar b{font:700 13px var(--mono)} .cmbar .mh b{font-size:14px}
+.cmbar .mb{display:inline-block;width:46px;height:4px;border-radius:3px;background:var(--panel2);overflow:hidden} .cmbar .mb i{display:block;height:100%}
+.cmbar .mx{font-size:11.5px;color:var(--muted)} .cmbar .mx.bad{color:var(--danger)}
+.mgw{position:relative;margin-left:auto;display:inline-flex;align-items:center;gap:8px;min-width:0} .mgtop{font-size:12px;max-width:420px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)} .mgtop[data-mgo]{cursor:pointer} .mgtop.s0{color:var(--danger)} .mgtop.s1{color:var(--warn)}
+.mgbtn{font-size:12px;color:var(--accent2);background:none;border:1px solid rgba(245,177,76,.45);border-radius:999px;padding:1px 9px;cursor:pointer}
+.mgaps{position:absolute;right:0;top:calc(100% + 8px);z-index:20;list-style:none;margin:0;padding:6px;width:420px;max-width:80vw;background:var(--panel);border:1px solid var(--line);border-radius:11px;box-shadow:0 10px 30px rgba(0,0,0,.2)} .mgaps[hidden]{display:none}
+.mgaps li{font-size:12.5px;padding:6px 9px;border-radius:8px;color:var(--muted);white-space:normal} .mgaps li[data-mgo]{cursor:pointer} .mgaps li[data-mgo]:hover{background:var(--panel2)} .mgaps li.s0{color:var(--danger)} .mgaps li.s1{color:var(--warn)}
 nav.tabs{display:flex;gap:2px;padding:0 22px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
 nav.tabs button{background:none;border:0;color:var(--muted);font-weight:600;padding:12px 14px;border-bottom:2px solid transparent;margin-bottom:-1px}
 nav.tabs button.on{color:var(--text);border-color:var(--accent)}
@@ -269,6 +275,7 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
   <button class="hbtn" id="themeBtn">◐</button>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
 </header>
+<div id="caseMetrics"></div>
 <main>
   <aside class="left">
     <div class="box">
@@ -307,7 +314,6 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
     </div>
   </aside>
   <section class="right">
-    <div id="caseMetrics"></div>
     <nav class="tabs">
       <button class="on" data-v="ents">Leads<span class="n" id="nEnts">0</span></button>
       <button data-v="graph">Link graph</button>
@@ -870,7 +876,7 @@ function recompute(){S.items.forEach(it=>{it.credS=suggestCred(it);});Object.val
 /* ---------------- rendering ---------------- */
 let filt=new Set(),showAll={},openK={},FOLD={},selKey=null;
 document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.fold)FOLD[d.dataset.fold]=d.open;if(d&&d.classList&&d.classList.contains("cmet"))MOPEN=d.open;},true);
-document.addEventListener("click",e=>{const g=e.target.closest("[data-mgo]");if(!g)return;const k=g.dataset.mgo;if(!S.ents[k])return;selKey=k;openK[k]=true;filt.clear();showView("ents");renderEnts();const el=[...document.querySelectorAll(".ent.sel")][0];if(el)el.scrollIntoView({behavior:"smooth",block:"center"});});
+document.addEventListener("click",e=>{const b=e.target.closest(".mgbtn");if(b){MOPEN=!MOPEN;const u=document.querySelector("#caseMetrics .mgaps");if(u)u.hidden=!MOPEN;return;}if(MOPEN&&!e.target.closest(".mgaps")){MOPEN=false;const u=document.querySelector("#caseMetrics .mgaps");if(u)u.hidden=true;}const g=e.target.closest("[data-mgo]");if(!g)return;MOPEN=false;{const u=document.querySelector("#caseMetrics .mgaps");if(u)u.hidden=true;}const k=g.dataset.mgo;if(!S.ents[k])return;selKey=k;openK[k]=true;filt.clear();showView("ents");renderEnts();const el=[...document.querySelectorAll(".ent.sel")][0];if(el)el.scrollIntoView({behavior:"smooth",block:"center"});});
 let render=function(){renderMetrics();renderItems();renderEnts();renderTL();renderRep();if($("#v-graph").classList.contains("on"))renderGraph();$("#caseName").value=S.name;};
 function renderItems(){const box=$("#items");$("#itemCount").textContent=S.items.length?"("+S.items.length+")":"";
  if(!S.items.length){box.innerHTML='<div class="hint">No evidence yet. Paste something above or load the sample.</div>';return;}
@@ -920,7 +926,7 @@ function entRow(e,kids){const pv=pivots(e);const na=nextAction(e);const src=sour
   ${kids&&kids.length?`<div class="kids">${kids.map(c=>entRow(c)).join("")}</div>`:""}
  </article>`;}
 // ---- case metrics: where the investigation stands (preserve → work leads → corroborate), evidence quality, sources, gaps ----
-let MOPEN=true;
+let MOPEN=false;
 function renderMetrics(){const box=$("#caseMetrics");if(!box)return;const E=Object.values(S.ents),I=S.items,inc=S.incident;
  if(!E.length&&!I.length){box.innerHTML="";return;}
  const pct=(a,b)=>b?Math.round(100*a/b):0;
@@ -950,17 +956,18 @@ function renderMetrics(){const box=$("#caseMetrics");if(!box)return;const E=Obje
  if(single)g(2,single+" key fact"+(single>1?"s":"")+" rest on a single source",(key.find(e=>sourcesOf(e)<2)||{}).k);
  if(I.length&&!graded.length)g(2,"No source reliability graded yet (all F): grade them in the evidence log",null);
  if(ocr)g(2,ocr+" lead"+(ocr>1?"s":"")+" read by OCR, not yet confirmed",E.find(e=>e.ocrOnly).k);
- const bar=(v,c)=>`<div class="mbar"><i style="width:${v}%;background:${c}"></i></div>`;const col=v=>v>=75?"var(--ok)":v>=40?"var(--warn)":"var(--danger)";
- box.innerHTML=`<details class="cmet"${MOPEN?" open":""}><summary><span class="lbl">Case status</span><b style="color:${col(overall)}">${overall}%</b><span class="mmeta">preserve · work leads · corroborate</span>${G.length?`<span class="mgapn">${G.length} gap${G.length>1?"s":""}</span>`:""}</summary>
-  <div class="mgrid">
-   <div class="mc"><span class="ms">1 · Preserve</span><b>${pres}/${urls.length}</b><span>source links archived</span>${bar(stage[0],col(stage[0]))}<small>${atRisk?`<span class="bad">${atRisk} at risk of deletion</span> · `:""}${files} file${files===1?"":"s"} hashed</small></div>
-   <div class="mc"><span class="ms">2 · Work the leads</span><b>${worked}/${workable}</b><span>leads worked</span>${bar(stage[1],col(stage[1]))}<small>${chk} checked · ${dead} dead end${dead===1?"":"s"}${hiOpen?` · <span class="bad">${hiOpen} high priority untouched</span>`:""}</small></div>
-   <div class="mc"><span class="ms">3 · Corroborate</span><b>${corr.length}/${key.length}</b><span>key facts in 2+ sources</span>${bar(stage[2],col(stage[2]))}<small>Location ${loc?(geoOK?"geolocated":"approximate"):"missing"}${single?" · "+single+" single-source":""}</small></div>
-   <div class="mc"><span class="ms">Evidence quality</span><b>${first.length}/${I.length}</b><span>first-hand items</span><small>${graded.length}/${I.length} reliability graded${strong?" · "+strong+" rated A–B / 1–2":""}${ocr?" · "+ocr+" OCR unconfirmed":""}${early?` · <span class="bad">${early} predate incident</span>`:""}</small></div>
-   <div class="mc"><span class="ms">Sources</span><b>${srcSet.size}</b><span>independent sources</span><small>${outlets.size} outlet${outlets.size===1?"":"s"}${inc&&inc.sources?" (record cites "+inc.sources+")":""} · ${claim.length} claimant${claim.length===1?"":"s"}${party.length?` · <span class="bad">${party.length} party to conflict</span>`:""}</small></div>
-  </div>
-  ${G.length?`<ul class="mgaps">${G.slice(0,5).map(x=>`<li class="s${x.sev}"${x.k?` data-mgo="${esc(x.k)}"`:""}>${esc(x.txt)}${x.k?" →":""}</li>`).join("")}${G.length>5?`<li class="more2">+${G.length-5} more</li>`:""}</ul>`:""}
- </details>`;}
+ const col=v=>v>=75?"var(--ok)":v>=40?"var(--warn)":"var(--danger)";const mb=v=>`<span class="mb"><i style="width:${v}%;background:${col(v)}"></i></span>`;
+ const it=(lab,val,tip,b,extra)=>`<span class="mi" title="${esc(tip)}"><span class="ml">${lab}</span><b>${val}</b>${b!=null?mb(b):""}${extra||""}</span>`;
+ box.innerHTML=`<div class="cmbar">
+  <span class="mi mh" title="Average of preserve, work leads and corroborate"><span class="ml">Case status</span><b style="color:${col(overall)}">${overall}%</b></span>
+  ${it("1 Preserve",pres+"/"+urls.length,"Source links archived"+(atRisk?" · "+atRisk+" social posts at risk":"")+" · "+files+" files hashed",stage[0],atRisk?`<span class="mx bad">${atRisk} at risk</span>`:"")}
+  ${it("2 Leads worked",worked+"/"+workable,chk+" checked · "+dead+" dead ends"+(hiOpen?" · "+hiOpen+" high priority untouched":""),stage[1],hiOpen?`<span class="mx bad">${hiOpen} high untouched</span>`:"")}
+  ${it("3 Corroborated",corr.length+"/"+key.length,"Key facts in 2+ independent sources · location "+(loc?(geoOK?"geolocated":"approximate"):"missing"),stage[2])}
+  ${it("First-hand",first.length+"/"+I.length,graded.length+"/"+I.length+" reliability graded"+(strong?" · "+strong+" rated A–B/1–2":"")+(ocr?" · "+ocr+" OCR unconfirmed":"")+(early?" · "+early+" predate the incident":""),null,`<span class="mx">${graded.length}/${I.length} graded</span>${early?`<span class="mx bad">${early} predate</span>`:""}`)}
+  ${it("Sources",srcSet.size,outlets.size+" outlets"+(inc&&inc.sources?" (record cites "+inc.sources+")":"")+" · "+claim.length+" claimants"+(party.length?" · "+party.length+" party to the conflict":""),null,party.length?`<span class="mx bad">${party.length} conflict party</span>`:"")}
+  ${G.length?`<span class="mgw"><span class="mgtop${G[0].sev===0?" s0":G[0].sev===1?" s1":""}"${G[0].k?` data-mgo="${esc(G[0].k)}"`:""} title="Most serious gap">${esc(G[0].txt)}</span><button class="mgbtn" type="button">${G.length} gap${G.length>1?"s":""} ▾</button>
+   <ul class="mgaps"${MOPEN?"":" hidden"}>${G.map(x=>`<li class="s${x.sev}"${x.k?` data-mgo="${esc(x.k)}"`:""}>${esc(x.txt)}${x.k?" →":""}</li>`).join("")}</ul></span>`:""}
+ </div>`;}
 function renderEnts(){const all=Object.values(S.ents).sort((a,b)=>b.score-a.score||a.t.localeCompare(b.t));
  $("#nEnts").textContent=all.length;
  const hi=all.filter(e=>e.prio==="High").length,pres=all.filter(e=>e.volatile&&e.status!=="Preserved").length,corr=all.filter(e=>sourcesOf(e)>1).length;
