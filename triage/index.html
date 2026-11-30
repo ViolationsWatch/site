@@ -106,7 +106,7 @@ nav.tabs .n{font:11px var(--mono);color:var(--dim);margin-left:5px}
 .chip.on{color:var(--text);border-color:var(--accent)}
 .addsel{display:flex;gap:6px;margin-left:auto}
 .addsel input,.addsel select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:9px;padding:6px 9px;font-size:12.5px}
-.ents{display:grid;grid-template-columns:repeat(auto-fill,minmax(420px,1fr));gap:12px}
+.ents{display:flex;flex-direction:column;gap:6px} #kpis{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px} .kc{font-size:12px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px} .kc b{font:600 12.5px var(--mono);color:var(--text)} .kc.acc b{color:var(--accent)}.kc.high b{color:var(--danger)}.kc.hot b{color:var(--accent2)} .lhead{display:flex;gap:10px;font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding:0 12px 0 30px} .lhead span:first-child{flex:1} .lhead span:nth-child(3){width:230px} .lhead span:last-child{width:52px;text-align:right} .ent.lrow{padding:0;border-radius:10px} .lh{display:flex;align-items:center;gap:8px;padding:8px 12px 8px 14px;cursor:pointer;min-width:0} .lh:hover{background:var(--panel2)} .lh .caret{color:var(--dim);width:10px;font-size:11px} .lh .tb{flex:none;width:92px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .lh .lv{flex:1;min-width:0;font:600 13px var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .lh .flag{flex:none} .lsrc{flex:none;font:600 11.5px var(--mono);color:var(--dim);width:38px;text-align:right} .lsrc.ok{color:var(--ok)} .lst{flex:none;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px} .lnext{flex:none;width:230px;font-size:12px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .lnext.urgent{color:var(--accent2);font-weight:600} .lh .pri{flex:none;width:52px;text-align:center} .lbody{padding:2px 14px 14px 32px} .kids{border-top:1px solid var(--line);margin-left:22px} .kids .ent.lrow{border:0;border-radius:0;border-bottom:1px solid var(--line)} .kids .ent.lrow:last-child{border-bottom:0} .kids .ent::before{width:2px} .ent.done{opacity:.55} .ent.done:hover,.ent.done.open{opacity:1} .lsec{margin-top:12px;font:600 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim)} @media(max-width:900px){.lnext,.lhead span:nth-child(3){display:none}} .topacts{margin-top:12px} .play.mini>li{padding:7px 10px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center} .play.mini .lk{margin-left:0!important} details.fold{margin-top:10px;border:1px solid var(--line);border-radius:11px;background:var(--bg2)} details.fold>summary{cursor:pointer;padding:9px 12px;font-weight:600;font-size:13.5px} details.fold>summary .fc{font-weight:400;color:var(--muted);font-size:12.5px;margin-left:6px} details.fold>summary .bad{color:var(--danger)} details.fold[open]>summary{border-bottom:1px solid var(--line)} details.fold>.assess,details.fold>.nearby{padding:12px;margin-top:0;border-top:0}
 .ent{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative;overflow:hidden}
 .ent::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tc)}
 .ent.sel{border-color:var(--accent);box-shadow:0 0 0 3px rgba(62,224,197,.15)}
@@ -853,7 +853,8 @@ function ocrLang(){try{return localStorage.getItem(OCR_KEY)||"eng";}catch(e){ret
 function recompute(){S.items.forEach(it=>{it.credS=suggestCred(it);});Object.values(S.ents).forEach(e=>{e.score=score(e);e.prio=prio(e.score);});save();}
 
 /* ---------------- rendering ---------------- */
-let filt=new Set(),showAll={},selKey=null;
+let filt=new Set(),showAll={},openK={},FOLD={},selKey=null;
+document.addEventListener("toggle",e=>{const d=e.target;if(d&&d.dataset&&d.dataset.fold)FOLD[d.dataset.fold]=d.open;},true);
 let render=function(){renderItems();renderEnts();renderTL();renderRep();if($("#v-graph").classList.contains("on"))renderGraph();$("#caseName").value=S.name;};
 function renderItems(){const box=$("#items");$("#itemCount").textContent=S.items.length?"("+S.items.length+")":"";
  if(!S.items.length){box.innerHTML='<div class="hint">No evidence yet. Paste something above or load the sample.</div>';return;}
@@ -873,19 +874,11 @@ function renderItems(){const box=$("#items");$("#itemCount").textContent=S.items
   </div>`;}).join("");}
 function hav(a,b){const R=6371e3,r=x=>x*Math.PI/180;const[la1,lo1]=a,[la2,lo2]=b;const d1=r(la2-la1),d2=r(lo2-lo1);const s=Math.sin(d1/2)**2+Math.cos(r(la1))*Math.cos(r(la2))*Math.sin(d2/2)**2;return 2*R*Math.asin(Math.sqrt(s));}
 function nearFacts(e){if(e.t!=="coords")return[];const p=e.v.split(",").map(Number);return Object.values(S.ents).filter(o=>o.t==="coords"&&o.k!==e.k).map(o=>[o,hav(p,o.v.split(",").map(Number))]).filter(x=>x[1]<2000).map(([o,d])=>["Nearby point",o.v+" is "+(d<1000?Math.round(d)+" m":(d/1000).toFixed(1)+" km")+" away"+(d<150?": likely the same location (independent corroboration)":"")]);}
-function renderEnts(){const all=Object.values(S.ents).sort((a,b)=>b.score-a.score||a.t.localeCompare(b.t));
- $("#nEnts").textContent=all.length;
- const hi=all.filter(e=>e.prio==="High").length,pres=all.filter(e=>e.volatile&&e.status!=="Preserved").length,corr=all.filter(e=>sourcesOf(e)>1).length;
- $("#kpis").innerHTML=`<div class="kpi acc"><b>${S.items.length}</b><span>Evidence items</span></div><div class="kpi"><b>${all.length}</b><span>Selectors found</span></div><div class="kpi high"><b>${hi}</b><span>High-priority leads</span></div><div class="kpi hot"><b>${pres}</b><span>Preserve now</span></div><div class="kpi"><b>${corr}</b><span>Corroborated</span></div>`;
- const types=[...new Set(all.map(e=>e.t))];
- $("#filters").innerHTML=types.map(t=>`<span class="chip${filt.has(t)?" on":""}" data-ft="${t}"><i style="background:var(--t-${t})"></i>${esc(TYPES[t].n)} <span style="color:var(--dim)">${all.filter(e=>e.t===t).length}</span></span>`).join("")+
-  `<div class="addsel"><select id="addT">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}"${k==="name"?" selected":""}>${esc(v.n)}</option>`).join("")}</select><input id="addV" placeholder="Add a selector by hand"><button class="hbtn" id="addB">Add</button></div>`;
- const list=all.filter(e=>!filt.size||filt.has(e.t));
- if(!list.length){$("#ents").innerHTML=`<div class="empty" style="grid-column:1/-1"><b>No leads yet.</b><br>Paste evidence on the left, drop a file, or click <b>Load sample</b> to see how it works.</div>`;return;}
- $("#ents").innerHTML=list.map(e=>{const pv=pivots(e);const na=nextAction(e);const lim=showAll[e.k]?pv.length:4;const src=sourcesOf(e);
-  const ff=e.facts.concat(nearFacts(e));const facts=ff.length?`<dl class="facts">${ff.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("")}${e.time.map(t=>`<dt>⏱ Time</dt><dd>${fmtT(t[0])} · ${esc(t[1])}</dd>`).join("")}</dl>`:(e.time.length?`<dl class="facts">${e.time.map(t=>`<dt>⏱ Time</dt><dd>${fmtT(t[0])} · ${esc(t[1])}</dd>`).join("")}</dl>`:"");
-  return `<article class="ent${selKey===e.k?" sel":""}" id="e-${btoa(unescape(encodeURIComponent(e.k))).replace(/[^a-z0-9]/gi,"")}" style="--tc:var(--t-${e.t})">
-   <div class="eh"><span class="tb">${esc(TYPES[e.t].n)}</span>${e.platform?`<span class="flag">${esc(e.platform)}</span>`:""}${e.warn?`<span class="flag bad">⚠ ${esc(e.warn)}</span>`:""}<span class="pri ${e.prio}">${e.prio.toUpperCase()} · ${e.score}/20</span></div>
+function shortNext(na){const m=/<b>([^<]+)<\/b>/.exec(na.m);return(m?m[1]:na.m.replace(/<[^>]+>/g,"")).replace(/[:.]\s*$/,"").trim();}
+const DONE=new Set(["Checked","Dead end"]);const PRI_R={High:0,Medium:1,Low:2};
+function entBody(e,pv,na){const lim=showAll[e.k]?pv.length:4;const src=sourcesOf(e);
+ const ff=e.facts.concat(nearFacts(e));const tm=e.time.map(t=>`<dt>⏱ Time</dt><dd>${fmtT(t[0])} · ${esc(t[1])}</dd>`).join("");const facts=ff.length||e.time.length?`<dl class="facts">${ff.map(f=>`<dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd>`).join("")}${tm}</dl>`:"";
+ return `<div class="lbody">
    <div class="ev"><span>${esc(e.v)}</span><button data-copy="${esc(e.v)}">copy</button></div>
    <div class="score"><i style="width:${e.score*5}%"></i></div>
    <div class="meta">Seen in ${e.items.length} item${e.items.length>1?"s":""} from ${src} independent source${src>1?"s":""}${src>1?" · <b style='color:var(--ok)'>corroborated</b>":""}</div>
@@ -895,7 +888,44 @@ function renderEnts(){const all=Object.values(S.ents).sort((a,b)=>b.score-a.scor
    ${pv.length>4?`<button class="more" data-more="${esc(e.k)}">${showAll[e.k]?"Show fewer":"Show all "+pv.length+" pivots"}</button>`:""}
    <button class="moretools" data-moretools="${esc(e.k)}">More tools for this lead →</button>
    <div class="ef"><select data-status="${esc(e.k)}">${["New","Lead","Preserved","Checked","Dead end"].map(s=>`<option${s===e.status?" selected":""}>${s}</option>`).join("")}</select><input data-note="${esc(e.k)}" value="${esc(e.note)}" placeholder="Analyst note / finding"></div>
-  </article>`;}).join("");}
+  </div>`;}
+function entRow(e,kids){const pv=pivots(e);const na=nextAction(e);const src=sourcesOf(e);const open=openK[e.k]||selKey===e.k;const done=DONE.has(e.status);
+ return `<article class="ent lrow${open?" open":""}${done?" done":""}${selKey===e.k?" sel":""}" id="e-${btoa(unescape(encodeURIComponent(e.k))).replace(/[^a-z0-9]/gi,"")}" style="--tc:var(--t-${e.t})">
+  <div class="lh" data-open="${esc(e.k)}" title="${open?"Collapse":"Open pivots, facts and notes"}">
+   <span class="caret">${open?"▾":"▸"}</span><span class="tb">${esc(TYPES[e.t].n)}</span>
+   <span class="lv">${esc(e.v)}</span>
+   ${e.platform?`<span class="flag">${esc(e.platform)}</span>`:""}${e.warn?`<span class="flag bad">⚠</span>`:""}
+   <span class="lsrc${src>1?" ok":""}" title="Independent sources">${src}×${src>1?" ✓":""}</span>
+   ${e.status!=="New"?`<span class="lst">${esc(e.status)}</span>`:""}
+   <span class="lnext${na.u&&!done?" urgent":""}">${done?"":esc(shortNext(na))}</span>
+   <span class="pri ${e.prio}">${e.score}/20</span>
+  </div>
+  ${open?entBody(e,pv,na):""}
+  ${kids&&kids.length?`<div class="kids">${kids.map(c=>entRow(c)).join("")}</div>`:""}
+ </article>`;}
+function renderEnts(){const all=Object.values(S.ents).sort((a,b)=>b.score-a.score||a.t.localeCompare(b.t));
+ $("#nEnts").textContent=all.length;
+ const hi=all.filter(e=>e.prio==="High").length,pres=all.filter(e=>e.volatile&&e.status!=="Preserved").length,corr=all.filter(e=>sourcesOf(e)>1).length;
+ $("#kpis").innerHTML=`<span class="kc acc"><b>${S.items.length}</b> evidence items</span><span class="kc"><b>${all.length}</b> selectors</span><span class="kc high"><b>${hi}</b> high priority</span><span class="kc hot"><b>${pres}</b> preserve now</span><span class="kc"><b>${corr}</b> corroborated</span>`;
+ const types=[...new Set(all.map(e=>e.t))];
+ $("#filters").innerHTML=types.map(t=>`<span class="chip${filt.has(t)?" on":""}" data-ft="${t}"><i style="background:var(--t-${t})"></i>${esc(TYPES[t].n)} <span style="color:var(--dim)">${all.filter(e=>e.t===t).length}</span></span>`).join("")+
+  `<button class="chip" id="openAll">${all.length&&all.every(e=>openK[e.k])?"Collapse all":"Expand all"}</button>`+
+  `<div class="addsel"><select id="addT">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}"${k==="name"?" selected":""}>${esc(v.n)}</option>`).join("")}</select><input id="addV" placeholder="Add a selector by hand"><button class="hbtn" id="addB">Add</button></div>`;
+ const list=all.filter(e=>!filt.size||filt.has(e.t));
+ if(!list.length){$("#ents").innerHTML=`<div class="empty" style="grid-column:1/-1"><b>No leads yet.</b><br>Paste evidence on the left, drop a file, or click <b>Load sample</b> to see how it works.</div>`;return;}
+ // nest URLs under the domain they belong to
+ const doms=list.filter(e=>e.t==="domain");const kids={};const nested=new Set();
+ list.filter(e=>e.t==="url").forEach(u=>{const h=hostOf(u.v).toLowerCase();const d=doms.find(d=>{const dv=d.v.toLowerCase().replace(/^www\./,"");return h===dv||h.endsWith("."+dv);});if(d){(kids[d.k]=kids[d.k]||[]).push(u);nested.add(u.k);}});
+ // sort: needs action first, then priority and score; checked / dead ends last
+ const rk=e=>{const na=nextAction(e);return[DONE.has(e.status)?1:0,na.u?0:1,PRI_R[e.prio]??3,-e.score];};
+ const cmp=(a,b)=>{const x=rk(a),y=rk(b);for(let i=0;i<x.length;i++)if(x[i]!==y[i])return x[i]-y[i];return 0;};
+ const grp=e=>{const ks=(kids[e.k]||[]).slice().sort(cmp);return{e,ks,r:[e].concat(ks).filter(x=>!DONE.has(x.status)).map(rk).sort((a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0;})[0]||rk(e)};};
+ const tops=list.filter(e=>!nested.has(e.k)).map(grp);
+ const live=tops.filter(g=>!DONE.has(g.e.status)||g.ks.some(k=>!DONE.has(k.status))),done=tops.filter(g=>!live.includes(g));
+ const by=(a,b)=>{for(let i=0;i<a.r.length;i++)if(a.r[i]!==b.r[i])return a.r[i]-b.r[i];return 0;};
+ live.sort(by);done.sort(by);
+ $("#ents").innerHTML=`<div class="lhead"><span>Lead</span><span>Sources</span><span>Next step</span><span>Score</span></div>`+live.map(g=>entRow(g.e,g.ks)).join("")+
+  (done.length?`<div class="lsec">Checked or dead end (${done.length})</div>`+done.map(g=>entRow(g.e,g.ks)).join(""):"");}
 function timeline(){const ev=[];const inc=S.incident;
  if(inc){const pl=[inc.place,inc.subregion,inc.location].filter(Boolean).join(", ");
   const ti=Date.parse(inc.incident_date||"");if(!isNaN(ti))ev.push({t:ti,day:/^\d{4}-\d{2}-\d{2}$/.test(inc.incident_date),w:"Incident: "+(inc.headline||inc.id),s:inc.id+(pl?" · "+pl:"")+(inc.perpetrator?" · alleged: "+inc.perpetrator:""),c:"var(--danger)",k:"inc"});
@@ -1001,7 +1031,7 @@ $("#items").addEventListener("click",e=>{const d=e.target.closest("[data-del]");
  Object.values(S.ents).forEach(en=>{en.items=en.items.filter(x=>x!==id);if(!en.items.length)delete S.ents[en.k];});log("Removed an evidence item");recompute();render();});
 $("#items").addEventListener("change",e=>{const r=e.target.dataset.rel,c=e.target.dataset.cred;if(r){const it=S.items.find(i=>i.id===r);it.rel=e.target.value;log("Set reliability "+it.rel+" on '"+it.label+"'");}
  if(c!=null&&e.target.matches("[data-cred]")){const it=S.items.find(i=>i.id===c);it.cred=e.target.value;log("Set credibility "+(it.cred||"auto")+" on '"+it.label+"'");}if(r||(c!=null&&e.target.matches("[data-cred]"))){recompute();render();}});
-$("#filters").addEventListener("click",e=>{const c=e.target.closest("[data-ft]");if(c){const t=c.dataset.ft;filt.has(t)?filt.delete(t):filt.add(t);renderEnts();}
+$("#filters").addEventListener("click",e=>{if(e.target.id==="openAll"){const ks=Object.keys(S.ents);const all=ks.length&&ks.every(k=>openK[k]);ks.forEach(k=>openK[k]=!all);if(all)selKey=null;renderEnts();return;}const c=e.target.closest("[data-ft]");if(c){const t=c.dataset.ft;filt.has(t)?filt.delete(t):filt.add(t);renderEnts();}
  if(e.target.id==="addB"){const v=$("#addV").value.trim(),t=$("#addT").value;if(!v)return;
    // naming a site flagged on an evidence item: link the target to that item, and clear the flag
    const src=t==="target"&&nameTargetFor&&S.items.find(i=>i.id===nameTargetFor);nameTargetFor=null;
@@ -1012,6 +1042,7 @@ $("#filters").addEventListener("click",e=>{const c=e.target.closest("[data-ft]")
 $("#filters").addEventListener("keydown",e=>{if(e.target.id==="addV"&&e.key==="Enter")$("#addB").click();});
 $("#ents").addEventListener("click",e=>{const c=e.target.closest("[data-copy]");if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.copy);toast("Copied");}
  const m=e.target.closest("[data-more]");if(m){showAll[m.dataset.more]=!showAll[m.dataset.more];renderEnts();}
+  const oh=e.target.closest("[data-open]");if(oh&&!e.target.closest("button,a,select,input")){const k=oh.dataset.open;const was=openK[k]||selKey===k;openK[k]=!was;if(was&&selKey===k)selKey=null;renderEnts();}
  const a=e.target.closest("a.pv");if(a){const card=a.closest(".ent");}});
 $("#ents").addEventListener("change",e=>{const s=e.target.dataset.status;if(s){S.ents[s].status=e.target.value;log("Marked "+S.ents[s].v+" as "+e.target.value);recompute();render();}});
 $("#ents").addEventListener("input",e=>{const n=e.target.dataset.note;if(n){S.ents[n].note=e.target.value;save();clearTimeout(window._rt);window._rt=setTimeout(renderRep,400);}});
@@ -1132,11 +1163,13 @@ function renderIncident(){const box=$("#incPanel");const inc=S.incident;if(!inc)
    <div class="ib"><b>${rng(k)}</b><span>Reported killed</span><small>injured ${rng(ij)}</small></div>
    <div class="ib"><b>F${a.cred}</b><span>Suggested Admiralty grade</span><small>${esc(a.credTxt)}</small></div>
   </div>
+  <div class="topacts"><p class="lbl">Do next</p><ol class="play mini">${pb.slice(0,3).map(s=>`<li><b>${esc(s.t)}</b><span class="lk">${s.l.slice(0,3).map(x=>`<a class="op-${x.op}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.n)} ↗</a>`).join("")}</span></li>`).join("")}</ol></div>
+  <details class="fold" data-fold="assess"${FOLD.assess?" open":""}><summary>Full assessment and playbook <span class="fc">${a.notes.filter(n=>n[0]==="bad").length?`<span class="bad">${a.notes.filter(n=>n[0]==="bad").length} problem${a.notes.filter(n=>n[0]==="bad").length>1?"s":""}</span> · `:""}${a.notes.length} checks · ${pb.length} steps</span></summary>
   <div class="assess">
    <div><p class="lbl">Automated assessment</p><ul class="alist">${a.notes.map(n=>`<li class="${n[0]}">${esc(n[1])}</li>`).join("")}</ul></div>
    <div><p class="lbl">Follow-up playbook (ranked)</p><ol class="play">${pb.map(s=>`<li><b>${esc(s.t)}</b><div class="why">${esc(s.w)}</div><div class="lk">${s.l.map(x=>`<a class="op-${x.op}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">${esc(x.n)} ↗</a>`).join("")}</div></li>`).join("")}</ol></div>
-  </div>
-  ${nearbyHTML(inc)}
+  </div></details>
+  <details class="fold" data-fold="nearby"${FOLD.nearby||(S.related||[]).length?" open":""}><summary>Incidents in the same area <span class="fc">${NB.all?(()=>{try{const n=nearby(inc).length;return n+" nearby"+((S.related||[]).length?" · "+S.related.length+" in this case":"");}catch(x){return"";}})():"loading…"}</span></summary>${nearbyHTML(inc)}</details>
   <p class="hint childnote">Automated triage ranks what to check next. It doesn't verify the incident. Selectors extracted from the record and its sources are listed below as leads.</p>
  </div>`;}
 function renderLinkBox(){if(document.querySelector('#incPanel .picker[data-mode="link"]')&&NB.all)return; // already showing: don't reset what's being typed
