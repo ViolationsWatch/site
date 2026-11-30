@@ -673,7 +673,8 @@ const VENDOR="/vendor/";
 let ocrWorker=null,ocrWorkerLang=null,ocrQueue=Promise.resolve();
 function loadScript(src){return new Promise((res,rej)=>{if(document.querySelector('script[data-src="'+src+'"]'))return res();const s=document.createElement("script");s.src=src;s.dataset.src=src;s.onload=res;s.onerror=()=>rej(new Error("Could not load "+src));document.head.appendChild(s);});}
 async function imageCanvas(file){const bmp=await createImageBitmap(file);let w=bmp.width,h=bmp.height;
- let sc=1;if(Math.max(w,h)>3000)sc=3000/Math.max(w,h);else if(w<1000)sc=Math.min(2,1600/w); // upscale small screenshots: Tesseract misreads tiny text
+ // Tesseract reads best when text is ~30px tall; UI text in screenshots is often 11–14px, so upscale up to 2x (capped at 4000px on the long side).
+ const mx=Math.max(w,h);let sc=mx>4000?4000/mx:Math.min(2,4000/mx);
  const c=document.createElement("canvas");c.width=Math.round(w*sc);c.height=Math.round(h*sc);const g=c.getContext("2d",{willReadFrequently:true});g.imageSmoothingQuality="high";g.drawImage(bmp,0,0,c.width,c.height);bmp.close&&bmp.close();return c;}
 async function getOcrWorker(lang){if(ocrWorker&&ocrWorkerLang===lang)return ocrWorker;
  if(ocrWorker){try{await ocrWorker.terminate();}catch(e){}ocrWorker=null;}
@@ -682,6 +683,14 @@ async function getOcrWorker(lang){if(ocrWorker&&ocrWorkerLang===lang)return ocrW
  ocrWorkerLang=lang;return ocrWorker;}
 // OCR text often shows links without the scheme (t.me/name). Add it so the extractor treats them as URLs.
 const OCR_LINK=/(^|[\s(])((?:t\.me|telegram\.me|x\.com|twitter\.com|instagram\.com|tiktok\.com|vk\.com|youtube\.com|youtu\.be|bsky\.app|facebook\.com|fb\.com)\/[^\s<>"')\]]+)/gi;
+// Platforms like Instagram and TikTok show usernames without "@", so pick them out from their surroundings in the UI.
+const OCR_UI_WORDS=new Set(["follow","following","followers","message","more","posts","from","liked","by","and","others","verified","reply","see","translation","view","all","comments","add","comment","likes","share","save","original","audio","sponsored","suggested","for","you","home","search","explore","reels","profile","the","this","that","with","edit","options"]);
+function ocrHandles(text){const out=[];const plat=/instagram\.com/i.test(text)?"Instagram":/tiktok\.com/i.test(text)?"TikTok":/threads\.(net|com)/i.test(text)?"Threads":null;
+ const ok=u=>{u=u.replace(/^[@"'“‘(]+|[.,:;"'”’)]+$/g,"");return /^[A-Za-z0-9._]{3,30}$/.test(u)&&/[A-Za-z]/.test(u)&&!/^\d/.test(u)&&!/\.\./.test(u)&&!OCR_UI_WORDS.has(u.toLowerCase())?u:null;};
+ const pats=[/(?:^|[\s»>|])([A-Za-z0-9._]{3,30})\s*(?:[•·&*+e]|\s)\s*Follow(?:ing)?\b/gm, // "username • Following"
+  /\bMore posts from\s+([A-Za-z0-9._]{3,30})/gi,/\bLiked by\s+([A-Za-z0-9._]{3,30})/gi,/\b([A-Za-z0-9._]{3,30})\s+(?:and|&)\s+[\d,.]+[KkMm]?\s+others\b/g];
+ pats.forEach(re=>{let m;while((m=re.exec(text))){const u=ok(m[1]);if(u)out.push({t:"handle",v:u,x:plat?{platform:plat}:{}});}});
+ return out;}
 function wordsOf(d){if(d.words&&d.words.length)return d.words;const w=[];(d.blocks||[]).forEach(b=>(b.paragraphs||[]).forEach(p=>(p.lines||[]).forEach(l=>(l.words||[]).forEach(x=>w.push(x)))));return w;}
 function ocrConfFor(v,words){const lv=v.toLowerCase();const hits=words.filter(w=>{const t=(w.text||"").toLowerCase().replace(/^[@#(]+|[).,;:!?]+$/g,"");return t.length>1&&(lv.includes(t)||t.includes(lv));});
  return hits.length?Math.round(Math.min(...hits.map(w=>w.confidence))):null;}
@@ -700,6 +709,7 @@ function readImage(it,file){
    it.flags.splice(it.flags.indexOf(fl),1);
    if(!text){it.flags.push(["OCR: no text found","" ]);recompute();render();return;}
    const ex=extract(text.replace(OCR_LINK,"$1https://$2")).filter(o=>o.t!=="hash"||o.v!==it.file.sha256);
+   ocrHandles(text).forEach(h=>{if(!ex.some(o=>o.t==="handle"&&o.v.toLowerCase()===h.v.toLowerCase()))ex.push(h);});
    let low=0;ex.forEach(o=>{const c=ocrConfFor(o.v,words);if(c!=null&&c<75)low++;o.x=Object.assign({},o.x,{ocr:file.name,ocrConf:c});it.ents.push(addEntity(o.t,o.v,o.x,it.id));});
    it.flags.push(["OCR: "+ex.length+" selector"+(ex.length===1?"":"s")+" read from image text. Check before pivoting",ex.length?"hot":""]);
    if(low)it.flags.push([low+" low-confidence OCR reading"+(low===1?"":"s"),"bad"]);
