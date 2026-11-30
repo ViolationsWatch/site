@@ -69,3 +69,16 @@ article { background: var(--panel); border: 1px solid var(--line); border-radius
 footer { border-top: 1px solid var(--line); padding-block: 16px 32px; font-size: 13px; color: var(--muted); margin-top: 20px; }
 
 @media (max-width: 359px) { .sysbar nav { flex-wrap: wrap; } }
+
+/* Main menu: its own centred row under the brand bar, the same on every page */
+.sysbar .meta { margin-left: auto; }
+.sysbar .meta .datal { color: inherit; }
+.sysbar nav.mainnav { order: 3; flex: 1 0 100%; margin: 2px 0 0; display: flex; justify-content: center; flex-wrap: wrap; gap: 4px;
+  padding: 7px 0 1px; border-top: 1px solid var(--line); font-family: var(--display); font-stretch: 108%; font-size: 13.5px; font-weight: 600; letter-spacing: .02em; }
+.sysbar nav.mainnav a { color: var(--ink); text-decoration: none; padding: 5px 13px; border-radius: 999px; border: 1px solid transparent; white-space: nowrap; }
+.sysbar nav.mainnav a:hover { border-color: var(--line-strong); background: var(--tint); }
+.sysbar nav.mainnav a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink, #fff); }
+@media (max-width: 720px) { .sysbar nav.mainnav { justify-content: flex-start; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -4px; }
+  .sysbar nav.mainnav::-webkit-scrollbar { display: none; } .sysbar nav.mainnav a { padding: 5px 11px; } }
+.dark .sysbar nav.mainnav a:hover { border-color: rgba(255, 255, 255, .3); background: rgba(255, 255, 255, .08); }
+.dark .sysbar nav.mainnav a[aria-current="page"] { color: #0b1d33; }
