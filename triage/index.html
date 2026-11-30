@@ -148,6 +148,10 @@ nav.tabs .n{font:11px var(--mono);color:var(--dim);margin-left:5px}
 .glegend .gk{display:inline-flex;align-items:center;gap:6px}.glegend .gk i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-style:normal;font-size:10px;font-weight:700;color:#0b1220}.glegend .gk b{color:var(--text)}.glegend .gk0{opacity:.45}.glegend .chk{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
 #v-graph{position:relative} .gpanel{position:absolute;right:34px;top:96px;width:340px;max-height:calc(100vh - 240px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);z-index:2} .gph{display:flex;align-items:center;justify-content:space-between;border-left:3px solid var(--tc);padding-left:8px} .gpv{font:600 14px var(--mono);word-break:break-word;margin:6px 0 2px} .gprel{font-size:12px;color:var(--muted);margin:6px 0} .gpanel .pv .why{display:none}
 #graph{width:100%;height:calc(100vh - 170px);min-height:480px;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:block}
+#graph{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab} #graph:active{cursor:grabbing} #graph [data-n]{cursor:grab}
+.gwrap{position:relative} .gctl{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px;box-shadow:0 4px 14px rgba(0,0,0,.12);z-index:2}
+.gctl button{min-width:34px;height:34px;padding:0 9px;border:1px solid var(--line);background:var(--bg2);color:var(--text);border-radius:8px;font:600 15px var(--sans)} .gctl button[data-gz=fit],.gctl button[data-gz=relayout]{font-size:12.5px} .gctl button:hover{border-color:var(--accent)} .gctl span{font:11px var(--mono);color:var(--dim);min-width:40px;text-align:center}
+.ghint{margin:6px 2px 0;font-size:12px;color:var(--dim)}
 .glegend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-bottom:10px}
 .tl{position:relative;padding-left:26px}
 .tl::before{content:"";position:absolute;left:8px;top:4px;bottom:4px;width:2px;background:var(--line)}
@@ -391,7 +395,9 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
     </div>
     <div class="view" id="v-graph">
       <div class="glegend" id="glegend"></div>
-      <svg id="graph"></svg>
+      <div class="gwrap"><svg id="graph"></svg>
+      <div class="gctl" id="gctl"><button type="button" data-gz="in" title="Zoom in" aria-label="Zoom in">+</button><button type="button" data-gz="out" title="Zoom out" aria-label="Zoom out">−</button><button type="button" data-gz="fit" title="Fit the whole graph on screen">Fit</button><span id="gZoomLvl">100%</span><button type="button" data-gz="relayout" title="Discard your arrangement and lay the graph out again">Re-layout</button></div>
+      <p class="ghint">Drag a node to move it · drag the background to pan · scroll, pinch or double-click to zoom</p></div>
       <div class="gpanel" id="gpanel" hidden></div>
     </div>
     <div class="view" id="v-tl"><div class="tl" id="tl"></div></div>
@@ -1098,13 +1104,16 @@ function renderGraph(){gSel=null;const svg=$("#graph");const W=svg.clientWidth||
  S.items.forEach(it=>(it.eRel||[]).forEach(r=>{const a=idx["e:"+r.k],b=idx["i:"+it.id];if(a!=null&&b!=null)links.push([a,b,"rel",r.l]);}));
  S.items.forEach(it=>(it.iRel||[]).forEach(r=>{const a=idx["i:"+it.id],b=idx["i:"+r.to];if(a!=null&&b!=null)links.push([a,b,"item",r.l]);}));
  if(!nodes.length){svg.innerHTML=`<text x="50%" y="50%" text-anchor="middle" fill="var(--muted)">Add evidence to see how selectors connect across items.</text>`;return;}
- for(let it=0;it<260;it++){const a=.9*(1-it/260);
-  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const A=nodes[i],B=nodes[j];let dx=A.x-B.x,dy=A.y-B.y,d=Math.sqrt(dx*dx+dy*dy)||1;if(d<460){const f=9000/(d*d)*a;A.x+=dx/d*f;A.y+=dy/d*f;B.x-=dx/d*f;B.y-=dy/d*f;}}
-  links.forEach(([i,j,r])=>{const A=nodes[i],B=nodes[j];const dx=B.x-A.x,dy=B.y-A.y,d=Math.sqrt(dx*dx+dy*dy)||1;const f=(d-(r?170:130))*.035*a;A.x+=dx/d*f;A.y+=dy/d*f;B.x-=dx/d*f;B.y-=dy/d*f;});
-  nodes.forEach(n=>{n.x+=(W/2-n.x)*.01*a;n.y+=(H/2-n.y)*.01*a;n.x=Math.max(30,Math.min(W-30,n.x));n.y=Math.max(20,Math.min(H-20,n.y));});}
- let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;nodes.forEach(n=>{x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y);});
- const sx=(W-260)/Math.max(1,x1-x0),sy=(H-80)/Math.max(1,y1-y0),sc=Math.min(sx,sy,3);nodes.forEach(n=>{n.x=40+(n.x-x0)*sc+((W-260)-(x1-x0)*sc)/2;n.y=40+(n.y-y0)*sc+((H-80)-(y1-y0)*sc)/2;});
- G={nodes,links};draw();}
+ const GP=S.gpos||(S.gpos={});let pinned=0;nodes.forEach(n=>{const q=GP[n.id];if(q){n.x=q[0];n.y=q[1];n.pin=1;pinned++;}});
+ const mv=(N,fx,fy)=>{if(!N.pin){N.x+=fx;N.y+=fy;}};
+ if(pinned<nodes.length)for(let it=0;it<260;it++){const a=.9*(1-it/260);
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const A=nodes[i],B=nodes[j];let dx=A.x-B.x,dy=A.y-B.y,d=Math.sqrt(dx*dx+dy*dy)||1;if(d<460){const f=9000/(d*d)*a;mv(A,dx/d*f,dy/d*f);mv(B,-dx/d*f,-dy/d*f);}}
+  links.forEach(([i,j,r])=>{const A=nodes[i],B=nodes[j];const dx=B.x-A.x,dy=B.y-A.y,d=Math.sqrt(dx*dx+dy*dy)||1;const f=(d-(r?170:130))*.035*a;mv(A,dx/d*f,dy/d*f);mv(B,-dx/d*f,-dy/d*f);});
+  nodes.forEach(n=>{if(n.pin)return;n.x+=(W/2-n.x)*.01*a;n.y+=(H/2-n.y)*.01*a;n.x=Math.max(30,Math.min(W-30,n.x));n.y=Math.max(20,Math.min(H-20,n.y));});}
+ if(!pinned){let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;nodes.forEach(n=>{x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y);});
+ const sx=(W-260)/Math.max(1,x1-x0),sy=(H-80)/Math.max(1,y1-y0),sc=Math.min(sx,sy,3);nodes.forEach(n=>{n.x=40+(n.x-x0)*sc+((W-260)-(x1-x0)*sc)/2;n.y=40+(n.y-y0)*sc+((H-80)-(y1-y0)*sc)/2;});}
+ nodes.forEach(n=>{GP[n.id]=[n.x,n.y];});
+ G={nodes,links};draw();if(!GV.init||!pinned)gFit();}
 // Key indicators: what a violations investigation turns on (where, who, which unit, what was hit). Drawn larger, labelled and on top.
 const KEY_T=new Set(["coords","target","unit","source","handle","name"]);
 const KEY_GLYPH={source:"❝",coords:"📍",handle:"@",name:"👤",unit:"⚔",target:"🎯"};
@@ -1113,7 +1122,7 @@ const gOpt={keyOnly:false,allLabels:false};
 function renderGLegend(){const el=$("#glegend");if(!el)return;const all=Object.values(S.ents);
  el.innerHTML=[...KEY_T].map(t=>{const n=all.filter(e=>e.t===t).length;return`<span class="gk${n?"":" gk0"}"><i style="background:var(--t-${t})">${KEY_GLYPH[t]}</i>${esc(KEY_LABEL[t])} <b>${n}</b></span>`;}).join("")+
  `<span>■ evidence item · ● other selectors (small, labels hidden)</span><span>Ring = in 2+ independent sources · dashed = read by OCR, unconfirmed</span>`+
- `<label class="chk"><input type="checkbox" id="gKeyOnly"${gOpt.keyOnly?" checked":""}> Key indicators only</label><label class="chk"><input type="checkbox" id="gAllLab"${gOpt.allLabels?" checked":""}> Label every selector</label><span>Solid lines: the incident record and its source articles · dashed: labelled relationships · click any node to highlight what it connects to (and see its pivots) · drag to rearrange</span>`;
+ `<label class="chk"><input type="checkbox" id="gKeyOnly"${gOpt.keyOnly?" checked":""}> Key indicators only</label><label class="chk"><input type="checkbox" id="gAllLab"${gOpt.allLabels?" checked":""}> Label every selector</label><span>Solid lines: the incident record and its source articles · dashed: labelled relationships · click or tap a node to highlight what it connects to (and see its pivots)</span>`;
  $("#gKeyOnly").onchange=e=>{gOpt.keyOnly=e.target.checked;renderGraph();};$("#gAllLab").onchange=e=>{gOpt.allLabels=e.target.checked;draw();};}
 function draw(){const svg=$("#graph");const{nodes,links}=G;
  const sel=gSel!=null?gSel:null;const nb=new Set();if(sel!=null){nb.add(sel);links.forEach(([i,j])=>{if(i===sel)nb.add(j);if(j===sel)nb.add(i);});}
@@ -1129,12 +1138,38 @@ function draw(){const svg=$("#graph");const{nodes,links}=G;
   if(!n.key)return`<g data-n="${i}" style="cursor:pointer"><circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="var(--t-${n.t})" fill-opacity=".45"/>${gOpt.allLabels?lab(n,n.x+n.r+3,n.y+3.5,false):""}${tip}</g>`;
   return`<g data-n="${i}" style="cursor:pointer">${n.src>1?`<circle cx="${n.x}" cy="${n.y}" r="${n.r+5}" fill="none" stroke="var(--t-${n.t})" stroke-width="2.5" stroke-opacity=".8"/>`:""}<circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="var(--t-${n.t})" stroke="${n.ocr?"var(--text)":"var(--panel)"}" stroke-width="2" ${n.ocr?'stroke-dasharray="3 2"':""}/><text x="${n.x}" y="${n.y+n.r*.36}" text-anchor="middle" font-size="${Math.round(n.r*1.15)}" font-weight="700" fill="#0b1220" style="pointer-events:none">${KEY_GLYPH[n.t]}</text>${lab(n,n.x+n.r+(n.src>1?9:5),n.y+4.5,true)}${tip}</g>`;};
  const order=nodes.map((n,i)=>[n,i]).sort((a,b)=>(a[0].kind==="ent"&&a[0].key?2:a[0].kind==="item"?1:0)-(b[0].kind==="ent"&&b[0].key?2:b[0].kind==="item"?1:0));
- svg.innerHTML=lk.join("")+order.map(([n,i])=>sel!=null&&!nb.has(i)?node(n,i).replace(/^<g /,'<g opacity=".15" '):node(n,i)).join("")+elab.join("");}
-(function(){let drag=null,moved=false;const svg=document.getElementById("graph");
- svg.addEventListener("mousedown",e=>{const g=e.target.closest("[data-n]");if(!g)return;drag=G.nodes[+g.dataset.n];moved=false;});
- window.addEventListener("mousemove",e=>{if(!drag)return;const r=svg.getBoundingClientRect();drag.x=e.clientX-r.left;drag.y=e.clientY-r.top;moved=true;draw();});
- svg.addEventListener("click",e=>{if(!e.target.closest("[data-n]")&&gSel!=null){gSel=null;$("#gpanel").hidden=true;draw();}});
- window.addEventListener("mouseup",()=>{if(drag&&!moved){const i=G.nodes.indexOf(drag);gSel=gSel===i?null:i;if(drag.kind==="ent"&&gSel!=null)gPanel(drag.k);else $("#gpanel").hidden=true;draw();}drag=null;});
+ svg.innerHTML=`<rect class="gbg" x="-50000" y="-50000" width="100000" height="100000" fill="transparent"/><g id="gvp" transform="${gvT()}">`+lk.join("")+order.map(([n,i])=>sel!=null&&!nb.has(i)?node(n,i).replace(/^<g /,'<g opacity=".15" '):node(n,i)).join("")+elab.join("")+`</g>`;}
+/* zoom / pan / drag: works with mouse, trackpad, touch and pen */
+const GV={k:1,tx:0,ty:0,init:false};
+const gvT=()=>`translate(${GV.tx},${GV.ty}) scale(${GV.k})`;
+function gApply(){const g=document.getElementById("gvp");if(g)g.setAttribute("transform",gvT());const z=document.getElementById("gZoomLvl");if(z)z.textContent=Math.round(GV.k*100)+"%";}
+function gZoomAt(f,cx,cy){const k=Math.max(.2,Math.min(6,GV.k*f));f=k/GV.k;GV.tx=cx-(cx-GV.tx)*f;GV.ty=cy-(cy-GV.ty)*f;GV.k=k;gApply();}
+function gFit(){const svg=$("#graph");if(!G||!G.nodes||!G.nodes.length||!svg)return;const W=svg.clientWidth||900,H=svg.clientHeight||600;
+ let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;G.nodes.forEach(n=>{x0=Math.min(x0,n.x-20);x1=Math.max(x1,n.x+(n.key?180:30));y0=Math.min(y0,n.y-24);y1=Math.max(y1,n.y+20);});
+ const k=Math.max(.2,Math.min(2,Math.min(W/(x1-x0),H/(y1-y0))));GV.k=k;GV.tx=(W-(x1-x0)*k)/2-x0*k;GV.ty=(H-(y1-y0)*k)/2-y0*k;GV.init=true;gApply();}
+(function(){const svg=document.getElementById("graph");const P=new Map();let drag=null,pan=null,pinch=null,moved=false,downAt=null;
+ const pt=e=>{const r=svg.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top};};
+ svg.addEventListener("pointerdown",e=>{if(e.button>0)return;const p=pt(e);P.set(e.pointerId,p);try{svg.setPointerCapture(e.pointerId);}catch(x){}
+  if(P.size===2){const[a,b]=[...P.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)||1,k:GV.k};drag=null;pan=null;moved=true;return;}
+  moved=false;downAt=p;const g=e.target.closest("[data-n]");
+  if(g){drag=G.nodes[+g.dataset.n];drag._dx=(p.x-GV.tx)/GV.k-drag.x;drag._dy=(p.y-GV.ty)/GV.k-drag.y;}else{pan={x:p.x-GV.tx,y:p.y-GV.ty};}});
+ svg.addEventListener("pointermove",e=>{if(!P.has(e.pointerId))return;const p=pt(e);P.set(e.pointerId,p);
+  if(pinch&&P.size===2){const[a,b]=[...P.values()];const d=Math.hypot(a.x-b.x,a.y-b.y)||1;gZoomAt(pinch.k*d/pinch.d/GV.k,(a.x+b.x)/2,(a.y+b.y)/2);return;}
+  if(!moved&&downAt&&Math.hypot(p.x-downAt.x,p.y-downAt.y)<5)return;moved=true;
+  if(drag){drag.x=(p.x-GV.tx)/GV.k-drag._dx;drag.y=(p.y-GV.ty)/GV.k-drag._dy;drag.pin=1;draw();}
+  else if(pan){GV.tx=p.x-pan.x;GV.ty=p.y-pan.y;gApply();}});
+ const end=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(pinch){if(P.size<2)pinch=null;if(!P.size){drag=null;pan=null;}return;}
+  if(drag){if(!moved){const i=G.nodes.indexOf(drag);gSel=gSel===i?null:i;if(drag.kind==="ent"&&gSel!=null)gPanel(drag.k);else $("#gpanel").hidden=true;draw();}
+   else{(S.gpos||(S.gpos={}))[drag.id]=[drag.x,drag.y];save();}}
+  else if(pan&&!moved&&gSel!=null){gSel=null;$("#gpanel").hidden=true;draw();}
+  drag=null;pan=null;};
+ svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
+ svg.addEventListener("wheel",e=>{e.preventDefault();const p=pt(e);const dy=e.deltaMode===1?e.deltaY*16:e.deltaY;
+  if(e.ctrlKey||e.metaKey||Math.abs(dy)>=40||!e.deltaX)gZoomAt(Math.exp(-dy*(e.ctrlKey?.01:.0018)),p.x,p.y);else{GV.tx-=e.deltaX;GV.ty-=dy;gApply();}},{passive:false});
+ svg.addEventListener("dblclick",e=>{if(e.target.closest("[data-n]"))return;const p=pt(e);gZoomAt(1.6,p.x,p.y);});
+ document.getElementById("gctl").addEventListener("click",e=>{const b=e.target.closest("[data-gz]");if(!b)return;const W=svg.clientWidth,H=svg.clientHeight;const z=b.dataset.gz;
+  if(z==="in")gZoomAt(1.35,W/2,H/2);else if(z==="out")gZoomAt(1/1.35,W/2,H/2);else if(z==="fit")gFit();
+  else if(z==="relayout"){S.gpos={};save();renderGraph();gFit();toast("Graph laid out again");}});
  document.getElementById("gpanel").addEventListener("click",e=>{const p=$("#gpanel");if(e.target.closest("[data-gclose]")){p.hidden=true;gSel=null;draw();return;}
    const o=e.target.closest("[data-gopen]");if(o){p.hidden=true;selKey=o.dataset.gopen;openK[selKey]=true;showView("ents");renderEnts();const el=[...document.querySelectorAll(".ent.sel")][0];if(el)el.scrollIntoView({behavior:"smooth",block:"center"});return;}
    const c=e.target.closest("[data-gcopy]");if(c){navigator.clipboard&&navigator.clipboard.writeText(c.dataset.gcopy);toast("Copied");}});})();
@@ -1149,7 +1184,7 @@ function gPanel(k){const e=S.ents[k],p=$("#gpanel");if(!e||!p)return;const pv=pi
   <div class="nba${na.u?" urgent":""}">→ ${na.m}</div>
   <div class="pivots">${pv.map((x,i)=>`<a class="pv op-${x.op}" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer"><span class="rk">${i+1}</span><span>${esc(x.n)}</span></a>`).join("")}</div>
   <button class="moretools" data-gopen="${esc(e.k)}">Open full lead card →</button>`;
- p.hidden=false;}
+ p.hidden=false;if(matchMedia("(max-width:760px)").matches)setTimeout(()=>p.scrollIntoView({behavior:"smooth",block:"nearest"}),50);}
 
 /* ---------------- persistence ---------------- */
 const LS="osint-triage-case";
