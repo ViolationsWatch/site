@@ -541,7 +541,7 @@ function enrich(t,v,x){
    if(platform==="TikTok"){const i=p.indexOf("video");if(i>=0&&p[i+1]){pid=p[i+1];const ts=tiktokTs(pid);if(ts)time.push([ts,"Video created (decoded from TikTok ID)"]);}}
    if(platform==="Instagram"){const i=p.findIndex(s=>/^(p|reel|reels|tv)$/.test(s));if(i>=0&&p[i+1]){pid=p[i+1];const ts=igTs(pid);if(ts)time.push([ts,"Post created (approx., decoded from shortcode)"]);}}
    if(platform==="Telegram"&&p.length>=2&&/^\d+$/.test(p[p.length-1])){pid=p[p.length-1];f.push(["Message no.",pid+" (sequential, not time-based)"]);}
-   if(platform==="YouTube"){const vid=U.searchParams.get("v")||(host.endsWith("youtu.be")?p[0]:null)||(p[0]==="shorts"?p[1]:null);if(vid){pid=vid;f.push(["Video ID",vid]);}}
+   if(platform==="YouTube"){const vid=U.searchParams.get("v")||(host.endsWith("youtu.be")?p[0]:null)||(/^(shorts|live|embed|v)$/.test(p[0]||"")?p[1]:null);if(vid&&/^[\w-]{11}$/.test(vid)){pid=vid;f.push(["Video ID",vid]);}}
    if(pid)f.push(["Post/object ID",pid]);
    const tr=[];U.searchParams.forEach((val,k)=>{const kk=k.toLowerCase();if(TRACK[kk])tr.push(k+"="+val.slice(0,24)+(val.length>24?"…":"")+": "+TRACK[kk]);
      if(/^\d{10}$|^\d{13}$/.test(val)){const ms=val.length===10?+val*1000:+val;if(ms>946684800000&&ms<Date.now()+864e5)time.push([ms,"Timestamp in URL parameter '"+k+"'"]);}});
@@ -577,9 +577,14 @@ function enrich(t,v,x){
 function pivots(e){const v=e.v,t=e.t;const L=(n,u,why,op)=>({n,u,why,op:op||"low"});
  switch(t){
  case"url":{const a=[L("Archive now (Wayback Save Page Now)","https://web.archive.org/save/"+v,"Preserve before deletion"),L("Existing captures (Wayback)","https://web.archive.org/web/*/"+v,"Was it changed or deleted?"),L("archive.today (check / capture)","https://archive.ph/newest/"+v,"Captures social posts Wayback misses","med")];
-   if(e.platform==="YouTube"&&e.facts.find(f=>f[0]==="Video ID"))a.push(L("MW Metadata (exact upload time, geotag)","https://mattw.io/youtube-metadata/?url="+E(v)+"&submit=true","YouTube metadata"));
+   if(e.platform==="YouTube"){const vf=e.facts.find(f=>f[0]==="Video ID");if(vf){const id=vf[1];
+     a.push(L("Watch the video (no-cookie player)","https://www.youtube-nocookie.com/embed/"+E(id),"Watch it in full. Use a clean or sock-puppet browser profile for anything sensitive","med"));
+     a.push(L("MW Metadata (exact upload time, geotag)","https://mattw.io/youtube-metadata/?url="+E(v)+"&submit=true","YouTube metadata"));
+     a.push(L("Thumbnail (max res) for reverse image search","https://i.ytimg.com/vi/"+E(id)+"/maxresdefault.jpg","Recycled footage? Also try /0.jpg to /3.jpg frames"));
+     a.push(L("Keyframes (InVID-WeVerify)","https://www.invid-project.eu/tools-and-services/invid-verification-plugin/","Paste the URL into the plugin's Keyframes tab"));
+     a.push(L("Save the video file itself","https://github.com/yt-dlp/yt-dlp","Wayback rarely keeps playback: yt-dlp the file, record SHA-256 and capture time"));}}
    if(e.platform==="Telegram"){const h=v.match(/t\.me\/(?:s\/)?([^/?#]+)/i);if(h)a.push(L("Channel profile (TGStat)","https://tgstat.com/channel/@"+E(h[1]),"Channel reach and history"));}
-   try{const h=new URL(v).hostname;a.push(L("urlscan.io history for host","https://urlscan.io/search/#domain:"+E(h),"Infrastructure context","med"));}catch(x){}
+   if(!VOLATILE.has(e.platform))try{const h=new URL(v).hostname;a.push(L("urlscan.io history for host","https://urlscan.io/search/#domain:"+E(h),"Infrastructure context","med"));}catch(x){}
    a.push(L("Search for the exact URL","https://www.google.com/search?q=%22"+E(v)+"%22","Who else shared it?"));return a;}
  case"domain":return[L("Registration (RDAP/WHOIS)","https://lookup.icann.org/en/lookup?name="+E(v),"Creation date = key risk signal"),L("Certificate transparency (crt.sh)","https://crt.sh/?q="+E(v),"Sibling domains and first-seen date"),L("Passive DNS (SecurityTrails)","https://securitytrails.com/domain/"+E(v)+"/dns","Hosting history"),L("VirusTotal relations","https://www.virustotal.com/gui/domain/"+E(v)+"/relations","Linked files and IPs","med"),L("Shared IDs (BuiltWith)","https://builtwith.com/relationships/"+E(v),"Same analytics/ad IDs = same operator"),L("Wayback captures","https://web.archive.org/web/*/"+E(v)+"*","Earlier content"),L("urlscan.io","https://urlscan.io/search/#domain:"+E(v),"Page screenshots and requests","med")];
  case"ip":return[L("Hosting / ASN (HE BGP)","https://bgp.he.net/ip/"+E(v),"Who runs the network?"),L("Open services (Shodan)","https://www.shodan.io/host/"+E(v),"What runs on it"),L("Co-hosted domains (ViewDNS)","https://viewdns.info/reverseip/?host="+E(v)+"&t=1","Shared hosting check before attributing"),L("Reputation (VirusTotal)","https://www.virustotal.com/gui/ip-address/"+E(v),"Known malicious?","med"),L("Scanner or targeted? (GreyNoise)","https://viz.greynoise.io/ip/"+E(v),"Background noise vs targeting"),L("Censys host","https://search.censys.io/hosts/"+E(v),"Certificates and banners")];
