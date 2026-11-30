@@ -902,8 +902,10 @@ const dISO=(d,off)=>{const t=Date.parse(d);if(isNaN(t))return null;return new Da
 function getIncidentId(){const m=decodeURIComponent(location.hash||"").match(/VW-\d{4}-\d{4}/i);return m?m[0].toUpperCase():null;}
 async function fetchIncident(id){const tryFile=async f=>{const r=await fetch(f,{cache:"no-store"});if(!r.ok)throw 0;const j=await r.json();const arr=Array.isArray(j)?j:(j.incidents||j.records||[]);return arr.find(x=>x.id===id);};
  let inc=null;try{inc=await tryFile("/data.json");}catch(e){}if(!inc){try{inc=await tryFile("/archive.json");if(inc)inc._archived=true;}catch(e){}}return inc;}
-function ingestIncident(inc){try{const u="/i/"+inc.id+"/";const a=$("#vwThis");a.href=u;a.hidden=false;a.textContent="← Back to "+inc.id;const b=$("#vwThis2");b.href=u;b.textContent="← "+inc.id;}catch(x){}
-try{PKS.add={country:"",q:""};}catch(x){}S=fresh();S.name=inc.id+" · "+(inc.place||inc.location||"");S.incident=inc;
+function ingestIncident(inc,keep){try{const u="/i/"+inc.id+"/";const a=$("#vwThis");a.href=u;a.hidden=false;a.textContent="← Back to "+inc.id;const b=$("#vwThis2");b.href=u;b.textContent="← "+inc.id;}catch(x){}
+try{PKS.add={country:"",q:""};}catch(x){}
+ // keep=true: link the incident to the case in progress (evidence already added stays); otherwise start a new case
+ const nm=inc.id+" · "+(inc.place||inc.location||"");if(keep){if(!S.name||/^Untitled case$/.test(S.name))S.name=nm;}else{S=fresh();S.name=nm;}S.incident=inc;
  const lines=[inc.headline];if(inc.place||inc.subregion||inc.location)lines.push("Location: "+[inc.place,inc.subregion,inc.location].filter(Boolean).join(", "));
  if(inc.lat!=null&&inc.lon!=null)lines.push("Coordinates ("+(inc.precision||"unknown")+" level): "+inc.lat+", "+inc.lon);
  if(inc.perpetrator)lines.push("Alleged perpetrator: "+inc.perpetrator);if(inc.disputed)lines.push("Disputed / caveats: "+inc.disputed);
@@ -911,13 +913,13 @@ try{PKS.add={country:"",q:""};}catch(x){}S=fresh();S.name=inc.id+" · "+(inc.pla
  // precision warning on coordinates
  if(inc.lat!=null){const k=key("coords",(+inc.lat).toFixed(6).replace(/0+$/,"").replace(/\.$/,"")+", "+(+inc.lon).toFixed(6).replace(/0+$/,"").replace(/\.$/,""));const e=S.ents[k]||Object.values(S.ents).find(x=>x.t==="coords");
    if(e){e.facts.push(["Precision",(inc.precision||"unknown")+" level"]);if(inc.precision&&inc.precision!=="town"){e.warn="Approximate "+inc.precision+"-level point: geolocate the actual site before using it";}}}
- if(inc.perpetrator&&inc.actor_type&&!/unidentified/i.test(inc.actor_type)){const it=S.items[0];inc.perpetrator.replace(/\s*\(.*$/,"").split(/;|,| and | or /).map(s=>s.trim()).filter(s=>s.length>2&&s.length<80).slice(0,3).forEach(n=>it.ents.push(addEntity("unit",n,{},it.id)));}
+ if(inc.perpetrator&&inc.actor_type&&!/unidentified/i.test(inc.actor_type)){const it=rec;inc.perpetrator.replace(/\s*\(.*$/,"").split(/;|,| and | or /).map(s=>s.trim()).filter(s=>s.length>2&&s.length<80).slice(0,3).forEach(n=>it.ents.push(addEntity("unit",n,{},it.id)));}
  const arch={};(inc.archives||[]).forEach(a=>{arch[a.url]=a;});
  (inc.links||[]).forEach(u=>{const it=ingestTextQuiet(u,hostOf(u),"F",hostOf(u));const k=key("url",u);const e=S.ents[k];
    if(e&&arch[u]){e.status="Preserved";e.facts.push(["Archived copy",arch[u].archived_url]);if(arch[u].at)e.facts.push(["Archived at",fmtT(Date.parse(arch[u].at))]);}
    if(e&&!arch[u])e.facts.push(["Archive","No archived copy yet"]);});
  try{rec.cred=assessIncident(inc).cred;}catch(x){}
- log("Loaded incident "+inc.id+" from Violations Watch ("+(inc.links||[]).length+" source links)");recompute();render();showView("ents");}
+ log((keep?"Linked incident ":"Loaded incident ")+inc.id+" from Violations Watch ("+(inc.links||[]).length+" source links)"+(keep?" to the case in progress":""));recompute();render();showView("ents");if(keep)toast("Linked "+inc.id+" to this case. Your evidence is kept");}
 function ingestTextQuiet(raw,source,rel,label){const it={id:uid(),kind:"text",label:label||raw.slice(0,70),raw,source:source||"",rel:rel||"F",cred:"",credS:"6",added:Date.now(),ents:[],flags:[]};
  S.items.push(it);extract(raw).forEach(o=>it.ents.push(addEntity(o.t,o.v,o.x,it.id)));return it;}
 function assessIncident(inc){const links=inc.links||[];const outlets=[...new Set(links.map(hostOf))];const archived=links.filter(u=>(inc.archives||[]).some(a=>a.url===u)).length;
@@ -967,7 +969,7 @@ function playbook(inc,a){const P=[];const L=(n,u,op)=>({n,u,op:op||"low"});const
  P.push({t:"Check event datasets for the same incident",w:"Independent coding of the event (date, actor, fatalities) helps corroborate or contradict it.",l:[L("ACLED","https://acleddata.com"),L("CrisisWatch","https://www.crisisgroup.org/crisiswatch")]});
  if(inc.perpetrator&&!/unidentified/i.test(inc.actor_type||"")){const R=resolveUnit(inc.perpetrator.replace(/\s*\(.*$/,"").split(/[,;]| and /)[0].trim());const pn=R.raw;const q=orq(R.terms);const G=s=>"https://www.google.com/search?q="+E("site:"+s+" ("+q+")");P.push({t:"Profile the alleged perpetrator: "+R.name,w:"Identify the specific unit or faction, its commanders at the time and its record. "+(/state/i.test(inc.actor_type||"")?"For state forces, chain-of-command data matters for responsibility.":"For armed groups, check alliances, splits and designations.")+(R.name!==pn?" Searched under its formal names: "+R.terms.join(", ")+".":""),l:[L("Other incidents: "+pn,"/?q="+E(pn)),...R.sanc.slice(0,2).map(s=>L("Sanctions: "+s,"https://www.opensanctions.org/search/?q="+E(s))),...R.ex.map(z=>L(z[0],z[1])),L("WhoWasInCommand",G("whowasincommand.com")),L("Mapping Militants",G("mappingmilitants.org")),L("UCDP actor",G("ucdp.uu.se")),L("RULAC (conflict parties)",G("rulac.org")),L("ACLED actor profiles",G("acleddata.com"))]});}
  return P;}
-function renderIncident(){const box=$("#incPanel");const inc=S.incident;if(!inc){box.innerHTML="";return;}const a=assessIncident(inc);const pb=playbook(inc,a);
+function renderIncident(){const box=$("#incPanel");const inc=S.incident;if(!inc){if(S.items.length)renderLinkBox();else if(!getIncidentId()){if(!document.querySelector('#incPanel .picker[data-mode="load"]'))renderLoadBox("Choose an incident to triage");}else box.innerHTML="";return;}const a=assessIncident(inc);const pb=playbook(inc,a);
  const k=inc.killed||[],ij=inc.injured||[];const rng=x=>x&&x[0]!=null?(x[1]!=null&&x[1]!==x[0]?x[0]+"–"+x[1]:x[0]):"–";
  box.innerHTML=`<div class="inc" style="--pc:${PRI_C[inc.priority]||"var(--accent)"}">
   <div class="tags"><span class="flag">${esc(inc.id)}</span><span class="flag" style="color:${PRI_C[inc.priority]}">${esc(inc.priority||"")}</span><span class="flag">${esc(inc.status||"lead")}</span>${inc.children?'<span class="flag hot">Children</span>':""}${inc._archived?'<span class="flag">Archived incident</span>':""}${(inc.types||[]).map(t=>`<span class="flag">${esc(t)}</span>`).join("")}</div>
@@ -988,6 +990,14 @@ function renderIncident(){const box=$("#incPanel");const inc=S.incident;if(!inc)
   ${nearbyHTML(inc)}
   <p class="hint childnote">Automated triage ranks what to check next. It doesn't verify the incident. Selectors extracted from the record and its sources are listed below as leads.</p>
  </div>`;}
+function renderLinkBox(){if(document.querySelector('#incPanel .picker[data-mode="link"]')&&NB.all)return; // already showing: don't reset what's being typed
+ $("#incPanel").innerHTML=`<div class="inc loadbox"><h2>Link this case to a Violations Watch incident</h2><p class="meta">Your evidence and leads stay as they are. The incident's record, coordinates, alleged perpetrator and source links are added alongside them, with the incident assessment and follow-up plan.</p>
+ ${pickerHTML("link")}
+ <details class="pkmore"><summary>Or enter a VW number</summary><div class="row"><input class="f" id="incLinkId" placeholder="VW-2026-0000"><button class="btn" id="incLinkGo">Link incident</button></div></details></div>`;}
+function linkIncident(id){id=String(id||"").trim().toUpperCase();if(!/^VW-\d{4}-\d{4}$/.test(id)){toast("Enter a VW number like VW-2026-0041");return;}
+ const go=inc=>{if(!inc){toast("Couldn't find "+id);return;}try{history.replaceState(null,"","#"+id);}catch(x){}ingestIncident(inc,true);};
+ const o=(NB.all||[]).find(x=>x.id===id);if(o)go(o);else fetchIncident(id).then(go);}
+$("#incPanel").addEventListener("click",e=>{if(e.target.id==="incLinkGo")linkIncident($("#incLinkId").value);});
 function renderLoadBox(msg){$("#incPanel").innerHTML=`<div class="inc loadbox"><h2>${esc(msg)}</h2><p class="meta">Pick an incident from the log and archive to start a case. You can also open this toolkit from an incident's <b>OSINT Triage Toolkit</b> button on violationswatch.org.</p>
  ${pickerHTML("load")}
  <details class="pkmore"><summary>Or enter an ID or paste incident JSON</summary>
@@ -1042,7 +1052,7 @@ $("#incPanel").addEventListener("click",e=>{const a=e.target.closest("[data-nbad
  if(e.target.closest("[data-nbaddall]")){const ids=nearby(S.incident).filter(r=>!(S.related||[]).includes(r.o.id)).slice(0,20).map(r=>r.o.id);let n=0;ids.forEach(id=>{if(addRelated(id,true))n++;});recompute();render();toast("Added "+n+" incidents to this case");}});
 
 /* ---- Incident picker: choose any incident by country and text ---- */
-const PKS={add:{country:"",q:""},load:{country:"",q:""}};
+const PKS={add:{country:"",q:""},load:{country:"",q:""},link:{country:"",q:""}};
 function pickList(mode){const PK=PKS[mode];if(!NB.all)return[];const cur=S.incident&&S.incident.id,rel=new Set(S.related||[]);const q=PK.q.toLowerCase().trim();
  return NB.all.filter(o=>(mode!=="add"||(o.id!==cur&&!rel.has(o.id)))&&(!PK.country||o.location===PK.country)&&(!q||q.split(/\s+/).every(w=>(o.id+" "+o.headline+" "+(o.place||"")+" "+(o.subregion||"")+" "+(o.perpetrator||"")).toLowerCase().includes(w))))
   .sort((a,b)=>String(b.incident_date||b.first_reported||"").localeCompare(String(a.incident_date||a.first_reported||"")));}
@@ -1051,21 +1061,23 @@ function pickerHTML(mode){const PK=PKS[mode];if(!NB.all){loadAllIncidents();retu
  return`<div class="picker" data-mode="${mode}"><select data-pk="country" aria-label="Country"><option value="">All countries (${NB.all.length})</option>${cs.map(c=>`<option${c===PK.country?" selected":""}>${esc(c)}</option>`).join("")}</select>
   <input class="f" data-pk="q" type="search" placeholder="Filter: place, perpetrator, word or VW number" value="${esc(PK.q)}" aria-label="Filter incidents">
   <select data-pk="pick" aria-label="Incident">${L.length?L.slice(0,400).map(o=>`<option value="${esc(o.id)}">${esc(o.id)} · ${esc((o.incident_date||(o.first_reported||"").slice(0,10)||"").slice(0,10))} · ${esc(o.place||o.subregion||o.location||"")} — ${esc(o.headline.length>90?o.headline.slice(0,88)+"…":o.headline)}</option>`).join(""):'<option value="">No incidents match</option>'}</select>
-  <button class="btn${mode==="add"?" sm":""}" type="button" data-pkgo="${mode}"${L.length?"":" disabled"}>${mode==="add"?"+ Add to case":"Triage this incident"}</button>
+  <button class="btn${mode==="add"?" sm":""}" type="button" data-pkgo="${mode}"${L.length?"":" disabled"}>${mode==="add"?"+ Add to case":mode==="link"?"Link to this case":"Triage this incident"}</button>
   <span class="pkn">${L.length} incident${L.length===1?"":"s"}${L.length>400?" (first 400 listed: filter to narrow)":""}</span></div>`;}
 function refreshPickers(){document.querySelectorAll(".picker").forEach(p=>{const m=p.dataset.mode;const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.pk==="q";const pos=f?document.activeElement.selectionStart:0;
  p.outerHTML=pickerHTML(m);if(f){const i=document.querySelector(`.picker[data-mode="${m}"] [data-pk="q"]`);if(i){i.focus();try{i.setSelectionRange(pos,pos);}catch(x){}}}});}
 $("#incPanel").addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.pk==="q"){PKS[e.target.closest(".picker").dataset.mode].q=e.target.value;refreshPickers();}});
 $("#incPanel").addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.pk==="country"){PKS[e.target.closest(".picker").dataset.mode].country=e.target.value;refreshPickers();}});
 $("#incPanel").addEventListener("click",e=>{const b=e.target.closest("[data-pkgo]");if(!b)return;const sel=b.closest(".picker").querySelector('[data-pk="pick"]');const id=sel&&sel.value;if(!id)return;
- if(b.dataset.pkgo==="add")addRelated(id);else location.hash=id;});
+ if(b.dataset.pkgo==="add")addRelated(id);else if(b.dataset.pkgo==="link")linkIncident(id);else location.hash=id;});
 const _render=render;render=function(){_render();renderIncident();};
 const _report=report;report=function(){let r=_report();const inc=S.incident;if(!inc)return r;const a=assessIncident(inc);
  const head=`## Incident\n\n- ID: ${inc.id} (${inc.status||"lead"}, ${inc.priority})\n- Headline: ${inc.headline}\n- Location: ${[inc.place,inc.subregion,inc.location].filter(Boolean).join(", ")} (${inc.precision||"?"}-level)\n- Incident date: ${inc.incident_date||"unknown"} · first reported ${(inc.first_reported||"").slice(0,10)}\n- Lead strength: ${a.band[0]} · Suggested grade F${a.cred} (${a.credTxt})\n- Sources archived: ${a.archived}/${(inc.links||[]).length}\n\n### Automated assessment\n\n${a.notes.map(n=>"- "+n[1]).join("\n")}\n\n### Follow-up playbook\n\n${playbook(inc,a).map((s,i)=>(i+1)+". "+s.t+": "+s.w).join("\n")}\n\n`;
  return r.replace("## Evidence log",head+"## Evidence log");};
 async function bootIncident(){const id=getIncidentId();if(!id){if(!S.items.length)renderLoadBox("Choose an incident to triage");return;}
+ if(S.incident&&S.incident.id===id){render();return;} // already in this case (e.g. restored by autosave)
+ const keep=S.items.length>0&&!S.incident; // evidence but no incident yet: link it, don't wipe the case
  $("#incPanel").innerHTML=`<div class="inc"><h2>Loading ${esc(id)}…</h2></div>`;const inc=await fetchIncident(id);
- if(inc)ingestIncident(inc);else renderLoadBox("Couldn't load "+id+(location.protocol==="file:"?" (open this page from violationswatch.org to load data automatically)":": it may have been removed"));}
+ if(inc)ingestIncident(inc,keep);else renderLoadBox("Couldn't load "+id+(location.protocol==="file:"?" (open this page from violationswatch.org to load data automatically)":": it may have been removed"));}
 window.addEventListener("hashchange",bootIncident);
 
 
