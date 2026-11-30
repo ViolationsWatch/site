@@ -145,7 +145,7 @@ nav.tabs .n{font:11px var(--mono);color:var(--dim);margin-left:5px}
 .te::before{content:"";position:absolute;left:-23px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--tc,var(--accent));box-shadow:0 0 0 3px var(--bg)}
 .te .when{font:600 12.5px var(--mono);color:var(--accent)}
 .te .what{font-size:13.5px}
-.te .src{font-size:11.5px;color:var(--dim)}
+.te .src{font-size:11.5px;color:var(--dim)} .te .rel{font:600 11px var(--mono);color:var(--muted);margin-left:9px} .te .rel.ok{color:var(--ok)} .te .rel.bad,.tlh b.bad{color:var(--danger)} .te.inc-ev{border-color:var(--danger)} .tlh{margin:0 0 14px}
 .rep{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;font:12.5px/1.55 var(--mono);white-space:pre-wrap;max-height:calc(100vh - 230px);overflow:auto}
 .repbar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
 .toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel2);border:1px solid var(--accent);padding:9px 16px;border-radius:11px;opacity:0;transition:.25s;pointer-events:none;z-index:20}
@@ -306,7 +306,7 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
     <nav class="tabs">
       <button class="on" data-v="ents">Leads<span class="n" id="nEnts">0</span></button>
       <button data-v="graph">Link graph</button>
-      <button data-v="tl">Timeline<span class="n" id="nTl">0</span></button>
+      <button data-v="tl">Incident timeline<span class="n" id="nTl">0</span></button>
       <button data-v="tools">Tools<span class="n" id="nTools"></span></button>
       <button data-v="rep">Report</button>
     </nav>
@@ -896,13 +896,24 @@ function renderEnts(){const all=Object.values(S.ents).sort((a,b)=>b.score-a.scor
    <button class="moretools" data-moretools="${esc(e.k)}">More tools for this lead →</button>
    <div class="ef"><select data-status="${esc(e.k)}">${["New","Lead","Preserved","Checked","Dead end"].map(s=>`<option${s===e.status?" selected":""}>${s}</option>`).join("")}</select><input data-note="${esc(e.k)}" value="${esc(e.note)}" placeholder="Analyst note / finding"></div>
   </article>`;}).join("");}
-function timeline(){const ev=[];S.items.forEach(it=>{ev.push({t:it.added,w:"Evidence logged: "+it.label,s:it.source||"",c:"var(--dim)"});
+function timeline(){const ev=[];const inc=S.incident;
+ if(inc){const pl=[inc.place,inc.subregion,inc.location].filter(Boolean).join(", ");
+  const ti=Date.parse(inc.incident_date||"");if(!isNaN(ti))ev.push({t:ti,day:/^\d{4}-\d{2}-\d{2}$/.test(inc.incident_date),w:"Incident: "+(inc.headline||inc.id),s:inc.id+(pl?" · "+pl:"")+(inc.perpetrator?" · alleged: "+inc.perpetrator:""),c:"var(--danger)",k:"inc"});
+  const fr=Date.parse(inc.first_reported||"");if(!isNaN(fr))ev.push({t:fr,w:"First reported"+(inc.sources?" ("+inc.sources+" outlets/accounts so far)":""),s:"Violations Watch record",c:"var(--accent2)",k:"rec"});
+  const lr=Date.parse(inc.last_reported||"");if(!isNaN(lr)&&lr!==fr)ev.push({t:lr,w:"Latest report",s:"Violations Watch record",c:"var(--accent2)",k:"rec"});
+  (inc.archives||[]).forEach(a=>{const t=Date.parse(a.at||"");if(!isNaN(t))ev.push({t,w:"Source archived: "+hostOf(a.url),s:"Wayback Machine",c:"var(--ok)",k:"rec"});});
+  (S.related||[]).forEach(rid=>{const o=(NB.all||[]).find(x=>x.id===rid);if(!o)return;const d=o.incident_date||o.first_reported||"";const t=Date.parse(d);if(!isNaN(t))ev.push({t,day:/^\d{4}-\d{2}-\d{2}$/.test(d),w:"Related incident: "+(o.headline||o.id),s:o.id+(o.incident_date?"":" · date first reported")+([o.place,o.subregion].filter(Boolean).length?" · "+[o.place,o.subregion].filter(Boolean).join(", "):""),c:"var(--warn)",k:"rel"});});}
+ S.items.forEach(it=>{
   if(it.file){ev.push({t:it.file.modified,w:"File last modified (device clock): "+it.file.name,s:"File system",c:"var(--t-hash)"});}
   if(it.exif){const d=exifDate(it.exif.DateTimeOriginal||it.exif.DateTime);if(d)ev.push({t:d,w:"Photo taken (EXIF"+(it.exif.OffsetTimeOriginal?" "+it.exif.OffsetTimeOriginal:", camera local time")+"): "+it.label+(it.exif.Model?" · "+it.exif.Model:""),s:"EXIF",c:"var(--t-coords)"});}});
  Object.values(S.ents).forEach(e=>e.time.forEach(t=>ev.push({t:t[0],w:t[1]+": "+e.v,s:TYPES[e.t].n,c:"var(--t-"+e.t+")"})));
  return ev.filter(x=>x.t).sort((a,b)=>a.t-b.t);}
-function renderTL(){const ev=timeline();$("#nTl").textContent=ev.length;
- $("#tl").innerHTML=ev.length?ev.map(x=>`<div class="te" style="--tc:${x.c}"><div class="when">${fmtT(x.t)}</div><div class="what">${esc(x.w)}</div><div class="src">${esc(x.s)}</div></div>`).join(""):`<div class="empty"><b>No timestamps yet.</b><br>Post IDs (X, TikTok, Instagram, Discord), EXIF dates and timestamps in URL parameters are decoded automatically.</div>`;}
+function relTag(x,t0){if(t0==null||x.k)return"";const d=x.t-t0;if(d<0){const n=Math.ceil(-d/864e5);return`<span class="rel bad">${n} day${n>1?"s":""} before the incident: recycled or misdated?</span>`;}if(d<864e5)return`<span class="rel ok">Incident day</span>`;const n=Math.floor(d/864e5);return`<span class="rel">+${n} day${n>1?"s":""} after</span>`;}
+const fmtTL=x=>x.day?fmtT(x.t).slice(0,10)+" (date only)":fmtT(x.t);
+function renderTL(){const ev=timeline();const inc=S.incident;const ie=ev.find(x=>x.k==="inc");const t0=ie?ie.t:null;$("#nTl").textContent=ev.length;
+ const early=ev.filter(x=>!x.k&&t0!=null&&x.t<t0).length;
+ const head=inc?`<p class="hint tlh">The incident, when it was reported and archived, related incidents you add to the case, and timestamps recovered from the evidence (post IDs, EXIF, file dates), each placed against the incident date.${t0==null?" <b>This incident has no date yet</b>, so evidence can't be checked against it.":""}${early?` <b class="bad">${early} evidence timestamp${early>1?"s":""} predate${early>1?"":"s"} the incident.</b>`:""}</p>`:"";
+ $("#tl").innerHTML=ev.length?head+ev.map(x=>`<div class="te${x.k==="inc"?" inc-ev":""}" style="--tc:${x.c}"><div class="when">${fmtTL(x)}${relTag(x,t0)}</div><div class="what">${esc(x.w)}</div><div class="src">${esc(x.s)}</div></div>`).join(""):`<div class="empty"><b>No dates yet.</b><br>Open an incident to anchor the timeline. Post IDs (X, TikTok, Instagram, Discord), EXIF dates and timestamps in URL parameters are decoded automatically and placed against the incident date.</div>`;}
 let report=function(){const df=$("#defang").checked,low=$("#incLow").checked;const D=s=>df?defang(s):s;
  const ents=Object.values(S.ents).sort((a,b)=>b.score-a.score).filter(e=>low||e.prio!=="Low");
  let r=`# ${S.name}\n\nGenerated ${fmtT(Date.now())} · Violations Watch OSINT Triage Toolkit\nEvidence items: ${S.items.length} · Selectors: ${Object.keys(S.ents).length} · High-priority: ${ents.filter(e=>e.prio==="High").length}\n\n`;
@@ -911,7 +922,7 @@ let report=function(){const df=$("#defang").checked,low=$("#incLow").checked;con
  r+=`\nGrades: reliability A–F, credibility 1–6.${S.items.some(i=>!i.cred)?" Credibility marked with no override is auto-suggested from independent corroboration within this case.":""}\n\n## Leads (ranked)\n\n`;
  ents.forEach((e,i)=>{const na=nextAction(e).m.replace(/<[^>]+>/g,"");r+=`### ${i+1}. ${TYPES[e.t].n}: \`${D(e.v)}\` (${e.prio}, ${e.score}/20)\n- Status: ${e.status}${e.note?" · Note: "+e.note:""}\n- Seen in ${e.items.length} item(s), ${sourcesOf(e)} independent source(s)\n`;
   e.facts.forEach(f=>r+=`- ${f[0]}: ${f[0]==="Clean URL"?D(String(f[1])):f[1]}\n`);e.time.forEach(t=>r+=`- Time: ${fmtT(t[0])} (${t[1]})\n`);r+=`- Next action: ${na}\n\n`;});
- const tl=timeline().filter(x=>!/^Evidence logged/.test(x.w));if(tl.length){r+=`## Timeline\n\n`;tl.forEach(x=>r+=`- ${fmtT(x.t)}: ${df?x.w.replace(/https?:\/\/\S+/g,m=>defang(m)):x.w}\n`);r+="\n";}
+ const tl=timeline().filter(x=>!/^Evidence logged/.test(x.w));if(tl.length){r+=`## Incident timeline\n\n`;tl.forEach(x=>r+=`- ${fmtTL(x)}: ${df?x.w.replace(/https?:\/\/\S+/g,m=>defang(m)):x.w}\n`);r+="\n";}
  r+=`## Activity log\n\n`;S.log.forEach(l=>r+=`- ${fmtT(l.t)}: ${l.m}\n`);
  r+=`\n---\nDecoded timestamps come from platform ID formats and should be corroborated. Automated scores rank leads and do not establish facts.\n`;return r;};
 function renderRep(){$("#rep").textContent=report();}
