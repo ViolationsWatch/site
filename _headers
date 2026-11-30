@@ -44,3 +44,9 @@
 
 /vendor/*
   Cache-Control: public, max-age=2592000
+
+/triage/*
+  Cache-Control: no-cache
+
+/toolkit/*
+  Cache-Control: no-cache
