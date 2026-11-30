@@ -18,7 +18,7 @@
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --t-url:#60a5fa;--t-domain:#a78bfa;--t-ip:#c084fc;--t-email:#f472b6;--t-handle:#38bdf8;--t-coords:#34d399;
   --t-hash:#94a3b8;--t-btc:#f59e0b;--t-eth:#818cf8;--t-tron:#ef4444;--t-phone:#fb7185;--t-imo:#22d3ee;--t-mmsi:#2dd4bf;
-  --t-icao:#7dd3fc;--t-cve:#f87171;--t-asn:#d8b4fe;--t-company:#fbbf24;--t-name:#e2e8f0;--c-social:#60a5fa;--c-image:#f472b6;--c-geo:#34d399;--c-transport:#38bdf8;--c-infra:#a78bfa;--c-entities:#fbbf24;--c-archive:#94a3b8;--c-conflict:#f87171;--c-disinfo:#fb923c;--c-lang:#2dd4bf;--c-learn:#e879f9;--c-weapons:#ef4444;--c-ai:#c084fc;--c-analysis:#22d3ee;--c-dd:#a3e635;--c-actors:#f97316;--c-legal:#0ea5e9;--c-ethics:#14b8a6;--t-unit:#f97316;
+  --t-icao:#7dd3fc;--t-cve:#f87171;--t-asn:#d8b4fe;--t-company:#fbbf24;--t-name:#e2e8f0;--c-social:#60a5fa;--c-image:#f472b6;--c-geo:#34d399;--c-transport:#38bdf8;--c-infra:#a78bfa;--c-entities:#fbbf24;--c-archive:#94a3b8;--c-conflict:#f87171;--c-disinfo:#fb923c;--c-lang:#2dd4bf;--c-learn:#e879f9;--c-weapons:#ef4444;--c-ai:#c084fc;--c-analysis:#22d3ee;--c-dd:#a3e635;--c-actors:#f97316;--c-legal:#0ea5e9;--c-ethics:#14b8a6;--t-unit:#f97316;--t-target:#e11d48;
 }
 body.light{--bg:#eaf2f9;--bg2:#f1f6fb;--panel:#fff;--panel2:#f1f6fb;--line:#d3e1ee;--text:#13233a;--muted:#4f6075;--dim:#8395aa;--accent:#1b5c96;--accent2:#a15c00;--danger:#b42318;--ok:#1d6b43;--warn:#8a5a00}
 body.light{--t-name:#334155;--t-hash:#64748b}
@@ -134,6 +134,7 @@ nav.tabs .n{font:11px var(--mono);color:var(--dim);margin-left:5px}
 .more{background:none;border:0;color:var(--accent);font-size:12.5px;padding:4px 0}
 .empty{border:1px dashed var(--line);border-radius:14px;padding:50px 20px;text-align:center;color:var(--muted)}
 .empty b{color:var(--text)}
+.glegend .gk{display:inline-flex;align-items:center;gap:6px}.glegend .gk i{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-style:normal;font-size:10px;font-weight:700;color:#0b1220}.glegend .gk b{color:var(--text)}.glegend .gk0{opacity:.45}.glegend .chk{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
 #graph{width:100%;height:calc(100vh - 170px);min-height:480px;background:var(--panel);border:1px solid var(--line);border-radius:14px;display:block}
 .glegend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:12px;margin-bottom:10px}
 .tl{position:relative;padding-left:26px}
@@ -321,7 +322,7 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
       <div class="ents" id="ents"></div>
     </div>
     <div class="view" id="v-graph">
-      <div class="glegend"><span>■ evidence item</span><span>● selector (colour = type, size = score)</span><span>Drag nodes · click a selector to jump to its lead card</span></div>
+      <div class="glegend" id="glegend"></div>
       <svg id="graph"></svg>
     </div>
     <div class="view" id="v-tl"><div class="tl" id="tl"></div></div>
@@ -371,7 +372,7 @@ const TYPES={
  url:{n:"URL",spec:6},domain:{n:"Domain",spec:6},ip:{n:"IP address",spec:6},email:{n:"Email",spec:8},handle:{n:"Username",spec:5},
  coords:{n:"Coordinates",spec:7},hash:{n:"File hash",spec:9},btc:{n:"Bitcoin address",spec:8},eth:{n:"Ethereum/EVM address",spec:8},
  tron:{n:"TRON address",spec:8},phone:{n:"Phone",spec:7},imo:{n:"Ship IMO",spec:9},mmsi:{n:"Ship MMSI",spec:8},icao:{n:"Aircraft ICAO hex",spec:8},
- cve:{n:"CVE",spec:6},asn:{n:"ASN",spec:4},company:{n:"UK company no.",spec:8},unit:{n:"Military unit / armed group",spec:5},name:{n:"Person / organisation",spec:4}
+ cve:{n:"CVE",spec:6},asn:{n:"ASN",spec:4},company:{n:"UK company no.",spec:8},unit:{n:"Military unit / armed group",spec:5},name:{n:"Person / organisation",spec:4},target:{n:"Target / protected site",spec:6}
 };
 const FREEMAIL=new Set("gmail.com googlemail.com outlook.com hotmail.com live.com yahoo.com ymail.com icloud.com me.com proton.me protonmail.com pm.me tutanota.com tuta.io gmx.com gmx.de mail.ru bk.ru inbox.ru list.ru yandex.ru yandex.com qq.com 163.com 126.com sina.com aol.com zoho.com".split(" "));
 const PLATFORM_HOSTS=new Set("t.me telegram.me x.com twitter.com facebook.com fb.com instagram.com tiktok.com youtube.com youtu.be vk.com ok.ru reddit.com discord.com discordapp.com bsky.app weibo.com xiaohongshu.com linkedin.com threads.net google.com maps.google.com gmail.com outlook.com wa.me whatsapp.com archive.org web.archive.org archive.ph".split(" "));
@@ -496,6 +497,15 @@ function extract(raw){
    else if(/youtube\.com$/.test(h)&&p[0]&&p[0].startsWith("@"))add("handle",p[0].slice(1),{platform:"YouTube"});
    else if(/bsky\.app$/.test(h)&&p[0]==="profile"&&p[1])add("handle",p[1],{platform:"Bluesky"});
  }catch(e){}});
+ // targets: named protected sites and civilian objects ("Al-Shifa Hospital", "hospital in Mrauk-U")
+ const TK="hospital|clinic|medical cent(?:re|er)|health cent(?:re|er)|maternity ward|school|university|kindergarten|mosque|church|cathedral|synagogue|monastery|temple|market|marketplace|bakery|shelter|refugee camp|IDP camp|displacement camp|camp|aid convoy|humanitarian convoy|food distribution (?:point|site|centre|center)|aid distribution (?:point|site|centre|center)|water (?:plant|station|treatment plant)|desalination plant|power (?:plant|station)|dam|museum|heritage site|cemetery";
+ const reT=new RegExp("\\b("+TK+")s?\\b","gi");const NAME_BEFORE=/((?:(?:al|el|Al|El|Ar|As|An|ad|Ad)[-‑])?[A-Z][\w'’‑-]*(?:\s+(?:(?:al|el|Al|El)[-‑])?[A-Z][\w'’‑-]*){0,3})\s+$/;
+ const NAME_AFTER=/^\s+(?:in|at|near|of)\s+((?:(?:al|el|Al|El)[-‑])?[A-Z][\w'’‑-]*(?:\s+[A-Z][\w'’‑-]*){0,2})/;
+ const T_STOP=/^(The|A|An|In|At|On|Of|Near|And|By|From|Its|Their|This|That|Local|Main|Central|Old|New|Nearby|Another|Second|Third|Hits?|Strikes?|Struck|Attacks?|Attacked|Shells?|Shelled|Bombs?|Bombed|Raids?|Raided|Targets?|Targeted|Destroys?|Destroyed|Damaged|Burns?|Burned|Besieges?|Besieged|Storms?|Stormed|Evacuates?|Evacuated|Surrounds?|Surrounded|Inside|Outside|Toward|Towards|Into|Says|Said|Killed|Kills?)$/;
+ while((m=reT.exec(text))){const kw=m[1];const before=text.slice(Math.max(0,m.index-60),m.index);const after=text.slice(m.index+m[0].length,m.index+m[0].length+50);
+   let nm=(NAME_BEFORE.exec(before)||[])[1]||"";const w=nm.split(/\s+/).filter(Boolean);while(w.length&&T_STOP.test(w[0]))w.shift();nm=w.join(" ");
+   if(nm){add("target",nm+" "+kw.replace(/\b\w/g,c=>c.toUpperCase()));continue;}
+   const af=NAME_AFTER.exec(after);if(af){const pl=af[1].split(/\s+/);while(pl.length&&T_STOP.test(pl[pl.length-1]))pl.pop();if(pl.length)add("target",kw.toLowerCase()+" in "+pl.join(" "));}}
  // de-dup
  const seen=new Set();return out.filter(o=>{const k=key(o.t,o.v);if(seen.has(k))return false;seen.add(k);return true;});
 }
@@ -577,6 +587,7 @@ function pivots(e){const v=e.v,t=e.t;const L=(n,u,why,op)=>({n,u,why,op:op||"low
  case"asn":{const n=v.replace(/^AS/i,"");return[L("Network owner (HE BGP)","https://bgp.he.net/AS"+n,"Who operates it"),L("ASN overview (ipinfo)","https://ipinfo.io/AS"+n,"Prefixes and hosting type"),L("Hosts on ASN (Shodan)","https://www.shodan.io/search?query=asn%3AAS"+n,"Infrastructure spread")];}
  case"company":return[L("Companies House record","https://find-and-update.company-information.service.gov.uk/company/"+E(v),"Officers, PSCs, filings"),L("OpenCorporates","https://opencorporates.com/companies/gb/"+E(v),"Network and other jurisdictions"),L("Sanctions / PEP (OpenSanctions)","https://www.opensanctions.org/search/?q="+E(v),"Designations"),L("Leaks and records (Aleph)","https://aleph.occrp.org/search?q="+E(v),"Leaks and court records")];
  case"unit":{const T=(e.x&&e.x.terms)||[v],Sn=(e.x&&e.x.sanc)||[v],q=orq(T);const out=[];Sn.slice(0,2).forEach((s,i)=>out.push(L(i?"Sanctions: "+s:"Sanctions & designations: "+s+" (OpenSanctions)","https://www.opensanctions.org/search/?q="+E(s),i?"Ministry / related entity":"Listed units, commanders, fronts")));((e.x&&e.x.ex)||[]).forEach(z=>out.push(L(z[0],z[1],"Dedicated resource")));out.push(L("Commanders & chain of command (WhoWasInCommand)","https://www.google.com/search?q="+E("site:whowasincommand.com ("+q+")"),"Units, postings, areas of operation"),L("Armed-group profile (Mapping Militants)","https://www.google.com/search?q="+E("site:mappingmilitants.org ("+q+")"),"History, leadership, alliances"),L("Conflict actor record (UCDP)","https://www.google.com/search?q="+E("site:ucdp.uu.se ("+q+")"),"Conflicts and fatalities since 1989"),L("Conflict classification & parties (RULAC)","https://www.google.com/search?q="+E("site:rulac.org ("+q+")"),"Which law applies to this party"),L("Actor profiles (ACLED)","https://www.google.com/search?q="+E("site:acleddata.com ("+q+")"),"Recent activity analysis"),L("Insignia & uniforms","https://www.google.com/search?q="+E("site:uniforminsignia.org ("+q+")"),"Match patches seen in footage"),L("Other incidents by this actor (Violations Watch)","/?q="+E((e.x&&e.x.aka)||v),"Pattern of conduct"),L("Adverse media & reports","https://www.google.com/search?q="+E("("+q+") (abuses OR atrocities OR \"human rights\" OR commander)"),"NGO and UN reporting"));return out;}
+ case"target":return[L("Find the site (OpenStreetMap)","https://www.openstreetmap.org/search?query="+E(v),"Geolocate it first"),L("Satellite search (Google Maps)","https://www.google.com/maps/search/"+E(v),"Damage visible? Compare dates"),L("Earlier reports of attacks","https://www.google.com/search?q=%22"+E(v)+"%22+(strike+OR+attack+OR+shelling+OR+airstrike+OR+bombed)","Pattern of attacks on this site"),L("Humanitarian reporting (ReliefWeb)","https://reliefweb.int/updates?search="+E(v),"UN / NGO situation reports"),L("Civilian harm (Airwars)","https://www.google.com/search?q="+E("site:airwars.org \""+v+"\""),"Casualty records"),L("Conflict events (ACLED)","https://acleddata.com/","Search the event dataset for this place","low")];
  case"name":return[L("Sanctions / PEP (OpenSanctions)","https://www.opensanctions.org/search/?q="+E(v),"Screen first"),L("Leaks and records (OCCRP Aleph)","https://aleph.occrp.org/search?q="+E(v),"Leaks, registries, courts"),L("Offshore Leaks (ICIJ)","https://offshoreleaks.icij.org/search?q="+E(v),"Offshore entities"),L("Officers (OpenCorporates)","https://opencorporates.com/officers?q="+E(v),"Directorships"),L("Adverse media","https://www.google.com/search?q=%22"+E(v)+"%22+(fraud+OR+sanctions+OR+investigation+OR+arrested)","Risk terms"),L("Screening (dilisense, paste name)","https://dilisense.com/en","Watchlists","med")];
  }return[];}
 
@@ -594,6 +605,7 @@ function nextAction(e){const t=e.t;
   phone:"<b>Search all number formats</b>, then check the account footprint. Treat messaging-app lookups as high OPSEC.",
   imo:"<b>Pull the ownership and flag history</b> (Equasis), then sanctions-screen, then check AIS gaps.",mmsi:"<b>Confirm which ship currently holds this MMSI.</b> MMSIs change with reflagging and can be spoofed.",
   icao:"<b>Look up the registration and owner</b>, then the track history around the event time.",cve:"<b>Check whether it's exploited in the wild</b> (CISA KEV) to set priority.",asn:"<b>Identify the operator</b>, and whether it's bulletproof or residential hosting.",
+  target:"<b>Geolocate the site and establish its status at the time:</b> was it functioning as a hospital, school, shelter, etc.? Look for any claimed military use, warnings given, and earlier strikes on the same site. Check damage on dated satellite imagery.",
   unit:"<b>Pin down exactly which unit or faction:</b> confirm the chain of command and commanders for the date, then check sanctions and prior conduct. Allegations aren't attribution.",
   company:"<b>Pull officers and persons with significant control</b>, then screen each of them.",name:"<b>Screen against sanctions and PEP lists first</b>, then leaks and adverse media. Confirm identity using a date of birth or registry number."};
  return{u:0,m:M[t]||"Review."};}
@@ -789,7 +801,9 @@ let G=null;
 function renderGraph(){const svg=$("#graph");const W=svg.clientWidth||900,H=svg.clientHeight||600;
  const nodes=[],links=[];const idx={};
  S.items.forEach(it=>{idx["i:"+it.id]=nodes.push({id:"i:"+it.id,kind:"item",label:it.label.slice(0,28),x:W/2+(Math.random()-.5)*200,y:H/2+(Math.random()-.5)*200})-1;});
- Object.values(S.ents).forEach(e=>{idx["e:"+e.k]=nodes.push({id:"e:"+e.k,kind:"ent",t:e.t,k:e.k,label:e.v.length>30?e.v.slice(0,28)+"…":e.v,r:5+e.score/2,x:W/2+(Math.random()-.5)*400,y:H/2+(Math.random()-.5)*300})-1;
+ renderGLegend();
+ Object.values(S.ents).forEach(e=>{const key=KEY_T.has(e.t);if(gOpt.keyOnly&&!key)return;const lim=key?34:30;
+   idx["e:"+e.k]=nodes.push({id:"e:"+e.k,kind:"ent",t:e.t,k:e.k,key,v:e.v,ocr:!!e.ocrOnly,prio:e.prio,src:sourcesOf(e),label:e.v.length>lim?e.v.slice(0,lim-2)+"…":e.v,r:key?Math.max(14,9+e.score/2):3.5+e.score/4,x:W/2+(Math.random()-.5)*400,y:H/2+(Math.random()-.5)*300})-1;
    e.items.forEach(id=>{if(idx["i:"+id]!=null)links.push([idx["i:"+id],idx["e:"+e.k]]);});});
  if(!nodes.length){svg.innerHTML=`<text x="50%" y="50%" text-anchor="middle" fill="var(--muted)">Add evidence to see how selectors connect across items.</text>`;return;}
  for(let it=0;it<260;it++){const a=.9*(1-it/260);
@@ -799,10 +813,25 @@ function renderGraph(){const svg=$("#graph");const W=svg.clientWidth||900,H=svg.
  let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;nodes.forEach(n=>{x0=Math.min(x0,n.x);x1=Math.max(x1,n.x);y0=Math.min(y0,n.y);y1=Math.max(y1,n.y);});
  const sx=(W-260)/Math.max(1,x1-x0),sy=(H-80)/Math.max(1,y1-y0),sc=Math.min(sx,sy,3);nodes.forEach(n=>{n.x=40+(n.x-x0)*sc+((W-260)-(x1-x0)*sc)/2;n.y=40+(n.y-y0)*sc+((H-80)-(y1-y0)*sc)/2;});
  G={nodes,links};draw();}
+// Key indicators: what a violations investigation turns on (where, who, which unit, what was hit). Drawn larger, labelled and on top.
+const KEY_T=new Set(["coords","handle","name","unit","target"]);
+const KEY_GLYPH={coords:"📍",handle:"@",name:"👤",unit:"⚔",target:"🎯"};
+const KEY_LABEL={coords:"Location",handle:"Username",name:"Person / org",unit:"Military unit / armed group",target:"Target / protected site"};
+const gOpt={keyOnly:false,allLabels:false};
+function renderGLegend(){const el=$("#glegend");if(!el)return;const all=Object.values(S.ents);
+ el.innerHTML=[...KEY_T].map(t=>{const n=all.filter(e=>e.t===t).length;return`<span class="gk${n?"":" gk0"}"><i style="background:var(--t-${t})">${KEY_GLYPH[t]}</i>${esc(KEY_LABEL[t])} <b>${n}</b></span>`;}).join("")+
+ `<span>■ evidence item · ● other selectors (small, labels hidden)</span><span>Ring = in 2+ independent sources · dashed = read by OCR, unconfirmed</span>`+
+ `<label class="chk"><input type="checkbox" id="gKeyOnly"${gOpt.keyOnly?" checked":""}> Key indicators only</label><label class="chk"><input type="checkbox" id="gAllLab"${gOpt.allLabels?" checked":""}> Label every selector</label><span>Drag nodes · click a selector to open its lead card</span>`;
+ $("#gKeyOnly").onchange=e=>{gOpt.keyOnly=e.target.checked;renderGraph();};$("#gAllLab").onchange=e=>{gOpt.allLabels=e.target.checked;draw();};}
 function draw(){const svg=$("#graph");const{nodes,links}=G;
- svg.innerHTML=links.map(([i,j])=>`<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${nodes[j].x}" y2="${nodes[j].y}" stroke="var(--line)" stroke-width="1.4"/>`).join("")+
- nodes.map((n,i)=>n.kind==="item"?`<g data-n="${i}" style="cursor:grab"><rect x="${n.x-9}" y="${n.y-9}" width="18" height="18" rx="4" fill="var(--panel2)" stroke="var(--accent)" stroke-width="2"/><text x="${n.x}" y="${n.y-14}" text-anchor="middle" font-size="11" fill="var(--text)" font-weight="600">${esc(n.label)}</text></g>`
-  :`<g data-n="${i}" style="cursor:pointer"><circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="var(--t-${n.t})" fill-opacity=".85" stroke="var(--bg)" stroke-width="2"/><text x="${n.x+n.r+4}" y="${n.y+4}" font-size="10.5" fill="var(--muted)" font-family="ui-monospace,Menlo,monospace">${esc(n.label)}</text></g>`).join("");}
+ const lk=links.map(([i,j])=>{const B=nodes[j];return B.key?`<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${B.x}" y2="${B.y}" stroke="var(--t-${B.t})" stroke-opacity=".55" stroke-width="2"/>`:`<line x1="${nodes[i].x}" y1="${nodes[i].y}" x2="${B.x}" y2="${B.y}" stroke="var(--line)" stroke-opacity=".7" stroke-width="1"/>`;});
+ const lab=(n,x,y,big)=>`<text x="${x}" y="${y}" font-size="${big?12.5:10}" ${big?'font-weight="700" fill="var(--text)"':'fill="var(--dim)"'} font-family="ui-monospace,Menlo,monospace" stroke="var(--panel)" stroke-width="3.5" paint-order="stroke" stroke-linejoin="round">${esc(n.label)}</text>`;
+ const node=(n,i)=>{if(n.kind==="item")return`<g data-n="${i}" style="cursor:grab"><rect x="${n.x-9}" y="${n.y-9}" width="18" height="18" rx="4" fill="var(--panel2)" stroke="var(--accent)" stroke-width="2"/><text x="${n.x}" y="${n.y-14}" text-anchor="middle" font-size="11" fill="var(--muted)" font-weight="600" stroke="var(--panel)" stroke-width="3" paint-order="stroke">${esc(n.label)}</text><title>${esc(n.label)}</title></g>`;
+  const tip=`<title>${esc(TYPES[n.t].n)}: ${esc(n.v)} · ${esc(n.prio)} · ${n.src} source${n.src===1?"":"s"}${n.ocr?" · read by OCR, unconfirmed":""}</title>`;
+  if(!n.key)return`<g data-n="${i}" style="cursor:pointer"><circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="var(--t-${n.t})" fill-opacity=".45"/>${gOpt.allLabels?lab(n,n.x+n.r+3,n.y+3.5,false):""}${tip}</g>`;
+  return`<g data-n="${i}" style="cursor:pointer">${n.src>1?`<circle cx="${n.x}" cy="${n.y}" r="${n.r+5}" fill="none" stroke="var(--t-${n.t})" stroke-width="2.5" stroke-opacity=".8"/>`:""}<circle cx="${n.x}" cy="${n.y}" r="${n.r}" fill="var(--t-${n.t})" stroke="${n.ocr?"var(--text)":"var(--panel)"}" stroke-width="2" ${n.ocr?'stroke-dasharray="3 2"':""}/><text x="${n.x}" y="${n.y+n.r*.36}" text-anchor="middle" font-size="${Math.round(n.r*1.15)}" font-weight="700" fill="#0b1220" style="pointer-events:none">${KEY_GLYPH[n.t]}</text>${lab(n,n.x+n.r+(n.src>1?9:5),n.y+4.5,true)}${tip}</g>`;};
+ const order=nodes.map((n,i)=>[n,i]).sort((a,b)=>(a[0].kind==="ent"&&a[0].key?2:a[0].kind==="item"?1:0)-(b[0].kind==="ent"&&b[0].key?2:b[0].kind==="item"?1:0));
+ svg.innerHTML=lk.join("")+order.map(([n,i])=>node(n,i)).join("");}
 (function(){let drag=null,moved=false;const svg=document.getElementById("graph");
  svg.addEventListener("mousedown",e=>{const g=e.target.closest("[data-n]");if(!g)return;drag=G.nodes[+g.dataset.n];moved=false;});
  window.addEventListener("mousemove",e=>{if(!drag)return;const r=svg.getBoundingClientRect();drag.x=e.clientX-r.left;drag.y=e.clientY-r.top;moved=true;draw();});
