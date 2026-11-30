@@ -17,7 +17,7 @@
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --t-url:#60a5fa;--t-domain:#a78bfa;--t-ip:#c084fc;--t-email:#f472b6;--t-handle:#38bdf8;--t-coords:#34d399;
   --t-hash:#94a3b8;--t-btc:#f59e0b;--t-eth:#818cf8;--t-tron:#ef4444;--t-phone:#fb7185;--t-imo:#22d3ee;--t-mmsi:#2dd4bf;
-  --t-icao:#7dd3fc;--t-cve:#f87171;--t-asn:#d8b4fe;--t-company:#fbbf24;--t-name:#e2e8f0;
+  --t-icao:#7dd3fc;--t-cve:#f87171;--t-asn:#d8b4fe;--t-company:#fbbf24;--t-name:#e2e8f0;--t-unit:#f97316;
 }
 body.light{--bg:#eaf2f9;--bg2:#f1f6fb;--panel:#fff;--panel2:#f1f6fb;--line:#d3e1ee;--text:#13233a;--muted:#4f6075;--dim:#8395aa;--accent:#1b5c96;--accent2:#a15c00;--danger:#b42318;--ok:#1d6b43;--warn:#8a5a00}
 body.light{--t-name:#334155;--t-hash:#64748b}
@@ -275,7 +275,7 @@ const TYPES={
  url:{n:"URL",spec:6},domain:{n:"Domain",spec:6},ip:{n:"IP address",spec:6},email:{n:"Email",spec:8},handle:{n:"Username",spec:5},
  coords:{n:"Coordinates",spec:7},hash:{n:"File hash",spec:9},btc:{n:"Bitcoin address",spec:8},eth:{n:"Ethereum/EVM address",spec:8},
  tron:{n:"TRON address",spec:8},phone:{n:"Phone",spec:7},imo:{n:"Ship IMO",spec:9},mmsi:{n:"Ship MMSI",spec:8},icao:{n:"Aircraft ICAO hex",spec:8},
- cve:{n:"CVE",spec:6},asn:{n:"ASN",spec:4},company:{n:"UK company no.",spec:8},name:{n:"Person / organisation",spec:4}
+ cve:{n:"CVE",spec:6},asn:{n:"ASN",spec:4},company:{n:"UK company no.",spec:8},unit:{n:"Military unit / armed group",spec:5},name:{n:"Person / organisation",spec:4}
 };
 const FREEMAIL=new Set("gmail.com googlemail.com outlook.com hotmail.com live.com yahoo.com ymail.com icloud.com me.com proton.me protonmail.com pm.me tutanota.com tuta.io gmx.com gmx.de mail.ru bk.ru inbox.ru list.ru yandex.ru yandex.com qq.com 163.com 126.com sina.com aol.com zoho.com".split(" "));
 const PLATFORM_HOSTS=new Set("t.me telegram.me x.com twitter.com facebook.com fb.com instagram.com tiktok.com youtube.com youtu.be vk.com ok.ru reddit.com discord.com discordapp.com bsky.app weibo.com xiaohongshu.com linkedin.com threads.net google.com maps.google.com gmail.com outlook.com wa.me whatsapp.com archive.org web.archive.org archive.ph".split(" "));
@@ -292,6 +292,8 @@ const PLATFORM=[
 const VOLATILE=new Set(["X / Twitter","Telegram","TikTok","Instagram","Facebook","YouTube","VK","Reddit","Discord","Bluesky","Weibo","RedNote","Threads","OK.ru","LinkedIn"]);
 const TRACK={fbclid:"Facebook click ID (ties the click to a Meta session)",gclid:"Google Ads click ID",igshid:"Instagram share ID (can tie to the sharer)",igsh:"Instagram share ID (can tie to the sharer)",si:"Share ID (YouTube/Spotify), which can tie to the sharer",s:"X share-source code",t:"Share token or timestamp",utm_source:"Campaign source",utm_medium:"Campaign medium",utm_campaign:"Campaign name (useful for attribution)",utm_content:"Campaign content",utm_term:"Campaign term",ref:"Referrer tag",mibextid:"Facebook share ID",share_id:"Share ID"};
 
+const UNIT_ALIAS={"rsf":"Rapid Support Forces","saf":"Sudanese Armed Forces","idf":"Israel Defense Forces","houthis":"Ansar Allah (Houthis)","ansar allah":"Ansar Allah (Houthis)","isis":"Islamic State","tatmadaw":"Myanmar military","pdf":"People's Defence Force","sdf":"Syrian Democratic Forces","hts":"Hayat Tahrir al-Sham","pmf":"Popular Mobilization Forces","lna":"Libyan National Army","bla":"Baloch Liberation Army","vdp":"Volunteers for the Defence of the Homeland","wagner":"Wagner Group","al-shabaab":"al-Shabaab"};
+const unitName=v=>UNIT_ALIAS[v.toLowerCase()]||v;
 /* ---------------- state ---------------- */
 let S=fresh();
 function fresh(){return{name:"Untitled case",items:[],ents:{},log:[],created:Date.now()};}
@@ -343,6 +345,8 @@ function extract(raw){
  (text.match(/\bCVE-\d{4}-\d{4,7}\b/gi)||[]).forEach(c=>add("cve",c.toUpperCase()));
  const reAS=/\bAS(\d{2,10})\b/g;while((m=reAS.exec(text)))add("asn","AS"+m[1]);
  const reCo=/\b(?:company\s+(?:no\.?|number|reg(?:istration)?\.?\s*no\.?)|CRN)[\s:#]*([0-9]{8}|[A-Z]{2}[0-9]{6})\b/gi;while((m=reCo.exec(text)))add("company",m[1].toUpperCase());
+ const reU=/\b(\d{1,3}(?:st|nd|rd|th)\s+(?:[A-Z][A-Za-z-]+\s+){0,3}(?:Brigade|Division|Battalion|Regiment|Corps|Army|Squadron|Wing|Fleet|Group|Light Infantry Division|Infantry Battalion))\b/g;while((m=reU.exec(text)))add("unit",m[1]);
+ const reK=/(^|[^A-Za-z])(Rapid Support Forces|RSF|Sudanese Armed Forces|SAF|Wagner Group|Africa Corps|Hamas|Al-Qassam Brigades|Hezbollah|Houthis|Ansar Allah|ISWAP|JNIM|Islamic State|ISIS|IS-Sahel|al-Shabaab|Al-Shabaab|Boko Haram|M23|ADF|CODECO|Tatmadaw|Myanmar military|Arakan Army|Kachin Independence Army|People\'s Defence Force|PDF|Karenni Army|TPLF|Fano|Hayat Tahrir al-Sham|HTS|Syrian Democratic Forces|SDF|PKK|ELN|Clan del Golfo|Sinaloa Cartel|CJNG|Viv Ansanm|Lakurawa|Israel Defense Forces|IDF|Russian Armed Forces|Rosgvardia|Akhmat|Wagner|Taliban|TTP|Baloch Liberation Army|BLA|IRGC|Basij|Kataib Hezbollah|Popular Mobilization Forces|PMF|Libyan National Army|LNA|Janjaweed|SPLM-N|Volunteers for the Defence of the Homeland|VDP|Dozo|Ambazonia Defence Forces)(?=[^A-Za-z]|$)/g;while((m=reK.exec(text)))add("unit",m[2]);
  const reH=/(^|[\s(,;])@([A-Za-z0-9_][A-Za-z0-9_.]{2,29})\b/g;while((m=reH.exec(noEmail)))add("handle",m[2].replace(/\.$/,""));
  // URL-derived handles
  urls.forEach(u=>{try{const U=new URL(u);const h=U.hostname.replace(/^www\.|^m\.|^mobile\./,"");const p=U.pathname.split("/").filter(Boolean);
@@ -434,6 +438,7 @@ function pivots(e){const v=e.v,t=e.t;const L=(n,u,why,op)=>({n,u,why,op:op||"low
  case"cve":return[L("NVD detail","https://nvd.nist.gov/vuln/detail/"+E(v),"Severity and affected products"),L("Exploited in the wild? (CISA KEV)","https://www.cisa.gov/known-exploited-vulnerabilities-catalog?search_api_fulltext="+E(v),"Priority signal"),L("Threat reports mentioning it","https://www.google.com/search?q=%22"+E(v)+"%22+exploited","Actor use")];
  case"asn":{const n=v.replace(/^AS/i,"");return[L("Network owner (HE BGP)","https://bgp.he.net/AS"+n,"Who operates it"),L("ASN overview (ipinfo)","https://ipinfo.io/AS"+n,"Prefixes and hosting type"),L("Hosts on ASN (Shodan)","https://www.shodan.io/search?query=asn%3AAS"+n,"Infrastructure spread")];}
  case"company":return[L("Companies House record","https://find-and-update.company-information.service.gov.uk/company/"+E(v),"Officers, PSCs, filings"),L("OpenCorporates","https://opencorporates.com/companies/gb/"+E(v),"Network and other jurisdictions"),L("Sanctions / PEP (OpenSanctions)","https://www.opensanctions.org/search/?q="+E(v),"Designations"),L("Leaks and records (Aleph)","https://aleph.occrp.org/search?q="+E(v),"Leaks and court records")];
+ case"unit":return[L("Sanctions & terrorist designations (OpenSanctions)","https://www.opensanctions.org/search/?q="+E(v),"Listed units, commanders, fronts"),L("Commanders & chain of command (WhoWasInCommand)","https://www.google.com/search?q="+E('site:whowasincommand.com "'+v+'"'),"State security-force units, postings, areas of operation"),L("Armed-group profile (Mapping Militants)","https://www.google.com/search?q="+E('site:mappingmilitants.org "'+v+'"'),"History, leadership, alliances, rivals"),L("Conflict actor record (UCDP)","https://www.google.com/search?q="+E('site:ucdp.uu.se "'+v+'"'),"Conflicts and fatalities since 1989"),L("Conflict classification & parties (RULAC)","https://www.google.com/search?q="+E('site:rulac.org "'+v+'"'),"Which law applies to this party"),L("Actor profiles (ACLED)","https://www.google.com/search?q="+E('site:acleddata.com "'+v+'"'),"Recent activity analysis"),L("Insignia & uniforms","https://www.google.com/search?q="+E('site:uniforminsignia.org "'+v+'"'),"Match patches seen in footage"),L("Other incidents by this actor (Violations Watch)","/?q="+E(v),"Pattern of conduct"),L("Adverse media & reports","https://www.google.com/search?q=%22"+E(v)+"%22+(abuses+OR+atrocities+OR+%22human+rights%22+OR+commander)","NGO and UN reporting")];
  case"name":return[L("Sanctions / PEP (OpenSanctions)","https://www.opensanctions.org/search/?q="+E(v),"Screen first"),L("Leaks and records (OCCRP Aleph)","https://aleph.occrp.org/search?q="+E(v),"Leaks, registries, courts"),L("Offshore Leaks (ICIJ)","https://offshoreleaks.icij.org/search?q="+E(v),"Offshore entities"),L("Officers (OpenCorporates)","https://opencorporates.com/officers?q="+E(v),"Directorships"),L("Adverse media","https://www.google.com/search?q=%22"+E(v)+"%22+(fraud+OR+sanctions+OR+investigation+OR+arrested)","Risk terms"),L("Screening (dilisense, paste name)","https://dilisense.com/en","Watchlists","med")];
  }return[];}
 
@@ -451,6 +456,7 @@ function nextAction(e){const t=e.t;
   phone:"<b>Search all number formats</b>, then check the account footprint. Treat messaging-app lookups as high OPSEC.",
   imo:"<b>Pull the ownership and flag history</b> (Equasis), then sanctions-screen, then check AIS gaps.",mmsi:"<b>Confirm which ship currently holds this MMSI.</b> MMSIs change with reflagging and can be spoofed.",
   icao:"<b>Look up the registration and owner</b>, then the track history around the event time.",cve:"<b>Check whether it's exploited in the wild</b> (CISA KEV) to set priority.",asn:"<b>Identify the operator</b>, and whether it's bulletproof or residential hosting.",
+  unit:"<b>Pin down exactly which unit or faction:</b> confirm the chain of command and commanders for the date, then check sanctions and prior conduct. Allegations aren't attribution.",
   company:"<b>Pull officers and persons with significant control</b>, then screen each of them.",name:"<b>Screen against sanctions and PEP lists first</b>, then leaks and adverse media. Confirm identity using a date of birth or registry number."};
  return{u:0,m:M[t]||"Review."};}
 
@@ -466,7 +472,7 @@ const CREDN={"1":"Confirmed","2":"Probably true","3":"Possibly true","4":"Doubtf
 function weight(it){const r=RELV[it.rel],c=CREDV[it.cred||it.credS];const w=r+c;if(it.rel==="F"&&(it.cred||it.credS)==="6")return["Unassessed","w-un"];return w>=8?["Strong","w-strong"]:w>=5?["Moderate","w-mod"]:["Weak","w-weak"];}
 
 /* ---------------- ingest ---------------- */
-function addEntity(t,v,x,itemId){const k=key(t,v);let e=S.ents[k];
+function addEntity(t,v,x,itemId){if(t==="unit")v=unitName(v);const k=key(t,v);let e=S.ents[k];
  if(!e){const en=enrich(t,v,x||{});e=S.ents[k]={k,t,v,x:x||{},items:[],status:"New",note:"",facts:en.f,time:en.time,volatile:en.volatile,platform:en.platform||(x&&x.platform)||null,warn:en.warn,added:Date.now()};}
  else if(x&&x.platform&&!e.platform)e.platform=x.platform;
  if(!e.items.includes(itemId))e.items.push(itemId);return k;}
@@ -676,7 +682,7 @@ function ingestIncident(inc){S=fresh();S.name=inc.id+" · "+(inc.place||inc.loca
  // precision warning on coordinates
  if(inc.lat!=null){const k=key("coords",(+inc.lat).toFixed(6).replace(/0+$/,"").replace(/\.$/,"")+", "+(+inc.lon).toFixed(6).replace(/0+$/,"").replace(/\.$/,""));const e=S.ents[k]||Object.values(S.ents).find(x=>x.t==="coords");
    if(e){e.facts.push(["Precision",(inc.precision||"unknown")+" level"]);if(inc.precision&&inc.precision!=="town"){e.warn="Approximate "+inc.precision+"-level point: geolocate the actual site before using it";}}}
- if(inc.perpetrator&&inc.actor_type&&!/unidentified/i.test(inc.actor_type)){const it=S.items[0];it.ents.push(addEntity("name",inc.perpetrator.replace(/\s*\(.*$/,"").slice(0,80),{},it.id));}
+ if(inc.perpetrator&&inc.actor_type&&!/unidentified/i.test(inc.actor_type)){const it=S.items[0];inc.perpetrator.replace(/\s*\(.*$/,"").split(/;|,| and | or /).map(s=>s.trim()).filter(s=>s.length>2&&s.length<80).slice(0,3).forEach(n=>it.ents.push(addEntity("unit",n,{},it.id)));}
  const arch={};(inc.archives||[]).forEach(a=>{arch[a.url]=a;});
  (inc.links||[]).forEach(u=>{const it=ingestTextQuiet(u,hostOf(u),"F",hostOf(u));const k=key("url",u);const e=S.ents[k];
    if(e&&arch[u]){e.status="Preserved";e.facts.push(["Archived copy",arch[u].archived_url]);if(arch[u].at)e.facts.push(["Archived at",fmtT(Date.parse(arch[u].at))]);}
@@ -730,7 +736,7 @@ function playbook(inc,a){const P=[];const L=(n,u,op)=>({n,u,op:op||"low"});const
  if(/displacement|starvation|siege/.test(types))P.push({t:"Check humanitarian data",w:"Displacement tracking and food-security phases help corroborate scale.",l:[L("IOM DTM","https://dtm.iom.int"),L("IPC","https://www.ipcinfo.org"),L("ReliefWeb","https://reliefweb.int/updates?search="+E(placeShort))]});
  if(inc.children)P.push({t:"Children: follow the six grave violations framework",w:"Compare with UN reporting. Never record child victims' names or identifiable images.",l:[L("UN CAAC","https://childrenandarmedconflict.un.org")]});
  P.push({t:"Check event datasets for the same incident",w:"Independent coding of the event (date, actor, fatalities) helps corroborate or contradict it.",l:[L("ACLED","https://acleddata.com"),L("CrisisWatch","https://www.crisisgroup.org/crisiswatch")]});
- if(inc.perpetrator&&!/unidentified/i.test(inc.actor_type||""))P.push({t:"Profile the alleged perpetrator",w:"Check prior incidents, sanctions designations and unit-level reporting.",l:[L("OpenSanctions","https://www.opensanctions.org/search/?q="+E(inc.perpetrator.replace(/\s*\(.*$/,"").split(/[,;]| and /)[0])),L("Violations Watch: same perpetrator","/#"+E(inc.perpetrator.split(/[,;(]/)[0].trim()))]});
+ if(inc.perpetrator&&!/unidentified/i.test(inc.actor_type||"")){const pn=inc.perpetrator.replace(/\s*\(.*$/,"").split(/[,;]| and /)[0].trim();const G=s=>"https://www.google.com/search?q="+E("site:"+s+" \""+pn+"\"");P.push({t:"Profile the alleged perpetrator",w:"Identify the specific unit or faction, its commanders at the time and its record. "+(/state/i.test(inc.actor_type||"")?"For state forces, chain-of-command data matters for responsibility.":"For armed groups, check alliances, splits and designations."),l:[L("Other incidents: "+pn,"/?q="+E(pn)),L("Sanctions & designations","https://www.opensanctions.org/search/?q="+E(pn)),L("WhoWasInCommand (commanders, units)",G("whowasincommand.com")),L("Mapping Militants",G("mappingmilitants.org")),L("UCDP actor",G("ucdp.uu.se")),L("RULAC (conflict parties)",G("rulac.org")),L("ACLED actor profiles",G("acleddata.com"))]});}
  return P;}
 function renderIncident(){const box=$("#incPanel");const inc=S.incident;if(!inc){box.innerHTML="";return;}const a=assessIncident(inc);const pb=playbook(inc,a);
  const k=inc.killed||[],ij=inc.injured||[];const rng=x=>x&&x[0]!=null?(x[1]!=null&&x[1]!==x[0]?x[0]+"–"+x[1]:x[0]):"–";
