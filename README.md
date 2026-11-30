@@ -15,6 +15,7 @@ Most entries are **unverified leads, not findings**. Each one records what was r
 | `archive.json`, `archive.csv` | Every archived incident (incidents move here 28 days after they were last reported) |
 | `feed.xml`, `feeds/` | RSS feeds: all new incidents, grave violations against children, and one per country |
 | `sources.json`, `sources.js` | Source types (news agency, state media, rights group, social media…) by domain, shown next to each original report |
+| `triage/index.html` | The OSINT Triage Toolkit: opened from an incident's button at `/triage/#VW-YYYY-NNNN`, it reads that incident from `data.json` (or `archive.json`) in the browser and gives selectors, preservation status, an automated assessment and a ranked follow-up plan. Nothing is sent to a server. |
 | `mechanisms.html` | Where to take evidence: accountability mechanisms |
 | `legal.js`, `legal_types.json`, `legal_contexts.json`, `treaty.js`, `treaty_status.json` | The "what the law says" and treaty status panels |
 | `blog/` | The blog (posts in `blog/posts/`) |

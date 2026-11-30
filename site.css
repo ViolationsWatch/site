@@ -226,3 +226,7 @@ footer { margin-top: 28px; border-top: 1px solid var(--line); padding-block: 16p
 .incident-page .links { font-size: 14px; }
 .incident-page .links li { margin: 6px 0; }
 .incident-page .permalink { font-family: var(--sans); font-size: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
+
+/* OSINT Triage Toolkit button on incident cards and pages */
+.triage { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 4px; }
+.triage .note { font-size: 13px; color: var(--muted); }

@@ -167,6 +167,7 @@ ${r.disputed ? `  <section><h2 class="sub">Disputed or caveats</h2><p>${esc(r.di
   <ul class="links">
 ${links || '<li>No links recorded.</li>'}
   </ul></section>
+  <section class="triage"><a class="btn" href="/triage/#${esc(r.id)}" target="_blank" rel="noopener">OSINT Triage Toolkit</a> <span class="note">Extract selectors, check which sources are archived and get a ranked follow-up plan for this incident.</span></section>
   <section class="permalink"><p>Cite as: <i>Violations Watch</i>, ${esc(r.id)}, accessed [date], ${esc(url)}</p>
   <p><a href="${where}">Open ${esc(r.id)} in the ${archived ? 'archive' : 'interactive log'}</a> for the map, legal frameworks and treaty status. Spotted an error? Email <a href="mailto:violationswatch@proton.me?subject=${encodeURIComponent('Correction: ' + r.id)}">violationswatch@proton.me</a> with the VW number and a source.</p></section>
 </main>
