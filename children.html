@@ -342,6 +342,7 @@
         links.forEach((u) => { const li = el('li'); const l = el('a', null, u); l.href = u; l.target = '_blank'; l.rel = 'noopener noreferrer nofollow'; li.append(l);
           const ar = (r.archives || []).find((x) => x.url === u && x.archived_url); if (ar) { const z = el('a', null, 'archived copy'); z.href = ar.archived_url; z.target = '_blank'; z.rel = 'noopener noreferrer nofollow'; li.append(' · ', z); }
           ul.append(li); }); b.append(ul); }
+      const tr = el('div', 'triage'); const ta = el('a', 'btn', 'OSINT Triage Toolkit'); ta.href = '/triage/#' + r.id; ta.target = '_blank'; ta.rel = 'noopener'; tr.append(ta, el('span', 'note', 'Extract selectors, check which sources are archived and get a ranked follow-up plan. Never record or share names or identifiable images of child victims.')); b.append(tr); 
       const p = el('a', 'permalink', 'Full incident page: ' + r.id); p.href = '/i/' + r.id + '/'; b.append(p); d.append(b); });
     return d;
   }
