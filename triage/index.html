@@ -353,6 +353,11 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
 .mapact{justify-content:flex-end}.mapact>button{flex:none;min-width:120px}
 .warnl{font-size:12.5px;color:var(--warn);margin:6px 0}
 @media(max-width:640px){.maprow{grid-template-columns:1fr 1fr}.maprow input[data-mt]{grid-column:1/-1}}
+.vframes{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:6px;margin-top:8px}
+.vf{position:relative;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);cursor:pointer}
+.vf img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.vf span{position:absolute;left:4px;bottom:4px;font:600 10.5px var(--mono);padding:1px 5px;border-radius:4px;background:rgba(5,8,16,.75);color:#fff}
+.vf:hover,.vf:focus-visible{border-color:var(--accent)}.vf.on{border-color:var(--ok)}
 </style>
 </head>
 <body class="light">
@@ -829,18 +834,61 @@ function scanMarkers(buf){const n=Math.min(buf.byteLength,25*1024*1024);const u=
  gens.forEach(([n,re])=>{if(re.test(s))f.push(["Generator string found: "+n,"bad"]);});
  if(has(/Photoshop|GIMP|Lightroom|Snapseed|PicsArt|Canva/))f.push(["Editing software string present","hot"]);
  return f;}
-async function ingestFile(file){const buf=await file.arrayBuffer();const hash=await sha256(buf);
- const it={id:uid(),kind:"file",label:file.name,raw:"",source:$("#srcLabel").value.trim()||"Local file",rel:$("#srcRel").value,cred:"",credS:"6",added:Date.now(),ents:[],flags:[],file:{name:file.name,size:file.size,type:file.type||"unknown",modified:file.lastModified,sha256:hash},exif:null};
+async function ingestFile(file,opt){opt=opt||{};const buf=await file.arrayBuffer();const hash=await sha256(buf);
+ const it={id:uid(),kind:"file",label:file.name,raw:"",source:opt.source||$("#srcLabel").value.trim()||"Local file",rel:opt.rel||$("#srcRel").value,cred:"",credS:"6",added:Date.now(),ents:[],flags:[],file:{name:file.name,size:file.size,type:file.type||"unknown",modified:file.lastModified,sha256:hash},exif:null};
  S.items.push(it);it.ents.push(addEntity("hash",hash,{algo:"SHA-256",local:true},it.id));
  if(/jpe?g$/i.test(file.name)||file.type==="image/jpeg"){it.exif=parseExif(buf);}
  if(it.exif&&Object.keys(it.exif).length){const ex=it.exif;it.flags.push(["EXIF metadata present","good"]);
    if(ex.GPS){it.flags.push(["GPS location in EXIF","hot"]);it.ents.push(addEntity("coords",ex.GPS.replace(/0+(?=,)|0+$/g,""),{fromExif:file.name},it.id));}
    if(ex.Software)it.flags.push(["Software: "+ex.Software,"hot"]);}
- else if(/^image\//.test(file.type))it.flags.push(["No EXIF: stripped (normal for social media downloads)","hot"]);
+ else if(/^image\//.test(file.type)&&!opt.frame)it.flags.push(["No EXIF: stripped (normal for social media downloads)","hot"]);
+ if(opt.frame){it.flags.push(["Frame at "+fmtDur(opt.frame.t)+" from "+opt.frame.of,"good"]);it.iRel=[{to:opt.frame.id,l:"frame of"}];}
  scanMarkers(buf).forEach(f=>it.flags.push(f));
  if(/^image\//.test(file.type)&&file.size<6e6){it.thumb=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(file);});}
  log("Added file '"+file.name+"' (SHA-256 "+hash.slice(0,12)+"…)");recompute();render();
- if(/^image\//.test(file.type))readImage(it,file);else if(isDocFile(file))readDocument(it,file);}
+ if(/^image\//.test(file.type))readImage(it,file);else if(isVideoFile(file))readVideo(it,file);else if(isDocFile(file))readDocument(it,file);
+ return it;}
+/* Key frames from dropped videos. Runs in this browser only: the video is decoded by the browser, sampled, and the frames
+   where the picture changes most are kept as thumbnails. Clicking one adds it as an image, so its text is read by OCR. */
+const fmtDur=x=>{x=Math.max(0,Math.round(+x||0));const h=Math.floor(x/3600),m=Math.floor(x%3600/60),s=x%60;return(h?h+":"+String(m).padStart(2,"0"):m)+":"+String(s).padStart(2,"0");};
+const isVideoFile=f=>/^video\//.test(f.type||"")||/\.(mp4|m4v|mov|webm|mkv|ogv|3gp)$/i.test(f.name||"");
+function videoEl(file){return new Promise((res,rej)=>{const v=document.createElement("video");v.muted=true;v.playsInline=true;v.preload="auto";const u=URL.createObjectURL(file);
+ const done=ok=>{clearTimeout(to);v.onloadeddata=v.onerror=null;if(ok)res([v,u]);else{URL.revokeObjectURL(u);rej(new Error("decode"));}};
+ const to=setTimeout(()=>done(false),20000);v.onloadeddata=()=>done(true);v.onerror=()=>done(false);v.src=u;});}
+function seekTo(v,t){return new Promise(res=>{const to=setTimeout(fin,4000);function fin(){clearTimeout(to);v.removeEventListener("seeked",fin);res();}v.addEventListener("seeked",fin);v.currentTime=Math.min(Math.max(0,t),Math.max(0,(v.duration||0)-0.05));});}
+async function readVideo(it,file){FILES.set(it.id,file);const fl=["Taking key frames from the video…","","vid"];it.flags.push(fl);render();
+ const drop=()=>{const i=it.flags.indexOf(fl);if(i>=0)it.flags.splice(i,1);};
+ let v,u;try{[v,u]=await videoEl(file);}catch(e){drop();it.flags.push(["This browser can't play this video format, so no frames were taken: take screenshots of key moments and add them","bad"]);recompute();render();return;}
+ try{let d=v.duration;if(!isFinite(d)||!d){await seekTo(v,1e7);d=v.currentTime||0;}
+  const W=v.videoWidth,H=v.videoHeight;it.video={dur:d,w:W,h:H};
+  const n=Math.max(1,Math.min(48,Math.ceil(d*2)));const sm=document.createElement("canvas");sm.width=32;sm.height=18;const sx=sm.getContext("2d",{willReadFrequently:true});
+  const tc=document.createElement("canvas");const tw=Math.min(320,W||320);tc.width=tw;tc.height=Math.round(tw*(H||180)/(W||320));const tx=tc.getContext("2d");
+  const S2=[];let prev=null;
+  for(let i=0;i<n;i++){const t=n===1?0:d*(i+.5)/n;await seekTo(v,t);
+   sx.drawImage(v,0,0,32,18);const px=sx.getImageData(0,0,32,18).data;const g=new Float32Array(576);for(let j=0;j<576;j++)g[j]=.3*px[j*4]+.59*px[j*4+1]+.11*px[j*4+2];
+   let diff=0;if(prev){for(let j=0;j<576;j++)diff+=Math.abs(g[j]-prev[j]);diff/=576;}else diff=1e9;prev=g;
+   tx.drawImage(v,0,0,tc.width,tc.height);S2.push({t,diff,thumb:tc.toDataURL("image/jpeg",.72)});}
+  // keep the first frame and the biggest changes of picture, spaced out; top up with evenly spaced frames for static videos
+  const gapT=d/12,keep=[S2[0]];S2.slice(1).filter(x=>x.diff>=10).sort((a,b)=>b.diff-a.diff).forEach(x=>{if(keep.length<8&&keep.every(k=>Math.abs(k.t-x.t)>=gapT))keep.push(x);});
+  if(keep.length<2){const want=Math.min(S2.length,4);for(let i=1;keep.length<want&&i<S2.length;i+=Math.max(1,Math.floor(S2.length/want))){if(!keep.includes(S2[i]))keep.push(S2[i]);}}
+  it.frames=keep.sort((a,b)=>a.t-b.t).map(x=>({t:x.t,thumb:x.thumb}));
+  drop();it.flags.push([it.frames.length+" key frames taken · "+fmtDur(d)+" · "+W+"×"+H,"good"]);
+  log("Took "+it.frames.length+" key frames from video '"+it.label+"'");}
+ catch(e){drop();it.flags.push(["Couldn't take frames from this video: take screenshots of key moments and add them","bad"]);console.warn(e);}
+ finally{try{URL.revokeObjectURL(u);}catch(x){}}
+ recompute();render();}
+async function addFrame(id,j){const it=S.items.find(i=>i.id===id);const f=it&&it.frames&&it.frames[j];if(!f)return;if(f.added&&S.items.some(i=>i.id===f.added)){toast("This frame is already in the evidence log");return;}
+ let blob=null,low=false;const file=FILES.get(id);
+ if(file){try{const[v,u]=await videoEl(file);await seekTo(v,f.t);const c=document.createElement("canvas");const sc=Math.min(1,1920/(v.videoWidth||1920));c.width=Math.round((v.videoWidth||1280)*sc);c.height=Math.round((v.videoHeight||720)*sc);
+   c.getContext("2d").drawImage(v,0,0,c.width,c.height);blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));URL.revokeObjectURL(u);}catch(e){blob=null;}}
+ if(!blob){blob=await (await fetch(f.thumb)).blob();low=true;}
+ const base=String(it.label||"video").replace(/\.[^.]+$/,"").replace(/[^\w.-]+/g,"_").slice(0,60);
+ const nf=new File([blob],base+"_frame_"+fmtDur(f.t).replace(/:/g,"-")+".jpg",{type:"image/jpeg",lastModified:Date.now()});
+ const ni=await ingestFile(nf,{source:it.source,rel:it.rel,frame:{t:f.t,of:it.label,id:it.id}});
+ if(ni){if(low)ni.flags.push(["Low resolution: drop the video in again for a full-size frame",""]);f.added=ni.id;log("Added the frame at "+fmtDur(f.t)+" from '"+it.label+"' as evidence");}
+ recompute();render();toast(low?"Frame added (thumbnail size)":"Frame added: reading any text in it");}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-vframe]");if(!b)return;const[id,j]=b.dataset.vframe.split("|");addFrame(id,+j);});
+
 
 /* Reading text and QR codes in images. Runs in this browser only: the OCR engine, language data and QR decoder are served from violationswatch.org/vendor/. */
 const OCR_KEY="vw-triage-ocr-lang";
@@ -1010,8 +1058,8 @@ function renderItems(){const box=$("#items");$("#itemCount").textContent=S.items
    <select data-cred="${it.id}" title="Information credibility (suggested: ${it.credS} ${CREDN[it.credS]})"><option value="">Auto: ${it.credS} ${CREDN[it.credS]}</option>${"123456".split("").map(c=>`<option value="${c}"${c===it.cred?" selected":""}>${c} ${CREDN[c]}</option>`).join("")}</select></div>
    ${it.flags&&it.flags.length?`<div class="flags">${it.flags.map(f=>f[2]==="reread"||f[2]==="trdl"||f[2]==="trpaste"?`<button type="button" class="flag ${f[1]||""} flagbtn" data-flagact="${f[2]}" data-item="${it.id}">${f[2]==="trdl"?"🌐 ":f[2]==="trpaste"?"✍ ":"↻ "}${esc(f[0])}</button>`:f[2]==="nametarget"?`<button type="button" class="flag ${f[1]||""} flagbtn" data-nametarget="${it.id}" data-kw="${esc(f[3]||"")}">🎯 ${esc(f[0])}</button>`:`<span class="flag ${f[1]||""}">${esc(f[0])}</span>`).join("")}</div>`:""}
    <div class="flags">${chips}</div>
-   ${it.thumb?`<img class="thumb" src="${it.thumb}" alt="">`:""}
-   <details data-det="${it.id}"${openDet.has(it.id)?" open":""}><summary>${it.kind==="file"?"File details":"Raw text"}</summary>${it.kind==="file"?`<dl class="facts"><dt>SHA-256</dt><dd style="font-family:var(--mono);font-size:11px">${it.file.sha256}</dd><dt>Size</dt><dd>${(it.file.size/1024).toFixed(1)} KB</dd><dt>Type</dt><dd>${esc(it.file.type)}</dd><dt>File modified</dt><dd>${fmtT(it.file.modified)}</dd>${it.qr?`<dt>QR code</dt><dd style="font-family:var(--mono);font-size:11px">${esc(it.qr)}</dd>`:""}</dl>${ex}${it.ocr&&it.ocr.text?`<p class="hint">Text read by OCR (${esc(it.ocr.lang)}, ${it.ocr.conf}% mean confidence${it.ocr.srcLang&&it.ocr.srcLang!=="en"?", looks like "+esc(langName(it.ocr.srcLang)):""}). Unconfirmed: check against the image.</p><pre>${esc(it.ocr.text)}</pre>`:""}${it.tr?`<p class="hint">${it.tr.how==="mt"?"Machine translation"+(it.tr.from?" from "+esc(langName(it.tr.from)):"")+", made on this device. Check names and numbers against the original.":"Translation / transcription added by analyst"}</p><pre>${esc(it.tr.text)}</pre>`:""}${it.doc&&it.doc.text?`<p class="hint">Text in the document${it.doc.pages?" ("+it.doc.pages+" pages)":""}${it.doc.srcLang&&it.doc.srcLang!=="en"?", looks like "+esc(langName(it.doc.srcLang)):""}${it.doc.text.length>20000?". First 20,000 characters shown; all of it was checked":""}</p><pre>${esc(it.doc.text.slice(0,20000))}</pre>`:""}${/^image\//.test(it.file.type)||it.doc||isPdf({type:it.file.type,name:it.file.name})?`<div class="trbox">${FILES.has(it.id)&&/^image\//.test(it.file.type)?`<div class="row"><select class="f" data-rereadsel="${it.id}" aria-label="OCR language">${OCR_LANGS.map(([v,n])=>`<option value="${v}"${it.ocr&&it.ocr.lang===v?" selected":""}>${esc(n)}</option>`).join("")}</select><button class="btn ghost sm" type="button" data-rereadgo="${it.id}">Re-read text</button></div>`:""}
+   ${it.thumb?`<img class="thumb" src="${it.thumb}" alt="">`:""}${it.frames&&it.frames.length?`<div class="vframes">${it.frames.map((f,j)=>`<button type="button" class="vf${f.added?" on":""}" data-vframe="${it.id}|${j}" title="${f.added?"Added as evidence":"Add the frame at "+fmtDur(f.t)+" as evidence: its text is read and it can be reverse-searched"}"><img src="${f.thumb}" alt="Frame at ${fmtDur(f.t)}"><span>${fmtDur(f.t)}${f.added?" ✓":""}</span></button>`).join("")}</div><p class="hint">Key frames from the video. Click one to add it as an image.</p>`:""}
+   <details data-det="${it.id}"${openDet.has(it.id)?" open":""}><summary>${it.kind==="file"?"File details":"Raw text"}</summary>${it.kind==="file"?`<dl class="facts"><dt>SHA-256</dt><dd style="font-family:var(--mono);font-size:11px">${it.file.sha256}</dd><dt>Size</dt><dd>${(it.file.size/1024).toFixed(1)} KB</dd><dt>Type</dt><dd>${esc(it.file.type)}</dd><dt>File modified</dt><dd>${fmtT(it.file.modified)}</dd>${it.video?`<dt>Video</dt><dd>${fmtDur(it.video.dur)} · ${it.video.w}×${it.video.h}</dd>`:""}${it.qr?`<dt>QR code</dt><dd style="font-family:var(--mono);font-size:11px">${esc(it.qr)}</dd>`:""}</dl>${ex}${it.ocr&&it.ocr.text?`<p class="hint">Text read by OCR (${esc(it.ocr.lang)}, ${it.ocr.conf}% mean confidence${it.ocr.srcLang&&it.ocr.srcLang!=="en"?", looks like "+esc(langName(it.ocr.srcLang)):""}). Unconfirmed: check against the image.</p><pre>${esc(it.ocr.text)}</pre>`:""}${it.tr?`<p class="hint">${it.tr.how==="mt"?"Machine translation"+(it.tr.from?" from "+esc(langName(it.tr.from)):"")+", made on this device. Check names and numbers against the original.":"Translation / transcription added by analyst"}</p><pre>${esc(it.tr.text)}</pre>`:""}${it.doc&&it.doc.text?`<p class="hint">Text in the document${it.doc.pages?" ("+it.doc.pages+" pages)":""}${it.doc.srcLang&&it.doc.srcLang!=="en"?", looks like "+esc(langName(it.doc.srcLang)):""}${it.doc.text.length>20000?". First 20,000 characters shown; all of it was checked":""}</p><pre>${esc(it.doc.text.slice(0,20000))}</pre>`:""}${/^image\//.test(it.file.type)||it.doc||isPdf({type:it.file.type,name:it.file.name})?`<div class="trbox">${FILES.has(it.id)&&/^image\//.test(it.file.type)?`<div class="row"><select class="f" data-rereadsel="${it.id}" aria-label="OCR language">${OCR_LANGS.map(([v,n])=>`<option value="${v}"${it.ocr&&it.ocr.lang===v?" selected":""}>${esc(n)}</option>`).join("")}</select><button class="btn ghost sm" type="button" data-rereadgo="${it.id}">Re-read text</button></div>`:""}
      <textarea class="f" data-trtext="${it.id}" placeholder="Paste a translation or transcription of the text in this image. It's checked for usernames, places, units and targets, which are linked to this image."></textarea><div class="row"><button class="btn sm" type="button" data-tradd="${it.id}">Add translation</button></div></div>`:""}`:`<pre>${esc(it.raw)}</pre>`}</details>
   </div>`;}).join("");}
 function hav(a,b){const R=6371e3,r=x=>x*Math.PI/180;const[la1,lo1]=a,[la2,lo2]=b;const d1=r(la2-la1),d2=r(lo2-lo1);const s=Math.sin(d1/2)**2+Math.cos(r(la1))*Math.cos(r(la2))*Math.sin(d2/2)**2;return 2*R*Math.asin(Math.sqrt(s));}
@@ -1601,7 +1649,7 @@ function ctCompute(){const out={};BR.forEach(b=>out[b.id]={sup:[],con:[],gaps:[]
    let g=grp[k];if(!g){g=grp[k]={o,items:[],w:0,party:false,thin:true,txt:[]};(con?out[c.b].con:out[c.b].sup).push(g);}
    if(!g.items.includes(it.id))g.items.push(it.id);g.w=Math.max(g.w,gw(it));if(!(con&&c.o)&&itemParty(it))g.party=true;if(!c.thin)g.thin=false;if(c.t&&g.txt.length<3)g.txt.push(c.t);});});
  const P=out.pres;Object.values(S.ents).filter(e=>e.t==="url").forEach(e=>{(e.status==="Preserved"?P.sup:P.gaps).push({o:hostOf(e.v),items:e.items.slice(),w:.6,party:false,thin:false,txt:[],k:e.k});});
- S.items.filter(i=>i.kind==="file"&&i.file&&i.file.sha256).forEach(i=>P.sup.push({o:"Hashed: "+i.label,items:[i.id],w:.6,party:false,thin:false,txt:[]}));
+ S.items.filter(i=>i.kind==="file"&&i.file&&i.file.sha256&&!(i.iRel||[]).some(r=>r.l==="frame of")).forEach(i=>P.sup.push({o:"Hashed: "+i.label,items:[i.id],w:.6,party:false,thin:false,txt:[]}));
  BR.forEach(b=>{const r=out[b.id];const firm=r.sup.filter(g=>!g.thin),np=firm.some(g=>!g.party);r.sum=r.sup.reduce((a,g)=>a+(g.thin?g.w/3:g.w),0);
   r.ids=new Set();r.sup.concat(r.con,r.gaps).forEach(g=>g.items.forEach(id=>r.ids.add(id)));
   if(b.id==="pres"){const nu=r.sup.filter(g=>g.k).length+r.gaps.length,n=r.sup.length+r.gaps.length;r.st=!n?"none":r.gaps.length?"part":"solid";
