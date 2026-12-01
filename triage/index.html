@@ -358,6 +358,20 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
 .vf img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .vf span{position:absolute;left:4px;bottom:4px;font:600 10.5px var(--mono);padding:1px 5px;border-radius:4px;background:rgba(5,8,16,.75);color:#fff}
 .vf:hover,.vf:focus-visible{border-color:var(--accent)}.vf.on{border-color:var(--ok)}
+#vidDlg{width:min(1180px,calc(100% - 24px));max-height:calc(100vh - 24px);overflow:auto;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+#vidDlg::backdrop{background:rgba(5,8,16,.7)}
+.vvh{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px}.vvh>div{flex:1;min-width:0}.vvh h3{margin:2px 0;font-size:16px;overflow-wrap:anywhere}.vvx{font-size:22px;padding:4px 8px}
+.mono{font-family:var(--mono)}
+.vvbody{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+#vvVid{width:100%;max-height:62vh;background:#000;border-radius:10px;display:block}
+.vvc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}.vvc .sp{flex:1}.vvc select{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:4px}
+.vvmiss{padding:18px;border:1px dashed var(--line);border-radius:10px;background:var(--bg2)}.vvmiss label.hbtn{display:inline-block;cursor:pointer;margin-top:6px}
+.vvn .lbl{margin-bottom:8px}#vvNotes{display:flex;flex-direction:column;gap:8px;max-height:62vh;overflow:auto;padding-right:2px}
+.vnote{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;align-items:start}
+.vnt{font:600 12px var(--mono);color:var(--accent);background:var(--bg2);border:1px solid var(--line);border-radius:6px;padding:7px 8px;cursor:pointer;min-height:36px}
+.vnote textarea{resize:vertical;min-height:52px;font:13px/1.45 var(--sans);padding:8px 10px}
+.vvbtn{margin-top:8px}
+@media(max-width:820px){.vvbody{grid-template-columns:1fr}#vvNotes{max-height:none}}
 </style>
 </head>
 <body class="light">
@@ -482,6 +496,7 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
   </section>
 </main>
 </div>
+<dialog id="vidDlg" aria-label="Watch the video and add notes"></dialog>
 <dialog id="mapDlg" aria-label="Map evidence to the claim tree"></dialog>
 <div class="toast" id="toast"></div>
 
@@ -856,7 +871,7 @@ function videoEl(file){return new Promise((res,rej)=>{const v=document.createEle
  const done=ok=>{clearTimeout(to);v.onloadeddata=v.onerror=null;if(ok)res([v,u]);else{URL.revokeObjectURL(u);rej(new Error("decode"));}};
  const to=setTimeout(()=>done(false),20000);v.onloadeddata=()=>done(true);v.onerror=()=>done(false);v.src=u;});}
 function seekTo(v,t){return new Promise(res=>{const to=setTimeout(fin,4000);function fin(){clearTimeout(to);v.removeEventListener("seeked",fin);res();}v.addEventListener("seeked",fin);v.currentTime=Math.min(Math.max(0,t),Math.max(0,(v.duration||0)-0.05));});}
-async function readVideo(it,file){FILES.set(it.id,file);const fl=["Taking key frames from the video…","","vid"];it.flags.push(fl);render();
+async function readVideo(it,file){FILES.set(it.id,file);if($("#autosave").checked)VDB.put(it.id,file).catch(()=>{});const fl=["Taking key frames from the video…","","vid"];it.flags.push(fl);render();
  const drop=()=>{const i=it.flags.indexOf(fl);if(i>=0)it.flags.splice(i,1);};
  let v,u;try{[v,u]=await videoEl(file);}catch(e){drop();it.flags.push(["Couldn't open the video here, so no frames were taken. Try Chrome, or save frames with ffmpeg (ffmpeg -i video.mp4 -vf fps=1/2 frame_%03d.jpg) and add them","bad"]);recompute();render();return;}
  try{let d=v.duration;if(!isFinite(d)||!d){await seekTo(v,1e7);d=v.currentTime||0;}
@@ -888,6 +903,75 @@ async function addFrame(id,j){const it=S.items.find(i=>i.id===id);const f=it&&it
  if(ni){if(low)ni.flags.push(["Low resolution: drop the video in again for a full-size frame",""]);f.added=ni.id;log("Added the frame at "+fmtDur(f.t)+" from '"+it.label+"' as evidence");}
  recompute();render();toast(low?"Frame added (thumbnail size)":"Frame added: reading any text in it");}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-vframe]");if(!b)return;const[id,j]=b.dataset.vframe.split("|");addFrame(id,+j);});
+/* ---- Video viewer with timestamped notes. The original stays on this device: with "Autosave on this device" ticked it is kept
+   in this browser's storage (IndexedDB) so it can be watched again after a reload; otherwise only for this session. A file
+   re-attached later is checked against the SHA-256 taken when it was collected. ---- */
+const fmtDurP=x=>{x=Math.max(0,+x||0);const m=Math.floor(x/60),s=x-m*60;return m+":"+(s<10?"0":"")+s.toFixed(1);};
+const VDB={p:null,open(){return this.p||(this.p=new Promise((res,rej)=>{if(!window.indexedDB){rej(new Error("no idb"));return;}const r=indexedDB.open("vw-triage-media",1);r.onupgradeneeded=()=>r.result.createObjectStore("files");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}));},
+ async run(mode,fn){const db=await this.open();return new Promise((res,rej)=>{const t=db.transaction("files",mode);const st=t.objectStore("files");let out;const rq=fn(st);if(rq)rq.onsuccess=()=>{out=rq.result;};t.oncomplete=()=>res(out);t.onerror=t.onabort=()=>rej(t.error);});},
+ put(k,v){return this.run("readwrite",s=>s.put(v,k));},get(k){return this.run("readonly",s=>s.get(k));},del(k){return this.run("readwrite",s=>s.delete(k));},keys(){return this.run("readonly",s=>s.getAllKeys());}};
+const isVidItem=it=>!!(it&&it.kind==="file"&&it.file&&isVideoFile({type:it.file.type,name:it.file.name}));
+function keepMedia(){if(!$("#autosave").checked)return;S.items.filter(isVidItem).forEach(it=>{const f=FILES.get(it.id);if(f)VDB.put(it.id,f).catch(()=>{});});}
+async function pruneMedia(){try{const ids=new Set(S.items.map(i=>i.id));const ks=await VDB.keys();for(const k of ks||[])if(!ids.has(k))await VDB.del(k);}catch(e){}}
+$("#autosave").addEventListener("change",()=>{if($("#autosave").checked)keepMedia();});
+setTimeout(pruneMedia,4000);
+let VV=null;
+async function openViewer(id){const it=S.items.find(i=>i.id===id);if(!isVidItem(it))return;let file=FILES.get(id),src=file?"session":null;
+ if(!file){try{const b=await VDB.get(id);if(b){file=b;src="device";FILES.set(id,b);}}catch(e){}}
+ it.vnotes=it.vnotes||[];VV={id,file,src,url:file?URL.createObjectURL(file):null};drawViewer();const d=$("#vidDlg");try{if(!d.open)d.showModal();}catch(x){d.setAttribute("open","");}}
+function closeViewer(){const d=$("#vidDlg");const v=$("#vvVid");if(v){v.pause();v.removeAttribute("src");v.load();}if(VV&&VV.url)URL.revokeObjectURL(VV.url);VV=null;try{d.close();}catch(x){d.removeAttribute("open");}d.innerHTML="";save();render();}
+function drawViewer(){const it=S.items.find(i=>i.id===VV.id);const d=$("#vidDlg");const h=it.file.sha256||"";
+ const srcTxt={session:"Loaded this session",device:"Kept on this device",attached:"Re-attached: fingerprint matches the one taken at collection"}[VV.src]||"";
+ d.innerHTML=`<div class="vvw">
+  <div class="vvh"><div><p class="lbl">Video · watch and annotate</p><h3>${esc(it.label)}</h3>
+   <p class="hint">${esc(it.source||"no source")} · SHA-256 <span class="mono">${esc(h.slice(0,16))}…</span>${it.video?" · "+fmtDur(it.video.dur)+" · "+it.video.w+"×"+it.video.h:""}${srcTxt?" · "+esc(srcTxt):""}</p></div>
+   <button type="button" class="xbtn vvx" data-vvclose="1" aria-label="Close">×</button></div>
+  <div class="vvbody"><div class="vvleft">
+  ${VV.url?`<video id="vvVid" controls playsinline preload="auto" src="${VV.url}"></video>
+   <div class="vvc"><button type="button" class="hbtn" data-vstep="-1" aria-label="Back one frame">◀ Frame</button><button type="button" class="hbtn" data-vstep="1" aria-label="Forward one frame">Frame ▶</button>
+    <label class="chk">Speed <select id="vvRate">${[0.25,0.5,1,1.5,2].map(r=>`<option value="${r}"${r===1?" selected":""}>${r}×</option>`).join("")}</select></label><span class="sp"></span>
+    <button type="button" class="hbtn" data-vframeadd="1">Add this frame as evidence</button><button type="button" class="btn" data-vnote="1">+ Note at <span id="vvNow">0:00.0</span></button></div>
+   ${!$("#autosave").checked?`<p class="hint">The video is only kept for this session. Tick "Autosave on this device" to keep it in this browser so you can watch it again after a reload.</p>`:""}`
+  :`<div class="vvmiss"><p><b>The video isn't stored in this browser.</b> Re-attach the original file to watch it. Your notes are kept either way.</p>
+   <label class="hbtn">Choose the original file…<input type="file" id="vvAttach" accept="video/*,.mp4,.mov,.webm,.mkv,.m4v" hidden></label>
+   <p class="hint">It's checked against the SHA-256 fingerprint taken when it was collected, so a different or altered file can't be attached by mistake.</p></div>`}
+  </div><div class="vvn"><p class="lbl">Notes <span id="vvCount"></span></p><div id="vvNotes"></div></div></div></div>`;
+ drawNotes();}
+function drawNotes(){const it=S.items.find(i=>VV&&i.id===VV.id);if(!it)return;const box=$("#vvNotes");if(!box)return;
+ const N=it.vnotes.map((n,i)=>({n,i})).sort((a,b)=>a.n.t-b.n.t);$("#vvCount").textContent=N.length?"("+N.length+")":"";
+ box.innerHTML=N.length?N.map(({n,i})=>`<div class="vnote"><button type="button" class="vnt" data-vseek="${n.t}" title="Jump to ${fmtDurP(n.t)}">${fmtDurP(n.t)}</button>
+  <textarea class="f" rows="2" data-vnt="${i}" aria-label="Note at ${fmtDurP(n.t)}" placeholder="What does this moment show? Places, insignia, signs, sounds, people (no children's names)">${esc(n.txt)}</textarea>
+  <button type="button" class="xbtn" data-vnd="${i}" aria-label="Delete this note">×</button></div>`).join("")
+  :`<p class="hint">No notes yet. Pause on a moment and click <b>+ Note</b>: the note is pinned to that time, and clicking its time jumps back to it.</p>`;}
+async function vvFrame(){const it=S.items.find(i=>VV&&i.id===VV.id);const v=$("#vvVid");if(!it||!v||!v.videoWidth)return;v.pause();
+ const c=document.createElement("canvas");const sc=Math.min(1,1920/v.videoWidth);c.width=Math.round(v.videoWidth*sc);c.height=Math.round(v.videoHeight*sc);c.getContext("2d").drawImage(v,0,0,c.width,c.height);
+ const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));const t=v.currentTime;const base=String(it.label||"video").replace(/\.[^.]+$/,"").replace(/[^\w.-]+/g,"_").slice(0,60);
+ const nf=new File([blob],base+"_frame_"+fmtDurP(t).replace(/[:.]/g,"-")+".jpg",{type:"image/jpeg",lastModified:Date.now()});
+ await ingestFile(nf,{source:it.source,rel:it.rel,frame:{t,of:it.label,id:it.id}});log("Added the frame at "+fmtDurP(t)+" from '"+it.label+"' as evidence");toast("Frame added: reading any text in it");}
+(function(){const d=$("#vidDlg");if(!d)return;
+ d.addEventListener("click",async e=>{if(!VV)return;const b=e.target.closest("button");if(!b)return;const it=S.items.find(i=>i.id===VV.id);const v=$("#vvVid");
+  if(b.dataset.vvclose){closeViewer();return;}
+  if(b.dataset.vstep&&v){v.pause();v.currentTime=Math.max(0,v.currentTime+(+b.dataset.vstep)/30);return;}
+  if(b.dataset.vnote&&v){v.pause();it.vnotes.push({t:Math.round(v.currentTime*10)/10,txt:"",at:Date.now()});log("Added a note at "+fmtDurP(v.currentTime)+" on '"+it.label+"'");drawNotes();save();
+   const ta=[...d.querySelectorAll("[data-vnt]")].find(x=>+x.dataset.vnt===it.vnotes.length-1);if(ta)ta.focus();return;}
+  if(b.dataset.vseek!=null&&v){v.pause();v.currentTime=+b.dataset.vseek;return;}
+  if(b.dataset.vnd!=null){const i=+b.dataset.vnd;if(it.vnotes[i]&&(!it.vnotes[i].txt||confirm("Delete this note?"))){it.vnotes.splice(i,1);drawNotes();save();}return;}
+  if(b.dataset.vframeadd){vvFrame();return;}});
+ d.addEventListener("input",e=>{if(!VV)return;const t=e.target;if(t.dataset.vnt!=null){const it=S.items.find(i=>i.id===VV.id);const n=it&&it.vnotes[+t.dataset.vnt];if(n){n.txt=t.value.slice(0,2000);n.ed=Date.now();}}});
+ d.addEventListener("focusout",e=>{if(VV&&e.target.dataset&&e.target.dataset.vnt!=null)save();});
+ d.addEventListener("timeupdate",e=>{const n=$("#vvNow");if(n&&e.target.id==="vvVid")n.textContent=fmtDurP(e.target.currentTime);},true);
+ d.addEventListener("seeked",e=>{const n=$("#vvNow");if(n&&e.target.id==="vvVid")n.textContent=fmtDurP(e.target.currentTime);},true);
+ d.addEventListener("change",async e=>{if(!VV)return;const t=e.target;const v=$("#vvVid");
+  if(t.id==="vvRate"&&v){v.playbackRate=+t.value;return;}
+  if(t.id==="vvAttach"&&t.files[0]){const f=t.files[0];const it=S.items.find(i=>i.id===VV.id);const h=await sha256(await f.arrayBuffer());
+   if(h!==it.file.sha256){alert("That file's SHA-256 fingerprint doesn't match the one taken when this video was collected:\n\ncollected: "+it.file.sha256+"\nthis file:  "+h+"\n\nIt's a different file, or it has been changed. It wasn't attached.");t.value="";return;}
+   FILES.set(it.id,f);if($("#autosave").checked)VDB.put(it.id,f).catch(()=>{});log("Re-attached the original of '"+it.label+"': SHA-256 matches the one taken at collection");
+   VV.file=f;VV.src="attached";VV.url=URL.createObjectURL(f);drawViewer();}});
+ d.addEventListener("cancel",e=>{e.preventDefault();closeViewer();});})();
+document.addEventListener("click",e=>{const b=e.target.closest("[data-vview]");if(b)openViewer(b.dataset.vview);});
+
+document.addEventListener("click",e=>{if(e.target.closest("[data-del]")||e.target.closest("#newBtn"))setTimeout(pruneMedia,800);});
+
 
 
 /* Reading text and QR codes in images. Runs in this browser only: the OCR engine, language data and QR decoder are served from violationswatch.org/vendor/. */
@@ -1058,7 +1142,7 @@ function renderItems(){const box=$("#items");$("#itemCount").textContent=S.items
    <select data-cred="${it.id}" title="Information credibility (suggested: ${it.credS} ${CREDN[it.credS]})"><option value="">Auto: ${it.credS} ${CREDN[it.credS]}</option>${"123456".split("").map(c=>`<option value="${c}"${c===it.cred?" selected":""}>${c} ${CREDN[c]}</option>`).join("")}</select></div>
    ${it.flags&&it.flags.length?`<div class="flags">${it.flags.map(f=>f[2]==="reread"||f[2]==="trdl"||f[2]==="trpaste"?`<button type="button" class="flag ${f[1]||""} flagbtn" data-flagact="${f[2]}" data-item="${it.id}">${f[2]==="trdl"?"🌐 ":f[2]==="trpaste"?"✍ ":"↻ "}${esc(f[0])}</button>`:f[2]==="nametarget"?`<button type="button" class="flag ${f[1]||""} flagbtn" data-nametarget="${it.id}" data-kw="${esc(f[3]||"")}">🎯 ${esc(f[0])}</button>`:`<span class="flag ${f[1]||""}">${esc(f[0])}</span>`).join("")}</div>`:""}
    <div class="flags">${chips}</div>
-   ${it.thumb?`<img class="thumb" src="${it.thumb}" alt="">`:""}${it.frames&&it.frames.length?`<div class="vframes">${it.frames.map((f,j)=>`<button type="button" class="vf${f.added?" on":""}" data-vframe="${it.id}|${j}" title="${f.added?"Added as evidence":"Add the frame at "+fmtDur(f.t)+" as evidence: its text is read and it can be reverse-searched"}"><img src="${f.thumb}" alt="Frame at ${fmtDur(f.t)}"><span>${fmtDur(f.t)}${f.added?" ✓":""}</span></button>`).join("")}</div><p class="hint">Key frames from the video. Click one to add it as an image.</p>`:""}
+   ${it.thumb?`<img class="thumb" src="${it.thumb}" alt="">`:""}${isVidItem(it)?`<button type="button" class="hbtn vvbtn" data-vview="${it.id}">▶ Watch and add notes${it.vnotes&&it.vnotes.length?" · "+it.vnotes.length+" note"+(it.vnotes.length>1?"s":""):""}</button>`:""}${it.frames&&it.frames.length?`<div class="vframes">${it.frames.map((f,j)=>`<button type="button" class="vf${f.added?" on":""}" data-vframe="${it.id}|${j}" title="${f.added?"Added as evidence":"Add the frame at "+fmtDur(f.t)+" as evidence: its text is read and it can be reverse-searched"}"><img src="${f.thumb}" alt="Frame at ${fmtDur(f.t)}"><span>${fmtDur(f.t)}${f.added?" ✓":""}</span></button>`).join("")}</div><p class="hint">Key frames from the video. Click one to add it as an image.</p>`:""}
    <details data-det="${it.id}"${openDet.has(it.id)?" open":""}><summary>${it.kind==="file"?"File details":"Raw text"}</summary>${it.kind==="file"?`<dl class="facts"><dt>SHA-256</dt><dd style="font-family:var(--mono);font-size:11px">${it.file.sha256}</dd><dt>Size</dt><dd>${(it.file.size/1024).toFixed(1)} KB</dd><dt>Type</dt><dd>${esc(it.file.type)}</dd><dt>File modified</dt><dd>${fmtT(it.file.modified)}</dd>${it.video?`<dt>Video</dt><dd>${fmtDur(it.video.dur)} · ${it.video.w}×${it.video.h}</dd>`:""}${it.qr?`<dt>QR code</dt><dd style="font-family:var(--mono);font-size:11px">${esc(it.qr)}</dd>`:""}</dl>${ex}${it.ocr&&it.ocr.text?`<p class="hint">Text read by OCR (${esc(it.ocr.lang)}, ${it.ocr.conf}% mean confidence${it.ocr.srcLang&&it.ocr.srcLang!=="en"?", looks like "+esc(langName(it.ocr.srcLang)):""}). Unconfirmed: check against the image.</p><pre>${esc(it.ocr.text)}</pre>`:""}${it.tr?`<p class="hint">${it.tr.how==="mt"?"Machine translation"+(it.tr.from?" from "+esc(langName(it.tr.from)):"")+", made on this device. Check names and numbers against the original.":"Translation / transcription added by analyst"}</p><pre>${esc(it.tr.text)}</pre>`:""}${it.doc&&it.doc.text?`<p class="hint">Text in the document${it.doc.pages?" ("+it.doc.pages+" pages)":""}${it.doc.srcLang&&it.doc.srcLang!=="en"?", looks like "+esc(langName(it.doc.srcLang)):""}${it.doc.text.length>20000?". First 20,000 characters shown; all of it was checked":""}</p><pre>${esc(it.doc.text.slice(0,20000))}</pre>`:""}${/^image\//.test(it.file.type)||it.doc||isPdf({type:it.file.type,name:it.file.name})?`<div class="trbox">${FILES.has(it.id)&&/^image\//.test(it.file.type)?`<div class="row"><select class="f" data-rereadsel="${it.id}" aria-label="OCR language">${OCR_LANGS.map(([v,n])=>`<option value="${v}"${it.ocr&&it.ocr.lang===v?" selected":""}>${esc(n)}</option>`).join("")}</select><button class="btn ghost sm" type="button" data-rereadgo="${it.id}">Re-read text</button></div>`:""}
      <textarea class="f" data-trtext="${it.id}" placeholder="Paste a translation or transcription of the text in this image. It's checked for usernames, places, units and targets, which are linked to this image."></textarea><div class="row"><button class="btn sm" type="button" data-tradd="${it.id}">Add translation</button></div></div>`:""}`:`<pre>${esc(it.raw)}</pre>`}</details>
   </div>`;}).join("");}
@@ -1770,6 +1854,10 @@ function treeMd(){const T=ctCompute();const V=S.verdict;const solid=BR.filter(b=
    (x.con.length?" Disputed by: "+x.con.map(g=>g.o).join("; ")+".":"")+(x.gaps.length?" Not archived: "+x.gaps.map(g=>g.o).join("; ")+".":"")+(x.need?" Next: "+x.need+".":"")+"\n";});
  return r+"\nA branch is solid with two independent strands, at least one not from a party to the conflict. Evidence relaying the same origin counts once. Preserved is solid when every source link is archived.\n\n";}
 const _report2=report;report=function(){const r=_report2();return S.items.length?r.replace("## Evidence log",()=>treeMd()+"## Evidence log"):r;};
+const _report3=report;report=function(){const r=_report3();const V=S.items.filter(i=>i.vnotes&&i.vnotes.length);if(!V.length)return r;
+ let md="## Video notes\n\n";V.forEach(it=>{md+=`### ${it.label}\n\nSource: ${it.source||"n/a"} · SHA-256 ${it.file.sha256}${it.video?" · "+fmtDur(it.video.dur)+" · "+it.video.w+"×"+it.video.h:""}\n\n`;
+  it.vnotes.slice().sort((a,b)=>a.t-b.t).forEach(n=>{md+=`- ${fmtDurP(n.t)}: ${String(n.txt||"(no text)").replace(/\n+/g," ")}\n`;});md+="\n";});
+ return r.includes("## Leads (ranked)")?r.replace("## Leads (ranked)",()=>md+"## Leads (ranked)"):r+"\n"+md;};
 
 async function bootIncident(){const id=getIncidentId();if(!id){if(!S.items.length)renderLoadBox("Choose an incident to triage");return;}
  if(S.incident&&S.incident.id===id){render();return;} // already in this case (e.g. restored by autosave)
