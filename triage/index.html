@@ -858,7 +858,7 @@ function videoEl(file){return new Promise((res,rej)=>{const v=document.createEle
 function seekTo(v,t){return new Promise(res=>{const to=setTimeout(fin,4000);function fin(){clearTimeout(to);v.removeEventListener("seeked",fin);res();}v.addEventListener("seeked",fin);v.currentTime=Math.min(Math.max(0,t),Math.max(0,(v.duration||0)-0.05));});}
 async function readVideo(it,file){FILES.set(it.id,file);const fl=["Taking key frames from the video…","","vid"];it.flags.push(fl);render();
  const drop=()=>{const i=it.flags.indexOf(fl);if(i>=0)it.flags.splice(i,1);};
- let v,u;try{[v,u]=await videoEl(file);}catch(e){drop();it.flags.push(["This browser can't play this video format, so no frames were taken: take screenshots of key moments and add them","bad"]);recompute();render();return;}
+ let v,u;try{[v,u]=await videoEl(file);}catch(e){drop();it.flags.push(["Couldn't open the video here, so no frames were taken. Try Chrome, or save frames with ffmpeg (ffmpeg -i video.mp4 -vf fps=1/2 frame_%03d.jpg) and add them","bad"]);recompute();render();return;}
  try{let d=v.duration;if(!isFinite(d)||!d){await seekTo(v,1e7);d=v.currentTime||0;}
   const W=v.videoWidth,H=v.videoHeight;it.video={dur:d,w:W,h:H};
   const n=Math.max(1,Math.min(48,Math.ceil(d*2)));const sm=document.createElement("canvas");sm.width=32;sm.height=18;const sx=sm.getContext("2d",{willReadFrequently:true});
@@ -881,7 +881,7 @@ async function addFrame(id,j){const it=S.items.find(i=>i.id===id);const f=it&&it
  let blob=null,low=false;const file=FILES.get(id);
  if(file){try{const[v,u]=await videoEl(file);await seekTo(v,f.t);const c=document.createElement("canvas");const sc=Math.min(1,1920/(v.videoWidth||1920));c.width=Math.round((v.videoWidth||1280)*sc);c.height=Math.round((v.videoHeight||720)*sc);
    c.getContext("2d").drawImage(v,0,0,c.width,c.height);blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.92));URL.revokeObjectURL(u);}catch(e){blob=null;}}
- if(!blob){blob=await (await fetch(f.thumb)).blob();low=true;}
+ if(!blob){const[hd,b64]=String(f.thumb).split(",");const bin=atob(b64||"");const u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);blob=new Blob([u8],{type:(/data:([^;]+)/.exec(hd)||[])[1]||"image/jpeg"});low=true;}
  const base=String(it.label||"video").replace(/\.[^.]+$/,"").replace(/[^\w.-]+/g,"_").slice(0,60);
  const nf=new File([blob],base+"_frame_"+fmtDur(f.t).replace(/:/g,"-")+".jpg",{type:"image/jpeg",lastModified:Date.now()});
  const ni=await ingestFile(nf,{source:it.source,rel:it.rel,frame:{t:f.t,of:it.label,id:it.id}});
