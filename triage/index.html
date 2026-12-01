@@ -1654,7 +1654,7 @@ async function loadAllIncidents(){if(NB.all||NB.loading)return;NB.loading=true;c
  const seen=new Set();NB.all=out.filter(x=>!seen.has(x.id)&&seen.add(x.id));NB.loading=false;if(S.incident)renderIncident();else refreshPickers();}
 function kmBetween(a,b,c,d){const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x));}
 const perpKey=p=>(p||"").toLowerCase().replace(/\(.*?\)/g,"").split(/[,;]| and /)[0].replace(/\b(the|forces?|army|military|militia|fighters|troops)\b/g," ").trim().split(/\s+/).map(w=>w.replace(/s$/,"")).join(" ");
-const GENERIC=/^(border|state|region|province|district|governorate|city|town|village|area|north|south|east|west|northern|southern|eastern|western|central|upper|lower|the|and|near)$/i;
+const GENERIC=/^(border|state|states|region|regional|province|provincial|district|districts|governorate|city|town|township|village|area|areas|zone|north|south|east|west|northern|southern|eastern|western|central|upper|lower|the|and|near|oblast|oblasts|raion|rayon|hromada|krai|okrug|county|municipality|municipal|prefecture|department|division|territory|territories|parish|commune|canton|subdistrict|sub-district|locality|wilaya|mohafaza|muhafazat|tehsil|taluk|mandal|ward|camp|outskirts|countryside|occupied|frontline|front|line|areas|city's|capital)$/i;
 function areaTokens(inc){return[...new Set(((inc.subregion||"")+" "+(inc.place||"")).replace(/\(.*?\)/g," ").split(/[\s,\/–-]+/).map(w=>w.trim()).filter(w=>w.length>3&&!GENERIC.test(w)))];}
 function autoScope(inc){if(NB.forId===inc.id)return;NB.forId=inc.id;const has=inc.lat!=null&&inc.lon!=null;NB.scope=has&&(inc.precision==="town"||inc.precision==="district")?"km":(areaTokens(inc).length?"region":"country");}
 function nearby(inc){if(!NB.all)return[];autoScope(inc);const has=inc.lat!=null&&inc.lon!=null;const t0=Date.parse(inc.incident_date||inc.first_reported||"");const pk=perpKey(inc.perpetrator);
@@ -1662,7 +1662,7 @@ function nearby(inc){if(!NB.all)return[];autoScope(inc);const has=inc.lat!=null&
  return NB.all.filter(o=>o.id!==inc.id&&o.location===inc.location).map(o=>{let km=null;
    if(has&&o.lat!=null&&o.lon!=null&&o.precision!=="country"&&inc.precision!=="country")km=kmBetween(+inc.lat,+inc.lon,+o.lat,+o.lon);
    const hay=((o.subregion||"")+" "+(o.place||"")+" "+(o.headline||"")).toLowerCase();
-   const reg=(inc.subregion&&o.subregion&&o.subregion===inc.subregion)||toks.some(w=>hay.includes(w));
+   const reg=(inc.subregion&&o.subregion&&o.subregion===inc.subregion)||toks.some(w=>new RegExp("(^|[^\\p{L}])"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"($|[^\\p{L}])","u").test(hay));
    const t=Date.parse(o.incident_date||o.first_reported||"");
    return{o,km,reg,dd:isNaN(t)||isNaN(t0)?null:Math.round((t-t0)/864e5),sp:!!pk&&!/unidentified/.test(pk)&&perpKey(o.perpetrator)===pk};})
   .filter(r=>(NB.scope==="km"?(r.km!=null&&r.km<=NB.km):NB.scope==="region"?r.reg:true)&&(!NB.days||(r.dd!=null&&Math.abs(r.dd)<=NB.days))&&(!NB.perp||r.sp))
