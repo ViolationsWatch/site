@@ -6,7 +6,17 @@
 <description>New incidents reported in Ukraine. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/ukraine.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Tue, 01 Dec 2026 03:44:02 GMT</pubDate>
+<pubDate>Tue, 01 Dec 2026 05:12:18 GMT</pubDate>
+<item>
+<title>Overnight Russian drone attack on Kyiv on 1 Dec hits at least one building and sets a warehouse in Sviatoshynskyi district and sites near critical infrastructure on fire (Kyiv Independent, Ukrinform)</title>
+<link>https://violationswatch.org/#VW-2026-3074</link>
+<guid isPermaLink="false">VW-2026-3074</guid>
+<pubDate>Tue, 01 Dec 2026 05:12:18 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<category>Destruction of property</category>
+<description>Unverified lead (Medium priority). Kyiv, Ukraine. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian forces. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3074</description>
+</item>
 <item>
 <title>Russian strike on a three-storey residential building in Zaporizhzhia's Voznesenivskyi district at about 5 am on 1 Dec kills a man and injures two women, one seriously (Ukrinform, LB.ua)</title>
 <link>https://violationswatch.org/#VW-2026-3076</link>
@@ -37,6 +47,16 @@
 <description>Unverified lead (Medium priority). Crimea, Ukraine. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: Russian occupation authorities. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3082</description>
 </item>
 <item>
+<title>Russian drone strikes a civilian car in Kramatorsk, killing three people (Ukrinform, Censor.NET)</title>
+<link>https://violationswatch.org/#VW-2026-3069</link>
+<guid isPermaLink="false">VW-2026-3069</guid>
+<pubDate>Mon, 30 Nov 2026 14:45:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (High priority). Kramatorsk, Donetsk Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian forces. Reported casualties: 3 killed. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3069</description>
+</item>
+<item>
 <title>Russian drone hits a vehicle of a Polish humanitarian medical mission in Kharkiv; five civilians injured in drone strikes on the city (Kyiv Independent, Ukrinform)</title>
 <link>https://violationswatch.org/#VW-2026-3070</link>
 <guid isPermaLink="false">VW-2026-3070</guid>
@@ -57,6 +77,34 @@
 <description>Unverified lead (Medium priority). Chuhuiv, Kharkiv Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian forces. Reported casualties: 1 killed, 2 injured. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3071</description>
 </item>
 <item>
+<title>Russian drone attack on Vinnytsia Oblast on the morning of 30 Nov wounds a man and damages a school (Censor.NET)</title>
+<link>https://violationswatch.org/#VW-2026-3072</link>
+<guid isPermaLink="false">VW-2026-3072</guid>
+<pubDate>Mon, 30 Nov 2026 10:10:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Vinnytsia Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian forces. Reported casualties: 1 injured. Grave violations against children: Attacks on schools and hospitals. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3072</description>
+</item>
+<item>
+<title>Russian FPV drone hits a city bus in Zaporizhzhia's Kosmichnyi district on 30 Nov, injuring a 45-year-old man; the regional administration also reports a man injured when morning strikes partly destroyed a private house (Censor.NET)</title>
+<link>https://violationswatch.org/#VW-2026-3077</link>
+<guid isPermaLink="false">VW-2026-3077</guid>
+<pubDate>Mon, 30 Nov 2026 09:01:26 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Zaporizhzhia, Zaporizhzhia Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian forces. Reported casualties: 1-2 injured. Disputed or caveats: Morning strike on a private house reported only by the Telegram relay. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3077</description>
+</item>
+<item>
+<title>Russian attacks on seven Ukrainian regions over the day to 30 Nov kill at least three and injure at least 35, including children; Sumy and Balakliia among the places hit (Censor.NET, LB.ua, EA Worldview)</title>
+<link>https://violationswatch.org/#VW-2026-3075</link>
+<guid isPermaLink="false">VW-2026-3075</guid>
+<pubDate>Mon, 30 Nov 2026 07:10:10 GMT</pubDate>
+<category>Ukraine</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian forces. Reported casualties: 3-5 killed, 35+ injured. Grave violations against children: Killing and maiming. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3075</description>
+</item>
+<item>
 <title>Russian drone strike on the village of Zbyranka, north of Lviv, injures a 5-year-old boy, Lviv mayor says (Kyiv Independent)</title>
 <link>https://violationswatch.org/#VW-2026-2915</link>
 <guid isPermaLink="false">VW-2026-2915</guid>
@@ -64,7 +112,7 @@
 <category>Ukraine</category>
 <category>Killing of civilians</category>
 <category>Indiscriminate attacks</category>
-<description>Unverified lead (Medium priority). Zbyranka, Lviv Oblast, Ukraine. Types: Killing of civilians, Indiscriminate attacks. Alleged perpetrator: Russian forces. Reported casualties: 1 injured. Grave violations against children: Killing and maiming. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2915</description>
+<description>Unverified lead (Medium priority). Zbyranka, Lviv Oblast, Ukraine. Types: Killing of civilians, Indiscriminate attacks. Alleged perpetrator: Russian forces. Reported casualties: 1 injured. Grave violations against children: Killing and maiming. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2915</description>
 </item>
 <item>
 <title>Overnight Russian strike on Zaporizhzhia on 30 Nov destroys a residential building in the Dniprovskyi district and injures six people, including boys aged 11 and 16, the regional administration says (Ukrinform, Censor.NET)</title>
@@ -542,56 +590,6 @@
 <category>Air / drone / artillery strike</category>
 <category>Attacks on healthcare &amp; aid</category>
 <description>Unverified lead (High priority). Zaporizhzhia, Zaporizhzhia Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike, Attacks on healthcare &amp; aid. Alleged perpetrator: Russian forces. Reported casualties: 3 killed, 1+ injured. Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: Preliminary figures; the clinic was reportedly not operating at the time (regional administration). 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1902</description>
-</item>
-<item>
-<title>Russian attacks across Ukraine over the past day kill at least four, including a 15-year-old boy, and injure 19 (Kyiv Independent, Al Jazeera)</title>
-<link>https://violationswatch.org/#VW-2026-1904</link>
-<guid isPermaLink="false">VW-2026-1904</guid>
-<pubDate>Mon, 23 Nov 2026 09:42:30 GMT</pubDate>
-<category>Ukraine</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian forces. Reported casualties: 3-4 killed, 19+ injured. Grave violations against children: Killing and maiming. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1904</description>
-</item>
-<item>
-<title>Russian strikes on Zaporizhzhia overnight into 22 Nov kill one and injure three, including a child, and damage apartment buildings</title>
-<link>https://violationswatch.org/#VW-2026-1797</link>
-<guid isPermaLink="false">VW-2026-1797</guid>
-<pubDate>Sun, 22 Nov 2026 12:11:14 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Zaporizhzhia, Zaporizhzhia Oblast, Ukraine. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 3 injured. Grave violations against children: Killing and maiming. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1797</description>
-</item>
-<item>
-<title>Russian drone strike on a five-storey apartment building in Dymer, Kyiv Oblast, overnight on 22 Nov kills 11 to 12 people, including an 11-year-old girl, and injures at least six (Ukrainian officials, Ukrainska Pravda)</title>
-<link>https://violationswatch.org/#VW-2026-1781</link>
-<guid isPermaLink="false">VW-2026-1781</guid>
-<pubDate>Sun, 22 Nov 2026 04:59:00 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Critical priority). Dymer, Kyiv Oblast, Ukraine. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Russian armed forces. Reported casualties: 11-12 killed, 6+ injured. Grave violations against children: Killing and maiming. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1781</description>
-</item>
-<item>
-<title>Russian drone hits a five-storey apartment building in Solonytsivka, Kharkiv Oblast, injuring 11 including boys aged 12 and 14 (State Emergency Service)</title>
-<link>https://violationswatch.org/#VW-2026-1688</link>
-<guid isPermaLink="false">VW-2026-1688</guid>
-<pubDate>Sat, 21 Nov 2026 13:09:00 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Destruction of property</category>
-<description>Unverified lead (High priority). Solonytsivka, Kharkiv, Ukraine. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian armed forces. Reported casualties: 11 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Reported via an X account citing Ukraine's State Emergency Service; date taken from the post. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1688</description>
-</item>
-<item>
-<title>Drone strike on a residential building in Yubileynoye, Russian-occupied Luhansk region, on 21 Nov kills six including a 13-year-old, Russian-installed authorities say; attributed to Ukraine</title>
-<link>https://violationswatch.org/#VW-2026-1687</link>
-<guid isPermaLink="false">VW-2026-1687</guid>
-<pubDate>Sat, 21 Nov 2026 08:58:01 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Yubileynoye, Luhansk (occupied), Ukraine. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Ukrainian forces (as alleged by Russian-installed authorities). Reported casualties: 6 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Claim by Russian-installed authorities; not independently verified; no Ukrainian comment reported. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1687</description>
 </item>
 </channel>
 </rss>
