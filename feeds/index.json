@@ -7,6 +7,7 @@
   "Bahrain": "/feeds/bahrain.xml",
   "Bangladesh": "/feeds/bangladesh.xml",
   "Burkina Faso": "/feeds/burkina-faso.xml",
+  "Burundi": "/feeds/burundi.xml",
   "Chad": "/feeds/chad.xml",
   "China": "/feeds/china.xml",
   "Colombia": "/feeds/colombia.xml",
@@ -24,6 +25,8 @@
   "Jordan": "/feeds/jordan.xml",
   "Kuwait": "/feeds/kuwait.xml",
   "Lebanon": "/feeds/lebanon.xml",
+  "Lesotho": "/feeds/lesotho.xml",
+  "Maldives": "/feeds/maldives.xml",
   "Mali": "/feeds/mali.xml",
   "Mexico": "/feeds/mexico.xml",
   "Mozambique": "/feeds/mozambique.xml",
@@ -47,6 +50,8 @@
   "Türkiye": "/feeds/turkiye.xml",
   "Uganda": "/feeds/uganda.xml",
   "Ukraine": "/feeds/ukraine.xml",
-  "Yemen": "/feeds/yemen.xml"
+  "Vietnam": "/feeds/vietnam.xml",
+  "Yemen": "/feeds/yemen.xml",
+  "Zambia": "/feeds/zambia.xml"
  }
 }

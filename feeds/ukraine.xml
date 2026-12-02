@@ -6,16 +6,55 @@
 <description>New incidents reported in Ukraine. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/ukraine.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Tue, 01 Dec 2026 05:12:18 GMT</pubDate>
+<pubDate>Tue, 01 Dec 2026 21:48:00 GMT</pubDate>
 <item>
-<title>Overnight Russian drone attack on Kyiv on 1 Dec hits at least one building and sets a warehouse in Sviatoshynskyi district and sites near critical infrastructure on fire (Kyiv Independent, Ukrinform)</title>
+<title>Russian jet-powered drone strikes central Sumy, injuring one person (LB.ua)</title>
+<link>https://violationswatch.org/#VW-2026-3236</link>
+<guid isPermaLink="false">VW-2026-3236</guid>
+<pubDate>Tue, 01 Dec 2026 21:48:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Sumy, Sumy Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1 injured. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3236</description>
+</item>
+<item>
+<title>Russian strike on the hospital in Bilozerka, Kherson Oblast, injures two medical staff (MOST, Intent)</title>
+<link>https://violationswatch.org/#VW-2026-3235</link>
+<guid isPermaLink="false">VW-2026-3235</guid>
+<pubDate>Tue, 01 Dec 2026 08:05:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Attacks on healthcare &amp; aid</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (High priority). Bilozerka, Kherson Oblast, Ukraine. Types: Attacks on healthcare &amp; aid, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 2 injured. Grave violations against children: Attacks on schools and hospitals. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3235</description>
+</item>
+<item>
+<title>Russian drones strike Kharkiv's Kyivskyi district on 1 Dec, hitting a trolleybus, a passenger coach and a shop; at least four people injured, one woman seriously (LB.ua, Censor.NET)</title>
+<link>https://violationswatch.org/#VW-2026-3233</link>
+<guid isPermaLink="false">VW-2026-3233</guid>
+<pubDate>Tue, 01 Dec 2026 06:26:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (High priority). Kharkiv, Kharkiv Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 4 injured. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3233</description>
+</item>
+<item>
+<title>Russian attacks on 18 settlements in Kharkiv Oblast over a day to 1 Dec kill a 63-year-old man and injure 37 people (LB.ua, regional authorities)</title>
+<link>https://violationswatch.org/#VW-2026-3234</link>
+<guid isPermaLink="false">VW-2026-3234</guid>
+<pubDate>Tue, 01 Dec 2026 06:14:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (Medium priority). Kharkiv Oblast, Ukraine. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 37 injured. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3234</description>
+</item>
+<item>
+<title>Russian missile and drone attack on Kyiv on 1 Dec, from overnight into the morning rush hour, kills five people and injures 58-62, including a 16-year-old girl and a 17-year-old boy; apartment blocks, a school, a hospital, Hrinchenko University (a staff member killed) and the UK ambassador's residence are damaged (Kyiv mayor via Ukrinform, NV, LB.ua)</title>
 <link>https://violationswatch.org/#VW-2026-3074</link>
 <guid isPermaLink="false">VW-2026-3074</guid>
 <pubDate>Tue, 01 Dec 2026 05:12:18 GMT</pubDate>
 <category>Ukraine</category>
 <category>Air / drone / artillery strike</category>
-<category>Destruction of property</category>
-<description>Unverified lead (Medium priority). Kyiv, Ukraine. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian forces. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3074</description>
+<category>Killing of civilians</category>
+<category>Attacks on healthcare &amp; aid</category>
+<description>Unverified lead (Critical priority). Kyiv, Ukraine. Types: Air / drone / artillery strike, Killing of civilians, Attacks on healthcare &amp; aid. Alleged perpetrator: Russian armed forces. Reported casualties: 5 killed, 58-64 injured. Grave violations against children: Killing and maiming, Attacks on schools and hospitals. Disputed or caveats: Injury toll rose during the day (32, 58, then 62 per the Kyiv mayor; one social-media account says 64 including three children). 11 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3074</description>
 </item>
 <item>
 <title>Russian strike on a three-storey residential building in Zaporizhzhia's Voznesenivskyi district at about 5 am on 1 Dec kills a man and injures two women, one seriously (Ukrinform, LB.ua)</title>
@@ -28,13 +67,13 @@
 <description>Unverified lead (High priority). Zaporizhzhia, Zaporizhzhia Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian forces. Reported casualties: 1 killed, 2 injured. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3076</description>
 </item>
 <item>
-<title>Russia drops nine guided bombs on Izium, Kharkiv Oblast, injuring 10 people, including a 9-year-old girl (Kyiv Post)</title>
+<title>Russia drops 12 guided bombs on Izium, Kharkiv Oblast, on the evening of 30 Nov and early on 1 Dec, injuring 15 people, including a 9-year-old girl, and damaging more than 40 houses and a high-rise (Kyiv Post, Censor.NET, LB.ua)</title>
 <link>https://violationswatch.org/#VW-2026-3073</link>
 <guid isPermaLink="false">VW-2026-3073</guid>
 <pubDate>Mon, 30 Nov 2026 23:27:27 GMT</pubDate>
 <category>Ukraine</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Izium, Kharkiv Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian forces. Reported casualties: 10 injured. Grave violations against children: Killing and maiming. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3073</description>
+<description>Unverified lead (High priority). Izium, Kharkiv Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian forces. Reported casualties: 15 injured. Grave violations against children: Killing and maiming. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3073</description>
 </item>
 <item>
 <title>Russian-installed court in occupied Crimea sentences a 19-year-old blogger to seven days in detention for criticising Russia</title>
@@ -551,45 +590,6 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (High priority). Odesa Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian forces. Reported casualties: 2 killed, 3-4 injured. Grave violations against children: Killing and maiming. Disputed or caveats: The State Emergency Service figures (Kyiv Independent) list two killed, one a teenager born in 2009, and one injured in Odesa Oblast; an injured 12-year-old girl in earlier entry not found in that report; AP headline says children wounded, details not confirmed. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2016</description>
-</item>
-<item>
-<title>Drone strike hits a bus station in Russian-occupied Donetsk city, injuring seven, the Russian-installed mayor says</title>
-<link>https://violationswatch.org/#VW-2026-2034</link>
-<guid isPermaLink="false">VW-2026-2034</guid>
-<pubDate>Tue, 24 Nov 2026 09:34:14 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Donetsk, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Ukrainian forces (according to Russian-installed authorities). Reported casualties: 7 injured. Disputed or caveats: Account and attribution from the Russian-installed mayor of occupied Donetsk. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2034</description>
-</item>
-<item>
-<title>Russian attack on Zaporizhzhia on 24 Nov kills two and injures 22–48 people, including four children (Kyiv Independent, upday)</title>
-<link>https://violationswatch.org/#VW-2026-1901</link>
-<guid isPermaLink="false">VW-2026-1901</guid>
-<pubDate>Tue, 24 Nov 2026 04:19:44 GMT</pubDate>
-<category>Ukraine</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Zaporizhzhia, Zaporizhzhia Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian forces. Reported casualties: 2 killed, 22-48 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Injury figures rose from 22 to 48 in later reports. 17 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1901</description>
-</item>
-<item>
-<title>Russian drone attack on Kyiv sparks a fire in a residential building (Kyiv Post)</title>
-<link>https://violationswatch.org/#VW-2026-1903</link>
-<guid isPermaLink="false">VW-2026-1903</guid>
-<pubDate>Mon, 23 Nov 2026 14:07:02 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Kyiv, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian forces. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1903</description>
-</item>
-<item>
-<title>Russian drone strike hits a private clinic in Zaporizhzhia on 23 Nov, killing three (Kyiv Post, NV)</title>
-<link>https://violationswatch.org/#VW-2026-1902</link>
-<guid isPermaLink="false">VW-2026-1902</guid>
-<pubDate>Mon, 23 Nov 2026 12:26:45 GMT</pubDate>
-<category>Ukraine</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<category>Attacks on healthcare &amp; aid</category>
-<description>Unverified lead (High priority). Zaporizhzhia, Zaporizhzhia Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike, Attacks on healthcare &amp; aid. Alleged perpetrator: Russian forces. Reported casualties: 3 killed, 1+ injured. Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: Preliminary figures; the clinic was reportedly not operating at the time (regional administration). 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1902</description>
 </item>
 </channel>
 </rss>
