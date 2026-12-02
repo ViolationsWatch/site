@@ -69,7 +69,7 @@
       <select id="ft" aria-label="Violation type"><option value="">All violation types</option></select>
       <select id="fg" aria-label="Grave violations against children"><option value="">All incidents</option><option value="any">Grave violations against children (any)</option><option value="killing_maiming">Children: killing and maiming</option><option value="recruitment_use">Children: recruitment and use</option><option value="sexual_violence">Children: rape and sexual violence</option><option value="attacks_schools_hospitals">Children: attacks on schools and hospitals</option><option value="abduction">Children: abduction</option><option value="denial_access">Children: denial of humanitarian access</option></select>
       <select id="fa" aria-label="Alleged perpetrator"><option value="">All perpetrators</option><option value="state">State actors</option><option value="non-state">Non-state actors</option><option value="unknown">Unidentified</option></select>
-      <select id="fs" aria-label="Status"><option value="">All statuses</option><option value="lead">Leads</option><option value="confirmed">Confirmed</option><option value="verified">Verified</option></select>
+      <select id="fs" aria-label="Status"><option value="">All statuses</option><option value="lead">Leads</option><option value="confirmed">Confirmed</option><option value="verified">Verified</option><option value="watching">Watch list (early warnings)</option></select>
       <select id="fd" aria-label="Date first reported"><option value="">All report dates</option><option value="24h">Reported in last 24 hours</option><option value="7d">Reported in last 7 days</option><option value="custom">Custom report dates</option></select>
       <span class="dates" id="drange" hidden><label>From <input type="date" id="df" aria-label="First reported from"></label><label>to <input type="date" id="dt" aria-label="First reported to"></label></span>
       <span class="count" id="count"></span>
@@ -122,6 +122,7 @@
 <div class="dark logband">
 <div class="wrap">
   <div class="band" id="log"><span class="no">07</span><h2>Incident log</h2></div>
+  <p class="wlnote"><span class="st st-watching">Watching</span> <span><b>Watch list:</b> alongside incidents, we track early warnings: measures that have been proposed, announced or adopted and threaten people's rights but have not (yet) led to a recorded violation, such as a planned internet shutdown, a law restricting the media or protest, or planned mass expulsions. Each item is reported by an established news outlet, UN body or rights group. If a measure is carried out, the resulting incident is added to the log and linked to it. Watch items are not counted in the figures, charts or map. <a href="/?status=watching" id="wl-show">Show the watch list</a>.</span></p>
   <div class="loghead">
     <span class="count" id="count2" style="margin-left:0"></span>
     <label class="sortby">Sort by <select id="so" aria-label="Sort incidents"><option value="">Priority</option><option value="new">Newest reported</option><option value="old">Oldest reported</option><option value="updated">Recently updated</option></select></label>
@@ -143,6 +144,7 @@
         <div><span class="st st-lead">Lead</span><span>Reported in the media or on social media and screened for relevance, but not independently checked. Treat as a starting point.</span></div>
         <div><span class="st st-confirmed">Confirmed</span><span>Reviewed by an analyst: the report describes a real event within scope, with the details as given.</span></div>
         <div><span class="st st-verified">Verified</span><span>Independently checked by an analyst, for example by geolocating footage or corroborating with independent sources.</span></div>
+        <div><span class="st st-watching">Watching</span><span>An early warning, not an incident: a proposed, announced or adopted measure that threatens rights (for example a planned internet shutdown, a law restricting the media, or planned mass expulsions), reported by an established outlet, UN body or rights group. Choose "Watch list" in the status filter to see them. They are not counted in the figures, charts or map.</span></div>
       </div>
       <p class="sub" style="margin-top:12px;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:13px">Priority (Critical to Low) reflects the reported severity, scale, harm to children and number of sources. It is not a judgement of legal responsibility.</p>
     </section>
@@ -204,7 +206,7 @@
   const PRIS = ['Critical', 'High', 'Medium', 'Low'];
   const PRI = {Critical: 0, High: 1, Medium: 2, Low: 3};
   const PCOL = {Critical: 'var(--p-critical)', High: 'var(--p-high)', Medium: 'var(--p-medium)', Low: 'var(--p-low)'};
-  const STL = {lead: 'Lead', confirmed: 'Confirmed', verified: 'Verified'};
+  const STL = {lead: 'Lead', confirmed: 'Confirmed', verified: 'Verified', watching: 'Watch list'};
   const ACT = {state: 'State actors', 'non-state': 'Non-state actors', unknown: 'Unidentified'};
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
   const fd = (s) => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? s : d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}); };
@@ -220,7 +222,7 @@
   const GV = {killing_maiming: 'Killing and maiming', recruitment_use: 'Recruitment and use', sexual_violence: 'Rape and other sexual violence', attacks_schools_hospitals: 'Attacks on schools and hospitals', abduction: 'Abduction', denial_access: 'Denial of humanitarian access'};
   const gvOf = (r) => Array.isArray(r.grave_violations) ? r.grave_violations.filter((g) => GV[g]) : [];
   const short = (s) => String(s).replace(/^Palestine \((.+)\)$/, 'Palestine: $1');
-  let rows = [], shown = 50, world = null, latest = Date.now();
+  let rows = [], watch = [], shown = 50, world = null, latest = Date.now();
   const F = ['q', 'fl', 'fp', 'ft', 'fg', 'fa', 'fs', 'fd', 'df', 'dt'];
   const DR = {'24h': 'Last 24 hours', '7d': 'Last 7 days'};
   const QP = {q: 'q', fm: 'month', fl: 'country', fp: 'priority', ft: 'type', fg: 'children', fa: 'actor', fs: 'status', fd: 'reported', df: 'from', dt: 'to'};
@@ -235,7 +237,7 @@
   function setDay(k) { const same = $('df').value === k && $('dt').value === k; $('fd').value = same ? '' : 'custom'; $('df').value = $('dt').value = same ? '' : k; shown = 50; update(); }
   function filtered() {
     const q = $('q').value.trim().toLowerCase(), g = $('fg').value, s = $('fs').value, p = $('fp').value, l = $('fl').value, t = $('ft').value, a = $('fa').value;
-    return rows.filter((r) => reportedOk(r) && (!g || (g === 'any' ? gvOf(r).length > 0 : gvOf(r).includes(g))) && (!s || statusOf(r) === s) && (!p || r.priority === p) && (!l || r.location === l) && (!t || r.types.includes(t)) && (!a || actorOf(r) === a) &&
+    return rows.filter((r) => reportedOk(r) && (!g || (g === 'any' ? gvOf(r).length > 0 : gvOf(r).includes(g))) && (!s || s === 'watching' || statusOf(r) === s) && (!p || r.priority === p) && (!l || r.location === l) && (!t || r.types.includes(t)) && (!a || actorOf(r) === a) &&
       (!q || [r.id, r.headline, r.location, r.subregion, r.place, r.perpetrator, txt(r.victims), r.types.join(' ')].join(' ').toLowerCase().includes(q)));
   }
   function setFilter(id, v) { const s = $(id); s.value = s.value === v ? '' : v; shown = 50; update(); }
@@ -248,7 +250,7 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, fallback); else fallback(); }
   let feeds = null;
   function rssLink() { const a = $('rss'), l = $('fl').value, g = $('fg').value; const c = feeds && feeds.countries && feeds.countries[l];
-    if (l && c) { a.href = c; a.textContent = 'RSS feed: ' + short(l); } else if (g) { a.href = '/feeds/children.xml'; a.textContent = 'RSS feed: children'; } else { a.href = '/feed.xml'; a.textContent = 'RSS feed'; } }
+    if ($('fs').value === 'watching') { a.href = '/feeds/watchlist.xml'; a.textContent = 'RSS feed: watch list'; } else if (l && c) { a.href = c; a.textContent = 'RSS feed: ' + short(l); } else if (g) { a.href = '/feeds/children.xml'; a.textContent = 'RSS feed: children'; } else { a.href = '/feed.xml'; a.textContent = 'RSS feed'; } }
   function chips() {
     const c = $('chips'); c.replaceChildren();
     F.forEach((id) => { const v = $(id).value.trim(); if (!v || (id === 'fd' && v === 'custom')) return; const label = id === 'fd' ? DR[v] : id === 'df' || id === 'dt' ? fd(v) : id === 'fa' ? ACT[v] : id === 'fs' ? STL[v] : id === 'fg' ? (v === 'any' ? 'Any grave violation' : GV[v]) : v;
@@ -476,7 +478,39 @@
     const pl = el('div', 'permalink'); pl.append(document.createTextNode('Permanent page (cite or share): '), link(location.origin + '/i/' + r.id + '/', 'violationswatch.org/i/' + r.id + '/')); b.append(pl);
     return b;
   }
+  /* ---------- watch list (early warnings, not incidents) ---------- */
+  const WOPEN = ['proposed', 'announced', 'under debate', 'adopted'];
+  const wOpen = (w) => WOPEN.includes(String(w.status || '').toLowerCase());
+  function watchFiltered() {
+    const q = $('q').value.trim().toLowerCase(), l = $('fl').value;
+    return watch.filter((w) => (!l || w.country === l) && (!q || [w.id, w.country, w.measure, w.actor, w.kind, w.status].join(' ').toLowerCase().includes(q)));
+  }
+  function watchCard(w) {
+    const d = el('details', 'inc watch'); d.id = w.id;
+    const s = el('summary'); const body = el('span'); const m = el('span', 'meta');
+    m.append(el('span', 'mono', w.id), el('span', 'st st-watching', 'Watching'), el('span', 'wst' + (wOpen(w) ? '' : ' closed'), (w.status || 'open')), el('span', null, short(w.country || '')), el('span', null, 'first seen ' + fd(w.first_seen)));
+    body.append(el('span', 'hl', w.measure), m);
+    const stripe = el('span', 'stripe'); stripe.style.background = 'var(--watch)';
+    s.append(stripe, body); d.append(s);
+    d.addEventListener('toggle', () => { if (!d.open || d.dataset.built) return; d.dataset.built = 1;
+      const b = el('div', 'body'); const dl = el('dl', 'facts');
+      fact(dl, 'Country', short(w.country || '')); fact(dl, 'Type of measure', w.kind); fact(dl, 'Authority behind it', w.actor); fact(dl, 'Status', w.status);
+      fact(dl, 'Seen in reports', fd(w.first_seen) + (w.last_seen && w.last_seen !== w.first_seen ? ' to ' + fd(w.last_seen) : ''));
+      b.append(dl);
+      b.append(el('div', 'note', 'Early warning, not an incident: this records a proposed, announced or adopted measure that threatens rights. If it is carried out, the resulting incident is added to the log and linked here.'));
+      const inc = (w.linked_incidents || []).filter((x) => /^VW-\d{4}-\d{4}$/.test(x));
+      if (inc.length) { const p = el('div'); p.append(el('div', 'sub', 'Resulting incidents')); inc.forEach((x, i) => { const a = el('a', null, x); a.href = '/i/' + x + '/'; p.append(...(i ? [document.createTextNode(', ')] : []), a); }); b.append(p); }
+      const ul = el('ul', 'links'); (w.links || []).forEach((u) => { const li = el('li'); li.append(link(u)); const st = window.VWSources && VWSources.tag(u); if (st) li.append(document.createTextNode(' '), st); ul.append(li); });
+      const ww = el('div'); ww.append(el('div', 'sub', 'Reports'), ul); b.append(ww); d.append(b); });
+    return d;
+  }
+  function drawWatch() {
+    const L = $('ledger'); const list = watchFiltered().sort((a, b) => wOpen(b) - wOpen(a) || String(b.last_seen).localeCompare(String(a.last_seen)));
+    if (!list.length) { L.replaceChildren(el('div', 'empty', watch.length ? 'No watch-list items match these filters.' : 'There are no items on the watch list yet.')); return list.length; }
+    const frag = document.createDocumentFragment(); list.forEach((w) => frag.append(watchCard(w))); L.replaceChildren(frag); return list.length;
+  }
   function drawLog(fr) {
+    if ($('fs').value === 'watching') { drawWatch(); return; }
     const so = $('so').value, pri = (a, b) => PRI[a.priority] - PRI[b.priority];
     const sorted = fr.slice().sort((a, b) => so === 'new' ? b.first_reported.localeCompare(a.first_reported) || pri(a, b) : so === 'old' ? a.first_reported.localeCompare(b.first_reported) || pri(a, b) : so === 'updated' ? b.last_reported.localeCompare(a.last_reported) || pri(a, b) : pri(a, b) || b.last_reported.localeCompare(a.last_reported));
     const L = $('ledger');
@@ -492,7 +526,8 @@
   function update() {
     $('drange').hidden = $('fd').value !== 'custom'; syncUrl(); rssLink();
     const fr = filtered(); chips();
-    const lab = fr.length + (fr.length === 1 ? ' incident' : ' incidents') + (fr.length !== rows.length ? ' of ' + rows.length : '');
+    const wn = $('fs').value === 'watching' ? watchFiltered().length : null;
+    const lab = wn != null ? wn + (wn === 1 ? ' watch-list item' : ' watch-list items') : fr.length + (fr.length === 1 ? ' incident' : ' incidents') + (fr.length !== rows.length ? ' of ' + rows.length : '');
     $('count').textContent = lab; $('count2').textContent = lab.toUpperCase();
     const named = fr.filter((r) => actorOf(r) !== 'unknown');
     $('k-n').textContent = fr.length; $('k-n-note').textContent = fr.length !== rows.length ? 'matching the filters' : 'in this period';
@@ -525,6 +560,7 @@
   // links within the page keep working when the address shows an incident
   document.addEventListener('click', (ev) => { const a = ev.target.closest && ev.target.closest('a[href^="#"]'); const t = a && document.getElementById(a.getAttribute('href').slice(1)); if (t) { ev.preventDefault(); t.scrollIntoView(); } });
 
+  { const a = document.getElementById('wl-show'); if (a) a.addEventListener('click', (ev) => { ev.preventDefault(); $('fs').value = 'watching'; shown = 50; update(); $('ledger').scrollIntoView({behavior: 'smooth', block: 'start'}); }); }
   async function init() {
     let data;
     let lt = null, lc = null;
@@ -532,6 +568,7 @@
       fetch('legal_types.json').then((r) => r.json()).catch(() => null), fetch('legal_contexts.json').then((r) => r.json()).catch(() => null), window.VWTreaty ? VWTreaty.load() : null, window.VWSources ? VWSources.load() : null]); }
     catch (e) { $('loading').textContent = 'The incident log could not be loaded. Reload the page to try again.'; return; }
     rows = (data.incidents || []).filter((r) => r && r.id).map((r) => clean(r, data.updated)); latest = Date.parse(data.updated) || latest;
+    try { const wl = await fetch('watchlist.json', {cache: 'no-cache'}).then((r) => r.ok ? r.json() : null); watch = ((wl && wl.items) || []).filter((w) => w && w.id && w.measure); } catch (e) { watch = []; }
     // an incident that has aged out of the 28-day log lives in the archive: send old links there
     { const h0 = decodeURIComponent(location.hash.slice(1)); if (/^VW-/.test(h0) && !rows.some((x) => x.id === h0)) { location.replace('/archive#' + h0); return; } }
     // indicative legal frameworks are worked out here from the lookup tables (legal.js), unless the data already carries them
@@ -553,7 +590,7 @@
     const win = fd(start) + ' – ' + fd(up);
     $('p-win').textContent = win; $('foot').textContent = 'Data covers incidents reported ' + win + '.';
     $('p-note').textContent = (building ? 'Incidents reported since this log began on ' + fd(start) + '; from ' + fd(new Date(LOG_START + 28 * 864e5)) + ' it shows a rolling 28 days.' : 'Incidents reported in the 28 days up to the last update.') + ' Updated every morning by about 06:30 UK time.';
-    $('fl').append(...[...new Set(rows.map((r) => r.location))].sort().map((x) => new Option(short(x), x)));
+    $('fl').append(...[...new Set(rows.map((r) => r.location).concat(watch.map((w) => w.country).filter(Boolean)))].sort().map((x) => new Option(short(x), x)));
     $('ft').append(...[...new Set(rows.flatMap((r) => r.types))].sort().map((x) => new Option(x)));
     const subC = d3.rollups(rows.filter((r) => r.location && r.location !== 'Unlocated'), (v) => v.length, (r) => r.location).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map((x) => x[0]);
     $('fsub').append(...subC.map((x) => new Option(short(x), x)));
