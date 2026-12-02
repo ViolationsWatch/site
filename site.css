@@ -12,7 +12,7 @@ img, svg { max-width: 100%; }
   --line: #d3e1ee; --line-strong: #b9cde0; --accent: #1b5c96; --accent-soft: #dce9f6; --accent-ink: #ffffff;
   --land: #dbe6f0; --land-line: #c3d3e3; --grat: #e9f0f7; --sea: #f7fafd;
   --p-critical: #7f1d16; --p-high: #c2412a; --p-medium: #e5896b; --p-low: #eeb7a3;
-  --lead: #8a5a00; --lead-bg: #fbf0d9; --conf: #1d6b43; --conf-bg: #e3f2e9; --ver: #1f5e8c; --ver-bg: #e1edf6; --watch: #b4410c; --watch-bg: #ffe6d1;
+  --lead: #8a5a00; --lead-bg: #fbf0d9; --conf: #1d6b43; --conf-bg: #e3f2e9; --ver: #1f5e8c; --ver-bg: #e1edf6;
   --cv: #5b2a86; --cv-bg: #f1e7fb;
   --warn-bg: #fff6e0; --warn-line: #e8c46a;
   --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
@@ -137,12 +137,7 @@ details.inc[open] > summary { background: var(--accent-soft); }
 .meta { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); margin-top: 4px; align-items: center; }
 .mono { font-family: var(--mono); }
 .st, .pr { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 0 8px; line-height: 18px; white-space: nowrap; }
-.st-lead { background: var(--lead-bg); color: var(--lead); } .st-confirmed { background: var(--conf-bg); color: var(--conf); } .st-verified { background: var(--ver-bg); color: var(--ver); } .st-watching { background: var(--watch-bg); color: var(--watch); }
-.wlnote { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 14px; font-size: 14px; line-height: 1.5; max-width: 980px; }
-.wlback { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 0 0 14px; font-size: 14px; }
-.wlback[hidden] { display: none; }
-.wlnote .st { flex: none; margin-top: 1px; } .wlnote a { color: inherit; text-decoration: underline; }
-.inc.watch .wst { text-transform: capitalize; } .inc.watch .wst.closed { opacity: .65; } .inc.watch .note { margin: 6px 0 10px; font-size: 13px; color: var(--muted, inherit); }
+.st-lead { background: var(--lead-bg); color: var(--lead); } .st-confirmed { background: var(--conf-bg); color: var(--conf); } .st-verified { background: var(--ver-bg); color: var(--ver); }
 .pr { border: 1px solid var(--line-strong); color: var(--ink); background: var(--panel); display: inline-flex; align-items: center; gap: 5px; }
 .pr::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--pc); }
 .pr.Critical { --pc: var(--p-critical); } .pr.High { --pc: var(--p-high); } .pr.Medium { --pc: var(--p-medium); } .pr.Low { --pc: var(--p-low); }
