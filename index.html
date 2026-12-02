@@ -580,7 +580,7 @@
       const out = window.VWLegal(need.map((r) => ({...r, types: (r.types || []).join('; '), category: 'violation', killed_min: (r.killed || [])[0], killed_max: (r.killed || [])[1],
         injured_min: (r.injured || [])[0], injured_max: (r.injured || [])[1], contested: r.disputed, town: r.place})), lt.rows || lt, lc.rows || lc);
       const m = new Map(out.map((o) => [o.id, o]));
-      need.forEach((r) => { const o = m.get(r.id); if (o) r.legal = {context: o.context_note || null, code: o.context, why: o.why, ihl: o.ihl, icl: o.icl, ihrl: o.ihrl, regional: o.regional}; });
+      need.forEach((r) => { const o = m.get(r.id); if (o) r.legal = {context: o.context_note || null, code: o.context, why: o.why, ihl: o.ihl, icl: o.icl, ihrl: o.ihrl, regional: o.regional, sea: o.sea}; });
     } catch (e) { /* legal panel simply stays empty */ } }
     $('s-upd').textContent = fd(data.updated).toUpperCase(); $('s-n').textContent = rows.length;
     // next website update: by about 06:30 UK time (the refresh starts at 05:40), today if it hasn't happened yet, otherwise tomorrow

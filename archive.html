@@ -218,7 +218,7 @@
       const res = window.VWLegal(out.map((r) => ({...r, types: (r.types || []).join('; '), category: 'violation', killed_min: (r.killed || [])[0], killed_max: (r.killed || [])[1],
         injured_min: (r.injured || [])[0], injured_max: (r.injured || [])[1], contested: r.disputed, town: r.place})), legal.lt.rows || legal.lt, legal.lc.rows || legal.lc);
       const m = new Map(res.map((o) => [o.id, o]));
-      out.forEach((r) => { const o = m.get(r.id); if (o) r.legal = {context: o.context_note || null, code: o.context, why: o.why, ihl: o.ihl, icl: o.icl, ihrl: o.ihrl, regional: o.regional}; });
+      out.forEach((r) => { const o = m.get(r.id); if (o) r.legal = {context: o.context_note || null, code: o.context, why: o.why, ihl: o.ihl, icl: o.icl, ihrl: o.ihrl, regional: o.regional, sea: o.sea}; });
     } catch (e) { /* legal panel stays empty */ } }
     return {updated: data.updated, rows: out};
   }
