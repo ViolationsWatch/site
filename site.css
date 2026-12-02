@@ -139,6 +139,8 @@ details.inc[open] > summary { background: var(--accent-soft); }
 .st, .pr { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 0 8px; line-height: 18px; white-space: nowrap; }
 .st-lead { background: var(--lead-bg); color: var(--lead); } .st-confirmed { background: var(--conf-bg); color: var(--conf); } .st-verified { background: var(--ver-bg); color: var(--ver); } .st-watching { background: var(--watch-bg); color: var(--watch); }
 .wlnote { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 14px; font-size: 14px; line-height: 1.5; max-width: 980px; }
+.wlback { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin: 0 0 14px; font-size: 14px; }
+.wlback[hidden] { display: none; }
 .wlnote .st { flex: none; margin-top: 1px; } .wlnote a { color: inherit; text-decoration: underline; }
 .inc.watch .wst { text-transform: capitalize; } .inc.watch .wst.closed { opacity: .65; } .inc.watch .note { margin: 6px 0 10px; font-size: 13px; color: var(--muted, inherit); }
 .pr { border: 1px solid var(--line-strong); color: var(--ink); background: var(--panel); display: inline-flex; align-items: center; gap: 5px; }

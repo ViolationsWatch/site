@@ -122,7 +122,8 @@
 <div class="dark logband">
 <div class="wrap">
   <div class="band" id="log"><span class="no">07</span><h2>Incident log</h2></div>
-  <p class="wlnote"><span class="st st-watching">Watching</span> <span><b>Watch list:</b> alongside incidents, we track early warnings: measures that have been proposed, announced or adopted and threaten people's rights but have not (yet) led to a recorded violation, such as a planned internet shutdown, a law restricting the media or protest, or planned mass expulsions. Each item is reported by an established news outlet, UN body or rights group. If a measure is carried out, the resulting incident is added to the log and linked to it. Watch items are not counted in the figures, charts or map. <a href="/?status=watching" id="wl-show">Show the watch list</a>.</span></p>
+  <p class="wlnote"><span class="st st-watching">Watching</span> <span><b>Watch list:</b> alongside incidents, we track early warnings: measures that have been proposed, announced or adopted and threaten people's rights but have not (yet) led to a recorded violation, such as a planned internet shutdown, a law restricting the media or protest, or planned mass expulsions. Each item is reported by an established news outlet, UN body or rights group. If a measure is carried out, the resulting incident is added to the log and linked to it. Watch items are not counted in the figures, charts or map. <a href="/?status=watching" id="wl-show">Show the watch list</a><span id="wl-showdot">.</span></span></p>
+  <p class="wlback" id="wl-backbar" hidden><button type="button" class="btn" id="wl-back">&larr; Back to the incident log</button> <span>You are viewing the watch list. Incidents are hidden in this view.</span></p>
   <div class="loghead">
     <span class="count" id="count2" style="margin-left:0"></span>
     <label class="sortby">Sort by <select id="so" aria-label="Sort incidents"><option value="">Priority</option><option value="new">Newest reported</option><option value="old">Oldest reported</option><option value="updated">Recently updated</option></select></label>
@@ -525,6 +526,7 @@
   /* ---------- update everything ---------- */
   function update() {
     $('drange').hidden = $('fd').value !== 'custom'; syncUrl(); rssLink();
+    { const w = $('fs').value === 'watching'; $('wl-backbar').hidden = !w; $('wl-show').hidden = w; $('wl-showdot').hidden = w; }
     const fr = filtered(); chips();
     const wn = $('fs').value === 'watching' ? watchFiltered().length : null;
     const lab = wn != null ? wn + (wn === 1 ? ' watch-list item' : ' watch-list items') : fr.length + (fr.length === 1 ? ' incident' : ' incidents') + (fr.length !== rows.length ? ' of ' + rows.length : '');
@@ -560,6 +562,7 @@
   // links within the page keep working when the address shows an incident
   document.addEventListener('click', (ev) => { const a = ev.target.closest && ev.target.closest('a[href^="#"]'); const t = a && document.getElementById(a.getAttribute('href').slice(1)); if (t) { ev.preventDefault(); t.scrollIntoView(); } });
 
+  { const b = document.getElementById('wl-back'); if (b) b.addEventListener('click', () => { $('fs').value = ''; shown = 50; update(); $('ledger').scrollIntoView({behavior: 'smooth', block: 'start'}); }); }
   { const a = document.getElementById('wl-show'); if (a) a.addEventListener('click', (ev) => { ev.preventDefault(); $('fs').value = 'watching'; shown = 50; update(); $('ledger').scrollIntoView({behavior: 'smooth', block: 'start'}); }); }
   async function init() {
     let data;
