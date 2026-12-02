@@ -60,6 +60,13 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       contested: 'Whether there is an armed conflict here is contested, so IHL and war-crimes provisions apply only if an armed conflict exists; human rights law applies either way.',
       unknown: 'Conflict classification not in the lookup, so IHL is listed only in case there is an armed conflict; human rights law applies either way.',
       none: 'No known armed conflict, so IHL and war crimes do not apply and human rights law governs.'};
+    // law of the sea, for rows of the location lookup marked maritime (incidents in international waters)
+    const SEA = ['UN Convention on the Law of the Sea (UNCLOS), Art. 87 (freedom of navigation on the high seas), Art. 92 (exclusive jurisdiction of the flag state) and Art. 110 (right of visit only on narrow grounds: piracy, slave trade, unauthorised broadcasting, a stateless or falsely flagged vessel), rules that are customary law, binding non-parties such as the United States',
+      '1988 UN Convention against Illicit Traffic in Narcotic Drugs and Psychotropic Substances, Art. 17 (a suspected vessel may be boarded and searched with the flag state\u2019s consent, and the treaty provides for interdiction, not lethal force)',
+      'ITLOS, M/V Saiga (No. 2), judgment of 1 July 1999, paras 155-156 (force in law enforcement at sea must be avoided where possible and, where unavoidable, must not go beyond what is reasonable and necessary, following the I\u2019m Alone and Red Crusader cases)',
+      'UN Basic Principles on the Use of Force and Firearms by Law Enforcement Officials (1990), Principle 9 (lethal force only when strictly unavoidable to protect life)',
+      'UN Human Rights Committee, General Comment 36 (2018), para. 63 (a state\u2019s duty to respect the right to life extends to people whose lives its military or other activities affect in a direct and reasonably foreseeable manner, including outside its territory)'];
+    const SEA_WHY = 'The incident took place in international waters, so the law of the sea also applies: a vessel on the high seas is under the exclusive jurisdiction of its flag state, other states may stop or board it only on narrow grounds or with the flag state\u2019s consent, and drug-trafficking treaties provide for interdiction, not lethal strikes. Where the situation is law enforcement rather than armed conflict, force at sea must be avoided where possible and must not go beyond what is reasonable and necessary. The acting state\u2019s human rights obligations follow its use of force, including outside its territory (Human Rights Committee, General Comment 36, para. 63).';
     const HR = 'This is a case about speech, protest, association or the press, and nothing in the reports links it to the hostilities, so human rights law governs and the laws of war are not engaged.';
     const HR_FIRST = 'Nothing in the reports links this killing to the hostilities, so human rights law comes first: the state must protect people and investigate. IHL would apply only if the act is linked to an armed conflict.';
     // human-rights-only reasons for the civic types, used instead of the IHL-oriented ones when mode is 'hr'
@@ -77,6 +84,7 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       const fact = [r.perpetrator && 'alleged perpetrator ' + r.perpetrator, vic && 'victims ' + vic, k && k + ' killed'].filter(Boolean);
       if (fact.length) s.push('Reported: ' + fact.join('; ') + '.');
       rows.forEach((x) => { const w = mode === 'hr' && HR_WHY[x.type] ? HR_WHY[x.type] : x.why; if (w) s.push(pick(w, c.context)); });
+      if (c.maritime) s.push(SEA_WHY);
       const p = r.perpetrator ? 'The alleged perpetrator, ' + String(r.perpetrator).replace(/\.$/, '') + ',' : null;
       if (r.actor_type === 'state') s.push((p || 'The alleged perpetrator') + ' is a state actor, so that state’s human rights treaty obligations apply directly' + (mode === 'hr' ? '.' : ', alongside IHL where there is an armed conflict.'));
       else if (r.actor_type === 'non-state') s.push((p || 'The alleged perpetrator') + ' is a non-state actor: armed groups are bound by ' + (c.context === 'niac' || c.context === 'contested' ? 'Common Article 3 and customary IHL' : 'customary IHL') + ', while human rights treaties bind the state, which must protect people and investigate.');
@@ -111,6 +119,7 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
         ihl_short: ihlOn ? [group(uniq(rows.map((x) => x.cihl)), 4)[0], group(tRefs, 4)[0]].filter(Boolean).join('; ') + cond : mode === 'hr' ? 'Not engaged (not linked to the hostilities)' : 'Not applicable (no armed conflict known)',
         ihrl_short: short(ihrl, 2) || '—',
         regional_short: regional.length ? short(regional, 2) : 'No binding regional treaty',
+        sea: c.maritime ? SEA.join('; ') : '',
         ihl: ihlOn ? [...cihl, ...treaty].join('; ') + cond : '', icl: icl.join('; '), ihrl: ihrl.join('; '), regional: regional.join('; ') || 'No binding regional treaty'
       };
     });
@@ -136,6 +145,7 @@ window.VWLegalView = (() => {
     displacement: ['Ban on forced displacement', 'Civilians must not be forcibly moved from their homes except, temporarily, for their own safety.'],
     property: ['Protection of civilian property', 'Homes and other civilian property must not be attacked or destroyed without military necessity.'],
     atrocity: ['Genocide and crimes against humanity', 'Mass killings aimed at a group, or widespread attacks on civilians, are among the gravest international crimes.'],
+    sea: ['Law of the sea', 'On the high seas a vessel is under its flag state\u2019s jurisdiction; other states may stop it only on narrow grounds or with that state\u2019s consent, and any force must be unavoidable, reasonable and necessary.'],
     children: ['Special protection of children', 'Children are entitled to special protection, including from recruitment and attacks on schools.']
   };
   // per type: rules for an armed conflict, rules otherwise, and the plain clause for each
@@ -167,13 +177,14 @@ window.VWLegalView = (() => {
     ORDER.filter((t) => types.includes(t)).forEach((t) => { const [w, p, cw, cp] = TYPE[t]; (war || maybe ? w : p).forEach((k) => { if (!keys.includes(k)) keys.push(k); });
       if (strike && t === 'Killing of civilians') return; // the strike clause already covers it
       const c = war ? cw : cp; if (!clauses.includes(c)) clauses.push(c); });
+    if (L.sea) keys.splice(Math.min(keys.length, 2), 0, 'sea');
     if ((r.grave_violations || []).length || r.children) keys.push('children');
     if (war && !keys.includes('life') && keys.length < 4) keys.push('life');
     const civic = types.length && types.every((t) => ['Arbitrary detention & disappearance', 'Persecution & repression', 'Attacks on journalists'].includes(t)) && !((r.killed || [])[1] > 0 || (r.killed || [])[0] > 0);
     const law = mode === 'hr-first' ? 'human rights law and, only if the act is linked to an armed conflict, the laws of war' : civic && !war ? 'human rights law' : war ? 'the laws of war and human rights law' : maybe ? 'human rights law and, if there is an armed conflict, the laws of war' : 'human rights law';
     const g = node('div', 'legal');
     g.append(node('div', 'sub', 'What the law says (not a legal finding)'));
-    g.append(node('p', 'plain', 'If the reports are accurate, this could breach ' + law + (clauses.length ? ': ' + clauses.slice(0, 2).join('; ') + '.' : '.')));
+    g.append(node('p', 'plain', 'If the reports are accurate, this could breach ' + (L.sea ? (law.startsWith('human rights law') ? law.replace('human rights law', 'human rights law, the law of the sea') : law + ' and the law of the sea') : law) + (clauses.length ? ': ' + clauses.slice(0, 2).join('; ') + '.' : '.')));
     if (keys.length) {
       const row = node('div', 'rules'), tip = node('p', 'rule-tip'); tip.hidden = true; let on = null;
       keys.slice(0, 5).forEach((k) => { const [name, text] = RULES[k]; const b = node('button', 'rule', name); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
@@ -182,7 +193,7 @@ window.VWLegalView = (() => {
       g.append(row, tip);
     }
     const d = node('details', 'legal-more'); d.append(node('summary', null, 'Full legal analysis'));
-    [['International humanitarian law (IHL)', L.ihl || (mode === 'hr' ? 'Not engaged: nothing in the reports links this to the hostilities, so human rights law governs' : 'Not applicable (no armed conflict known)')], ['International criminal law', L.icl], ['International human rights law', L.ihrl], ['Regional human rights law', L.regional]].forEach(([a, v]) => {
+    [['International humanitarian law (IHL)', L.ihl || (mode === 'hr' ? 'Not engaged: nothing in the reports links this to the hostilities, so human rights law governs' : 'Not applicable (no armed conflict known)')], ['International criminal law', L.icl], ['International human rights law', L.ihrl], ['Law of the sea', L.sea], ['Regional human rights law', L.regional]].forEach(([a, v]) => {
       if (!v) return; const x = node('div'); x.append(node('b', null, a)); const u = node('ul', 'refs'); String(v).split('; ').forEach((s) => u.append(node('li', null, s))); x.append(u); d.append(x); });
     if (L.why) { const x = node('div', 'why'); x.append(node('b', null, 'Why these frameworks')); x.append(node('p', null, L.why)); d.append(x); } else if (L.context) d.append(node('div', 'sub', L.context));
     g.append(d);
