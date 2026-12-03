@@ -6,7 +6,17 @@
 <description>New incidents reported in Nigeria. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/nigeria.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Tue, 01 Dec 2026 18:07:22 GMT</pubDate>
+<pubDate>Wed, 02 Dec 2026 22:18:43 GMT</pubDate>
+<item>
+<title>Nigerian federal court in Abuja remands FIJ founder Fisayo Soyombo on 1 Dec while FIJ reporter Daniel Ojukwu remains detained (CPJ)</title>
+<link>https://violationswatch.org/#VW-2026-3461</link>
+<guid isPermaLink="false">VW-2026-3461</guid>
+<pubDate>Wed, 02 Dec 2026 22:18:43 GMT</pubDate>
+<category>Nigeria</category>
+<category>Attacks on journalists</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<description>Unverified lead (Medium priority). Abuja, FCT, Nigeria. Types: Attacks on journalists, Arbitrary detention &amp; disappearance. Alleged perpetrator: Nigerian authorities. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3461</description>
+</item>
 <item>
 <title>Suspected herders kill a farmer in Benue State (Punch)</title>
 <link>https://violationswatch.org/#VW-2026-3247</link>
@@ -561,15 +571,6 @@
 <category>Killing of civilians</category>
 <category>Destruction of property</category>
 <description>Unverified lead (High priority). Obelagu Umuamba, Ezeagu LGA, Enugu, Nigeria. Types: Killing of civilians, Destruction of property. Alleged perpetrator: Unidentified attackers. Reported casualties: 2 killed. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0475</description>
-</item>
-<item>
-<title>Bandits abduct three residents of Gida Fulani community, Danko-Wasagu LGA, Kebbi State; later rescued by troops (Daily Post)</title>
-<link>https://violationswatch.org/#VW-2026-0417</link>
-<guid isPermaLink="false">VW-2026-0417</guid>
-<pubDate>Tue, 10 Nov 2026 15:40:28 GMT</pubDate>
-<category>Nigeria</category>
-<category>Abduction &amp; hostage-taking</category>
-<description>Unverified lead (Medium priority). Danko-Wasagu, Kebbi, Nigeria. Types: Abduction &amp; hostage-taking. Alleged perpetrator: Bandits. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0417</description>
 </item>
 </channel>
 </rss>
