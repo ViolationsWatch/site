@@ -6,7 +6,26 @@
 <description>New incidents reported in Nigeria. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/nigeria.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 04 Dec 2026 02:30:06 GMT</pubDate>
+<pubDate>Fri, 04 Dec 2026 17:19:43 GMT</pubDate>
+<item>
+<title>Gunmen kill at least 30 in attacks on communities in Barkin Ladi LGA, Plateau State, 3-4 Dec, says Berom Youth Moulders Association (Tribune, Advocate)</title>
+<link>https://violationswatch.org/#VW-2026-3830</link>
+<guid isPermaLink="false">VW-2026-3830</guid>
+<pubDate>Fri, 04 Dec 2026 17:19:43 GMT</pubDate>
+<category>Nigeria</category>
+<category>Killing of civilians</category>
+<category>Destruction of property</category>
+<description>Unverified lead (High priority). Barkin Ladi, Plateau, Nigeria. Types: Killing of civilians, Destruction of property. Alleged perpetrator: Fulani militia (alleged). Reported casualties: 30+ killed. Disputed or caveats: Figures from the Berom Youth Moulders Association; not independently confirmed. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3830</description>
+</item>
+<item>
+<title>Gunmen kill three farmers, including a married couple, in an attack on Ngar community, Barkin Ladi LGA, Plateau State, on 3 Dec; three people injured and 25 cattle rustled in a separate attack at Bakin Kogi (Leadership, Daily Trust)</title>
+<link>https://violationswatch.org/#VW-2026-3829</link>
+<guid isPermaLink="false">VW-2026-3829</guid>
+<pubDate>Fri, 04 Dec 2026 08:16:25 GMT</pubDate>
+<category>Nigeria</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (High priority). Ngar (Barkin Ladi), Plateau, Nigeria. Types: Killing of civilians. Alleged perpetrator: Suspected Fulani militia (as alleged by Berom youth group). Reported casualties: 3 killed. Disputed or caveats: Attribution to Fulani militia comes from the Berom Youth Moulders Association, a community group. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3829</description>
+</item>
 <item>
 <title>Gunmen kill and behead a farmer near Abaji, Jato-Aka, Kwande LGA, Benue State, on 1 Dec; police confirm the killing (Daily Trust, Truth Nigeria)</title>
 <link>https://violationswatch.org/#VW-2026-3647</link>
@@ -24,7 +43,7 @@
 <category>Nigeria</category>
 <category>Killing of civilians</category>
 <category>Bombing / IED</category>
-<description>Unverified lead (High priority). Musune, Borno, Nigeria. Types: Killing of civilians, Bombing / IED. Alleged perpetrator: Suspected Boko Haram/ISWAP fighters. Reported casualties: 9-11 killed. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3636</description>
+<description>Unverified lead (High priority). Musune, Borno, Nigeria. Types: Killing of civilians, Bombing / IED. Alleged perpetrator: Suspected Boko Haram/ISWAP fighters. Reported casualties: 9-11 killed. 10 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3636</description>
 </item>
 <item>
 <title>Boko Haram fighters kill two people and burn nearly 50 houses, including churches, and food stores in attacks on five Borno communities, including Debiro, Dakwaima and Tarfa</title>
@@ -44,7 +63,7 @@
 <category>Nigeria</category>
 <category>Attacks on journalists</category>
 <category>Arbitrary detention &amp; disappearance</category>
-<description>Unverified lead (Medium priority). Abuja, FCT, Nigeria. Types: Attacks on journalists, Arbitrary detention &amp; disappearance. Alleged perpetrator: Nigerian authorities. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3461</description>
+<description>Unverified lead (Medium priority). Abuja, FCT, Nigeria. Types: Attacks on journalists, Arbitrary detention &amp; disappearance. Alleged perpetrator: Nigerian authorities. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3461</description>
 </item>
 <item>
 <title>Suspected herders kill a farmer in Benue State (Punch)</title>
@@ -552,25 +571,6 @@
 <category>Nigeria</category>
 <category>Abduction &amp; hostage-taking</category>
 <description>Unverified lead (Medium priority). Kaduna, Nigeria. Types: Abduction &amp; hostage-taking. Alleged perpetrator: Bandits. Disputed or caveats: Single social-media report. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0549</description>
-</item>
-<item>
-<title>Fulani community alleges 44 cattle killed in a Plateau community</title>
-<link>https://violationswatch.org/#VW-2026-0541</link>
-<guid isPermaLink="false">VW-2026-0541</guid>
-<pubDate>Fri, 13 Nov 2026 09:34:03 GMT</pubDate>
-<category>Nigeria</category>
-<category>Destruction of property</category>
-<description>Unverified lead (Medium priority). Plateau, Nigeria. Types: Destruction of property. Alleged perpetrator: Not stated (alleged by the Fulani community). Disputed or caveats: Allegation by the affected community. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0541</description>
-</item>
-<item>
-<title>Bandits kill Kaduna farmer Ibrahim Kadafa, a Kaduna–Abuja highway kidnap victim, after collecting a ₦56m ransom</title>
-<link>https://violationswatch.org/#VW-2026-0514</link>
-<guid isPermaLink="false">VW-2026-0514</guid>
-<pubDate>Fri, 13 Nov 2026 08:02:46 GMT</pubDate>
-<category>Nigeria</category>
-<category>Killing of civilians</category>
-<category>Abduction &amp; hostage-taking</category>
-<description>Unverified lead (High priority). Kaduna–Abuja highway, Nigeria. Types: Killing of civilians, Abduction &amp; hostage-taking. Alleged perpetrator: Bandits. Reported casualties: 1 killed. Disputed or caveats: One report places the farmer in Katsina; social-media and local press reports. 10 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0514</description>
 </item>
 </channel>
 </rss>
