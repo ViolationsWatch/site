@@ -65,8 +65,9 @@
       <select id="fm" aria-label="Month last reported"><option value="">All months</option></select>
       <select id="fl" aria-label="Country or territory"><option value="">All countries</option></select>
       <select id="fp" aria-label="Priority"><option value="">All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
-      <select id="ft" aria-label="Violation type"><option value="">All violation types</option></select>
-      <select id="fg" aria-label="Grave violations against children"><option value="">Children: all incidents (no filter)</option><option value="any">Children: any grave violation</option><option value="killing_maiming">Children: killing and maiming</option><option value="recruitment_use">Children: recruitment and use</option><option value="sexual_violence">Children: rape and sexual violence</option><option value="attacks_schools_hospitals">Children: attacks on schools and hospitals</option><option value="abduction">Children: abduction</option><option value="denial_access">Children: denial of humanitarian access</option></select>
+      <select id="fv" aria-label="Violation"><option value="">All violations</option></select>
+      <select id="ft" aria-label="Violation type" hidden style="display:none" tabindex="-1"><option value="">All violation types</option></select>
+      <select id="fg" aria-label="Grave violations against children" hidden style="display:none" tabindex="-1"><option value="">Children: all incidents (no filter)</option><option value="any">Children: any grave violation</option><option value="killing_maiming">Children: killing and maiming</option><option value="recruitment_use">Children: recruitment and use</option><option value="sexual_violence">Children: rape and sexual violence</option><option value="attacks_schools_hospitals">Children: attacks on schools and hospitals</option><option value="abduction">Children: abduction</option><option value="denial_access">Children: denial of humanitarian access</option></select>
       <select id="fa" aria-label="Alleged perpetrator"><option value="">All perpetrators</option><option value="state">State actors</option><option value="non-state">Non-state actors</option><option value="unknown">Unidentified</option></select>
       <select id="fs" aria-label="Status"><option value="">All statuses</option><option value="lead">Leads</option><option value="confirmed">Confirmed</option><option value="verified">Verified</option></select>
       <span class="dates"><label>Reported from <input type="date" id="df" aria-label="First reported from"></label><label>to <input type="date" id="dt" aria-label="First reported to"></label></span>
@@ -190,8 +191,14 @@
     if (sorted.length > shown) { const m = el('div', 'more'); const btn = el('button', 'btn ghost', 'Show ' + Math.min(50, sorted.length - shown) + ' more'); btn.type = 'button'; btn.onclick = () => { shown += 50; drawLog(filtered()); }; m.append(btn); frag.append(m); }
     L.replaceChildren(frag);
   }
+  // one visible "All violations" dropdown drives the two hidden filters (violation type and grave violations against children)
+  function buildFv() { const fv = $('fv'), v = fv.value, mk = (src, pre, skip) => [...$(src).options].slice(skip).map((o) => new Option(o.text, pre + o.value));
+    const gt = document.createElement('optgroup'), gg = document.createElement('optgroup'); gt.label = 'Violation type'; gg.label = 'Grave violations against children';
+    gt.append(...mk('ft', 't:', 1)); gg.append(...mk('fg', 'g:', 1)); fv.replaceChildren(fv.options[0], gt, gg); fv.value = v; if (fv.selectedIndex < 0) fv.value = ''; }
+  function syncFv() { const t = $('ft').value, g = $('fg').value; $('fv').value = t ? 't:' + t : g ? 'g:' + g : ''; if ($('fv').selectedIndex < 0) $('fv').value = ''; }
+  function onFv() { const v = $('fv').value; $('ft').value = v.startsWith('t:') ? v.slice(2) : ''; $('fg').value = v.startsWith('g:') ? v.slice(2) : ''; shown = 50; update(); }
   function update() {
-    syncUrl();
+    syncFv(); syncUrl();
     const fr = filtered(); chips();
     const lab = fr.length + (fr.length === 1 ? ' incident' : ' incidents') + (fr.length !== rows.length ? ' of ' + rows.length : '');
     $('count').textContent = lab; $('count2').textContent = lab.toUpperCase();
@@ -227,6 +234,7 @@
     keep('fm', [...new Set(rows.map(month).filter(Boolean))].sort().reverse().map((x) => new Option(fmo(x), x)));
     keep('fl', [...new Set(rows.map((r) => r.location))].sort().map((x) => new Option(short(x), x)));
     keep('ft', [...new Set(rows.flatMap((r) => r.types))].sort().map((x) => new Option(x)));
+    buildFv();
   }
   function summary(updated) {
     $('s-upd').textContent = updated ? fd(updated).toUpperCase() : '—'; $('s-n').textContent = years.length ? years.reduce((n, y) => n + y.count, 0) : rows.length;
@@ -255,6 +263,7 @@
     if (!first) { $('loading').textContent = 'The archive could not be loaded. Reload the page to try again.'; return; }
     rows = first.rows; summary(first.updated); fillOptions();
     F.forEach((id) => $(id).addEventListener('input', () => { shown = 50; update(); }));
+    $('fv').addEventListener('input', onFv);
     $('so').addEventListener('input', () => { shown = 50; update(); });
     fy.addEventListener('input', async () => {
       const got = await loadYear(fy.value); if (!got) return;
