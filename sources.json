@@ -1,5 +1,5 @@
 {
- "_about": "Source types for the links shown on Violations Watch. Keys are domains; a subdomain inherits its parent's type (m.youtube.com -> youtube.com). Domains not listed are shown as 'unclassified'. A type describes the outlet, not the accuracy of one report.",
+ "_about": "Source types for the links shown on Violations Watch. Keys are domains; a subdomain inherits its parent's type (m.youtube.com -> youtube.com). Domains not listed are shown as 'unclassified'. A type describes the outlet, not the accuracy of one report. 'accounts' gives the type of a specific social media account (platform/handle, lower case); a social media link from an account not listed is shown as 'Social media · account not assessed'.",
  "types": {
   "agency": {
    "label": "News agency",
@@ -39,7 +39,7 @@
   },
   "social": {
    "label": "Social media",
-   "note": "A post on a social platform. Anyone can publish; check who posted it."
+   "note": "A post on a social platform from an account we have not assessed. Anyone can publish: check who posted it."
   }
  },
  "domains": {
@@ -70,6 +70,7 @@
   "arabnews.com": "national",
   "article19.org": "rights",
   "babel.ua": "national",
+  "balochwarna.com": "party",
   "bangkokpost.com": "national",
   "barnabasaid.org": "faith",
   "bbc.co.uk": "intl",
@@ -193,6 +194,7 @@
   "ohchr.org": "un",
   "omct.org": "rights",
   "operativmm.az": "national",
+  "paank.org": "party",
   "pchrgaza.org": "rights",
   "persecution.org": "faith",
   "pmnewsnigeria.com": "national",
@@ -232,6 +234,7 @@
   "t.me": "social",
   "tass.com": "state",
   "telegram.me": "social",
+  "thebalochistanpost.net": "party",
   "thedailystar.net": "national",
   "theglobeandmail.com": "intl",
   "theguardian.com": "intl",
@@ -288,5 +291,28 @@
   "youtu.be": "social",
   "youtube.com": "social",
   "zmina.info": "rights"
+ },
+ "accounts": {
+  "t.me/aainfodesk": "party",
+  "t.me/centercounteringdisinformation": "state",
+  "t.me/farsna": "state",
+  "t.me/pakpulseintel": "party",
+  "t.me/wagner_baltika": "party",
+  "t.me/wilayatulfaqihnig": "party",
+  "x.com/ayinsudan": "national",
+  "x.com/bbcworld": "intl",
+  "x.com/crphmyanmar": "party",
+  "x.com/emergncylawyers": "rights",
+  "x.com/gazettengr": "national",
+  "x.com/hrd_nug": "party",
+  "x.com/hurfom": "rights",
+  "x.com/mayadeenenglish": "party",
+  "x.com/mobilepunch": "national",
+  "x.com/radiodabanga": "national",
+  "x.com/reuters": "agency",
+  "x.com/sihanet": "rights",
+  "x.com/spa_eng": "state",
+  "x.com/sudantribune_en": "national",
+  "x.com/trtworld": "state"
  }
 }

@@ -67,8 +67,26 @@ function sourceType(table, u) {
   if (!table || !table.domains) return null;
   let h = ''; try { h = new URL(u).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { return null; }
   const p = h.split('.');
-  for (let i = 0; i < p.length - 1; i++) { const k = table.domains[p.slice(i).join('.')]; if (k && table.types[k]) return {key: k, ...table.types[k]}; }
+  for (let i = 0; i < p.length - 1; i++) {
+    const k = table.domains[p.slice(i).join('.')]; if (!k || !table.types[k]) continue;
+  // social media: label by the account when we have assessed it, otherwise say it has not been assessed
+  if (k === 'social') {
+    const path = (() => { try { return new URL(u).pathname.split('/').filter(Boolean); } catch (e) { return []; } })();
+    const plat = p.slice(i).join('.') === 'twitter.com' ? 'x.com' : p.slice(i).join('.');
+    const handle = (plat === 't.me' && path[0] === 's' ? path[1] : path[0]) || '';
+    const a = table.accounts && table.accounts[(plat + '/' + handle).toLowerCase()];
+    if (a && table.types[a]) return {key: a, social: true, label: 'Social media · ' + table.types[a].label, note: 'A post on a social platform by an account we class as: ' + table.types[a].label.toLowerCase() + '. ' + table.types[a].note};
+    return {key: 'social', social: true, label: 'Social media · account not assessed', note: table.types.social.note};
+  }
+    return {key: k, ...table.types[k]};
+  }
   return {key: 'unclassified', label: 'Unclassified', note: 'Not yet in our list of source types. Check who published it.'};
+}
+
+// the Sources fact: how many reports are linked, and how many of them are social media posts
+function srcLine(links, typeOf) {
+  const n = links.length, soc = links.filter((u) => { const t = typeOf(u); return t && t.social; }).length;
+  return n + (n === 1 ? ' report' : ' reports') + ' linked below' + (soc ? ' (' + soc + ' from social media)' : '');
 }
 
 /* ---------- pages ---------- */
@@ -136,7 +154,7 @@ function incidentPage(found, sources, ogIndex) {
     ['Priority', r.priority],
     ...(gv.length ? [['Grave violations against children', gv.map((g) => GV[g]).join(', ')]] : []),
     ...(gv.length && (ck || cj) ? [['Children among casualties', [ck && ck + ' killed', cj && cj + ' injured'].filter(Boolean).join(', ')]] : []),
-    ['Sources', (r.sources ?? (r.links || []).length) + ((r.sources ?? (r.links || []).length) === 1 ? ' outlet or account' : ' outlets or accounts') + (r.cumulative ? ' · aggregate or period report' : '')],
+    ['Sources', srcLine(r.links || [], (u) => sourceType(sources, u)) + (r.cumulative ? ' · aggregate or period report' : '')],
   ].filter(([, v]) => v != null && v !== '');
   const arch = new Map((r.archives || []).map((a) => [a.url, a]));
   const links = (r.links || []).map((u) => {
@@ -163,7 +181,7 @@ function incidentPage(found, sources, ogIndex) {
 ${facts.map(([a, b]) => `    <div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('\n')}
   </dl>
 ${r.disputed ? `  <section><h2 class="sub">Disputed or caveats</h2><p>${esc(r.disputed)}</p></section>\n` : ''}  <section><h2 class="sub">Original reports</h2>
-  <p class="note">Each link is labelled with the type of outlet that published it. The label describes the outlet, not the accuracy of this report.</p>
+  <p class="note">Each link is labelled with the type of outlet that published it. Social media posts are included, among them posts by armed groups and parties to the conflict, and labelled by who posted them where we have assessed the account. The label describes the source, not the accuracy of this report.</p>
   <ul class="links">
 ${links || '<li>No links recorded.</li>'}
   </ul></section>

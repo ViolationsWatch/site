@@ -8,7 +8,19 @@
   function typeOf(u) {
     if (!table) return null;
     const p = host(u).split('.');
-    for (let i = 0; i < p.length - 1; i++) { const k = table.domains[p.slice(i).join('.')]; if (k && table.types[k]) return {key: k, ...table.types[k]}; }
+    for (let i = 0; i < p.length - 1; i++) {
+      const k = table.domains[p.slice(i).join('.')]; if (!k || !table.types[k]) continue;
+    // social media: label by the account when we have assessed it, otherwise say it has not been assessed
+    if (k === 'social') {
+      const path = (() => { try { return new URL(u).pathname.split('/').filter(Boolean); } catch (e) { return []; } })();
+      const plat = p.slice(i).join('.') === 'twitter.com' ? 'x.com' : p.slice(i).join('.');
+      const handle = (plat === 't.me' && path[0] === 's' ? path[1] : path[0]) || '';
+      const a = table.accounts && table.accounts[(plat + '/' + handle).toLowerCase()];
+      if (a && table.types[a]) return {key: a, social: true, label: 'Social media · ' + table.types[a].label, note: 'A post on a social platform by an account we class as: ' + table.types[a].label.toLowerCase() + '. ' + table.types[a].note};
+      return {key: 'social', social: true, label: 'Social media · account not assessed', note: table.types.social.note};
+    }
+      return {key: k, ...table.types[k]};
+    }
     return {key: 'unclassified', label: 'Unclassified', note: 'Not yet in our list of source types. Check who published it.'};
   }
   function tag(u) {

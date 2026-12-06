@@ -463,14 +463,15 @@
     fact(dl, 'Violation types', r.types.join(', '));
     if (gvOf(r).length) { fact(dl, 'Grave violations against children', gvOf(r).map((g) => GV[g]).join(', '));
       const ck = rng(r.children_killed || []), cj = rng(r.children_injured || []); if (ck || cj) fact(dl, 'Children among casualties', [ck && ck + ' killed', cj && cj + ' injured'].filter(Boolean).join(', ')); }
-    fact(dl, 'Sources', r.sources + (r.sources === 1 ? ' outlet or account' : ' outlets or accounts') + (r.cumulative ? ' · aggregate or period report' : ''));
+    { const n = (r.links || []).length, soc = (r.links || []).filter((u) => { const t = window.VWSources && VWSources.typeOf(u); return t && t.social; }).length; fact(dl, 'Sources', n + (n === 1 ? ' report' : ' reports') + ' linked below' + (soc ? ' (' + soc + ' from social media)' : '') + (r.cumulative ? ' · aggregate or period report' : '')); }
     b.append(dl);
     if (r.disputed) { const w = el('div'); w.append(el('div', 'sub', 'Disputed or caveats'), el('div', null, r.disputed)); b.append(w); }
     const L = r.legal || {};
     if (L.ihl || L.ihrl || L.regional || L.icl) { try { b.append(window.VWLegalView(r, L)); } catch (e) { /* the card still opens without the legal panel */ } }
     try { const t = window.VWTreaty && VWTreaty.section(r); if (t) b.append(t); } catch (e) { /* the card still opens without treaty status */ }
     const ul = el('ul', 'links'); const arch = new Map((r.archives || []).map((a) => [a.url, a]));
-    r.links.forEach((u) => { const li = el('li'); li.append(link(u)); const st = window.VWSources && VWSources.tag(u); if (st) li.append(document.createTextNode(' '), st); const a = arch.get(u); if (a) { li.append(document.createTextNode(' · ')); li.append(link(a.archived_url, 'archived ' + fd(a.at))); } ul.append(li); });
+    const MAXL = 8; r.links.slice(0, MAXL).forEach((u) => { const li = el('li'); li.append(link(u)); const st = window.VWSources && VWSources.tag(u); if (st) li.append(document.createTextNode(' '), st); const a = arch.get(u); if (a) { li.append(document.createTextNode(' · ')); li.append(link(a.archived_url, 'archived ' + fd(a.at))); } ul.append(li); });
+    if (r.links.length > MAXL) { const li = el('li', 'more'); li.append(link(location.origin + '/i/' + r.id + '/', (r.links.length - MAXL) + ' more on the incident page')); ul.append(li); }
     const w = el('div'); w.append(el('div', 'sub', 'Original reports'), ul); b.append(w);
     const tr = el('div', 'triage'); const ta = el('a', 'btn', 'OSINT Triage Toolkit'); ta.href = '/triage/#' + r.id; ta.target = '_blank'; ta.rel = 'noopener';
     tr.append(ta, el('span', 'note', 'Extract selectors, check which sources are archived and get a ranked follow-up plan for this incident.')); b.append(tr);
