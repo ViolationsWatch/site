@@ -8,8 +8,9 @@ img, svg { max-width: 100%; height: auto; }
   color-scheme: light;
   --paper: #eaf2f9; --panel: #ffffff; --tint: #f1f6fb; --ink: #13233a; --muted: #4f6075; --faint: #8395aa;
   --line: #d3e1ee; --line-strong: #b9cde0; --accent: #1b5c96; --accent-soft: #dce9f6;
-  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
-  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --brand: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --r: 6px;
 }
@@ -24,7 +25,7 @@ a { color: var(--accent); }
   background-size: 32px 32px; }
 .sysbar { background: rgba(4, 13, 26, .55); border-bottom: 1px solid rgba(255, 255, 255, .1); font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .sysbar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding-block: 8px; }
-.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-family: var(--display); font-stretch: 115%; font-weight: 800; font-size: 14px; text-decoration: none; letter-spacing: .03em; }
+.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-family: var(--brand); font-stretch: 115%; font-weight: 800; font-size: 14px; text-decoration: none; letter-spacing: .03em; }
 .brand svg { width: 20px; height: 20px; }
 .sysbar nav { margin-left: auto; display: flex; flex-wrap: wrap; gap: 14px; }
 .sysbar nav a { color: var(--muted); text-decoration: none; }
@@ -84,3 +85,8 @@ footer { border-top: 1px solid var(--line); padding-block: 16px 32px; font-size:
 .dark .sysbar nav.mainnav a[aria-current="page"] { color: #0b1d33; }
 .sysbar nav.mainnav { align-items: center; }
 .sysbar nav.mainnav a.two { font-size: 12px; line-height: 1.1; padding: 3px 13px; text-align: center; }
+
+/* news typography (6 Dec 2026): serif headlines (Source Serif 4) and sans text (Source Sans 3); the wordmark keeps Archivo */
+h1, h2, h3 { font-stretch: normal; }
+.mast h1, .hero h1, .fm-head h1, .band h2 { font-weight: 700; letter-spacing: -0.01em; }
+body { font-size: 16px; }

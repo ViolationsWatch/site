@@ -15,8 +15,9 @@ img, svg { max-width: 100%; }
   --lead: #8a5a00; --lead-bg: #fbf0d9; --conf: #1d6b43; --conf-bg: #e3f2e9; --ver: #1f5e8c; --ver-bg: #e1edf6;
   --cv: #5b2a86; --cv-bg: #f1e7fb;
   --warn-bg: #fff6e0; --warn-line: #e8c46a;
-  --display: "Archivo", "Arial Narrow", system-ui, sans-serif;
-  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --brand: "Archivo", "Arial Narrow", system-ui, sans-serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --r: 6px;
 }
@@ -29,7 +30,7 @@ a:hover { text-decoration-thickness: 2px; }
 /* System bar */
 .sysbar { background: var(--panel); border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 12px; color: var(--muted); }
 .sysbar .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; padding-block: 8px; }
-.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-family: var(--display); font-stretch: 115%; font-weight: 800; font-size: 14px; text-decoration: none; letter-spacing: .03em; }
+.brand { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); font-family: var(--brand); font-stretch: 115%; font-weight: 800; font-size: 14px; text-decoration: none; letter-spacing: .03em; }
 .brand svg { width: 20px; height: 20px; }
 .sysbar .meta { display: flex; flex-wrap: wrap; gap: 4px 16px; }
 .sysbar .meta span b { color: var(--ink); font-weight: 500; }
@@ -264,3 +265,8 @@ footer { margin-top: 28px; border-top: 1px solid var(--line); padding-block: 16p
 .triage:not(section) { display: block; margin: 6px 0 2px; font-size: 12.5px; color: var(--muted); }
 .triage:not(section) a { color: var(--muted); }
 .links li.more-links { list-style: none; margin-top: 4px; font-size: 13px; }
+
+/* news typography (6 Dec 2026): serif headlines (Source Serif 4) and sans text (Source Sans 3); the wordmark keeps Archivo */
+h1, h2, h3 { font-stretch: normal; }
+.mast h1, .hero h1, .fm-head h1, .band h2 { font-weight: 700; letter-spacing: -0.01em; }
+body { font-size: 16px; }
