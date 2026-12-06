@@ -11,7 +11,7 @@ const TTL = 60 * 1000; // re-read the data files at most once a minute per Worke
 
 // the same security headers as _headers (which only applies to static files)
 const SECURITY = {
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action https://buttondown.com; upgrade-insecure-requests",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action https://buttondown.com; upgrade-insecure-requests",
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
@@ -87,6 +87,39 @@ function sourceType(table, u) {
 function srcLine(links, typeOf) {
   const n = links.length, soc = links.filter((u) => { const t = typeOf(u); return t && t.social; }).length;
   return n + (n === 1 ? ' report' : ' reports') + ' linked below' + (soc ? ' (' + soc + ' from social media)' : '');
+}
+
+// "Where" map on incident pages: Leaflet with OpenStreetMap tiles (sent with the page's origin as referrer, as the OSM tile policy asks), centred on the incident's coordinates.
+// The ring shows how precise the location is (town, district or region); country-level locations get no pin.
+const MAP_RADIUS = {town: 4000, district: 20000, region: 90000};
+function mapSection(r) {
+  const lat = Number(r.lat), lon = Number(r.lon);
+  if (!isFinite(lat) || !isFinite(lon) || (lat === 0 && lon === 0)) return '';
+  const prec = MAP_RADIUS[r.precision] ? r.precision : 'country';
+  const place = [r.place, r.subregion, r.location].filter(Boolean).filter((v, i, a) => a.indexOf(v) === i).join(', ');
+  const note = prec === 'country'
+    ? 'Only the country is known: the map is centred on ' + (r.location || 'it') + ', not on the incident.'
+    : 'Approximate ' + prec + '-level location' + (place ? ' (' + place + ')' : '') + ', from where the reports place the incident. The ring shows the area it could be in; it is not a verified position.';
+  const cfg = JSON.stringify({lat, lon, prec, radius: MAP_RADIUS[prec] || 0}).replace(/</g, '\\u003c');
+  return `  <section class="where"><h2 class="sub">Where</h2>
+  <div id="incmap" class="incmap" role="img" aria-label="${esc('Map: ' + note)}"></div>
+  <p class="note">${esc(note)} Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a> contributors.</p>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script>(function () {
+    var c = ${cfg}, el = document.getElementById('incmap');
+    if (!window.L || !el) { if (el) el.style.display = 'none'; return; }
+    var zoom = {town: 11, district: 9, region: 7, country: 5}[c.prec];
+    var m = L.map(el, {scrollWheelZoom: false, attributionControl: false}).setView([c.lat, c.lon], zoom);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, referrerPolicy: 'strict-origin-when-cross-origin'}).addTo(m);
+    if (c.radius) {
+      var ring = L.circle([c.lat, c.lon], {radius: c.radius, color: '#c2412a', weight: 2, fillColor: '#c2412a', fillOpacity: 0.12}).addTo(m);
+      L.circleMarker([c.lat, c.lon], {radius: 5, color: '#fff', weight: 2, fillColor: '#c2412a', fillOpacity: 1}).addTo(m);
+      m.fitBounds(ring.getBounds(), {padding: [24, 24], maxZoom: zoom});
+    }
+  })();</script>
+  </section>
+`;
 }
 
 /* ---------- pages ---------- */
@@ -180,7 +213,7 @@ function incidentPage(found, sources, ogIndex) {
   <dl class="facts">
 ${facts.map(([a, b]) => `    <div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('\n')}
   </dl>
-${r.disputed ? `  <section><h2 class="sub">Disputed or caveats</h2><p>${esc(r.disputed)}</p></section>\n` : ''}  <section><h2 class="sub">Original reports</h2>
+${mapSection(r)}${r.disputed ? `  <section><h2 class="sub">Disputed or caveats</h2><p>${esc(r.disputed)}</p></section>\n` : ''}  <section><h2 class="sub">Original reports</h2>
   <p class="note">Each link is labelled with the type of outlet that published it. Social media posts are included, among them posts by armed groups and parties to the conflict, and labelled by who posted them where we have assessed the account. The label describes the source, not the accuracy of this report.</p>
   <ul class="links">
 ${links || '<li>No links recorded.</li>'}

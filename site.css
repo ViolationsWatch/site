@@ -250,3 +250,7 @@ footer { margin-top: 28px; border-top: 1px solid var(--line); padding-block: 16p
   .sysbar nav.mainnav::-webkit-scrollbar { display: none; } .sysbar nav.mainnav a { padding: 5px 11px; } }
 .sysbar nav.mainnav { align-items: center; }
 .sysbar nav.mainnav a.two { font-size: 12px; line-height: 1.1; padding: 3px 13px; text-align: center; }
+
+/* incident pages: "Where" map */
+.incmap { height: 320px; border: 1px solid var(--line); border-radius: 6px; margin: 8px 0 6px; background: var(--tint); }
+@media (max-width: 600px) { .incmap { height: 240px; } }
