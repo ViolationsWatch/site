@@ -113,7 +113,7 @@ ${body}
 </html>`;
 }
 
-const FOOTER = `<footer><span>Violations Watch links to third-party reporting and does not endorse the sources it lists. Method, status labels and corrections: <a href="/#method">see the main page</a>.</span><span class="follow">Follow: <a href="https://bsky.app/profile/violationswatch.bsky.social" target="_blank" rel="noopener me">Bluesky</a> · <a href="https://www.linkedin.com/company/violations-watch-osint-for-human-rights/" target="_blank" rel="noopener me">LinkedIn</a> · <a href="/feed.xml">RSS</a></span></footer>`;
+const FOOTER = `<footer><span>Violations Watch links to third-party reporting and does not endorse the sources it lists. Method, status labels and corrections: <a href="/#method">see the main page</a>.</span><span class="follow">Follow: <a href="https://bsky.app/profile/violationswatch.bsky.social" target="_blank" rel="noopener me">Bluesky</a> · <a href="https://x.com/Violations_W" target="_blank" rel="noopener me">X</a> · <a href="https://www.linkedin.com/company/violations-watch-osint-for-human-rights/" target="_blank" rel="noopener me">LinkedIn</a> · <a href="/feed.xml">RSS</a></span></footer>`;
 
 function incidentPage(found, sources, ogIndex) {
   const {r, archived} = found, url = `${SITE}/i/${r.id}/`, [stLabel, stClass, stShort, stLong] = statusOf(r);
