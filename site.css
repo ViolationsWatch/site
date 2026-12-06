@@ -254,3 +254,5 @@ footer { margin-top: 28px; border-top: 1px solid var(--line); padding-block: 16p
 /* incident pages: "Where" map */
 .incmap { height: 320px; border: 1px solid var(--line); border-radius: 6px; margin: 8px 0 6px; background: var(--tint); }
 @media (max-width: 600px) { .incmap { height: 240px; } }
+.legal p.refs-para { margin: 0 0 10px; line-height: 1.55; max-width: 75ch; }
+.legal-frame .why > b { display: block; margin: 6px 0 6px; }

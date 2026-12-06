@@ -122,6 +122,59 @@ function mapSection(r) {
 `;
 }
 
+// "Legal frameworks" on incident pages: the same indicative analysis as the interactive log (legal.js + treaty.js),
+// worked out in the browser from the lookup tables, so both places always agree.
+function legalSection(r) {
+  const keep = ['id', 'headline', 'location', 'subregion', 'place', 'types', 'killed', 'injured', 'actor_type', 'perpetrator', 'victims', 'disputed',
+    'children', 'grave_violations', 'children_killed', 'children_injured', 'cumulative', 'status', 'priority', 'legal'];
+  const rec = {}; keep.forEach((k) => { if (r[k] !== undefined) rec[k] = r[k]; });
+  rec.types = Array.isArray(rec.types) ? rec.types : []; rec.location = rec.location || 'Unlocated';
+  const data = JSON.stringify(rec).replace(/</g, '\\u003c');
+  return `  <section class="legal-frame"><h2 class="sub">Legal frameworks (indicative)</h2>
+  <div id="inclegal"><p class="note">Loading the legal analysis&hellip;</p></div>
+  <script src="/legal.js"></script>
+  <script src="/treaty.js"></script>
+  <script>(function () {
+    var r = ${data}, box = document.getElementById('inclegal');
+    var get = function (p) { return fetch(p).then(function (x) { return x.ok ? x.json() : null; }).catch(function () { return null; }); };
+    Promise.all([get('/legal_types.json'), get('/legal_contexts.json'), window.VWTreaty ? VWTreaty.load() : null]).then(function (res) {
+      var lt = res[0], lc = res[1]; box.textContent = '';
+      try {
+        if (!(r.legal && r.legal.why) && window.VWLegal && lt && lc) {
+          var o = window.VWLegal([Object.assign({}, r, {types: r.types.join('; '), category: 'violation', killed_min: (r.killed || [])[0], killed_max: (r.killed || [])[1],
+            injured_min: (r.injured || [])[0], injured_max: (r.injured || [])[1], contested: r.disputed, town: r.place})], lt.rows || lt, lc.rows || lc)[0];
+          if (o) r.legal = {context: o.context_note || null, code: o.context, why: o.why, ihl: o.ihl, icl: o.icl, ihrl: o.ihrl, regional: o.regional, sea: o.sea};
+        }
+        var L = r.legal || {};
+        if ((L.ihl || L.ihrl || L.regional || L.icl) && window.VWLegalView) box.append(window.VWLegalView(r, L));
+      } catch (e) { /* the page still works without the legal panel */ }
+      try { var t = window.VWTreaty && VWTreaty.section(r); if (t) box.append(t); } catch (e) { /* nor without treaty status */ }
+      box.querySelectorAll('details').forEach(function (d) { d.open = true; }); // the full analysis is shown open on this page
+      // on this page the full analysis reads as paragraphs: each framework's list of instruments becomes one sentence
+      box.querySelectorAll('ul.refs').forEach(function (u) {
+        var items = Array.prototype.map.call(u.children, function (li) { return li.textContent.trim().replace(/[.;]$/, ''); }).filter(Boolean);
+        var text = items.length > 1 ? items.slice(0, -1).join('; ') + '; and ' + items[items.length - 1] : (items[0] || '');
+        var head = u.previousElementSibling, p = document.createElement('p'); p.className = 'refs-para';
+        if (head && head.tagName === 'B') { var b = document.createElement('b'); b.textContent = head.textContent + '. '; p.append(b); head.remove(); }
+        p.append(document.createTextNode(text + '.')); u.replaceWith(p);
+      });
+      // and the reasoning is split into short paragraphs, one per point it makes
+      box.querySelectorAll('.why p').forEach(function (wp) {
+        var s = wp.textContent.split(/(?<=[.)])\\s+(?=[A-Z])/), paras = [], cur = [];
+        var starts = /^(Reported|Civilians|Under human rights|Under the law|The harm|The attack|Children|The alleged|The Rome|ICC|Caveat|The reasoning)/;
+        s.forEach(function (x) { if (cur.length && (starts.test(x) || cur.length >= 3)) { paras.push(cur.join(' ')); cur = []; } cur.push(x); });
+        if (cur.length) paras.push(cur.join(' '));
+        var frag = document.createDocumentFragment();
+        paras.forEach(function (x) { var p = document.createElement('p'); p.className = 'refs-para'; p.textContent = x; frag.append(p); });
+        wp.replaceWith(frag);
+      });
+      if (!box.firstChild) box.closest('section').remove();
+    });
+  })();</script>
+  </section>
+`;
+}
+
 /* ---------- pages ---------- */
 function shell({title, desc, canonical, image, robots, body, extraHead = ''}) {
   return `<!doctype html>
@@ -213,14 +266,14 @@ function incidentPage(found, sources, ogIndex) {
   <dl class="facts">
 ${facts.map(([a, b]) => `    <div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('\n')}
   </dl>
-${mapSection(r)}${r.disputed ? `  <section><h2 class="sub">Disputed or caveats</h2><p>${esc(r.disputed)}</p></section>\n` : ''}  <section><h2 class="sub">Original reports</h2>
+${mapSection(r)}${r.disputed ? `  <section><h2 class="sub">Disputed or caveats</h2><p>${esc(r.disputed)}</p></section>\n` : ''}${legalSection(r)}  <section><h2 class="sub">Original reports</h2>
   <p class="note">Each link is labelled with the type of outlet that published it. Social media posts are included, among them posts by armed groups and parties to the conflict, and labelled by who posted them where we have assessed the account. The label describes the source, not the accuracy of this report.</p>
   <ul class="links">
 ${links || '<li>No links recorded.</li>'}
   </ul></section>
   <section class="triage"><a class="btn" href="/triage/#${esc(r.id)}" target="_blank" rel="noopener">OSINT Triage Toolkit</a> <span class="note">Extract selectors, check which sources are archived and get a ranked follow-up plan for this incident.</span></section>
   <section class="permalink"><p>Cite as: <i>Violations Watch</i>, ${esc(r.id)}, accessed [date], ${esc(url)}</p>
-  <p><a href="${where}">Open ${esc(r.id)} in the ${archived ? 'archive' : 'interactive log'}</a> for the map, legal frameworks and treaty status. Spotted an error? Email <a href="mailto:violationswatch@proton.me?subject=${encodeURIComponent('Correction: ' + r.id)}">violationswatch@proton.me</a> with the VW number and a source.</p></section>
+  <p><a href="${where}">Open ${esc(r.id)} in the ${archived ? 'archive' : 'interactive log'}</a> to see it alongside other incidents on the map. Spotted an error? Email <a href="mailto:violationswatch@proton.me?subject=${encodeURIComponent('Correction: ' + r.id)}">violationswatch@proton.me</a> with the VW number and a source.</p></section>
 </main>
 ${FOOTER}
 </div>`;
