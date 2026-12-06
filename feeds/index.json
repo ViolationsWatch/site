@@ -4,6 +4,8 @@
  "countries": {
   "Afghanistan": "/feeds/afghanistan.xml",
   "Albania": "/feeds/albania.xml",
+  "Algeria": "/feeds/algeria.xml",
+  "Azerbaijan": "/feeds/azerbaijan.xml",
   "Bahrain": "/feeds/bahrain.xml",
   "Bangladesh": "/feeds/bangladesh.xml",
   "Burkina Faso": "/feeds/burkina-faso.xml",
@@ -27,6 +29,7 @@
   "Iraq": "/feeds/iraq.xml",
   "Israel": "/feeds/israel.xml",
   "Jordan": "/feeds/jordan.xml",
+  "Kenya": "/feeds/kenya.xml",
   "Kuwait": "/feeds/kuwait.xml",
   "Lebanon": "/feeds/lebanon.xml",
   "Lesotho": "/feeds/lesotho.xml",
@@ -53,6 +56,7 @@
   "Türkiye": "/feeds/turkiye.xml",
   "Uganda": "/feeds/uganda.xml",
   "Ukraine": "/feeds/ukraine.xml",
+  "Venezuela": "/feeds/venezuela.xml",
   "Vietnam": "/feeds/vietnam.xml",
   "Yemen": "/feeds/yemen.xml",
   "Zambia": "/feeds/zambia.xml"
