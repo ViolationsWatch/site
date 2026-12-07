@@ -6,7 +6,18 @@
 <description>New incidents reported in Nigeria. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/nigeria.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 04 Dec 2026 17:19:43 GMT</pubDate>
+<pubDate>Sun, 06 Dec 2026 16:57:51 GMT</pubDate>
+<item>
+<title>Suspected Boko Haram fighters kill seven to eight people, abduct six to ten and burn houses and places of worship in Gashala and other communities, Hong LGA, Adamawa State (Daily Trust, TVC, Legit)</title>
+<link>https://violationswatch.org/#VW-2026-4098</link>
+<guid isPermaLink="false">VW-2026-4098</guid>
+<pubDate>Sun, 06 Dec 2026 16:57:51 GMT</pubDate>
+<category>Nigeria</category>
+<category>Killing of civilians</category>
+<category>Abduction &amp; hostage-taking</category>
+<category>Destruction of property</category>
+<description>Unverified lead (High priority). Gashala (Hong LGA), Adamawa, Nigeria. Types: Killing of civilians, Abduction &amp; hostage-taking, Destruction of property. Alleged perpetrator: Boko Haram, as reported. Reported casualties: 7-8 killed. Disputed or caveats: Figures differ: 7 killed and 6 abducted (TVC) or 8 killed and 10 abducted (Daily Trust, Legit). 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4098</description>
+</item>
 <item>
 <title>Gunmen kill at least 50 to 62 people in attacks on communities in Barkin Ladi LGA, Plateau State, 3-4 Dec, including four security personnel, according to the Berom Youth Moulders Association and media reports (Tribune, ThisDay, Advocate)</title>
 <link>https://violationswatch.org/#VW-2026-3830</link>
@@ -15,7 +26,7 @@
 <category>Nigeria</category>
 <category>Killing of civilians</category>
 <category>Destruction of property</category>
-<description>Unverified lead (High priority). Barkin Ladi, Plateau, Nigeria. Types: Killing of civilians, Destruction of property. Alleged perpetrator: Fulani militia (alleged). Reported casualties: 50-62 killed. Disputed or caveats: Figures from the Berom Youth Moulders Association; not independently confirmed. 32 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3830</description>
+<description>Unverified lead (Critical priority). Barkin Ladi, Plateau, Nigeria. Types: Killing of civilians, Destruction of property. Alleged perpetrator: Fulani militia (alleged). Reported casualties: 62-80 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Death toll figures differ: 62-64 (Red Cross), 72 (Amnesty International Nigeria), 80 buried and 11 missing (Barkin Ladi local government chair). Reports say pregnant women and children were among those killed; no breakdown given. 42 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3830</description>
 </item>
 <item>
 <title>Gunmen kill three farmers, including a married couple, in an attack on Ngar community, Barkin Ladi LGA, Plateau State, on 3 Dec; three people injured and 25 cattle rustled in a separate attack at Bakin Kogi (Leadership, Daily Trust)</title>
@@ -562,15 +573,6 @@
 <category>Abduction &amp; hostage-taking</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (High priority). Yamma Ward, Kontagora LGA, Niger State, Nigeria. Types: Abduction &amp; hostage-taking, Killing of civilians. Alleged perpetrator: Bandits (armed group). Reported casualties: 2 killed. Disputed or caveats: Reported by Daily Post and Sahara Reporters (local sources); not independently verified. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0611</description>
-</item>
-<item>
-<title>Bandits reportedly abduct six internally displaced people on their way to farms in Kaduna</title>
-<link>https://violationswatch.org/#VW-2026-0549</link>
-<guid isPermaLink="false">VW-2026-0549</guid>
-<pubDate>Fri, 13 Nov 2026 16:53:36 GMT</pubDate>
-<category>Nigeria</category>
-<category>Abduction &amp; hostage-taking</category>
-<description>Unverified lead (Medium priority). Kaduna, Nigeria. Types: Abduction &amp; hostage-taking. Alleged perpetrator: Bandits. Disputed or caveats: Single social-media report. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0549</description>
 </item>
 </channel>
 </rss>
