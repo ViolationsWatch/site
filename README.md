@@ -41,6 +41,8 @@ Every incident has its own page at `/i/VW-YYYY-NNNN/`, rendered on request by `s
 
 `sources.json` maps domains to a type of outlet. A subdomain takes its parent's type, and a domain not listed shows as "Unclassified". To label a new outlet, add its domain under `domains` with one of the keys under `types`. The label describes the outlet, not the accuracy of a report.
 
+Social media links are labelled by the account that posted them, from `accounts` (keys like `x.com/handle`, `t.me/channel`, `youtube.com/@handle`, `facebook.com/groups/ID`, in lower case). An account not listed shows as "account not assessed". Some links do not name the account at all (a YouTube `/watch` or `/shorts` link, an Instagram `/p/` or `/reel/` post, a Facebook `share` link): these show as "account not identifiable from link", since no entry in `accounts` can cover them.
+
 ## How the data is updated
 
 The data files are regenerated from the project's incident register every morning (the refresh starts at 05:40 UK time and the site is updated by about 06:30) and committed here, so the commit history is a public, dated record of every change. Incidents keep a permanent ID (`VW-YYYY-NNNN`); corrections update the entry rather than removing it silently.
