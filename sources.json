@@ -33,6 +33,10 @@
    "label": "Faith-based media or advocacy",
    "note": "A religious news outlet or advocacy group."
   },
+  "advocacy": {
+   "label": "Advocacy media",
+   "note": "An outlet that campaigns for a cause or for one side of a conflict. Read its reports as that case, and check the original sources."
+  },
   "aggregator": {
    "label": "Aggregator",
    "note": "Republishes reports from other outlets: check the original."
@@ -173,6 +177,7 @@
   "kavkaz-uzel.eu": "national",
   "khaama.com": "national",
   "khpg.org": "rights",
+  "kolbarnews.com": "rights",
   "kuwaittimes.com": "national",
   "kyivindependent.com": "national",
   "kyivpost.com": "national",
@@ -186,6 +191,7 @@
   "meduza.io": "national",
   "mezha.net": "national",
   "middleeasteye.net": "intl",
+  "middleeastmonitor.com": "advocacy",
   "mizzima.com": "national",
   "modernghana.com": "national",
   "most.ks.ua": "national",
@@ -229,6 +235,7 @@
   "operativmm.az": "national",
   "ovd.info": "rights",
   "paank.org": "party",
+  "palestinechronicle.com": "advocacy",
   "pchrgaza.org": "rights",
   "persecution.org": "faith",
   "pmnewsnigeria.com": "national",
@@ -301,6 +308,7 @@
   "tribuneonlineng.com": "national",
   "trtafrika.com": "state",
   "trtworld.com": "state",
+  "truthnigeria.com": "faith",
   "tvpworld.com": "state",
   "twitter.com": "social",
   "ua.news": "national",
@@ -339,6 +347,7 @@
   "ynetnews.com": "national",
   "youtu.be": "social",
   "youtube.com": "social",
+  "zagazola.org": "party",
   "zaobao.com.sg": "national",
   "zmina.info": "rights"
  },
@@ -351,9 +360,13 @@
   "facebook.com/nstonline": "national",
   "facebook.com/theirrawaddy": "national",
   "t.me/aainfodesk": "party",
+  "t.me/c_military1": "party",
   "t.me/centercounteringdisinformation": "state",
   "t.me/farsna": "state",
+  "t.me/operatyvnohlep": "aggregator",
   "t.me/pakpulseintel": "party",
+  "t.me/resistancetoast": "party",
+  "t.me/s0nia10": "aggregator",
   "t.me/wagner_baltika": "party",
   "t.me/wilayatulfaqihnig": "party",
   "x.com/ayinsudan": "national",
@@ -361,6 +374,7 @@
   "x.com/crphmyanmar": "party",
   "x.com/dropsitenews": "intl",
   "x.com/emergncylawyers": "rights",
+  "x.com/fab87f": "aggregator",
   "x.com/gazettengr": "national",
   "x.com/hrd_nug": "party",
   "x.com/hurfom": "rights",
@@ -371,6 +385,7 @@
   "x.com/sihanet": "rights",
   "x.com/spa_eng": "state",
   "x.com/sudantribune_en": "national",
-  "x.com/trtworld": "state"
+  "x.com/trtworld": "state",
+  "x.com/zagazolamakama": "party"
  }
 }
