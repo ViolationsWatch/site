@@ -63,6 +63,30 @@ const STATUS = {
 };
 const statusOf = (r) => STATUS[r.verification === 'verified' ? 'verified' : r.status] || STATUS.lead;
 
+// which account a social media link belongs to, as "platform/account" in lower case, or '' when the link does not name one
+// (a YouTube video, an Instagram post or reel, a Facebook share link: the account is on the page, not in the link)
+const SOCIAL_NO_ACCOUNT = {
+  'x.com': ['i', 'intent', 'search', 'hashtag', 'home', 'explore'],
+  'instagram.com': ['p', 'reel', 'reels', 'tv', 'explore'],
+  'facebook.com': ['watch', 'share', 'reel', 'photo', 'photo.php', 'video.php', 'permalink.php', 'story.php', 'profile.php', 'events', 'hashtag', 'sharer.php'],
+  'threads.net': ['t'],
+  'reddit.com': ['comments'],
+};
+function socialAccount(plat, u) {
+  let s = []; try { s = new URL(u).pathname.split('/').filter(Boolean).map((x) => decodeURIComponent(x).toLowerCase()); } catch (e) { return ''; }
+  if (plat === 'twitter.com') plat = 'x.com';
+  if (plat === 'telegram.me') plat = 't.me';
+  let a = '';
+  if (plat === 't.me') a = (s[0] === 's' ? s[1] : s[0]) || '';
+  else if (plat === 'youtube.com') a = s[0] && s[0][0] === '@' ? s[0] : ['channel', 'c', 'user'].includes(s[0]) && s[1] ? s[0] + '/' + s[1] : '';
+  else if (plat === 'youtu.be' || plat === 'fb.watch') a = '';
+  else if (plat === 'tiktok.com') a = s[0] && s[0][0] === '@' ? s[0] : '';
+  else if (plat === 'instagram.com' && s[0] === 'stories') a = s[1] || '';
+  else if (plat === 'facebook.com' && s[0] === 'groups') a = s[1] ? 'groups/' + s[1] : '';
+  else if (plat === 'reddit.com') a = ['r', 'u', 'user'].includes(s[0]) && s[1] ? s[0] + '/' + s[1] : '';
+  else a = (SOCIAL_NO_ACCOUNT[plat] || []).includes(s[0]) ? '' : (s[0] || '');
+  return a ? plat + '/' + a : '';
+}
 function sourceType(table, u) {
   if (!table || !table.domains) return null;
   let h = ''; try { h = new URL(u).hostname.toLowerCase().replace(/^www\./, ''); } catch (e) { return null; }
@@ -71,10 +95,9 @@ function sourceType(table, u) {
     const k = table.domains[p.slice(i).join('.')]; if (!k || !table.types[k]) continue;
   // social media: label by the account when we have assessed it, otherwise say it has not been assessed
   if (k === 'social') {
-    const path = (() => { try { return new URL(u).pathname.split('/').filter(Boolean); } catch (e) { return []; } })();
-    const plat = p.slice(i).join('.') === 'twitter.com' ? 'x.com' : p.slice(i).join('.');
-    const handle = (plat === 't.me' && path[0] === 's' ? path[1] : path[0]) || '';
-    const a = table.accounts && table.accounts[(plat + '/' + handle).toLowerCase()];
+    const acct = socialAccount(p.slice(i).join('.'), u);
+    if (!acct) return {key: 'social', social: true, label: 'Social media · account not identifiable from link', note: table.types.social.note + ' The link does not name the account that posted it, so check who did before relying on it.'};
+    const a = table.accounts && table.accounts[acct];
     if (a && table.types[a]) return {key: a, social: true, label: 'Social media · ' + table.types[a].label, note: 'A post on a social platform by an account we class as: ' + table.types[a].label.toLowerCase() + '. ' + table.types[a].note};
     return {key: 'social', social: true, label: 'Social media · account not assessed', note: table.types.social.note};
   }
