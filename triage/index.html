@@ -328,6 +328,8 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
 .cts{flex:none;max-width:190px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11.5px;padding:3px 8px;border-radius:6px;border:1px solid var(--accent);color:var(--text);background:var(--bg2)}
 .cts.thin{border:1px dashed var(--accent2);color:var(--muted)}.cts.con{border-color:var(--danger);color:var(--danger)}.cts.gap{border:1px dotted var(--dim);color:var(--muted);background:transparent}.cts.more{border-color:var(--line);color:var(--muted)}
 .ctempty{font-size:11.5px;color:var(--dim)}
+.cthint{font-size:11.5px;color:var(--muted);font-style:italic;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.cthint b{font-style:normal;font-weight:600;color:var(--dim);margin-right:4px}
+.ctstart{background:var(--bg2);border:1px solid var(--accent2);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:13px;line-height:1.5}.ctstart p{margin:0 0 6px}.ctstart ol{margin:0 0 10px;padding-left:20px}.ctstart li{margin:3px 0}.ctstart .acts{display:flex;gap:8px;flex-wrap:wrap}.ctstart .acts a,.ctstart .acts button{font-size:12.5px;text-decoration:none;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:5px 10px;cursor:pointer}.ctstart .acts .go{background:var(--accent);color:var(--bg);border-color:var(--accent);font:600 12.5px var(--sans)}.ctstart .x{float:right;background:none;border:0;color:var(--dim);font-size:16px;cursor:pointer;line-height:1}
 .ctq{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:6px}
 .ctq li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:12.5px;padding:7px 10px;border-radius:8px;border:1px dashed var(--accent2);background:var(--bg2)}
 .ctq li.none{border-color:var(--line)}.ctq li.con{border-color:var(--danger)}
@@ -1745,6 +1747,13 @@ function ctCompute(){const out={};BR.forEach(b=>out[b.id]={sup:[],con:[],gaps:[]
  return out;}
 function ctEntIn(e,b){if(!CT)return true;if(b==="pres")return e.t==="url";const ids=CT[b].ids;return e.items.some(id=>ids.has(id));}
 function ctTags(e){if(!CT)return"";const n=BR.filter(b=>b.id!=="pres"&&e.items.some(id=>CT[b.id].ids.has(id))).map(b=>b.n);return n.length?`<span class="lbr" title="Claim tree branches this lead's evidence supports or disputes">${esc(n.join(", "))}</span>`:"";}
+/* what the log's own entry says for each branch: shown as a faint hint on empty branches, never counted as evidence */
+function recHint(inc,id){if(!inc)return"";const rng=(a,w)=>{if(!a||a[0]==null)return"";const t=a[1]!=null&&a[1]!==a[0]?a[0]+"\u2013"+a[1]:String(a[0]);return t+" "+w;};
+ if(id==="when")return inc.incident_date?String(inc.incident_date):"";
+ if(id==="where")return[inc.place,inc.subregion,inc.location].filter(Boolean).join(", ");
+ if(id==="what")return(inc.types||[]).join(", ");
+ if(id==="harmed"){const f=[rng(inc.killed,"killed"),rng(inc.injured,"injured")].filter(x=>x&&!/^0 /.test(x));if(inc.children)f.push("children among victims");return f.length?f.join(", "):(inc.victims||"");}
+ if(id==="resp")return inc.perpetrator?"alleged: "+inc.perpetrator:"";return"";}
 function renderTree(){const box=$("#ctree");if(!box)return;CT=ctCompute();
  if(!S.items.length){box.innerHTML="";TF=null;return;}
  const items=S.items.filter(it=>!isRec(it));const V=S.verdict;
@@ -1758,7 +1767,7 @@ function renderTree(){const box=$("#ctree");if(!box)return;CT=ctCompute();
    return `<path d="M200 ${cy} C 228 ${cy} 228 ${y} 256 ${y}" fill="none" stroke-linecap="round" stroke="${col(r.st)}" stroke-width="${r.st==="none"?2:wd(r)}"${r.st==="none"?' stroke-dasharray="2 6"':""}${dim}/><path d="M416 ${y} L 448 ${y}" fill="none" stroke="${col(r.st)}" stroke-width="2"${r.st==="none"?' stroke-dasharray="2 5"':""}${dim}/>`;}).join("")}</svg>`;
  const pill=(g,cls)=>`<span class="cts${cls?" "+cls:""}" title="${esc(g.o+(g.txt.length?": "+g.txt.join(" · "):"")+(g.party?" (party to the conflict)":"")+(g.thin?" (vague)":""))}">${esc(g.o.length>28?g.o.slice(0,27)+"…":g.o)}</span>`;
  const row=(b,i)=>{const r=CT[b.id];const ps=r.sup.map(g=>pill(g,g.thin||g.party?"thin":"")).concat(r.con.map(g=>pill(g,"con")),r.gaps.map(g=>pill(g,"gap")));
-   return `<div class="ctr${TF===b.id?" on":""}" style="top:${yc(i)-RH/2}px">${ps.length?ps.slice(0,5).join("")+(ps.length>5?`<span class="cts more">+${ps.length-5}</span>`:""):`<span class="ctempty">${b.id==="pres"?"No links or files yet":"Nothing mapped yet"}</span>`}</div>`;};
+   return `<div class="ctr${TF===b.id?" on":""}" style="top:${yc(i)-RH/2}px">${ps.length?ps.slice(0,5).join("")+(ps.length>5?`<span class="cts more">+${ps.length-5}</span>`:""):(b.id!=="pres"&&recHint(S.incident,b.id)?`<span class="cthint" title="What the Violations Watch entry says. It is the claim to check, not evidence: confirm it from a source and map that."><b>Log says:</b>${esc(recHint(S.incident,b.id))}</span>`:`<span class="ctempty">${b.id==="pres"?"No links or files yet":"Nothing mapped yet"}</span>`)}</div>`;};
  const inc=S.incident;const head=inc?inc.headline:S.name;
  const Q=[];BR.forEach(b=>{const r=CT[b.id];if(r.st!=="solid")Q.push(`<li class="${r.st}"><b>${esc(b.n)}</b><span>${esc(r.need)}</span><button type="button" data-ctb="${b.id}">${TF===b.id?"Show all leads":"Show leads"}</button></li>`);
    if(r.con.length)Q.push(`<li class="con"><b>${esc(b.n)}</b><span>Disputed by ${esc(r.con.map(g=>g.o).join(", "))}. It stays on the branch as a counter-claim.</span></li>`);});
@@ -1768,6 +1777,10 @@ function renderTree(){const box=$("#ctree");if(!box)return;CT=ctCompute();
  box.innerHTML=`<section class="ct${TF?" filt":""}" aria-label="Claim tree">
   <div class="cth"><p class="lbl">Claim tree · is this a viable lead?</p><span class="ctv ${vb[1]}">${vb[0]}</span><span class="ctn">${solid} of ${BR.length} branches solid</span><span class="sp"></span>
    ${V?`<button type="button" class="hbtn" data-ctv="reopen">Reopen</button>`:`<button type="button" class="hbtn" data-ctv="drop">Drop lead…</button><button type="button" class="hbtn${all?" pri":""}" data-ctv="viable"${all?"":' disabled title="Every branch must be solid first"'}>Mark viable</button>`}</div>
+  ${inc&&!S.startHidden&&!items.some(it=>it.claims&&it.claims.length)?(()=>{const L=(inc.links||[]).filter(u=>!/x\.com|twitter\.com|t\.me|facebook\.com/.test(u));const first=L[0]||(inc.links||[])[0];
+   return `<div class="ctstart" role="note"><button type="button" class="x" data-ctstart="hide" aria-label="Hide these tips">\u00d7</button><p><b>Start here.</b> The tree shows which parts of this claim are backed by evidence. Only <b>Preserved</b> fills in by itself, from the archived links. The faint <i>Log says</i> text is what Violations Watch recorded: it is the claim to check, not proof.</p>
+   <ol><li><b>Open a source</b> and find the paragraph that says when, where, who was harmed and who is blamed.</li><li><b>Paste it</b> into <i>Add evidence</i> and press <i>Analyse evidence</i>.</li><li><b>Tick the lines it supports</b> (When, Where, \u2026). A line turns solid with two independent sources, at least one not from a party to the conflict.</li></ol>
+   <div class="acts">${first?`<a class="go" href="${esc(first)}" target="_blank" rel="noopener noreferrer">1. Open the first source \u2197</a>`:""}<button type="button" data-ctstart="add">2. Go to Add evidence</button></div></div>`;})():""}
   ${note}
   <div class="ctg" style="height:${H}px">${svg}
    <div class="ctroot ${V&&V.v==="drop"?"drop":all?"solid":""}" style="top:${cy-56}px"><small>Claim${inc?" · "+esc(inc.id):""}</small><b>${esc(head||"Untitled case")}</b></div>
@@ -1781,6 +1794,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-ctb]");if(
   else if(a==="drop"){const why=prompt("Why drop this lead? For example: retrospective, recycled or debunked");if(why===null)return;S.verdict={v:"drop",why:why.trim()||"No reason given",at:Date.now()};log("Dropped the lead: "+S.verdict.why);}
   else if(a==="reopen"){delete S.verdict;log("Reopened the lead");}
   recompute();render();return;}
+ const st=e.target.closest("[data-ctstart]");if(st){if(st.dataset.ctstart==="hide"){S.startHidden=true;renderTree();}else{const t=$("#intake");if(t){t.scrollIntoView({behavior:"smooth",block:"center"});t.focus();}}return;}
  const m=e.target.closest("[data-map]");if(m){openMap(m.dataset.map);}});
 /* ---- mapping evidence to the tree ---- */
 const MON="Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec";
