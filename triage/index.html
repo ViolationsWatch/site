@@ -52,12 +52,16 @@ body.light header{background:rgba(255,255,255,.7)}
 .hbtn:hover{border-color:var(--accent)}
 .hbtn.pri{background:var(--accent);color:#06221d;border-color:var(--accent);font-weight:650}
 .chk{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12.5px}
-main{display:grid;grid-template-columns:400px 1fr;min-height:0}
-@media(max-width:1000px){main{grid-template-columns:1fr}.left{max-height:none}}
-.left{border-right:1px solid var(--line);overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+main{display:grid;grid-template-columns:1fr 400px;min-height:0}
+@media(max-width:1000px){main{grid-template-columns:1fr}.left{max-height:none;border-left:0;border-top:1px solid var(--line)}}
+.left{order:2;border-left:1px solid var(--line);overflow:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.right{order:1}
 .right{overflow:auto;min-height:0;display:flex;flex-direction:column}
 .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
 .lbl{font:600 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin:0 0 8px}
+.stepn{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--bg);font:700 15px/1 var(--sans);letter-spacing:0;box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+h2.step{display:flex;align-items:center;gap:12px}
+.lbl.step{display:flex;align-items:center;gap:12px;font-size:12px;color:var(--text);margin:2px 0 14px}
 textarea,input.f,select.f{width:100%;background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:13.5px var(--sans);outline:none}
 textarea{min-height:130px;resize:vertical;font-family:var(--mono);font-size:12.5px}
 textarea:focus,input.f:focus,select.f:focus{border-color:var(--accent)}
@@ -310,7 +314,7 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
 .ctv{font-weight:700;font-size:12.5px;padding:3px 10px;border-radius:6px}
 .ctv.part{background:var(--accent2);color:#1a1205}.ctv.ok{background:var(--ok);color:#052e16}.ctv.ready{border:1px solid var(--ok);color:var(--ok)}.ctv.drop{background:var(--danger);color:#2a0a0e}
 .ctn{font-size:12.5px;color:var(--muted)}
-.hbtn[disabled]{opacity:.45;cursor:not-allowed}
+.hbtn[disabled]{opacity:.45;cursor:not-allowed}.btn[disabled]{opacity:.45;cursor:not-allowed}
 .ctnote{font-size:12.5px;margin:-4px 0 10px;color:var(--muted)}.ctnote.bad{color:var(--warn)}
 .ctg{position:relative}
 .ctsvg{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
@@ -416,7 +420,7 @@ header.vwtop,body.light header.vwtop{display:block;padding:0;gap:0;border:0;back
 <main>
   <aside class="left">
     <div class="box">
-      <p class="lbl">1 · Add evidence</p>
+      <p class="lbl step"><span class="stepn">2</span>Add evidence</p>
       <textarea id="intake" placeholder="Paste anything: a post, URL, email headers, chat export, IOC list, coordinates, wallet addresses, ship or aircraft IDs…&#10;&#10;Defanged indicators (hxxp, [.]) are handled."></textarea>
       <div class="row">
         <input class="f" id="srcLabel" placeholder="Source (e.g. Telegram @channel, tip from X)">
@@ -1231,7 +1235,7 @@ function renderEnts(){renderTree();const all=Object.values(S.ents).sort((a,b)=>b
   `<button class="chip" id="openAll">${all.length&&all.every(e=>openK[e.k])?"Collapse all":"Expand all"}</button>`+
   `<div class="addsel"><select id="addT">${Object.entries(TYPES).map(([k,v])=>`<option value="${k}"${k==="name"?" selected":""}>${esc(v.n)}</option>`).join("")}</select><input id="addV" placeholder="Add a selector by hand"><button class="hbtn" id="addB">Add</button></div>`;
  const list=all.filter(e=>(!filt.size||filt.has(e.t))&&(!TF||ctEntIn(e,TF)));
- if(!list.length){$("#ents").innerHTML=`<div class="empty" style="grid-column:1/-1"><b>No leads yet.</b><br>Paste evidence on the left, drop a file, or click <b>Load sample</b> to see how it works.</div>`;return;}
+ if(!list.length){$("#ents").innerHTML=`<div class="empty" style="grid-column:1/-1"><b>No leads yet.</b><br>Paste evidence on the right, drop a file, or click <b>Load sample</b> to see how it works.</div>`;return;}
  // nest URLs under the domain they belong to
  const doms=list.filter(e=>e.t==="domain");const kids={};const nested=new Set();
  list.filter(e=>e.t==="url").forEach(u=>{const h=hostOf(u.v).toLowerCase();const d=doms.find(d=>{const dv=d.v.toLowerCase().replace(/^www\./,"");return h===dv||h.endsWith("."+dv);});if(d){(kids[d.k]=kids[d.k]||[]).push(u);nested.add(u.k);}});
@@ -1641,7 +1645,7 @@ function linkIncident(id){id=String(id||"").trim().toUpperCase();if(!/^VW-\d{4}-
  const go=inc=>{if(!inc){toast("Couldn't find "+id);return;}try{history.replaceState(null,"","#"+id);}catch(x){}ingestIncident(inc,true);};
  const o=(NB.all||[]).find(x=>x.id===id);if(o)go(o);else fetchIncident(id).then(go);}
 $("#incPanel").addEventListener("click",e=>{if(e.target.id==="incLinkGo")linkIncident($("#incLinkId").value);});
-function renderLoadBox(msg){$("#incPanel").innerHTML=`<div class="inc loadbox"><h2>${esc(msg)}</h2><p class="meta">Pick an incident from the log and archive to start a case. You can also open this toolkit from an incident's <b>OSINT Triage Toolkit</b> button on violationswatch.org.</p>
+function renderLoadBox(msg){$("#incPanel").innerHTML=`<div class="inc loadbox"><h2 class="step">${msg==="Choose an incident to triage"?'<span class="stepn">1</span>':""}${esc(msg)}</h2><p class="meta">Pick an incident from the log and archive to start a case. You can also open this toolkit from an incident's <b>OSINT Triage Toolkit</b> button on violationswatch.org.</p>
  ${pickerHTML("load")}
  <details class="pkmore"><summary>Or enter an ID or paste incident JSON</summary>
  <div class="row"><input class="f" id="incId" placeholder="VW-2026-0000"><button class="btn" id="incGo">Load incident</button></div>
@@ -1703,13 +1707,14 @@ function pickerHTML(mode){const PK=PKS[mode];if(!NB.all){loadAllIncidents();retu
  const cs=[...new Set(NB.all.map(o=>o.location).filter(Boolean))].sort();const L=pickList(mode);
  return`<div class="picker" data-mode="${mode}"><select data-pk="country" aria-label="Country"><option value="">All countries (${NB.all.length})</option>${cs.map(c=>`<option${c===PK.country?" selected":""}>${esc(c)}</option>`).join("")}</select>
   <input class="f" data-pk="q" type="search" placeholder="Filter: place, perpetrator, word or VW number" value="${esc(PK.q)}" aria-label="Filter incidents">
-  <select data-pk="pick" aria-label="Incident">${L.length?L.slice(0,400).map(o=>`<option value="${esc(o.id)}">${esc(o.id)} · ${esc((o.incident_date||(o.first_reported||"").slice(0,10)||"").slice(0,10))} · ${esc(o.place||o.subregion||o.location||"")} — ${esc(o.headline.length>90?o.headline.slice(0,88)+"…":o.headline)}</option>`).join(""):'<option value="">No incidents match</option>'}</select>
-  <button class="btn${mode==="add"?" sm":""}" type="button" data-pkgo="${mode}"${L.length?"":" disabled"}>${mode==="add"?"+ Add to case":mode==="link"?"Link to this case":"Triage this incident"}</button>
+  <select data-pk="pick" aria-label="Incident">${L.length?'<option value="" selected disabled>\u2014 Select an incident \u2014</option>'+L.slice(0,400).map(o=>`<option value="${esc(o.id)}">${esc(o.id)} · ${esc((o.incident_date||(o.first_reported||"").slice(0,10)||"").slice(0,10))} · ${esc(o.place||o.subregion||o.location||"")} — ${esc(o.headline.length>90?o.headline.slice(0,88)+"…":o.headline)}</option>`).join(""):'<option value="">No incidents match</option>'}</select>
+  <button class="btn${mode==="add"?" sm":""}" type="button" data-pkgo="${mode}" disabled title="Select an incident first">${mode==="add"?"+ Add to case":mode==="link"?"Link to this case":"Triage this incident"}</button>
   <span class="pkn">${L.length} incident${L.length===1?"":"s"}${L.length>400?" (first 400 listed: filter to narrow)":""}</span></div>`;}
 function refreshPickers(){document.querySelectorAll(".picker").forEach(p=>{const m=p.dataset.mode;const f=document.activeElement&&document.activeElement.dataset&&document.activeElement.dataset.pk==="q";const pos=f?document.activeElement.selectionStart:0;
  p.outerHTML=pickerHTML(m);if(f){const i=document.querySelector(`.picker[data-mode="${m}"] [data-pk="q"]`);if(i){i.focus();try{i.setSelectionRange(pos,pos);}catch(x){}}}});}
 $("#incPanel").addEventListener("input",e=>{if(e.target.dataset&&e.target.dataset.pk==="q"){PKS[e.target.closest(".picker").dataset.mode].q=e.target.value;refreshPickers();}});
-$("#incPanel").addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.pk==="country"){PKS[e.target.closest(".picker").dataset.mode].country=e.target.value;refreshPickers();}});
+$("#incPanel").addEventListener("change",e=>{if(e.target.dataset&&e.target.dataset.pk==="country"){PKS[e.target.closest(".picker").dataset.mode].country=e.target.value;refreshPickers();}
+ else if(e.target.dataset&&e.target.dataset.pk==="pick"){const b=e.target.closest(".picker").querySelector("[data-pkgo]");if(b){b.disabled=!e.target.value;b.title=e.target.value?"":"Select an incident first";}}});
 $("#incPanel").addEventListener("click",e=>{const b=e.target.closest("[data-pkgo]");if(!b)return;const sel=b.closest(".picker").querySelector('[data-pk="pick"]');const id=sel&&sel.value;if(!id)return;
  if(b.dataset.pkgo==="add")addRelated(id);else if(b.dataset.pkgo==="link")linkIncident(id);else location.hash=id;});
 const _render=render;render=function(){_render();renderIncident();if(S.incident)renderRep();}; // renderIncident updates the playbook steps the report lists
