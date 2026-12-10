@@ -103,7 +103,7 @@ function svgFor(r) {
 <path d="${geo({type: 'Sphere'})}" fill="#0d2542" fill-opacity=".72" stroke="#5d7da3" stroke-width="1.2"/><path d="${geo(geoGraticule10())}" fill="none" stroke="#9fbfe0" stroke-width=".7" stroke-opacity=".17"/><path d="${geo(land)}" fill="#27496f" stroke="#58799f" stroke-width=".6"/>
 ${has ? `<circle cx="${cx}" cy="${cy}" r="${ring * 1.7}" fill="url(#glow)"/><circle cx="${cx}" cy="${cy}" r="${ring}" fill="none" stroke="#e6d6f8" stroke-width="2"${solid ? '' : ' stroke-dasharray="5 6"'}/><circle cx="${cx}" cy="${cy}" r="6" fill="#fff"/>` : ''}
 <rect width="${W}" height="${H}" fill="url(#fade)"/>
-<rect x="${LEFT}" y="42" width="32" height="32" rx="6" fill="#1f5e8c"/><circle cx="${LEFT + 16}" cy="58" r="8.5" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="${LEFT + 16}" cy="58" r="2.8" fill="#fff"/>
+<rect x="${LEFT}" y="42" width="32" height="32" rx="6" fill="#2a74b8"/><circle cx="${LEFT + 16}" cy="58" r="8.5" fill="none" stroke="#f0c46b" stroke-width="2.5"/><circle cx="${LEFT + 16}" cy="58" r="2.8" fill="#f0c46b"/>
 ${text(F.brand, 'VIOLATIONS WATCH', LEFT + 44, 65, 20, '#fff', 0.07)}
 <rect x="${LEFT + .5}" y="102.5" width="${stW}" height="31" rx="4" fill="${stC}" fill-opacity=".09" stroke="${stB}"/>${text(F.mono, st, LEFT + 11, 123, 14, stC, 0.05)}
 ${o.join('')}<rect x="${LEFT}" y="560" width="${TEXT_W}" height="1" fill="#38547a"/>${text(F.mono, foot, LEFT, 590, 14, '#b6c8db')}${text(F.mono, site, LEFT + TEXT_W - siteW, 590, 14, '#fff')}</svg>`;
