@@ -57,7 +57,7 @@ const dots = placed.slice().sort((a, b) => severe(b) - severe(a)).map((r) => { c
   return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${6 + s * 5}" fill="${c}" fill-opacity=".16"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${3 + s * 1.6}" fill="${c}" stroke="#0b1d34" stroke-width="1.2"/>`; }).join('');
 
 const o = [];
-o.push(`<rect x="${M}" y="44" width="32" height="32" rx="6" fill="#1f5e8c"/><circle cx="${M + 16}" cy="60" r="8.5" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="${M + 16}" cy="60" r="2.8" fill="#fff"/>`);
+o.push(`<rect x="${M}" y="44" width="32" height="32" rx="6" fill="#2a74b8"/><circle cx="${M + 16}" cy="60" r="8.5" fill="none" stroke="#f0c46b" stroke-width="2.5"/><circle cx="${M + 16}" cy="60" r="2.8" fill="#f0c46b"/>`);
 o.push(text(F.brand, 'VIOLATIONS WATCH', M + 44, 67, 20, '#fff', 0.07));
 o.push(text(F.mono, 'WEEKLY ROUNDUP', M, 136, 18, '#cdb4ea', 0.09));
 o.push(text(F.bold, range, M, 196, 50, '#fff'));
