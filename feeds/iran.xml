@@ -6,7 +6,26 @@
 <description>New incidents reported in Iran. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/iran.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 09 Dec 2026 17:53:47 GMT</pubDate>
+<pubDate>Thu, 10 Dec 2026 17:47:40 GMT</pubDate>
+<item>
+<title>Court upholds a two-year prison sentence for Farshad Jaba of Bahmaei, detained at the 40th-day memorial for people killed in the protests (Kolbarnews, translated from Persian)</title>
+<link>https://violationswatch.org/#VW-2026-4433</link>
+<guid isPermaLink="false">VW-2026-4433</guid>
+<pubDate>Thu, 10 Dec 2026 17:47:40 GMT</pubDate>
+<category>Iran</category>
+<category>Persecution &amp; repression</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<description>Unverified lead (Medium priority). Bahmaei, Kohgiluyeh and Boyer-Ahmad, Iran. Types: Persecution &amp; repression, Arbitrary detention &amp; disappearance. Alleged perpetrator: Iranian judiciary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4433</description>
+</item>
+<item>
+<title>Iran executes three prisoners in Quchan, Dehdasht and Sari prisons who had been sentenced to death on charges of murder and drug-related offences (HRANA)</title>
+<link>https://violationswatch.org/#VW-2026-4432</link>
+<guid isPermaLink="false">VW-2026-4432</guid>
+<pubDate>Thu, 10 Dec 2026 15:06:37 GMT</pubDate>
+<category>Iran</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (Medium priority). Iran. Types: Killing of civilians. Alleged perpetrator: Iranian judiciary. Reported casualties: 3 killed. Disputed or caveats: ICCPR art. 6(2) limits the death penalty to the most serious crimes (intentional killing); drug offences do not meet that threshold (HRC General Comment 36). HRANA does not say which prisoner faced which charge. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4432</description>
+</item>
 <item>
 <title>A 32-year-old kolbar (border porter) from Saqqez is seriously wounded in the head by direct fire from military forces in the Markhuz area on 8 Dec (Kolbarnews)</title>
 <link>https://violationswatch.org/#VW-2026-4374</link>
@@ -569,16 +588,6 @@
 <category>Iran</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (Medium priority). Near Zahedan, Sistan-Baluchestan, Iran. Types: Killing of civilians. Alleged perpetrator: Iranian security forces. Reported casualties: 3 killed. Disputed or caveats: Source: NCRI (opposition). 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0477</description>
-</item>
-<item>
-<title>Iran tortured a 13-year-old boy before killing him at a protest, source says</title>
-<link>https://violationswatch.org/#VW-2026-0286</link>
-<guid isPermaLink="false">VW-2026-0286</guid>
-<pubDate>Mon, 09 Nov 2026 13:07:26 GMT</pubDate>
-<category>Iran</category>
-<category>Torture &amp; ill-treatment</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Low priority). Iran. Types: Torture &amp; ill-treatment, Killing of civilians. Alleged perpetrator: Iranian security forces. Reported casualties: 1 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Single source. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0286</description>
 </item>
 </channel>
 </rss>

@@ -6,7 +6,17 @@
 <description>New incidents reported in Nigeria. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/nigeria.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 09 Dec 2026 22:27:42 GMT</pubDate>
+<pubDate>Thu, 10 Dec 2026 10:17:12 GMT</pubDate>
+<item>
+<title>Nigerian authorities pursue a cybercrime case against two radio journalists, with revised bail conditions requiring senior civil servants as sureties (Premium Times)</title>
+<link>https://violationswatch.org/#VW-2026-4462</link>
+<guid isPermaLink="false">VW-2026-4462</guid>
+<pubDate>Thu, 10 Dec 2026 10:17:12 GMT</pubDate>
+<category>Nigeria</category>
+<category>Attacks on journalists</category>
+<category>Persecution &amp; repression</category>
+<description>Unverified lead (Medium priority). Nigeria. Types: Attacks on journalists, Persecution &amp; repression. Alleged perpetrator: Nigerian authorities. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4462</description>
+</item>
 <item>
 <title>Nigerian authorities pursue a cybercrime case against two radio journalists; CPJ calls for the charges to be dropped (CPJ, 9 Dec)</title>
 <link>https://violationswatch.org/#VW-2026-4387</link>
@@ -566,15 +576,6 @@
 <category>Nigeria</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (High priority). Zwaghal village, Mangu LGA, Plateau, Nigeria. Types: Killing of civilians. Alleged perpetrator: Suspected Fulani militants (per local groups). Reported casualties: 14 killed. Disputed or caveats: Attribution from community groups and faith-based outlets. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1015</description>
-</item>
-<item>
-<title>Suspected Berom militia kill three Fulani herders and injure one in Riyom, Plateau State (Zagazola)</title>
-<link>https://violationswatch.org/#VW-2026-0920</link>
-<guid isPermaLink="false">VW-2026-0920</guid>
-<pubDate>Mon, 16 Nov 2026 23:54:55 GMT</pubDate>
-<category>Nigeria</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Riyom, Nigeria. Types: Killing of civilians. Alleged perpetrator: Suspected Berom militia. Reported casualties: 3 killed, 1 injured. Disputed or caveats: Single security-linked outlet. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0920</description>
 </item>
 </channel>
 </rss>
