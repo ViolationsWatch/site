@@ -41,7 +41,7 @@
 <div class="wrap">
   <header class="mast">
     <h1>OSINT for Human Rights</h1>
-    <p class="period"><span class="k">Time period</span> <b id="p-win">Loading…</b> <span class="d" id="p-note">Incidents reported in the 28 days up to the last update. Updated every morning by about 06:30 UK time.</span></p>
+    <p class="period"><span class="k">Time period</span> <b id="p-win">Loading…</b> <span class="d" id="p-note">Incidents reported in the 28 days up to the last update. Updated twice a day, by about 06:30 and 18:30 UK time.</span></p>
     <p class="tag">An open log of reported violations of international humanitarian and human rights law, collected from news and social media and shared as leads for investigators, journalists and researchers. Every entry links to its original reports and, where possible, to archived copies.</p>
     <div class="follow-row" aria-label="Follow Violations Watch"><span class="k">Follow</span><a class="fbtn" href="https://bsky.app/profile/violationswatch.bsky.social" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>Bluesky</a><a class="fbtn" href="https://x.com/Violations_W" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a><a class="fbtn" href="https://www.linkedin.com/company/violations-watch-osint-for-human-rights/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a><a class="fbtn" href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.6"/><path d="M2.4 9.6v3.5a8.5 8.5 0 0 1 8.5 8.5h3.5A12 12 0 0 0 2.4 9.6zm0-7v3.5a15.5 15.5 0 0 1 15.5 15.5h3.5A19 19 0 0 0 2.4 2.6z"/></svg>RSS</a></div>
     <div class="warn" role="note"><b>Most entries are unverified leads, not findings.</b> Each one records what was reported, by whom and when. Check the sources before relying on it.</div>
@@ -53,7 +53,11 @@
     <div class="kpi"><span class="lab">Critical or High</span><span class="num" id="k-ch">—</span><span class="note" id="k-ch-note">priority</span></div>
     <div class="kpi"><span class="lab">Involving children</span><span class="num" id="k-child">—</span><span class="note">tagged with a grave violation against children</span></div>
     <div class="kpi"><span class="lab">State actors alleged</span><span class="num" id="k-state">—</span><span class="note" id="k-state-note">of incidents with a named perpetrator</span></div>
-    <div class="kpi"><span class="lab">Confirmed by an analyst</span><span class="num" id="k-conf">—</span><span class="note">the rest are leads</span></div>
+    <div class="kpi"><span class="lab">Sources archived</span><span class="num" id="k-arch">—</span><span class="note" id="k-arch-note">incidents with a Wayback Machine copy of a source</span></div>
+  </section>
+  <section class="fresh" id="fresh" hidden aria-label="New in the last 24 hours">
+    <div class="fresh-head"><span class="k">New in the last 24 hours</span> <b id="fresh-n"></b> <button type="button" class="btn ghost" id="fresh-all">Show all new incidents</button></div>
+    <ul class="fresh-list" id="fresh-list"></ul>
   </section>
 </div>
 </div>
@@ -129,6 +133,8 @@
     <a class="btn" href="incidents.csv" download="violations-watch-incidents.csv">Download CSV</a>
     <a class="btn ghost" href="data.json" target="_blank" rel="noopener">Open as JSON</a>
     <a class="btn ghost" id="rss" href="/feed.xml" target="_blank" rel="noopener">RSS feed</a>
+    <a class="btn ghost" href="data.geojson" download="violations-watch-incidents.geojson">GeoJSON</a>
+    <label class="compact-toggle"><input type="checkbox" id="compact"> Compact view</label>
   </div>
   <div class="ledger" id="ledger"><div class="empty" id="loading">Loading the incident log…</div></div>
 </div>
@@ -137,6 +143,7 @@
 <div class="wrap">
 
   <div class="band" id="method"><span class="no">08</span><h2>Method and status labels</h2></div>
+  <p class="method-link">The full methodology, our corrections policy and how AI is used are on the <a href="/methodology">methodology page</a>.</p>
   <div class="cols">
     <section>
       <h2>Status labels</h2>
@@ -156,7 +163,7 @@
         <li>Each report is screened for violations of international humanitarian, human rights or criminal law. Ordinary crime, politics and military operations against combatants are excluded.</li>
         <li>Reports of the same event are merged into one incident with a permanent ID (VW-year-number), so later reports and corrections attach to the same entry.</li>
         <li>Claims from parties to a conflict and from state media are labelled as such and never raise an incident's priority on their own.</li>
-        <li>Victims' names and identifying details are not published, and nothing here is graphic.</li>
+        <li>Names and identifying details of child victims are never published, and nothing here is graphic.</li>
       </ul>
     </section>
     <section id="coverage">
@@ -190,7 +197,7 @@
     </section>
   </div>
 
-  <footer><span id="foot">Data covers reports from —.</span><span>Violations Watch links to third-party reporting and does not endorse the sources it lists.</span><span class="follow">Follow: <a href="https://bsky.app/profile/violationswatch.bsky.social" target="_blank" rel="noopener me">Bluesky</a> · <a href="https://x.com/Violations_W" target="_blank" rel="noopener me">X</a> · <a href="https://www.linkedin.com/company/violations-watch-osint-for-human-rights/" target="_blank" rel="noopener me">LinkedIn</a> · <a href="/feed.xml">RSS</a></span></footer>
+  <footer><span id="foot">Data covers reports from —.</span><span>Violations Watch links to third-party reporting and does not endorse the sources it lists. <a href="/methodology">Methodology and corrections</a>.</span><span class="follow">Follow: <a href="https://bsky.app/profile/violationswatch.bsky.social" target="_blank" rel="noopener me">Bluesky</a> · <a href="https://x.com/Violations_W" target="_blank" rel="noopener me">X</a> · <a href="https://www.linkedin.com/company/violations-watch-osint-for-human-rights/" target="_blank" rel="noopener me">LinkedIn</a> · <a href="/feed.xml">RSS</a></span></footer>
 </div>
 <div class="tip" id="tip" hidden></div>
 
@@ -443,7 +450,7 @@
   function card(r) {
     const d = el('details', 'inc'); d.id = r.id;
     const s = el('summary'); const body = el('span'); const m = el('span', 'meta'); const st = statusOf(r);
-    m.append(el('span', 'mono', r.id), el('span', 'st st-' + st, STL[st]), el('span', 'pr ' + r.priority, r.priority), ...(gvOf(r).length ? [el('span', 'cv', 'Children')] : []), el('span', null, [r.place, short(r.location)].filter(Boolean).join(', ')), el('span', null, $('so').value === 'updated' ? 'last reported ' + fd(r.last_reported) : 'first reported ' + fd(r.first_reported)));
+    m.append(el('span', 'mono', r.id), el('span', 'st st-' + st, STL[st]), el('span', 'pr ' + r.priority, r.priority), ...(gvOf(r).length ? [el('span', 'cv', 'Children')] : []), el('span', null, [r.place, short(r.location)].filter(Boolean).join(', ')), el('span', null, $('so').value === 'updated' ? 'last reported ' + fd(r.last_reported) : 'first reported ' + fd(r.first_reported)), el('span', 'ev', r.sources + (r.sources === 1 ? ' source' : ' sources')), ...(r.archives.length ? [el('span', 'arch', 'Archived')] : []));
     body.append(el('span', 'hl', r.headline), m);
     const stripe = el('span', 'stripe'); stripe.style.background = PCOL[r.priority];
     s.append(stripe, body); d.append(s);
@@ -483,7 +490,8 @@
     const L = $('ledger');
     const wasOpen = new Set([...L.querySelectorAll('details.inc[open]')].map((d) => d.id)); // keep open cards open when the log is redrawn
     if (!sorted.length) { L.replaceChildren(el('div', 'empty', 'No incidents match these filters.')); return; }
-    const frag = document.createDocumentFragment(); sorted.slice(0, shown).forEach((r) => frag.append(card(r)));
+    const frag = document.createDocumentFragment(); const byDay = so === 'new' || so === 'old' || so === 'updated'; let lastDay = '';
+    sorted.slice(0, shown).forEach((r) => { if (byDay) { const k = String(so === 'updated' ? r.last_reported : r.first_reported).slice(0, 10); if (k !== lastDay) { lastDay = k; const n = sorted.filter((x) => String(so === 'updated' ? x.last_reported : x.first_reported).slice(0, 10) === k).length; frag.append(el('div', 'dayhead', fd(k) + ' · ' + n + (n === 1 ? ' incident' : ' incidents'))); } } frag.append(card(r)); });
     if (sorted.length > shown) { const m = el('div', 'more'); const btn = el('button', 'btn ghost', 'Show ' + Math.min(50, sorted.length - shown) + ' more'); btn.type = 'button'; btn.onclick = () => { shown += 50; drawLog(filtered()); }; m.append(btn); frag.append(m); }
     L.replaceChildren(frag);
     wasOpen.forEach((id) => { const d = document.getElementById(id); if (d && d.tagName === 'DETAILS') d.open = true; });
@@ -507,7 +515,7 @@
     $('k-ch').textContent = fr.filter((r) => r.priority === 'Critical' || r.priority === 'High').length;
     $('k-state').textContent = named.length ? Math.round(100 * named.filter((r) => r.actor_type === 'state').length / named.length) + '%' : '—';
     $('k-state-note').textContent = named.length ? 'of ' + named.length + ' incidents with an identified perpetrator' : 'no identified perpetrators';
-    $('k-conf').textContent = fr.filter((r) => statusOf(r) !== 'lead').length;
+    { const na = fr.filter((r) => r.archives.length).length; $('k-arch').textContent = na; $('k-arch-note').textContent = fr.length ? Math.round(100 * na / fr.length) + '% of incidents have a Wayback Machine copy of a source' : 'incidents with a Wayback Machine copy of a source'; }
     $('k-child').textContent = fr.filter((r) => gvOf(r).length).length;
     drawMap(fr);
     const loc = $('fl').value;
@@ -532,6 +540,8 @@
   // links within the page keep working when the address shows an incident
   document.addEventListener('click', (ev) => { const a = ev.target.closest && ev.target.closest('a[href^="#"]'); const t = a && document.getElementById(a.getAttribute('href').slice(1)); if (t) { ev.preventDefault(); t.scrollIntoView(); } });
 
+  function openIncident(id) { const r = rows.find((x) => x.id === id); if (!r) return; if (!filtered().includes(r)) { F.forEach((k) => { $(k).value = ''; }); update(); }
+    if (!document.getElementById(id)) { shown = rows.length; drawLog(filtered()); } const d = document.getElementById(id); if (d) { d.open = true; d.scrollIntoView({block: 'start'}); } }
   async function init() {
     let data;
     let lt = null, lc = null;
@@ -550,16 +560,23 @@
       need.forEach((r) => { const o = m.get(r.id); if (o) r.legal = {context: o.context_note || null, code: o.context, why: o.why, ihl: o.ihl, icl: o.icl, ihrl: o.ihrl, regional: o.regional, sea: o.sea}; });
     } catch (e) { /* legal panel simply stays empty */ } }
     $('s-upd').textContent = fd(data.updated).toUpperCase(); $('s-n').textContent = rows.length;
-    // next website update: by about 06:30 UK time (the refresh starts at 05:40), today if it hasn't happened yet, otherwise tomorrow
+    // what is new since the previous day: the latest critical and high-priority incidents, newest first
+    { const since = latest - 864e5, nw = rows.filter((r) => Date.parse(r.first_reported) >= since), ch = nw.filter((r) => r.priority === 'Critical' || r.priority === 'High').sort((a, b) => PRI[a.priority] - PRI[b.priority] || b.first_reported.localeCompare(a.first_reported));
+      if (nw.length) { $('fresh').hidden = false; $('fresh-n').textContent = nw.length + (nw.length === 1 ? ' incident' : ' incidents') + (ch.length ? ', ' + ch.length + ' critical or high' : '');
+        ch.slice(0, 5).forEach((r) => { const li = el('li'); const a = el('a'); a.href = '/i/' + r.id + '/'; a.addEventListener('click', (ev) => { ev.preventDefault(); openIncident(r.id); });
+          const p = el('span', 'pr ' + r.priority, r.priority); a.append(p, el('span', 'fresh-hl', r.headline.length > 150 ? r.headline.slice(0, 147).replace(/\s+\S*$/, '') + '…' : r.headline), el('span', 'fresh-loc', [r.place, short(r.location)].filter(Boolean).join(', '))); li.append(a); $('fresh-list').append(li); });
+        $('fresh-all').onclick = () => { F.forEach((id) => { $(id).value = ''; }); $('fd').value = '24h'; $('so').value = 'new'; shown = 50; update(); $('log').scrollIntoView({block: 'start'}); }; } }
+    // next website update: by about 06:30 or 18:30 UK time (the refresh starts at 05:40 and 17:40), whichever comes next
     { const now = new Date(); const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', {timeZone: 'Europe/London', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(now).map((x) => [x.type, x.value]));
-      const day = new Date(Date.UTC(+p.year, +p.month - 1, +p.day)); if (+p.hour * 60 + +p.minute >= 6 * 60 + 30) day.setUTCDate(day.getUTCDate() + 1);
-      $('s-next').textContent = fds(day).toUpperCase() + ', 06:30 UK'; }
+      const day = new Date(Date.UTC(+p.year, +p.month - 1, +p.day)), mins = +p.hour * 60 + +p.minute; let at = '06:30';
+      if (mins >= 18 * 60 + 30) day.setUTCDate(day.getUTCDate() + 1); else if (mins >= 6 * 60 + 30) at = '18:30';
+      $('s-next').textContent = fds(day).toUpperCase() + ', ' + at + ' UK'; }
     // Time period: the rolling 28 days up to the last update, starting no earlier than the day the log began
     const LOG_START = Date.UTC(2026, 10, 6), up = new Date(data.updated || Date.now());
     const start = new Date(Math.max(LOG_START, up.getTime() - 28 * 864e5)), building = start.getTime() === LOG_START && up.getTime() - LOG_START < 28 * 864e5;
     const win = fd(start) + ' – ' + fd(up);
     $('p-win').textContent = win; $('foot').textContent = 'Data covers incidents reported ' + win + '.';
-    $('p-note').textContent = (building ? 'Incidents reported since this log began on ' + fd(start) + '; from ' + fd(new Date(LOG_START + 28 * 864e5)) + ' it shows a rolling 28 days.' : 'Incidents reported in the 28 days up to the last update.') + ' Updated every morning by about 06:30 UK time.';
+    $('p-note').textContent = (building ? 'Incidents reported since this log began on ' + fd(start) + '; from ' + fd(new Date(LOG_START + 28 * 864e5)) + ' it shows a rolling 28 days.' : 'Incidents reported in the 28 days up to the last update.') + ' Updated twice a day, by about 06:30 and 18:30 UK time.';
     $('fl').append(...[...new Set(rows.map((r) => r.location))].sort().map((x) => new Option(short(x), x)));
     $('ft').append(...[...new Set(rows.flatMap((r) => r.types))].sort().map((x) => new Option(x)));
     buildFv(); $('fv').addEventListener('input', onFv);
@@ -571,6 +588,8 @@
     ['df', 'dt'].forEach((id) => $(id).addEventListener('input', () => { $('fd').value = 'custom'; }));
     F.forEach((id) => $(id).addEventListener('input', () => { shown = 50; update(); }));
     $('so').addEventListener('input', () => { shown = 50; update(); });
+    { const c = $('compact'), apply = () => $('ledger').classList.toggle('compact', c.checked); try { c.checked = localStorage.getItem('vw-compact') === '1'; } catch (e) { /* no storage: default view */ } apply();
+      c.addEventListener('change', () => { apply(); try { localStorage.setItem('vw-compact', c.checked ? '1' : '0'); } catch (e) { /* preference not kept */ } }); }
     readUrl();
     update();
     let t, lastW = innerWidth; addEventListener('resize', () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(t); t = setTimeout(update, 200); }); // phones fire resize when the address bar hides on scroll: only redraw when the width changes

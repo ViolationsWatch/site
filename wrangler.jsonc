@@ -7,9 +7,9 @@
   // Only serve the site on violationswatch.org, not on workers.dev or preview addresses
   "workers_dev": false,
   "preview_urls": false,
-  // before each deploy: builds blog/posts.json, splits the archive into one file per year (archive-data/),
+  // before each deploy: builds blog/posts.json, splits the archive into one file per year (archive-data/), writes data.geojson,
   // then the incident preview images. If the previews fail, the site still deploys without them.
-  "build": { "command": "node scripts/build-blog.js && node scripts/build-archive.mjs && (npm ci --no-audit --no-fund && node scripts/build-previews.mjs || echo 'Preview build failed; deploying without previews')" },
+  "build": { "command": "node scripts/build-blog.js && node scripts/build-archive.mjs && node scripts/build-geojson.mjs && (npm ci --no-audit --no-fund && node scripts/build-previews.mjs || echo 'Preview build failed; deploying without previews')" },
   "assets": {
     "directory": ".",
     "binding": "ASSETS",
