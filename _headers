@@ -15,6 +15,11 @@
   Access-Control-Allow-Origin: *
   Content-Type: text/csv; charset=utf-8
 
+/data.geojson
+  Cache-Control: public, max-age=300
+  Access-Control-Allow-Origin: *
+  Content-Type: application/geo+json; charset=utf-8
+
 /archive.json
   Cache-Control: public, max-age=300
   Access-Control-Allow-Origin: *
