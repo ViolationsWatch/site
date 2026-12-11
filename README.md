@@ -51,6 +51,12 @@ The data files are regenerated from the project's incident register every mornin
 
 Cite incidents by their VW number and the date you accessed the site, for example: *Violations Watch, VW-2026-0041, accessed 14 Nov 2026, https://violationswatch.org/i/VW-2026-0041/*. Each incident's page keeps working after it moves to the archive.
 
+## Licence
+
+- **Data.** The incident log and the other data this site publishes (`data.json`, `incidents.csv`, `archive.json`, `archive.csv`, `feed.xml`, `feeds/`, `sources.json`, `legal_contexts.json`, `legal_types.json`, `treaty_status.json`) are licensed under [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/); see `LICENSE-DATA`. You may reuse and adapt them, including commercially, as long as you credit **Violations Watch (violationswatch.org)** and link to the site or the incident. Each incident summarises reporting by the sources it names; their own articles, images and footage remain theirs.
+- **Code.** The website code is licensed under the [GNU Affero General Public License v3.0](https://www.gnu.org/licenses/agpl-3.0.html) (`AGPL-3.0-only`); see `LICENSE`. If you run a modified version of this site for others, you must publish your changes under the same licence.
+- **Not covered.** The Violations Watch name and logo, blog posts in `blog/`, and third-party files (`vendor/`, `world.json`, `world-50m.json`) are not covered by either licence; third-party files keep their own licences.
+
 ## Corrections and contact
 
 violationswatch@proton.me — include the VW number, what is wrong and a source if you have one.
