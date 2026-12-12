@@ -387,13 +387,16 @@ async function toButtondown(env, email, referer, regions) {
       body: JSON.stringify({email_address: email, type: 'unactivated', ...(tags && tags.length ? {tags} : {}), ...(meta ? {metadata: {regions: (regions || []).join('; ')}} : {}), utm_source: 'homepage-form', referrer_url: referer || 'https://violationswatch.org/'}),
     });
     // regions as Buttondown tags (Basic plan or higher); if refused, keep them in metadata; if that is refused too, add the address alone
+    const why = async (res) => { try { const j = await res.json(); return [j.code, j.detail].filter(Boolean).join(': ').slice(0, 200); } catch (e) { return ''; } };
     let r = await post(regions || [], true);
-    let note = '';
-    if (r.status === 403) { r = await post([], true); note = ' (regions saved in Buttondown metadata, as tags need its Basic plan)'; }
-    if (r.status === 403 || r.status === 400 && note) { r = await post([], false); note = ' (regions not saved in Buttondown; see this email)'; }
-    if (r.status === 201) return 'Buttondown: added; they have been sent a confirmation email' + note + '.';
-    let code = ''; try { const j = await r.json(); code = j.code || j.detail || ''; } catch (e) { /* no body */ }
-    return 'Buttondown: not added (HTTP ' + r.status + (code ? ', ' + code : '') + '). Add them by hand if needed.';
+    if (r.status === 201) return 'Buttondown: added with regions as tags; they have been sent a confirmation email.';
+    const w1 = await why(r); const first = 'HTTP ' + r.status + (w1 ? ', ' + w1 : '');
+    r = await post([], true);   // without tags, regions kept in metadata
+    if (r.status === 201) return 'Buttondown: added (tags refused: ' + first + '; regions saved in metadata); they have been sent a confirmation email.';
+    r = await post([], false);  // the address alone
+    if (r.status === 201) return 'Buttondown: added without regions (first try: ' + first + '); they have been sent a confirmation email.';
+    const last = await why(r);
+    return 'Buttondown: not added (first try: ' + first + '; last: HTTP ' + r.status + (last ? ', ' + last : '') + '). Add them by hand if needed.';
   } catch (e) { return 'Buttondown: could not be reached. Add them by hand if needed.'; }
 }
 
