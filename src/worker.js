@@ -6,6 +6,8 @@
 // wrangler.jsonc sends only those paths here first ("run_worker_first"); all other requests go straight to the files.
 // The data is read from the deployed static files (env.ASSETS), so the daily data commit updates these pages too.
 
+import {EmailMessage} from 'cloudflare:email';
+
 const SITE = 'https://violationswatch.org';
 const ID = /^VW-\d{4}-\d{4}$/;
 const TTL = 60 * 1000; // re-read the data files at most once a minute per Worker instance
@@ -327,7 +329,7 @@ const html = (body, status = 200, extra = {}) => new Response(body, {status, hea
 // field catches simple bots. If TURNSTILE_SECRET is set (Cloudflare Turnstile), the form's token is checked too.
 const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 const CONSENT = 'Get exclusive content and updates by email. Address used only to send these emails; unsubscribe any time.';
-async function subscribe(request, env) {
+async function subscribe(request, env, ctx) {
   const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
   const done = (status, code) => wantsJson
     ? new Response(JSON.stringify({ok: code === 'ok', result: code}), {status, headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY}})
@@ -348,17 +350,45 @@ async function subscribe(request, env) {
   }
   try {
     await env.SIGNUPS.prepare('CREATE TABLE IF NOT EXISTS signups (email TEXT PRIMARY KEY, created_at TEXT NOT NULL, source TEXT, consent TEXT)').run();
-    await env.SIGNUPS.prepare('INSERT OR IGNORE INTO signups (email, created_at, source, consent) VALUES (?1, ?2, ?3, ?4)')
+    const r = await env.SIGNUPS.prepare('INSERT OR IGNORE INTO signups (email, created_at, source, consent) VALUES (?1, ?2, ?3, ?4)')
       .bind(email, new Date().toISOString(), 'homepage', CONSENT).run();
+    if (r && r.meta && r.meta.changes > 0 && env.NOTIFY && env.NOTIFY_TO && ctx) ctx.waitUntil(notify(env, email).catch(() => {}));
   } catch (e) { return done(500, 'error'); }
   return done(200, 'ok');
 }
 
+// one short plain-text email to Sara per new address (send_email binding NOTIFY; the destination is fixed in wrangler.jsonc)
+async function notify(env, email) {
+  const from = env.NOTIFY_FROM || 'signups@violationswatch.org';
+  const when = new Date().toLocaleString('en-GB', {timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+  let total = '';
+  try { const c = await env.SIGNUPS.prepare('SELECT COUNT(*) AS n FROM signups').first(); total = c ? String(c.n) : ''; } catch (e) { total = ''; }
+  const id = '<' + crypto.randomUUID() + '@violationswatch.org>';
+  const raw = [
+    'From: Violations Watch sign-ups <' + from + '>',
+    'To: ' + env.NOTIFY_TO,
+    'Subject: New email sign-up' + (total ? ' (' + total + ' in total)' : ''),
+    'Message-ID: ' + id,
+    'Date: ' + new Date().toUTCString(),
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8',
+    'Content-Transfer-Encoding: 8bit',
+    '',
+    'New sign-up from the violationswatch.org homepage form:',
+    '',
+    email,
+    when + ' (UK time)' + (total ? ', ' + total + ' sign-ups in total' : ''),
+    '',
+    'The full list is in Cloudflare: D1 SQLite Database > vw-signups > Console.',
+  ].join('\r\n');
+  await env.NOTIFY.send(new EmailMessage(from, env.NOTIFY_TO, raw));
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.hostname.startsWith('www.')) { url.hostname = url.hostname.slice(4); url.protocol = 'https:'; return Response.redirect(url.toString(), 301); }
-    if (url.pathname === '/subscribe') return request.method === 'POST' ? subscribe(request, env) : Response.redirect(url.origin + '/#subscribe', 303);
+    if (url.pathname === '/subscribe') return request.method === 'POST' ? subscribe(request, env, ctx) : Response.redirect(url.origin + '/#subscribe', 303);
     if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
     const origin = url.origin;
 
