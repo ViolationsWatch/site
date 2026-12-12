@@ -337,7 +337,7 @@ body { font-size: 16px; }
 @media (max-width: 720px) { .sysbar nav.mainnav { order: 3; flex: 1 0 100%; flex-wrap: wrap; overflow: visible; margin-inline: 0; } .sysbar nav.mainnav a { padding: 6px 9px; } }
 
 /* homepage hero: text on the left, sign-up and follow on the right */
-.hero2 { grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); align-items: end; gap: 24px 48px; padding-block: 44px 20px; }
+.hero2 { grid-template-columns: minmax(0, 1fr) minmax(300px, 400px); align-items: start; gap: 24px 48px; padding-block: 44px 20px; }
 .hero-main, .hero-side { display: grid; gap: 16px; min-width: 0; }
 .hero2 h1 { font-size: clamp(34px, 4.6vw, 56px); max-width: none; }
 .hero2 .tag { font-size: 18px; line-height: 1.55; color: #c9d6e4; max-width: 62ch; }
