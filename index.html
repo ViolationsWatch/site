@@ -51,7 +51,7 @@
     <form class="signup" id="subscribe" method="post" action="/subscribe">
       <label for="su-email">Get exclusive content and updates by email</label>
       <div class="su-row"><input id="su-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.org"><button type="submit">Subscribe</button></div>
-      <fieldset class="su-regions"><legend>Regional briefs: one email a week for each region you choose</legend><label><input type="checkbox" name="region" value="ea" checked>Eastern Africa and the Great Lakes</label><label><input type="checkbox" name="region" value="wcsa">West, Central and Southern Africa</label><label><input type="checkbox" name="region" value="mena">Middle East and North Africa</label><label><input type="checkbox" name="region" value="eca">Europe and Central Asia</label><label><input type="checkbox" name="region" value="asia">Asia</label><label><input type="checkbox" name="region" value="americas">Americas</label></fieldset>
+      <fieldset class="su-regions"><legend>Regional briefs, one email a week for each region you tick</legend><label><input type="checkbox" name="region" value="ea" checked>Eastern Africa &amp; Great Lakes</label><label><input type="checkbox" name="region" value="wcsa">West, Central &amp; Southern Africa</label><label><input type="checkbox" name="region" value="mena">Middle East &amp; North Africa</label><label><input type="checkbox" name="region" value="eca">Europe &amp; Central Asia</label><label><input type="checkbox" name="region" value="asia">Asia</label><label><input type="checkbox" name="region" value="americas">Americas</label></fieldset>
       <div class="su-hp" aria-hidden="true"><label for="su-web">Leave this empty</label><input id="su-web" name="website" type="text" tabindex="-1" autocomplete="off"></div>
       <p class="su-note" id="su-msg" role="status">We store your address and the date in our own database, and your address and chosen regions with our newsletter service, Buttondown, and use them only to send these emails. No tracking. To be removed, email <a href="mailto:violationswatch@proton.me">violationswatch@proton.me</a>.</p>
     </form>
@@ -632,6 +632,7 @@
   var text = {ok: 'Thank you. Please check your inbox and confirm your address to start receiving emails.', invalid: 'That doesn\u2019t look like an email address. Please check it.', check: 'The spam check failed. Please try again.', closed: 'Sign-ups are not open yet. Please try again soon.', error: 'Something went wrong. Please try again later.'};
   function show(code) { if (text[code]) { msg.textContent = text[code]; f.classList.toggle('done', code === 'ok'); } }
   var q = new URLSearchParams(location.search).get('subscribe'); if (q) show(q);
+  var em = document.getElementById('su-email'); if (em) em.addEventListener('input', function () { f.classList.toggle('has-email', !!em.value); });
   f.addEventListener('submit', function (e) {
     if (!window.fetch || !window.FormData) return;
     e.preventDefault();
