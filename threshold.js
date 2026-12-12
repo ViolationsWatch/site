@@ -4,29 +4,30 @@
    reduced motion. A click, tap, key or scroll dismisses it at once. Nothing on the page changes.
    Preview: add ?threshold to the address to see it again (?threshold=3 shows quote 3).
    Every quote is from a public-domain or freely reproducible text; keep the source and year exact.
-   Behind the quote, white line art in one of three scenes (the last field of each quote): "lines", original drawings
-   of Athena's helmet and owl and Hermes' caduceus that draw themselves in and unwind; "figure", Athena with spear
-   and shield; "bust", Athena with her owl (art/athena-*.webp, from Sara's drawings), revealed from the top down.
-   A Greek key border frames every scene. Everything drifts, then lifts away as the quote fades into the log. */
+   Behind the quote, white line art in one of three scenes (the last field of each quote; for now every quote uses
+   "bust"): "bust", Athena with her owl from Sara's drawing; she emerges from a point at her eye while the owl glides
+   in and lands on her shield, and the owl takes off just before the quote fades into the log (art/athena-bust-base.webp
+   and art/athena-owl.webp, split from one drawing). "figure", Athena with spear and shield; "lines", original drawings
+   of her helmet and owl and Hermes' caduceus. A Greek key border frames every scene. */
 (function () {
   var QUOTES = [
-    ["Tutti fratelli. (All are brothers.)", "The women of Castiglione, tending the wounded of every army, as recorded by Henry Dunant", "A Memory of Solferino, 1862", "lines"],
-    ["Wounded or sick combatants, to whatever nation they may belong, shall be collected and cared for.", "Geneva Convention, Article 6", "1864", "lines"],
-    ["Men who take up arms against one another in public war do not cease on this account to be moral beings, responsible to one another and to God.", "Lieber Code, Article 15", "1863", "figure"],
-    ["Military necessity does not admit of cruelty.", "Lieber Code, Article 16", "1863", "figure"],
-    ["The only legitimate object which States should endeavour to accomplish during war is to weaken the military forces of the enemy.", "St Petersburg Declaration", "1868", "figure"],
-    ["Populations and belligerents remain under the protection and empire of the principles of international law, as they result from … the laws of humanity, and the requirements of the public conscience.", "The Martens Clause, Hague Convention II", "1899", "figure"],
-    ["The right of belligerents to adopt means of injuring the enemy is not unlimited.", "Hague Regulations, Article 22", "1907", "figure"],
+    ["Tutti fratelli. (All are brothers.)", "The women of Castiglione, tending the wounded of every army, as recorded by Henry Dunant", "A Memory of Solferino, 1862", "bust"],
+    ["Wounded or sick combatants, to whatever nation they may belong, shall be collected and cared for.", "Geneva Convention, Article 6", "1864", "bust"],
+    ["Men who take up arms against one another in public war do not cease on this account to be moral beings, responsible to one another and to God.", "Lieber Code, Article 15", "1863", "bust"],
+    ["Military necessity does not admit of cruelty.", "Lieber Code, Article 16", "1863", "bust"],
+    ["The only legitimate object which States should endeavour to accomplish during war is to weaken the military forces of the enemy.", "St Petersburg Declaration", "1868", "bust"],
+    ["Populations and belligerents remain under the protection and empire of the principles of international law, as they result from … the laws of humanity, and the requirements of the public conscience.", "The Martens Clause, Hague Convention II", "1899", "bust"],
+    ["The right of belligerents to adopt means of injuring the enemy is not unlimited.", "Hague Regulations, Article 22", "1907", "bust"],
     ["To save succeeding generations from the scourge of war, which twice in our lifetime has brought untold sorrow to mankind.", "Charter of the United Nations, Preamble", "1945", "bust"],
-    ["The wrongs which we seek to condemn and punish have been so calculated, so malignant, and so devastating, that civilization cannot tolerate their being ignored, because it cannot survive their being repeated.", "Robert H. Jackson, opening statement at Nuremberg", "1945", "lines"],
-    ["Crimes against international law are committed by men, not by abstract entities, and only by punishing individuals who commit such crimes can the provisions of international law be enforced.", "Judgment of the International Military Tribunal, Nuremberg", "1946", "lines"],
+    ["The wrongs which we seek to condemn and punish have been so calculated, so malignant, and so devastating, that civilization cannot tolerate their being ignored, because it cannot survive their being repeated.", "Robert H. Jackson, opening statement at Nuremberg", "1945", "bust"],
+    ["Crimes against international law are committed by men, not by abstract entities, and only by punishing individuals who commit such crimes can the provisions of international law be enforced.", "Judgment of the International Military Tribunal, Nuremberg", "1946", "bust"],
     ["All human beings are born free and equal in dignity and rights.", "Universal Declaration of Human Rights, Article 1", "1948", "bust"],
     ["Everyone has the right to life, liberty and security of person.", "Universal Declaration of Human Rights, Article 3", "1948", "bust"],
     ["No one shall be subjected to torture or to cruel, inhuman or degrading treatment or punishment.", "Universal Declaration of Human Rights, Article 5", "1948", "bust"],
     ["At all periods of history genocide has inflicted great losses on humanity.", "Genocide Convention, Preamble", "1948", "bust"],
-    ["Persons taking no active part in the hostilities … shall in all circumstances be treated humanely.", "Geneva Conventions, Common Article 3", "1949", "lines"],
-    ["In any armed conflict, the right of the Parties to the conflict to choose methods or means of warfare is not unlimited.", "Additional Protocol I, Article 35", "1977", "figure"],
-    ["The civilian population as such, as well as individual civilians, shall not be the object of attack.", "Additional Protocol I, Article 51", "1977", "figure"],
+    ["Persons taking no active part in the hostilities … shall in all circumstances be treated humanely.", "Geneva Conventions, Common Article 3", "1949", "bust"],
+    ["In any armed conflict, the right of the Parties to the conflict to choose methods or means of warfare is not unlimited.", "Additional Protocol I, Article 35", "1977", "bust"],
+    ["The civilian population as such, as well as individual civilians, shall not be the object of attack.", "Additional Protocol I, Article 51", "1977", "bust"],
     ["No exceptional circumstances whatsoever, whether a state of war or a threat of war, internal political instability or any other public emergency, may be invoked as a justification of torture.", "Convention against Torture, Article 2", "1984", "bust"],
     ["Millions of children, women and men have been victims of unimaginable atrocities that deeply shock the conscience of humanity.", "Rome Statute of the International Criminal Court, Preamble", "1998", "bust"]
   ];
@@ -45,7 +46,9 @@
   var el = document.createElement("div");
   el.className = "threshold";
   el.setAttribute("aria-hidden", "true"); // a brief visual moment; screen readers go straight to the log
-  var scene = q[3] === "lines" ? LINES : '<img class="myth myth-img myth-' + q[3] + '" src="/art/athena-' + q[3] + '.webp" alt="" decoding="async">';
+  var scene = q[3] === "lines" ? LINES
+    : q[3] === "bust" ? '<div class="myth myth-bust"><img class="bust-base" src="/art/athena-bust-base.webp" alt=""><img class="bust-owl" src="/art/athena-owl.webp" alt=""></div>'
+    : '<img class="myth myth-img myth-' + q[3] + '" src="/art/athena-' + q[3] + '.webp" alt="" decoding="async">';
   el.innerHTML = '<div class="myth-wrap" aria-hidden="true">' + KEYS[0] + scene + KEYS[1] + '</div>' + '<figure><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="2.8" fill="currentColor"/></svg>' +
     '<blockquote></blockquote><figcaption><span class="who"></span><span class="when"></span></figcaption></figure><p class="skip">Click or tap to continue</p>';
   el.querySelector("blockquote").textContent = q[0];
@@ -55,8 +58,10 @@
   document.documentElement.classList.add("threshold-on");
 
   var done = false, timer;
+  var owlTimer = setTimeout(function () { el.classList.add("owl-off"); }, HOLD - 1500); // the owl leaves first, then the page appears
   function close(e) {
-    if (done) return; done = true; clearTimeout(timer);
+    if (done) return; done = true; clearTimeout(timer); clearTimeout(owlTimer);
+    el.classList.add("owl-off");
     // a key that only closes the quote should not also scroll the page underneath
     if (e && e.type === "keydown" && /^( |Spacebar|PageDown|PageUp|ArrowDown|ArrowUp|Home|End)$/.test(e.key)) e.preventDefault();
     el.classList.add("out");
