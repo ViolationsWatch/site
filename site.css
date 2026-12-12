@@ -495,8 +495,7 @@ html.threshold-on { overflow: hidden; }
   .threshold .myth-figure { left: -8vw; bottom: 4vh; height: 44vh; }
 }
 
-/* Bust scene: Athena emerges outward from her eye; the owl glides in and lands, then takes off before the page appears.
-   The owl layer sits exactly where it was cut from the drawing (74.62% left, 46.87% top, 21.59% wide of 1107 x 1389). */
+/* Bust scene: Athena, with her owl perched on the shield, emerges outward from her eye and lifts away on close */
 .threshold .myth-bust { left: -3vw; bottom: 7vh; height: 64vh; aspect-ratio: 1107 / 1389; opacity: 1; animation: myth-drift 9s ease-in-out both; }
 .threshold .myth-bust img { position: absolute; display: block; opacity: .17; }
 .threshold .bust-base { inset: 0; width: 100%; height: 100%;
@@ -505,24 +504,6 @@ html.threshold-on { overflow: hidden; }
   -webkit-mask-size: 0% 0%; mask-size: 0% 0%; filter: blur(5px);
   transition: -webkit-mask-size 3.4s cubic-bezier(.25,.1,.2,1), mask-size 3.4s cubic-bezier(.25,.1,.2,1), filter 2.6s ease; }
 .threshold.in .bust-base { -webkit-mask-size: 420% 420%; mask-size: 420% 420%; filter: none; }
-.threshold .bust-owl { left: 74.62%; top: 46.87%; width: 21.59%; height: auto; transform-origin: 50% 90%; opacity: 0; }
-.threshold.in .bust-owl { animation: owl-land 2.4s cubic-bezier(.2,.7,.3,1) 1.1s both; }
-.threshold.owl-off .bust-owl { animation: owl-off 1.5s cubic-bezier(.5,0,.7,.4) both; }
-@keyframes owl-land {
-  0%   { opacity: 0; transform: translate(120%, -150%) rotate(-14deg) scale(.7); }
-  70%  { opacity: .17; transform: translate(0, -6%) rotate(3deg) scale(1.02); }
-  85%  { transform: translate(0, 1.5%) scale(1.02, .97); }
-  100% { opacity: .17; transform: none; }
-}
-@keyframes owl-off {
-  0%   { opacity: .17; transform: none; }
-  15%  { opacity: .17; transform: translate(0, 2%) scale(1.03, .95); }
-  35%  { opacity: .17; transform: translate(10%, -22%) rotate(6deg) scale(1, 1.02); }
-  50%  { transform: translate(28%, -48%) rotate(10deg) scale(.95, .9); }
-  65%  { transform: translate(50%, -80%) rotate(12deg) scale(.9, .96); }
-  80%  { transform: translate(78%, -118%) rotate(14deg) scale(.84, .78); }
-  100% { opacity: 0; transform: translate(120%, -170%) rotate(16deg) scale(.76); }
-}
 .threshold.out .myth-bust { transform: translate(-16px, -22px) scale(1.02); opacity: 0; transition: transform 1.4s ease, opacity 1.2s ease; }
 @media (max-aspect-ratio: 1/1) {
   .threshold .myth-bust { left: -12vw; bottom: 8vh; height: 32vh; }

@@ -5,9 +5,8 @@
    Preview: add ?threshold to the address to see it again (?threshold=3 shows quote 3).
    Every quote is from a public-domain or freely reproducible text; keep the source and year exact.
    Behind the quote, white line art in one of three scenes (the last field of each quote; for now every quote uses
-   "bust"): "bust", Athena with her owl from Sara's drawing; she emerges from a point at her eye while the owl glides
-   in and lands on her shield, and the owl takes off just before the quote fades into the log (art/athena-bust-base.webp
-   and art/athena-owl.webp, split from one drawing). "figure", Athena with spear and shield; "lines", original drawings
+   "bust"): "bust", Athena with her owl perched on her shield, from Sara's drawing (art/athena-bust.webp); she emerges
+   outward from her eye and lifts away as the quote fades into the log. "figure", Athena with spear and shield; "lines", original drawings
    of her helmet and owl and Hermes' caduceus. A Greek key border frames every scene. */
 (function () {
   var QUOTES = [
@@ -47,7 +46,7 @@
   el.className = "threshold";
   el.setAttribute("aria-hidden", "true"); // a brief visual moment; screen readers go straight to the log
   var scene = q[3] === "lines" ? LINES
-    : q[3] === "bust" ? '<div class="myth myth-bust"><img class="bust-base" src="/art/athena-bust-base.webp" alt=""><img class="bust-owl" src="/art/athena-owl.webp" alt=""></div>'
+    : q[3] === "bust" ? '<div class="myth myth-bust"><img class="bust-base" src="/art/athena-bust.webp" alt=""></div>'
     : '<img class="myth myth-img myth-' + q[3] + '" src="/art/athena-' + q[3] + '.webp" alt="" decoding="async">';
   el.innerHTML = '<div class="myth-wrap" aria-hidden="true">' + KEYS[0] + scene + KEYS[1] + '</div>' + '<figure><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="2.8" fill="currentColor"/></svg>' +
     '<blockquote></blockquote><figcaption><span class="who"></span><span class="when"></span></figcaption></figure><p class="skip">Click or tap to continue</p>';
@@ -58,10 +57,8 @@
   document.documentElement.classList.add("threshold-on");
 
   var done = false, timer;
-  var owlTimer = setTimeout(function () { el.classList.add("owl-off"); }, HOLD - 1500); // the owl leaves first, then the page appears
   function close(e) {
-    if (done) return; done = true; clearTimeout(timer); clearTimeout(owlTimer);
-    el.classList.add("owl-off");
+    if (done) return; done = true; clearTimeout(timer);
     // a key that only closes the quote should not also scroll the page underneath
     if (e && e.type === "keydown" && /^( |Spacebar|PageDown|PageUp|ArrowDown|ArrowUp|Home|End)$/.test(e.key)) e.preventDefault();
     el.classList.add("out");
