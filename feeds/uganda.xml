@@ -6,7 +6,16 @@
 <description>New incidents reported in Uganda. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/uganda.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 25 Nov 2026 10:47:48 GMT</pubDate>
+<pubDate>Sat, 12 Dec 2026 08:39:52 GMT</pubDate>
+<item>
+<title>Outspoken Islamic cleric Sheikh Kiti reportedly abducted in Kampala; the National Unity Platform calls it a sign of deepening lawlessness (Daily Monitor)</title>
+<link>https://violationswatch.org/#VW-2026-4620</link>
+<guid isPermaLink="false">VW-2026-4620</guid>
+<pubDate>Sat, 12 Dec 2026 08:39:52 GMT</pubDate>
+<category>Uganda</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<description>Unverified lead (Medium priority). Kampala, Uganda. Types: Arbitrary detention &amp; disappearance. Alleged perpetrator: Unknown (abductors not identified). Disputed or caveats: Reported abduction; who took him and why is not established in the report. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4620</description>
+</item>
 <item>
 <title>Ugandan activist Praise Aloikin detained at Entebbe airport on her return to Uganda (Pulse Uganda)</title>
 <link>https://violationswatch.org/#VW-2026-2274</link>
@@ -25,7 +34,7 @@
 <category>Uganda</category>
 <category>Attacks on journalists</category>
 <category>Arbitrary detention &amp; disappearance</category>
-<description>Unverified lead (Medium priority). Soroti, Uganda. Types: Attacks on journalists, Arbitrary detention &amp; disappearance. Alleged perpetrator: Ugandan authorities. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2021</description>
+<description>Unverified lead (Medium priority). Soroti, Uganda. Types: Attacks on journalists, Arbitrary detention &amp; disappearance. Alleged perpetrator: Ugandan authorities. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2021</description>
 </item>
 </channel>
 </rss>
