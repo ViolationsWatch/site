@@ -1,9 +1,12 @@
 // Violations Watch Worker. Everything is still served from the static files in this repository, except:
 //   /i/VW-YYYY-NNNN/        a real, indexable page for one incident, rendered from data.json or the archive
 //   /sitemap-incidents.xml  every published incident, for search engines
+//   /subscribe              POST only: the email sign-up form; stores the address in the SIGNUPS D1 database
 // and a redirect from www.violationswatch.org to violationswatch.org for the paths that reach this code.
 // wrangler.jsonc sends only those paths here first ("run_worker_first"); all other requests go straight to the files.
 // The data is read from the deployed static files (env.ASSETS), so the daily data commit updates these pages too.
+
+import {EmailMessage} from 'cloudflare:email';
 
 const SITE = 'https://violationswatch.org';
 const ID = /^VW-\d{4}-\d{4}$/;
@@ -11,7 +14,7 @@ const TTL = 60 * 1000; // re-read the data files at most once a minute per Worke
 
 // the same security headers as _headers (which only applies to static files)
 const SECURITY = {
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action https://buttondown.com; upgrade-insecure-requests",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests",
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
@@ -224,7 +227,7 @@ ${canonical ? `<meta property="og:url" content="${canonical}">\n` : ''}<meta pro
 <meta name="theme-color" content="#0b1d33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Source+Serif+4:opsz,wght@8..60,400..700&family=Source+Sans+3:ital,wght@0,400..600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/site.css">
 ${extraHead}</head>
 <body>
@@ -232,7 +235,7 @@ ${extraHead}</head>
 <div class="sysbar">
   <div class="wrap">
     <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#2a74b8"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#f0c46b" stroke-width="2.5"/><circle cx="16" cy="16" r="2.8" fill="#f0c46b"/></svg>VIOLATIONS WATCH</a>
-    <nav class="mainnav" aria-label="Main menu"><a href="/" aria-current="page">Incident log</a><a href="/archive">Archive</a><a class="two" href="/children">Children and<br>Armed Conflict</a><a href="/mechanisms">Mechanisms</a><a href="/toolkit/">Toolkit</a><a href="/triage/">Triage</a><a href="/blog/">Blog</a></nav>
+    <button type="button" class="navtoggle" aria-expanded="false" aria-label="Menu" onclick="var n=this.parentNode.querySelector('.mainnav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><nav class="mainnav" aria-label="Main menu"><a href="/" aria-current="page">Incident log</a><a href="/archive">Archive</a><a class="two" href="/children">Children and Armed Conflict</a><a href="/means">Means and methods</a><a href="/mechanisms">Mechanisms</a><a href="/toolkit/">Toolkit</a><a href="/triage/">Triage</a><a href="/blog/">Blog</a></nav>
   </div>
 </div>
 ${body}
@@ -242,6 +245,8 @@ ${body}
 
 const FOOTER = `<footer><span>Violations Watch links to third-party reporting and does not endorse the sources it lists. Method, status labels and corrections: <a href="/#method">see the main page</a>.</span><span class="follow">Follow: <a href="https://bsky.app/profile/violationswatch.bsky.social" target="_blank" rel="noopener me">Bluesky</a> · <a href="https://x.com/Violations_W" target="_blank" rel="noopener me">X</a> · <a href="https://www.linkedin.com/company/violations-watch-osint-for-human-rights/" target="_blank" rel="noopener me">LinkedIn</a> · <a href="/feed.xml">RSS</a></span></footer>`;
 
+// labels for the means and methods codes (full definitions and law notes: /means_methods.json, shown on /means)
+const MM = {"drone": "Drones", "aircraft_bomb": "Air strikes", "glide_bomb": "Glide bombs", "barrel_bomb": "Barrel bombs", "missile": "Missiles", "rocket": "Rockets", "artillery": "Shelling and artillery", "cluster": "Cluster munitions", "landmine_erw": "Landmines and explosive remnants", "ied": "Improvised explosive devices", "explosive_unspecified": "Explosive weapon, type not stated", "small_arms": "Gunfire", "incendiary": "Incendiary weapons", "chemical": "Chemical weapons", "riot_control": "Tear gas and riot control", "arson": "Arson", "bladed": "Knives and machetes", "ewipa": "Explosive weapons in populated areas", "siege_starvation": "Siege and starvation", "indispensable_objects": "Water, power and food systems", "double_tap": "Follow-up strikes on rescuers", "human_shields": "Human shields", "civilian_transit": "Attacks on civilians travelling", "forced_displacement": "Forced displacement", "hostage_taking": "Abduction and hostage-taking", "medical_targeted": "Attacks on healthcare", "aid_targeted": "Attacks on aid", "journalists_targeted": "Attacks on journalists", "scorched_earth": "Burning and razing villages"};
 function incidentPage(found, sources, ogIndex) {
   const {r, archived} = found, url = `${SITE}/i/${r.id}/`, [stLabel, stClass, stShort, stLong] = statusOf(r);
   const place = [r.place && r.place !== 'Not stated' ? r.place : '', r.subregion, r.location && r.location !== 'Unlocated' ? r.location : ''].filter(Boolean).filter((x, i, a) => !a.slice(0, i).some((y) => y.includes(x))).join(', ');
@@ -260,6 +265,9 @@ function incidentPage(found, sources, ogIndex) {
     ['Victims', txt(r.victims)],
     ['Reported casualties', [k && k + ' killed', j && j + ' injured'].filter(Boolean).join(', ') || 'Not stated'],
     ['Violation types', (r.types || []).join(', ')],
+    ['Weapons reported', (r.means || []).map((x) => MM[x] || x).join(', ') + ((r.means || []).length && r.means_basis === 'inferred' ? ' (read from the description; the sources do not name the weapon)' : '')],
+    ['Weapon system named', r.weapon_system ? String(r.weapon_system) + ' (as named in the sources)' : ''],
+    ['Methods reported', (r.methods || []).map((x) => MM[x] || x).join(', ')],
     ['Priority', r.priority],
     ...(gv.length ? [['Grave violations against children', gv.map((g) => GV[g]).join(', ')]] : []),
     ...(gv.length && (ck || cj) ? [['Children among casualties', [ck && ck + ' killed', cj && cj + ' injured'].filter(Boolean).join(', ')]] : []),
@@ -320,10 +328,72 @@ function sitemap(rows) {
 
 const html = (body, status = 200, extra = {}) => new Response(body, {status, headers: {'Content-Type': 'text/html; charset=utf-8', ...SECURITY, ...extra}});
 
+/* ---------- email sign-up ---------- */
+// The homepage form posts here. Only the address, the time and the form's consent text are stored, in Sara's own
+// D1 database (binding SIGNUPS); no IP address, no tracking. Nothing is ever emailed from here. A hidden "website"
+// field catches simple bots. If TURNSTILE_SECRET is set (Cloudflare Turnstile), the form's token is checked too.
+const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+const CONSENT = 'Get exclusive content and updates by email. Address used only to send these emails; unsubscribe any time.';
+async function subscribe(request, env, ctx) {
+  const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
+  const done = (status, code) => wantsJson
+    ? new Response(JSON.stringify({ok: code === 'ok', result: code}), {status, headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY}})
+    : new Response(null, {status: 303, headers: {Location: '/?subscribe=' + code + '#subscribe', 'Cache-Control': 'no-store'}});
+  if (!env.SIGNUPS) return done(503, 'closed');
+  let form;
+  try { form = await request.formData(); } catch (e) { return done(400, 'invalid'); }
+  if (String(form.get('website') || '').trim()) return done(200, 'ok'); // honeypot filled in: pretend it worked, store nothing
+  const email = String(form.get('email') || '').trim().toLowerCase();
+  if (email.length > 254 || !EMAIL.test(email)) return done(400, 'invalid');
+  if (env.TURNSTILE_SECRET) {
+    const body = new FormData();
+    body.append('secret', env.TURNSTILE_SECRET);
+    body.append('response', String(form.get('cf-turnstile-response') || ''));
+    let ok = false;
+    try { const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {method: 'POST', body}); ok = !!(await r.json()).success; } catch (e) { ok = false; }
+    if (!ok) return done(400, 'check');
+  }
+  try {
+    await env.SIGNUPS.prepare('CREATE TABLE IF NOT EXISTS signups (email TEXT PRIMARY KEY, created_at TEXT NOT NULL, source TEXT, consent TEXT)').run();
+    const r = await env.SIGNUPS.prepare('INSERT OR IGNORE INTO signups (email, created_at, source, consent) VALUES (?1, ?2, ?3, ?4)')
+      .bind(email, new Date().toISOString(), 'homepage', CONSENT).run();
+    if (r && r.meta && r.meta.changes > 0 && env.NOTIFY && env.NOTIFY_TO && ctx) ctx.waitUntil(notify(env, email).catch(() => {}));
+  } catch (e) { return done(500, 'error'); }
+  return done(200, 'ok');
+}
+
+// one short plain-text email to Sara per new address (send_email binding NOTIFY; the destination is fixed in wrangler.jsonc)
+async function notify(env, email) {
+  const from = env.NOTIFY_FROM || 'signups@violationswatch.org';
+  const when = new Date().toLocaleString('en-GB', {timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'});
+  let total = '';
+  try { const c = await env.SIGNUPS.prepare('SELECT COUNT(*) AS n FROM signups').first(); total = c ? String(c.n) : ''; } catch (e) { total = ''; }
+  const id = '<' + crypto.randomUUID() + '@violationswatch.org>';
+  const raw = [
+    'From: Violations Watch sign-ups <' + from + '>',
+    'To: ' + env.NOTIFY_TO,
+    'Subject: New email sign-up' + (total ? ' (' + total + ' in total)' : ''),
+    'Message-ID: ' + id,
+    'Date: ' + new Date().toUTCString(),
+    'MIME-Version: 1.0',
+    'Content-Type: text/plain; charset=utf-8',
+    'Content-Transfer-Encoding: 8bit',
+    '',
+    'New sign-up from the violationswatch.org homepage form:',
+    '',
+    email,
+    when + ' (UK time)' + (total ? ', ' + total + ' sign-ups in total' : ''),
+    '',
+    'The full list is in Cloudflare: D1 SQLite Database > vw-signups > Console.',
+  ].join('\r\n');
+  await env.NOTIFY.send(new EmailMessage(from, env.NOTIFY_TO, raw));
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.hostname.startsWith('www.')) { url.hostname = url.hostname.slice(4); url.protocol = 'https:'; return Response.redirect(url.toString(), 301); }
+    if (url.pathname === '/subscribe') return request.method === 'POST' ? subscribe(request, env, ctx) : Response.redirect(url.origin + '/#subscribe', 303);
     if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
     const origin = url.origin;
 

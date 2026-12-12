@@ -48,8 +48,10 @@
   document.documentElement.classList.add("threshold-on");
 
   var done = false, timer;
-  function close() {
+  function close(e) {
     if (done) return; done = true; clearTimeout(timer);
+    // a key that only closes the quote should not also scroll the page underneath
+    if (e && e.type === "keydown" && /^( |Spacebar|PageDown|PageUp|ArrowDown|ArrowUp|Home|End)$/.test(e.key)) e.preventDefault();
     el.classList.add("out");
     document.documentElement.classList.remove("threshold-on");
     ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (t) { window.removeEventListener(t, close, true); });
@@ -57,5 +59,5 @@
   }
   requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("in"); }); });
   timer = setTimeout(close, HOLD);
-  ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (t) { window.addEventListener(t, close, {capture: true, passive: true}); });
+  ["pointerdown", "keydown", "wheel", "touchmove"].forEach(function (t) { window.addEventListener(t, close, {capture: true, passive: t !== "keydown"}); });
 })();
