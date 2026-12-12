@@ -81,6 +81,8 @@ Violations Watch · OSINT for Human Rights · violationswatch@proton.me</td></tr
 
 </table></td></tr></table>'''
 
+# Markdown mode: no blank lines or indented lines inside the HTML, so Markdown never breaks it into paragraphs or code blocks
+doc = '\n'.join(l.strip() for l in doc.splitlines() if l.strip())
 subject = f"Weekly brief, {period}: {len(wk)} incidents in {len(countries)} countries"
 out = sys.argv[2] if len(sys.argv) > 2 else 'weekly-brief-preview.html'
 open(out, 'w').write(doc)
