@@ -235,7 +235,7 @@ ${extraHead}</head>
 <div class="sysbar">
   <div class="wrap">
     <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#2a74b8"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#f0c46b" stroke-width="2.5"/><circle cx="16" cy="16" r="2.8" fill="#f0c46b"/></svg>VIOLATIONS WATCH</a>
-    <button type="button" class="navtoggle" aria-expanded="false" aria-label="Menu" onclick="var n=this.parentNode.querySelector('.mainnav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><nav class="mainnav" aria-label="Main menu"><a href="/" aria-current="page">Incident log</a><a href="/archive">Archive</a><a class="two" href="/children">Children and Armed Conflict</a><a href="/mechanisms">Mechanisms</a><a href="/toolkit/">Toolkit</a><a href="/triage/">Triage</a><a href="/blog/">Blog</a></nav>
+    <button type="button" class="navtoggle" aria-expanded="false" aria-label="Menu" onclick="var n=this.parentNode.querySelector('.mainnav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><nav class="mainnav" aria-label="Main menu"><a href="/" aria-current="page">Incident log</a><a href="/archive">Archive</a><a class="two" href="/children">Children and Armed Conflict</a><a href="/means">Means and methods</a><a href="/mechanisms">Mechanisms</a><a href="/toolkit/">Toolkit</a><a href="/triage/">Triage</a><a href="/blog/">Blog</a></nav>
   </div>
 </div>
 ${body}
@@ -245,6 +245,8 @@ ${body}
 
 const FOOTER = `<footer><span>Violations Watch links to third-party reporting and does not endorse the sources it lists. Method, status labels and corrections: <a href="/#method">see the main page</a>.</span><span class="follow">Follow: <a href="https://bsky.app/profile/violationswatch.bsky.social" target="_blank" rel="noopener me">Bluesky</a> · <a href="https://x.com/Violations_W" target="_blank" rel="noopener me">X</a> · <a href="https://www.linkedin.com/company/violations-watch-osint-for-human-rights/" target="_blank" rel="noopener me">LinkedIn</a> · <a href="/feed.xml">RSS</a></span></footer>`;
 
+// labels for the means and methods codes (full definitions and law notes: /means_methods.json, shown on /means)
+const MM = {"drone": "Drones", "aircraft_bomb": "Air strikes", "glide_bomb": "Glide bombs", "barrel_bomb": "Barrel bombs", "missile": "Missiles", "rocket": "Rockets", "artillery": "Shelling and artillery", "cluster": "Cluster munitions", "landmine_erw": "Landmines and explosive remnants", "ied": "Improvised explosive devices", "explosive_unspecified": "Explosive weapon, type not stated", "small_arms": "Gunfire", "incendiary": "Incendiary weapons", "chemical": "Chemical weapons", "riot_control": "Tear gas and riot control", "arson": "Arson", "bladed": "Knives and machetes", "ewipa": "Explosive weapons in populated areas", "siege_starvation": "Siege and starvation", "indispensable_objects": "Water, power and food systems", "double_tap": "Follow-up strikes on rescuers", "human_shields": "Human shields", "civilian_transit": "Attacks on civilians travelling", "forced_displacement": "Forced displacement", "hostage_taking": "Abduction and hostage-taking", "medical_targeted": "Attacks on healthcare", "aid_targeted": "Attacks on aid", "journalists_targeted": "Attacks on journalists", "scorched_earth": "Burning and razing villages"};
 function incidentPage(found, sources, ogIndex) {
   const {r, archived} = found, url = `${SITE}/i/${r.id}/`, [stLabel, stClass, stShort, stLong] = statusOf(r);
   const place = [r.place && r.place !== 'Not stated' ? r.place : '', r.subregion, r.location && r.location !== 'Unlocated' ? r.location : ''].filter(Boolean).filter((x, i, a) => !a.slice(0, i).some((y) => y.includes(x))).join(', ');
@@ -263,6 +265,8 @@ function incidentPage(found, sources, ogIndex) {
     ['Victims', txt(r.victims)],
     ['Reported casualties', [k && k + ' killed', j && j + ' injured'].filter(Boolean).join(', ') || 'Not stated'],
     ['Violation types', (r.types || []).join(', ')],
+    ['Weapons reported', (r.means || []).map((x) => MM[x] || x).join(', ')],
+    ['Methods reported', (r.methods || []).map((x) => MM[x] || x).join(', ')],
     ['Priority', r.priority],
     ...(gv.length ? [['Grave violations against children', gv.map((g) => GV[g]).join(', ')]] : []),
     ...(gv.length && (ck || cj) ? [['Children among casualties', [ck && ck + ' killed', cj && cj + ' injured'].filter(Boolean).join(', ')]] : []),
