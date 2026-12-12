@@ -74,7 +74,7 @@
     <div class="kpi"><span class="lab">Attacks on schools and hospitals</span><span class="num" id="k-sh">—</span><span class="note">incidents</span></div>
     <div class="kpi"><span class="lab">Abduction</span><span class="num" id="k-ab">—</span><span class="note">incidents</span></div>
     <div class="kpi"><span class="lab">Countries &amp; territories</span><span class="num" id="k-loc">—</span><span class="note">with at least one incident</span></div>
-    <div class="kpi"><span class="lab">Confirmed by an analyst</span><span class="num" id="k-conf">—</span><span class="note">the rest are leads</span></div>
+    <div class="kpi"><span class="lab">Well sourced</span><span class="num" id="k-conf">—</span><span class="note" id="k-conf-note">with 2 or more reports and an archived copy</span></div>
   </section>
 </div>
 </div>
@@ -98,6 +98,7 @@
       <div class="ph"><span class="no">04</span><h2 id="h-mon">For UN monitors and investigators</h2></div>
       <p class="prose">These leads come from news outlets, UN bodies, rights groups and local media, read every day in eight languages. Each is checked for when and where it happened and how it is sourced, and claims from parties to a conflict are flagged. They have not been verified on the ground: the UN verifies cases through its <a href="https://childrenandarmedconflict.un.org/en/tools-for-action/monitoring-and-reporting" target="_blank" rel="noopener noreferrer">Monitoring and Reporting Mechanism</a>.</p>
       <p class="prose">Please cite incidents by VW number, for example <span class="mono">VW-2026-0001</span>. Each has its own page with the sources and archived copies. For corrections or questions, write to <a href="mailto:violationswatch@proton.me">violationswatch@proton.me</a>. <a href="/mechanisms#global">Where else to send information.</a></p>
+      <p class="prose"><b>Reporting periods and readiness.</b> The date filter with the incident list below also offers calendar quarters and years by incident date, to match quarterly and annual reporting; downloads follow every filter you set. Each lead shows a <b>verification readiness</b> score out of 5: two or more reports, an archived copy, a town- or district-level location, an exact date and stated numbers of children. It shows how much there is to start from, not whether the report is true.</p>
       <div class="dl">
         <button class="btn" type="button" id="dl-csv" disabled>Download CSV</button>
         <button class="btn ghost" type="button" id="dl-json" disabled>Download JSON</button>
@@ -120,7 +121,8 @@
       <input type="search" id="q" placeholder="Search place, perpetrator, VW number or keyword" aria-label="Search incidents">
       <select id="fg" aria-label="Grave violation"><option value="">All six grave violations against children</option></select>
       <select id="fl" aria-label="Country or territory"><option value="">All countries</option></select>
-      <select id="fd" aria-label="Date first reported"><option value="">All report dates</option><option value="24h">Reported in last 24 hours</option><option value="7d">Reported in last 7 days</option><option value="28d">Reported in last 28 days</option><option value="custom">Custom report dates</option></select>
+      <select id="fd" aria-label="Date reported or reporting period"><option value="">All dates</option><option value="24h">Reported in last 24 hours</option><option value="7d">Reported in last 7 days</option><option value="28d">Reported in last 28 days</option><option value="custom">Custom report dates</option></select>
+      <select id="fr" aria-label="Verification readiness"><option value="">Any readiness</option><option value="strong">Strong (4 or 5 of 5)</option><option value="partial">Partial (2 or 3 of 5)</option><option value="thin">Thin (0 or 1 of 5)</option></select>
       <span class="dates" id="drange" hidden><label>From <input type="date" id="df" aria-label="First reported from"></label><label>to <input type="date" id="dt" aria-label="First reported to"></label></span>
       <span class="count" id="count"></span>
     </div>
@@ -170,12 +172,30 @@
     return [...byId.values()].filter((r) => gvOf(r).length).sort((a, b) => String(b.last_reported).localeCompare(String(a.last_reported)));
   }
 
+  // verification readiness: how much a monitor has to start from (not a judgement of whether the report is true)
+  const rdCache = new WeakMap();
+  function rd(r) {
+    if (rdCache.has(r)) return rdCache.get(r);
+    const kids = [...(r.children_killed || []), ...(r.children_injured || [])].some((x) => x != null);
+    const checks = [
+      {k: 'sources', ok: (r.sources || 0) >= 2, yes: (r.sources || 0) + ' reports', no: (r.sources || 0) === 1 ? 'Single report' : 'No report count'},
+      {k: 'archived', ok: (r.archives || []).some((a) => a.archived_url), yes: 'Archived copy', no: 'Not archived yet'},
+      {k: 'place', ok: r.precision === 'town' || r.precision === 'district', yes: r.precision === 'district' ? 'District located' : 'Town located', no: r.precision === 'region' ? 'Region only' : 'Country only'},
+      {k: 'date', ok: String(r.incident_date || '').length === 10, yes: 'Exact date', no: r.incident_date ? 'Month only' : 'Date not stated'},
+      {k: 'children', ok: kids, yes: 'Child numbers stated', no: 'No child numbers'},
+    ];
+    const v = {checks, n: checks.filter((c) => c.ok).length}; rdCache.set(r, v); return v;
+  }
+  const rdBand = (n) => n >= 4 ? 'strong' : n >= 2 ? 'partial' : 'thin';
+  // the incident date where the reports give one, else the day it was first reported (for reporting periods)
+  const evDay = (r) => String(r.incident_date || '').length >= 7 ? String(r.incident_date) : String(r.first_reported || '').slice(0, 10);
+  const quarterOf = (d) => d.slice(0, 4) + '-Q' + (Math.floor((+d.slice(5, 7) - 1) / 3) + 1);
   function summary() {
     const c = (k) => rows.filter((r) => gvOf(r).includes(k)).length;
     $('s-upd').textContent = updated ? fd(updated).toUpperCase() : '—'; $('s-n').textContent = rows.length;
     $('k-n').textContent = rows.length; $('k-km').textContent = c('killing_maiming'); $('k-sh').textContent = c('attacks_schools_hospitals'); $('k-ab').textContent = c('abduction');
     $('k-loc').textContent = new Set(rows.map((r) => r.location)).size;
-    $('k-conf').textContent = rows.filter((r) => statusOf(r) !== 'lead').length;
+    { const w = rows.filter((r) => rd(r).checks[0].ok && rd(r).checks[1].ok).length; $('k-conf').textContent = w; $('k-conf-note').textContent = rows.length ? Math.round(100 * w / rows.length) + '% have 2 or more reports and an archived copy' : 'with 2 or more reports and an archived copy'; }
     const f = rows.map((r) => r.first_reported).filter(Boolean).sort(), l = rows.map((r) => r.last_reported).filter(Boolean).sort();
     const win = rows.length ? fd(f[0]) + ' – ' + fd(l[l.length - 1]) : 'No incidents yet';
     $('p-win').textContent = win; $('foot').textContent = rows.length ? 'Covers incidents reported ' + win + '.' : (all.length ? 'No incidents involving children in this date range.' : 'No incidents involving children yet.');
@@ -201,9 +221,11 @@
     const m = $('fd').value, day = String(r.first_reported || '').slice(0, 10), from = $('df').value, to = $('dt').value;
     const latest = Date.parse(updated) || Date.now();
     if (m === '24h' || m === '7d' || m === '28d') return Date.parse(r.first_reported) >= latest - ({'24h': 1, '7d': 7, '28d': 28})[m] * 864e5;
+    if (m.startsWith('q:')) return quarterOf(evDay(r)) === m.slice(2);
+    if (m.startsWith('y:')) return evDay(r).slice(0, 4) === m.slice(2);
     return (!from || day >= from) && (!to || day <= to);
   }
-  function dlLabel() { $('dl-csv').textContent = 'Download CSV (' + rows.length + ' incidents)'; $('dl-csv').disabled = $('dl-json').disabled = !rows.length; }
+  function dlLabel() { const n = filtered().length; $('dl-csv').textContent = 'Download CSV (' + n + ' incidents)'; $('dl-json').textContent = 'Download JSON (' + n + ')'; $('dl-csv').disabled = $('dl-json').disabled = !n; }
   function dateChanged() {
     $('drange').hidden = $('fd').value !== 'custom';
     rows = all.filter(reportedOk); shown = 50; closeTip();
@@ -316,8 +338,8 @@
   }
 
   function filtered() {
-    const q = $('q').value.trim().toLowerCase(), fg = $('fg').value, fl = $('fl').value;
-    return rows.filter((r) => (!fg || gvOf(r).includes(fg)) && (!fl || r.location === fl) &&
+    const q = $('q').value.trim().toLowerCase(), fg = $('fg').value, fl = $('fl').value, fr = $('fr').value;
+    return rows.filter((r) => (!fg || gvOf(r).includes(fg)) && (!fl || r.location === fl) && (!fr || rdBand(rd(r).n) === fr) &&
       (!q || [r.id, r.headline, r.location, r.subregion, r.place, r.perpetrator, ...(r.types || [])].join(' ').toLowerCase().includes(q)));
   }
   function item(r) {
@@ -330,6 +352,7 @@
     gvOf(r).forEach((k) => m.append(el('span', 'cv', GV[k])));
     const ck = rng(r.children_killed), cj = rng(r.children_injured);
     if (ck || cj) m.append(el('span', 'kidcount', [ck && ck + (ck === '1' ? ' child killed' : ' children killed'), cj && cj + (ck ? ' injured' : (cj === '1' ? ' child injured' : ' children injured'))].filter(Boolean).join(', ')));
+    { const v = rd(r), c = el('span', 'rdy rdy-' + rdBand(v.n), 'Readiness ' + v.n + '/5'); c.title = v.checks.map((x) => (x.ok ? '✓ ' + x.yes : '✗ ' + x.no)).join('\n'); m.append(c); }
     body.append(m); s.append(st, body); d.append(s);
     // details: perpetrator, dispute note and sources, loaded when opened
     d.addEventListener('toggle', () => { if (!d.open || d.dataset.f) return; d.dataset.f = 1; const b = el('div', 'body'); const dl = el('dl', 'facts');
@@ -338,6 +361,8 @@
       fact('Killed (all ages)', rng(r.killed)); fact('Injured (all ages)', rng(r.injured)); fact('Disputed', r.disputed);
       fact('First reported', fd(r.first_reported)); fact('Last reported', fd(r.last_reported));
       b.append(dl);
+      { const v = rd(r), w = el('div', 'rdlist'); w.append(el('span', 'sub', 'Verification readiness: ' + v.n + ' of 5'));
+        v.checks.forEach((x) => w.append(el('span', x.ok ? 'ok' : 'no', (x.ok ? '✓ ' : '✗ ') + (x.ok ? x.yes : x.no)))); b.append(w); }
       const links = (r.links || []).slice(0, 12); if (links.length) { b.append(el('span', 'sub', 'Sources')); const ul = el('ul', 'links');
         links.forEach((u) => { const li = el('li'); const l = el('a', null, u); l.href = u; l.target = '_blank'; l.rel = 'noopener noreferrer nofollow'; li.append(l);
           const ar = (r.archives || []).find((x) => x.url === u && x.archived_url); if (ar) { const z = el('a', null, 'archived copy'); z.href = ar.archived_url; z.target = '_blank'; z.rel = 'noopener noreferrer nofollow'; li.append(' · ', z); }
@@ -347,7 +372,7 @@
     return d;
   }
   function update() {
-    const fr = filtered(); $('count').textContent = fr.length + ' of ' + rows.length + ' incidents';
+    const fr = filtered(); $('count').textContent = fr.length + ' of ' + rows.length + ' incidents'; dlLabel();
     const box = $('ledger');
     if (!fr.length) { box.replaceChildren(el('div', 'empty', 'No incidents match these filters.')); return; }
     const list = fr.slice(0, shown).map(item);
@@ -357,8 +382,8 @@
 
   // downloads, built from the same records the page shows (no children's names are ever in the data)
   const COLS = ['id', 'status', 'priority', 'grave_violations', 'children_killed', 'children_injured', 'location', 'subregion', 'place', 'incident_date', 'first_reported', 'last_reported',
-    'headline', 'types', 'perpetrator', 'actor_type', 'killed', 'injured', 'disputed', 'cumulative', 'sources', 'url', 'links', 'archives'];
-  const val = (r, k) => k === 'url' ? 'https://violationswatch.org/i/' + r.id + '/' : k === 'grave_violations' ? gvOf(r).join('; ') :
+    'headline', 'types', 'perpetrator', 'actor_type', 'killed', 'injured', 'disputed', 'cumulative', 'sources', 'precision', 'reporting_quarter', 'readiness', 'readiness_gaps', 'url', 'links', 'archives'];
+  const val = (r, k) => k === 'reporting_quarter' ? quarterOf(evDay(r)) : k === 'readiness' ? rd(r).n + '/5' : k === 'readiness_gaps' ? rd(r).checks.filter((x) => !x.ok).map((x) => x.no).join('; ') : k === 'url' ? 'https://violationswatch.org/i/' + r.id + '/' : k === 'grave_violations' ? gvOf(r).join('; ') :
     k === 'archives' ? (r.archives || []).map((a) => a.archived_url).filter(Boolean).join(' ') : k === 'links' ? (r.links || []).join(' ') :
     k === 'children_killed' || k === 'children_injured' || k === 'killed' || k === 'injured' ? rng(r[k]) : Array.isArray(r[k]) ? r[k].join('; ') : r[k] == null ? '' : String(r[k]);
   const csvCell = (s) => /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
@@ -371,15 +396,21 @@
     if (!rows.length) { $('loading').textContent = 'The incidents could not be loaded. Reload the page to try again.'; }
     $('fg').append(...SIX.map(([k, label]) => new Option(label, k)));
     $('fl').append(...[...new Set(all.map((r) => r.location))].sort().map((x) => new Option(short(x), x)));
+    { const qs = [...new Set(all.map((r) => quarterOf(evDay(r))))].filter((x) => /^\d{4}-Q\d$/.test(x)).sort().reverse(), ys = [...new Set(qs.map((x) => x.slice(0, 4)))];
+      const g = document.createElement('optgroup'); g.label = 'Reporting periods (by incident date)';
+      ys.forEach((y) => { g.append(new Option('Year ' + y + ' (Jan to Dec)', 'y:' + y)); qs.filter((q) => q.startsWith(y)).forEach((q) => g.append(new Option(q.replace('-', ' ') + ' (' + ['Jan to Mar', 'Apr to Jun', 'Jul to Sep', 'Oct to Dec'][+q.slice(-1) - 1] + ')', 'q:' + q))); });
+      $('fd').append(g); }
+    $('fr').addEventListener('input', () => { shown = 50; update(); });
     summary(); update(); drawMap();
     ['q', 'fg', 'fl'].forEach((id) => $(id).addEventListener('input', () => { shown = 50; update(); }));
     $('fd').addEventListener('input', () => { if ($('fd').value !== 'custom') $('df').value = $('dt').value = ''; dateChanged(); });
     ['df', 'dt'].forEach((id) => $(id).addEventListener('input', () => { $('fd').value = 'custom'; dateChanged(); }));
     dlLabel();
-    $('dl-csv').onclick = () => save('violations-watch-children-' + stamp() + '.csv', 'text/csv;charset=utf-8',
-      '﻿' + [COLS.join(','), ...rows.map((r) => COLS.map((k) => csvCell(val(r, k))).join(','))].join('\r\n'));
-    $('dl-json').onclick = () => save('violations-watch-children-' + stamp() + '.json', 'application/json',
-      JSON.stringify({source: 'Violations Watch, https://violationswatch.org/children', note: 'Open-source leads, not verified findings.', updated, incidents: rows}, null, 1));
+    const fname = () => 'violations-watch-children-' + [($('fl').value || '').replace(/[^A-Za-z0-9]+/g, '-'), ($('fd').value || '').replace(/^[qy]:/, ''), stamp()].filter(Boolean).join('-');
+    $('dl-csv').onclick = () => save(fname() + '.csv', 'text/csv;charset=utf-8',
+      '﻿' + [COLS.join(','), ...filtered().map((r) => COLS.map((k) => csvCell(val(r, k))).join(','))].join('\r\n'));
+    $('dl-json').onclick = () => save(fname() + '.json', 'application/json',
+      JSON.stringify({source: 'Violations Watch, https://violationswatch.org/children', note: 'Open-source leads, not verified findings. readiness = how much a monitor has to start from (2+ reports, archived copy, town or district location, exact date, child numbers stated), not whether the report is true.', updated, filters: {country: $('fl').value || null, period: $('fd').value || null, violation: $('fg').value || null}, incidents: filtered().map((r) => ({...r, reporting_quarter: quarterOf(evDay(r)), readiness: rd(r).n, readiness_gaps: rd(r).checks.filter((x) => !x.ok).map((x) => x.no)}))}, null, 1));
     const h = decodeURIComponent(location.hash.slice(1)); if (/^VW-/.test(h)) { const d = document.getElementById(h); if (d) { d.open = true; d.scrollIntoView({block: 'start'}); } }
   }
   init();

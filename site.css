@@ -423,3 +423,12 @@ body { font-size: 16px; }
 .hero2 { grid-template-columns: minmax(0, 1fr) minmax(300px, 440px); }
 @media (max-width: 480px) { .brand { font-size: 14px; gap: 8px; } .brand svg { width: 22px; height: 22px; } .getdata { padding: 7px 10px; font-size: 13px; } .sysbar .wrap { gap: 8px 12px; } }
 @media (max-width: 860px) { .hero2 { grid-template-columns: minmax(0, 1fr); } }
+/* children page: verification readiness */
+.rdy { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 0 8px; line-height: 18px; white-space: nowrap; border: 1px solid var(--line-strong); cursor: help; }
+.rdy-strong { background: #12382a; color: #6cc49a; border-color: #1f5a41; }
+.rdy-partial { background: #3a2e12; color: #f0c46b; border-color: #6b5520; }
+.rdy-thin { background: #3a1a17; color: #f5a593; border-color: #6b2e26; }
+.rdlist { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; font-size: 13px; }
+.rdlist .sub { flex-basis: 100%; }
+.rdlist .ok { color: #6cc49a; } .rdlist .no { color: var(--muted); }
+.dark .ledger .kidcount { color: #c9b5f5; }
