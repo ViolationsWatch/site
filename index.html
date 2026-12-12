@@ -628,7 +628,7 @@
 (function () {
   var f = document.getElementById('subscribe'); if (!f) return;
   var msg = document.getElementById('su-msg'), base = msg.innerHTML;
-  var text = {ok: 'Thank you: you are signed up.', invalid: 'That doesn\u2019t look like an email address. Please check it.', check: 'The spam check failed. Please try again.', closed: 'Sign-ups are not open yet. Please try again soon.', error: 'Something went wrong. Please try again later.'};
+  var text = {ok: 'Thank you. Please check your inbox and confirm your address to start receiving emails.', invalid: 'That doesn\u2019t look like an email address. Please check it.', check: 'The spam check failed. Please try again.', closed: 'Sign-ups are not open yet. Please try again soon.', error: 'Something went wrong. Please try again later.'};
   function show(code) { if (text[code]) { msg.textContent = text[code]; f.classList.toggle('done', code === 'ok'); } }
   var q = new URLSearchParams(location.search).get('subscribe'); if (q) show(q);
   f.addEventListener('submit', function (e) {
