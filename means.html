@@ -54,6 +54,28 @@
   .mitem { display: grid; gap: 6px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
   .mitem a.h { color: var(--ink); text-decoration: none; font-size: 15px; } .mitem a.h:hover { text-decoration: underline; }
   .mitem .meta { margin: 0; }
+
+  .pagef { margin: 14px 0 4px; background: transparent; border: 0; padding: 0; }
+  .pagef .row { gap: 8px 10px; }
+  .pagef .lab { color: #b9cde0; }
+  .pagef .btn { padding: 6px 12px; }
+  .pagef .act { font-size: 13px; color: #b9cde0; }
+  .harm td:nth-child(n+2), .harm th:nth-child(n+2) { text-align: right; }
+  .trt td { vertical-align: top; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; line-height: 18px; padding: 0 7px; border-radius: 999px; white-space: nowrap; border: 1px solid var(--line-strong); color: var(--muted); background: var(--tint); }
+  .badge.party { background: #fde3dc; border-color: #e5896b; color: #8f2a17; }
+  .badge.np { background: var(--tint); }
+  .badge.end { background: #dce9f6; border-color: #8cb5dc; color: #12406b; }
+  .trt td .n { font-family: var(--mono); font-size: 13px; margin-right: 6px; }
+  .trt td.hit { background: #fff4ef; }
+  .trt .note { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; white-space: normal; max-width: 260px; }
+  .alerts { display: grid; gap: 0; }
+  .alert { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 12px; padding: 9px 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+  .alert button { font: inherit; font-size: 14px; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 0; text-align: left; cursor: pointer; }
+  .alert .x { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+  .alert .s { grid-column: 1 / -1; font-size: 12.5px; color: var(--muted); }
+  .cap.small { font-size: 12.5px; margin-top: 10px; }
+  .srcs { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; padding-left: 18px; }
 </style>
 </head>
 <body>
@@ -73,6 +95,18 @@
     <p class="tag">Which weapons and methods of warfare are reported in the incidents Violations Watch logs, where and by whom they are alleged to be used, and the law that governs each.</p>
     <div class="warn" role="note"><b>What the reports say, not findings.</b> Each incident is tagged with the weapons and methods its reports describe. Tags are added when the incident is logged and are not a finding about which weapon was used or who used it; check the sources before relying on them.</div>
   </header>
+  <div class="filters pagef" role="search" aria-label="Filter the whole page">
+    <div class="row">
+      <span class="lab">Whole page</span>
+      <select id="pc" aria-label="Country or territory"><option value="">All countries</option></select>
+      <select id="pp" aria-label="Alleged perpetrator"><option value="">All alleged perpetrators</option></select>
+      <select id="ps" aria-label="Kind of perpetrator"><option value="">State, non-state and not identified</option><option value="st">State forces</option><option value="ns">Non-state groups</option><option value="uk">Not identified</option></select>
+      <select id="pd" aria-label="Period (incident date)"><option value="">All dates</option></select>
+      <button class="btn ghost" type="button" id="p-reset" hidden>Clear</button>
+      <button class="btn ghost" type="button" id="p-link">Copy link to this view</button>
+      <span class="act" id="p-count"></span>
+    </div>
+  </div>
   <section class="kpis" aria-label="Summary figures">
     <div class="kpi"><span class="lab">Explosive weapons in populated areas</span><span class="num" id="k-ewipa">—</span><span class="note" id="k-ewipa-n">incidents</span></div>
     <div class="kpi"><span class="lab">Drone attacks</span><span class="num" id="k-drone">—</span><span class="note" id="k-drone-n">incidents</span></div>
@@ -117,9 +151,37 @@
       <div class="mxwrap"><table class="mx" id="t-who"></table></div>
     </section>
   </div>
+  <div class="row2">
+    <section class="panel" aria-labelledby="h-harm">
+      <div class="ph"><h2 id="h-harm">Harm by weapon</h2></div>
+      <p class="cap">Reported harm in incidents tagged with each weapon. Deaths use the lowest figure reported for each incident; reports that add up a period of attacks are left out. One incident can carry several weapons. As reported, not verified.</p>
+      <div class="mxwrap"><table class="mx harm" id="t-harm"></table></div>
+    </section>
+  </div>
+  <div class="row2">
+    <section class="panel" aria-labelledby="h-spike">
+      <div class="ph"><h2 id="h-spike">Rising</h2></div>
+      <p class="cap" id="spike-cap">Weapons and methods reported more often in the latest 7 days than in the weeks before, by country.</p>
+      <div class="alerts" id="spikes"></div>
+      <p class="cap small">Flagged when the latest 7 days (by incident date) have at least 3 incidents and at least twice the weekly average of the earlier weeks. The log starts on 6 November 2026, so the earlier weeks are few, and more reporting can look like more attacks.</p>
+    </section>
+    <section class="panel" aria-labelledby="h-rep">
+      <div class="ph"><h2 id="h-rep">Places hit repeatedly</h2></div>
+      <p class="cap">Towns and districts with explosive-weapon incidents on several days within one week, and incidents tagged as follow-up strikes on rescuers. A pattern worth a closer look, not a finding of deliberate targeting.</p>
+      <div class="alerts" id="repeats"></div>
+    </section>
+  </div>
+  <div class="row2">
+    <section class="panel" aria-labelledby="h-trt" style="grid-column: 1 / -1">
+      <div class="ph"><h2 id="h-trt">Weapons treaties and the states named</h2></div>
+      <p class="cap">States named as perpetrators of these weapons and methods, the number of incidents with each weapon or method, and whether that state has joined the treaty or declaration that governs it. <span class="badge party">Party</span> or <span class="badge end">Endorsed</span> next to a count marks alleged use by a state that has accepted the rule; those are highlighted. States that have not joined are still bound by customary international humanitarian law (see "What the law says").</p>
+      <div class="mxwrap"><table class="mx trt" id="t-trt"></table></div>
+      <p class="cap small" id="trt-notes"></p>
+      <ul class="srcs" id="trt-src"></ul>
+    </section>
+  </div>
 </div>
 </div>
-
 <div class="dark methodband" style="padding-bottom:8px">
 <div class="wrap">
   <div class="band" id="law"><h2>What the law says</h2></div>
@@ -159,38 +221,71 @@
   const fd = (s) => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? s : d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}); };
   const short = (s) => String(s || '').replace(/^Palestine \((.+)\)$/, 'Palestine: $1');
   const fetchJson = (u) => fetch(u).then((r) => r.ok ? r.json() : null).catch(() => null);
-  let all = [], REF = null, updated = null, shown = 50;
+  let ALL = [], all = [], base = [], REF = null, TR = null, TS = null, updated = null, shown = 50;
   const LAB = {}, DEF = {};
   const AIR = ['aircraft_bomb', 'glide_bomb', 'barrel_bomb'];
   const SHORT = {drone: 'Drones', aircraft_bomb: 'Air strikes', small_arms: 'Gunfire', artillery: 'Shelling', missile: 'Missiles', arson: 'Arson', ied: 'IEDs', landmine_erw: 'Mines', glide_bomb: 'Glide bombs', riot_control: 'Tear gas', rocket: 'Rockets'};
   const evDay = (r) => String(r.incident_date || '').length === 10 ? r.incident_date : String(r.first_reported || '').slice(0, 10);
   const side = (r) => r.actor_type === 'state' ? 'st' : r.actor_type === 'non-state' ? 'ns' : 'uk';
-
+  const DAY = 864e5, dnum = (d) => Date.parse(d + 'T00:00:00Z');
   async function load() {
-    const [live, idx, ref] = await Promise.all([fetchJson('/data.json'), fetchJson('/archive-data/index.json'), fetchJson('/means_methods.json')]);
+    const [live, idx, ref, tr, ts] = await Promise.all([fetchJson('/data.json'), fetchJson('/archive-data/index.json'), fetchJson('/means_methods.json'), fetchJson('/means_treaties.json'), fetchJson('/treaty_status.json')]);
     const years = idx && Array.isArray(idx.years) ? idx.years : [];
     const arch = years.length ? await Promise.all(years.map((y) => fetchJson(y.file))) : [await fetchJson('/archive.json')];
     const byId = new Map();
     for (const d of [...arch, live]) for (const r of ((d && d.incidents) || [])) if (r && r.id) byId.set(r.id, r);
-    updated = (live && live.updated) || null; REF = ref;
+    updated = (live && live.updated) || null; REF = ref; TR = tr; TS = ts;
     return [...byId.values()].filter((r) => (r.means || []).length || (r.methods || []).length);
   }
   const has = (r, k, f) => (r[f] || []).includes(k);
+  const hasM = (r, k) => has(r, k, 'means') || (k === 'aircraft_bomb' && AIR.some((a) => has(r, a, 'means')));
+  const fieldOf = (k) => REF.means.some((x) => x.code === k) ? 'means' : 'methods';
+  function showList(k, f) { $(f === 'means' ? 'fm' : 'fh').value = k; $(f === 'means' ? 'fh' : 'fm').value = ''; shown = 50; update(); $('log').scrollIntoView({behavior: 'smooth'}); }
+
+  // ---- alleged perpetrators: the same party is written several ways in reports (an allegation, never a finding)
+  const PARTIES = [[/^russia(n)?\b.*\b(forces|army|armed forces|military|troops)|^russia$/i, 'Russian armed forces'], [/^ukrain(e|ian)\b.*\b(forces|army|armed forces|military)/i, 'Ukrainian armed forces'],
+    [/^isra(el|eli)\b.*\b(forces|army|military|defense forces|defence forces|air force|soldiers|strikes?)|^idf\b/i, 'Israeli forces'], [/^(myanmar|burmese)\b.*\b(military|army|junta|air force)|tatmadaw|^junta/i, 'Myanmar military'],
+    [/^rapid support forces|^rsf\b/i, 'Rapid Support Forces (RSF)'], [/^sudanese armed forces|^saf\b|^sudan(ese)? (army|military)/i, 'Sudanese Armed Forces'], [/^houthi|ansar allah/i, 'Houthis (Ansar Allah)'],
+    [/saudi-led coalition|^saudi/i, 'Saudi-led coalition'], [/^us\b|^united states/i, 'US armed forces']];
+  function party(r) { if (!r.perpetrator || r.actor_type === 'unknown' || !r.actor_type || /unidentified|unknown|^gunmen|^armed men|^attackers/i.test(r.perpetrator)) return ''; const p = r.perpetrator.replace(/\s*\(.*?\)\s*/g, ' ').trim();
+    for (const [re, name] of PARTIES) if (re.test(p)) return name; return p.charAt(0).toUpperCase() + p.slice(1); }
+  // the state behind a state perpetrator: the site's treaty list first, then common wordings
+  const STATES = [[/^russia/i, 'Russia'], [/^ukrain/i, 'Ukraine'], [/^isra(el|eli)|^idf\b/i, 'Israel'], [/^(myanmar|burmese)|tatmadaw|^junta/i, 'Myanmar'], [/^sudanese armed forces|^saf\b|^sudan/i, 'Sudan'],
+    [/^saudi/i, 'Saudi Arabia'], [/^pakistan/i, 'Pakistan'], [/^(us|u\.s\.|united states|american)\b/i, 'United States'], [/^haiti/i, 'Haiti'], [/^leban/i, 'Lebanon'], [/^ethiopia/i, 'Ethiopia'], [/^iran/i, 'Iran'],
+    [/^mozambi/i, 'Mozambique'], [/^iraq/i, 'Iraq'], [/^mexic/i, 'Mexico'], [/^nigeria/i, 'Nigeria'], [/^(turkish|türk|turk)/i, 'Türkiye'], [/^thai/i, 'Thailand'], [/^(indian|india)\b/i, 'India'], [/^syria/i, 'Syria']];
+  function stateOf(r) { if (r.actor_type !== 'state' || !r.perpetrator) return '';
+    const t = TS && TS.perpetrators && TS.perpetrators[r.perpetrator + '|state']; if (t && t.s && /named|inferred|coalition|claimed|mixed|defacto/.test(t.m)) return t.s;
+    if (/ and |;/.test(r.perpetrator.replace(/\(.*?\)/g, ''))) return '';
+    const p = r.perpetrator.replace(/^the\s+/i, ''); for (const [re, s] of STATES) if (re.test(p)) return s; return ''; }
+
+  // ---- page-wide filters, kept in the address so a view can be shared
+  const PF = ['pc', 'pp', 'ps', 'pd'], LF = ['q', 'fm', 'fh', 'fl'], KEY = {pc: 'country', pp: 'party', ps: 'side', pd: 'period', q: 'q', fm: 'weapon', fh: 'method', fl: 'in'};
+  function inPeriod(r, v) { if (!v) return true; const d = evDay(r); if (!d) return false;
+    if (v.startsWith('last:')) { const n = +v.slice(5); return dnum(d) > dnum(LATEST) - n * DAY; }
+    if (v.startsWith('m:')) return d.slice(0, 7) === v.slice(2);
+    if (v.startsWith('y:')) return d.slice(0, 4) === v.slice(2); return true; }
+  const pageMatch = (r, skipPeriod) => (!$('pc').value || r.location === $('pc').value) && (!$('pp').value || party(r) === $('pp').value) && (!$('ps').value || side(r) === $('ps').value) && (skipPeriod || inPeriod(r, $('pd').value));
+  function writeUrl() { const u = new URLSearchParams(); [...PF, ...LF].forEach((id) => { const v = $(id).value.trim(); if (v) u.set(KEY[id], v); });
+    const qs = u.toString(); try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) {} }
+  function readUrl() { const u = new URLSearchParams(location.search); [...PF, ...LF].forEach((id) => { const v = u.get(KEY[id]); if (v == null) return;
+    const e = $(id); if (e.tagName === 'SELECT' && ![...e.options].some((o) => o.value === v)) e.append(new Option(v, v)); e.value = v; }); }
+  let LATEST = '';
+
   function bars(box, list, f) {
     const rows = list.map((x) => { const items = all.filter((r) => has(r, x.code, f)); const c = {st: 0, ns: 0, uk: 0}; items.forEach((r) => c[side(r)]++); return {x, n: items.length, c}; }).filter((r) => r.n).sort((a, b) => b.n - a.n);
     const max = Math.max(1, ...rows.map((r) => r.n));
-    box.replaceChildren(...rows.map(({x, n, c}) => { const d = el('div', 'row'), b = el('button', null, x.label); b.type = 'button';
-      b.onclick = () => { $(f === 'means' ? 'fm' : 'fh').value = x.code; $(f === 'means' ? 'fh' : 'fm').value = ''; shown = 50; update(); $('log').scrollIntoView({behavior: 'smooth'}); };
+    if (!rows.length) { box.replaceChildren(el('p', 'cap', 'None in this view.')); return; }
+    box.replaceChildren(...rows.map(({x, n, c}) => { const d = el('div', 'row'), b = el('button', null, x.label); b.type = 'button'; b.onclick = () => showList(x.code, f);
       const tr = el('div', 'tr'); tr.style.width = (n / max * 100) + '%'; ['st', 'ns', 'uk'].forEach((k) => { if (c[k]) { const s = el('div', 'f ' + k); s.style.flex = c[k] + ' 0 0'; s.title = c[k] + ' ' + ({st: 'state forces', ns: 'non-state groups', uk: 'not identified'})[k]; tr.append(s); } });
       const w = el('div'); w.append(tr); d.append(b, w, el('span', 'n', n)); return d; }));
   }
   function weeks() {
     const days = all.map(evDay).filter((d) => d.length === 10).sort(); if (!days.length) return [];
     // from the week the log's earliest current report came in (older incident dates are left out of the trend)
-    const fr = all.map((r) => String(r.first_reported || '').slice(0, 10)).filter(Boolean).sort();
-    const start = new Date(fr[0] + 'T00:00:00Z'), end = new Date(days[days.length - 1] + 'T00:00:00Z');
+    const fr = ALL.map((r) => String(r.first_reported || '').slice(0, 10)).filter(Boolean).sort();
+    const start = new Date(Math.max(dnum(fr[0]), dnum(days[0]))), end = new Date(dnum(days[days.length - 1]));
     const mon = (d) => { const x = new Date(d); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x; };
-    const out = []; for (let w = mon(start); w <= end; w = new Date(w.getTime() + 7 * 864e5)) out.push(w.toISOString().slice(0, 10)); return out;
+    const out = []; for (let w = mon(start); w <= end; w = new Date(w.getTime() + 7 * DAY)) out.push(w.toISOString().slice(0, 10)); return out;
   }
   function trend() {
     const ws = weeks(); const wk = (r) => { const d = evDay(r); if (!ws.length || d < ws[0]) return null; let k = ws[0]; for (const w of ws) if (d >= w) k = w; return k; };
@@ -206,28 +301,99 @@
       .slice(0, 5);
     const groups = new Map(); all.filter((r) => (r.means || []).length).forEach((r) => { const k = keyFn(r); if (!k) return; groups.set(k, [...(groups.get(k) || []), r]); });
     const rows = [...groups.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, n);
+    if (!rows.length) { tbl.replaceChildren(el('caption', 'cap', 'None in this view.')); return; }
     const th = el('thead'), tr = el('tr'); tr.append(el('th', null, label), ...cols.map((c) => { const t = el('th', null, SHORT[c] || LAB[c]); t.title = LAB[c]; return t; }), el('th', null, 'All')); th.append(tr);
-    const tb = el('tbody'); rows.forEach(([k, items]) => { const r = el('tr'); r.append(el('td', null, k)); cols.forEach((c) => { const v = items.filter((x) => has(x, c, 'means')).length; const td = el('td', v ? null : 'z'); td.textContent = v || '·'; r.append(td); }); const t = el('td'); t.append(el('b', null, items.length)); r.append(t); tb.append(r); });
+    const tb = el('tbody'); rows.forEach(([k, items]) => { const r = el('tr'); r.append(el('td', null, k)); cols.forEach((c) => { const v = items.filter((x) => has(x, c, 'means')).length; const td = el('td', v ? null : 'z'); td.textContent = v || '·'; r.append(td); });
+      const t = el('td'); t.append(el('b', null, items.length)); r.append(t); tb.append(r); });
     tbl.replaceChildren(th, tb);
   }
-  // the same party is written several ways in reports: group the common variants (an allegation, never a finding)
-  const PARTIES = [[/^russia(n)?\b.*\b(forces|army|armed forces|military|troops)|^russia$/i, 'Russian armed forces'], [/^ukrain(e|ian)\b.*\b(forces|army|armed forces|military)/i, 'Ukrainian armed forces'],
-    [/^isra(el|eli)\b.*\b(forces|army|military|defense forces|defence forces|air force|soldiers|strikes?)|^idf\b/i, 'Israeli forces'], [/^(myanmar|burmese)\b.*\b(military|army|junta|air force)|tatmadaw|^junta/i, 'Myanmar military'],
-    [/^rapid support forces|^rsf\b/i, 'Rapid Support Forces (RSF)'], [/^sudanese armed forces|^saf\b|^sudan(ese)? (army|military)/i, 'Sudanese Armed Forces'], [/^houthi|ansar allah/i, 'Houthis (Ansar Allah)'],
-    [/saudi-led coalition|^saudi/i, 'Saudi-led coalition'], [/^us\b|^united states/i, 'US armed forces']];
-  function party(r) { if (!r.perpetrator || r.actor_type === 'unknown' || !r.actor_type || /unidentified|unknown|^gunmen|^armed men|^attackers/i.test(r.perpetrator)) return ''; const p = r.perpetrator.replace(/\s*\(.*?\)\s*/g, ' ').trim();
-    for (const [re, name] of PARTIES) if (re.test(p)) return name; return p.charAt(0).toUpperCase() + p.slice(1); }
+
+  // ---- harm by weapon (as reported; period totals left out)
+  function harm() {
+    const one = all.filter((r) => !r.cumulative);
+    const lo = (a) => Array.isArray(a) && a[0] != null ? +a[0] : null;
+    const rows = REF.means.map((x) => { const it = one.filter((r) => has(r, x.code, 'means')); if (!it.length) return null;
+      const k = it.map((r) => lo(r.killed)).filter((v) => v != null).sort((a, b) => a - b);
+      const med = k.length ? (k.length % 2 ? k[(k.length - 1) / 2] : (k[k.length / 2 - 1] + k[k.length / 2]) / 2) : null;
+      return {x, n: it.length, withK: k.length, med, ten: k.filter((v) => v >= 10).length, kids: it.filter((r) => has(r, 'killing_maiming', 'grave_violations')).length, sh: it.filter((r) => has(r, 'attacks_schools_hospitals', 'grave_violations') || has(r, 'medical_targeted', 'methods')).length,
+        dead: k.reduce((a, b) => a + b, 0)}; }).filter(Boolean).sort((a, b) => b.n - a.n);
+    const tbl = $('t-harm'); if (!rows.length) { tbl.replaceChildren(el('caption', 'cap', 'None in this view.')); return; }
+    const th = el('thead'), tr = el('tr'); ['Weapon', 'Incidents', 'Deaths reported (at least)', 'Median deaths per incident', '10 or more killed', 'Children killed or injured', 'Hospitals, schools or medics hit'].forEach((h) => tr.append(el('th', null, h))); th.append(tr);
+    const tb = el('tbody'); rows.forEach((o) => { const r = el('tr'); const c0 = el('td'); const b = el('button', null, o.x.label); b.type = 'button'; b.style.cssText = 'font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-align:left'; b.onclick = () => showList(o.x.code, 'means'); c0.append(b); r.append(c0);
+      const cell = (v, title) => { const td = el('td', v ? null : 'z'); td.textContent = v || '·'; if (title) td.title = title; return td; };
+      r.append(cell(o.n), cell(o.dead, o.withK + ' of ' + o.n + ' incidents give a death toll'), cell(o.med == null ? '' : String(o.med).replace(/\.5$/, '½'), 'Over the ' + o.withK + ' incidents with a death toll'), cell(o.ten), cell(o.kids), cell(o.sh)); tb.append(r); });
+    tbl.replaceChildren(th, tb);
+  }
+
+  // ---- rising: latest 7 days against the weekly average before (period filter not applied: it needs the earlier weeks)
+  function spikes() {
+    const pool = base; const box = $('spikes'); const end = dnum(LATEST); const start = dnum(ALL.map((r) => String(r.first_reported || '').slice(0, 10)).filter(Boolean).sort()[0]);
+    const prevWeeks = Math.floor((end - 7 * DAY - start) / (7 * DAY)) + 1;
+    $('spike-cap').textContent = 'Weapons and methods reported more often in the 7 days to ' + fd(LATEST) + ' than in the ' + prevWeeks + ' weeks before, by country.';
+    if (prevWeeks < 2) { box.replaceChildren(el('p', 'cap', 'Not enough earlier weeks to compare yet.')); return; }
+    const cnt = new Map(); pool.forEach((r) => { const t = dnum(evDay(r)); if (!(t > end - (prevWeeks + 1) * 7 * DAY) || t > end) return; const recent = t > end - 7 * DAY;
+      [...(r.means || []).map((k) => [k, 'means']), ...(r.methods || []).map((k) => [k, 'methods'])].forEach(([k, f]) => { if (k === 'explosive_unspecified') return; const key = k + '|' + f + '|' + r.location; const o = cnt.get(key) || {k, f, loc: r.location, now: 0, before: 0}; o[recent ? 'now' : 'before']++; cnt.set(key, o); }); });
+    const out = [...cnt.values()].map((o) => ({...o, avg: o.before / prevWeeks})).filter((o) => o.now >= 3 && o.now >= 2 * Math.max(o.avg, 1)).sort((a, b) => (b.now / Math.max(b.avg, 1)) - (a.now / Math.max(a.avg, 1)) || b.now - a.now).slice(0, 10);
+    if (!out.length) { box.replaceChildren(el('p', 'cap', 'Nothing has risen sharply in the latest 7 days' + ($('pc').value || $('pp').value || $('ps').value ? ' in this view.' : '.'))); return; }
+    box.replaceChildren(...out.map((o) => { const d = el('div', 'alert'); const b = el('button', null, LAB[o.k] + ' · ' + short(o.loc)); b.type = 'button';
+      b.onclick = () => { $('fl').value = o.loc; showList(o.k, o.f); }; d.append(b, el('span', 'x', o.now + ' in 7 days'));
+      d.append(el('span', 's', o.before ? 'Weekly average before: ' + o.avg.toFixed(1) + ' (' + o.before + ' in ' + prevWeeks + ' weeks)' : 'None in the ' + prevWeeks + ' weeks before')); return d; }));
+  }
+
+  // ---- places hit repeatedly: explosive-weapon incidents at one town or district on several days within 7 days
+  function repeats() {
+    const expl = new Set(REF.means.filter((x) => x.group === 'explosive').map((x) => x.code)); const g = new Map();
+    all.filter((r) => !r.cumulative && r.place && /town|district/.test(r.precision || '') && ((r.means || []).some((k) => expl.has(k)) || has(r, 'ewipa', 'methods'))).forEach((r) => {
+      const k = r.location + '|' + r.place.trim().toLowerCase(); g.set(k, [...(g.get(k) || []), r]); });
+    const found = [];
+    g.forEach((v) => { v.sort((a, b) => evDay(a).localeCompare(evDay(b))); let best = null;
+      for (let i = 0; i < v.length; i++) { const w = v.filter((x) => dnum(evDay(x)) >= dnum(evDay(v[i])) && dnum(evDay(x)) <= dnum(evDay(v[i])) + 6 * DAY); const days = new Set(w.map(evDay)).size; if (days >= 3 && (!best || days > best.days)) best = {w, days}; }
+      if (best) found.push({r: v[0], items: best.w, days: best.days, total: v.length}); });
+    found.sort((a, b) => b.days - a.days || b.total - a.total);
+    const dt = all.filter((r) => has(r, 'double_tap', 'methods'));
+    const box = $('repeats'); const rows = found.slice(0, 8).map((o) => { const d = el('div', 'alert'); const b = el('button', null, [o.r.place, short(o.r.location)].join(', ')); b.type = 'button';
+      b.onclick = () => { $('fm').value = ''; $('fh').value = ''; $('fl').value = o.r.location; $('q').value = o.r.place; shown = 50; update(); $('log').scrollIntoView({behavior: 'smooth'}); };
+      const ds = o.items.map(evDay).sort(); d.append(b, el('span', 'x', o.days + ' days in a week'));
+      d.append(el('span', 's', o.items.length + ' incidents ' + fd(ds[0]).replace(/ \d{4}$/, '') + ' – ' + fd(ds[ds.length - 1]) + (o.total > o.items.length ? '; ' + o.total + ' in the log in all' : ''))); return d; });
+    if (dt.length) { const d = el('div', 'alert'); const b = el('button', null, 'Follow-up strikes on rescuers (' + dt.length + ')'); b.type = 'button'; b.onclick = () => showList('double_tap', 'methods');
+      d.append(b, el('span', 'x', dt.length + (dt.length === 1 ? ' incident' : ' incidents')), el('span', 's', dt.slice(0, 3).map((r) => [r.place, short(r.location)].filter(Boolean).join(', ') + ' (' + fd(evDay(r)) + ')').join('; '))); rows.push(d); }
+    box.replaceChildren(...(rows.length ? rows : [el('p', 'cap', 'No place in this view was hit on 3 or more days within one week.')]));
+  }
+
+  // ---- weapons treaties for the states named
+  function treaties() {
+    const tbl = $('t-trt'); if (!TR) { tbl.replaceChildren(el('caption', 'cap', 'Treaty data could not be loaded.')); return; }
+    const T = TR.treaties; const cols = [['ewipa', 'ewipa', 'methods', 'Explosive weapons in populated areas'], ['ccm', 'cluster', 'means', 'Cluster munitions'], ['mbt', 'landmine_erw', 'means', 'Landmines and remnants'], ['cwc', 'chemical', 'means', 'Chemical weapons']]
+      .filter(([t, k, f]) => t !== 'cwc' || all.some((r) => has(r, k, f)));
+    const by = new Map(); all.forEach((r) => { const s = stateOf(r); if (s) by.set(s, [...(by.get(s) || []), r]); });
+    const status = (t, s) => t === 'ewipa' ? (T.ewipa.endorsed.includes(s) ? 'endorsed' : (T.ewipa.not_endorsed || []).includes(s) ? 'not_endorsed' : '') : (T[t].status[s] || T[t].default || '');
+    const word = {party: 'Party', not_party: 'Not party', signatory: 'Signed only', endorsed: 'Endorsed', not_endorsed: 'Not endorsed'};
+    const rows = [...by.entries()].filter(([, items]) => cols.some(([, k, f]) => items.some((x) => has(x, k, f)))).sort((a, b) => b[1].length - a[1].length);
+    if (!rows.length) { tbl.replaceChildren(el('caption', 'cap', 'No state is named as perpetrator of these weapons or methods in this view.')); $('trt-notes').textContent = ''; return; }
+    const th = el('thead'), tr = el('tr'); tr.append(el('th', null, 'State named')); cols.forEach(([t, , , l]) => { const h = el('th', null, l); h.append(el('br'), el('span', null, T[t].short + (T[t].binding ? '' : ' (political)'))); h.lastChild.style.cssText = 'text-transform:none;letter-spacing:0;color:var(--faint)'; tr.append(h); }); tr.append(el('th', null, 'All tagged')); th.append(tr);
+    const tb = el('tbody'); const notes = new Set();
+    rows.forEach(([s, items]) => { const r = el('tr'); r.append(el('td', null, s));
+      cols.forEach(([t, k, f]) => { const n = items.filter((x) => has(x, k, f)).length; const st = status(t, s); const td = el('td'); const hit = n && (st === 'party' || st === 'endorsed');
+        if (hit) td.className = 'hit'; td.append(el('span', 'n', n || '·')); if (st) { const bd = el('span', 'badge ' + (st === 'party' ? 'party' : st === 'endorsed' ? 'end' : 'np'), word[st]); td.append(bd); }
+        const nt = T[t].notes && T[t].notes[s]; if (nt) { td.append(el('span', 'note', nt)); } r.append(td); });
+      const tt = el('td'); tt.append(el('b', null, items.length)); r.append(tt); tb.append(r); });
+    tbl.replaceChildren(th, tb);
+    $('trt-notes').textContent = ['Mine Ban Treaty: ' + T.mbt.caveat, 'EWIPA Declaration: ' + T.ewipa.caveat, (cols.some(([t]) => t === 'cwc') ? '' : 'No chemical weapons are reported in this view, so the Chemical Weapons Convention column is hidden. ') + 'Status checked ' + TR.checked + '. A state is shown when the reports name its forces; claims by the other side of a conflict are included and marked in each incident.'].join(' ');
+    $('trt-src').replaceChildren(...(TR.sources || []).map((x) => { const li = el('li'); const a = el('a', null, x.title); a.href = x.url; a.rel = 'noopener'; li.append(a); return li; }));
+  }
+
   function laws(box, list, f) {
     box.replaceChildren(...list.map((x) => { const n = all.filter((r) => has(r, x.code, f)).length; const d = el('div', 'law'); const h = el('h3'); h.append(el('span', null, x.label));
-      if (n) { const b = el('button', null, n + (n === 1 ? ' incident' : ' incidents')); b.type = 'button'; b.onclick = () => { $(f === 'means' ? 'fm' : 'fh').value = x.code; $(f === 'means' ? 'fh' : 'fm').value = ''; shown = 50; update(); $('log').scrollIntoView({behavior: 'smooth'}); }; h.append(b); } else h.append(el('span', 'n', ''));
+      if (n) { const b = el('button', null, n + (n === 1 ? ' incident' : ' incidents')); b.type = 'button'; b.onclick = () => showList(x.code, f); h.append(b); }
       d.append(h, el('p', 'd', x.def), el('p', 'l', x.law)); return d; }));
   }
   function filtered() {
     const q = $('q').value.trim().toLowerCase(), m = $('fm').value, h = $('fh').value, l = $('fl').value;
-    return all.filter((r) => (!m || has(r, m, 'means') || (m === 'aircraft_bomb' && AIR.some((a) => has(r, a, 'means')))) && (!h || has(r, h, 'methods')) && (!l || r.location === l) &&
+    return all.filter((r) => (!m || hasM(r, m)) && (!h || has(r, h, 'methods')) && (!l || r.location === l) &&
       (!q || [r.id, r.headline, r.location, r.place, r.perpetrator].join(' ').toLowerCase().includes(q))).sort((a, b) => evDay(b).localeCompare(evDay(a)));
   }
   function update() {
+    writeUrl();
     const fr = filtered(); $('count').textContent = fr.length + ' of ' + all.length + ' incidents';
     $('dl-csv').textContent = 'Download CSV (' + fr.length + ' incidents)'; $('dl-csv').disabled = !fr.length;
     const list = $('list'); if (!fr.length) { list.replaceChildren(el('div', 'empty', 'No incidents match these filters.')); return; }
@@ -239,31 +405,49 @@
     list.replaceChildren(...items);
   }
   const csvCell = (s) => /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-  function csv() { const cols = ['id', 'priority', 'incident_date', 'first_reported', 'location', 'subregion', 'place', 'perpetrator', 'actor_type', 'means', 'methods', 'headline', 'url'];
-    const v = (r, k) => k === 'url' ? 'https://violationswatch.org/i/' + r.id + '/' : Array.isArray(r[k]) ? r[k].join('; ') : r[k] == null ? '' : String(r[k]);
-    const t = '\ufeff' + [cols.join(','), ...filtered().map((r) => cols.map((k) => csvCell(v(r, k))).join(','))].join('\r\n');
-    const a = el('a'); a.href = URL.createObjectURL(new Blob([t], {type: 'text/csv;charset=utf-8'})); a.download = 'violations-watch-means-methods-' + String(updated || '').slice(0, 10) + '.csv'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+  function csv() { const cols = ['id', 'priority', 'incident_date', 'first_reported', 'location', 'subregion', 'place', 'perpetrator', 'actor_type', 'alleged_state', 'killed_min', 'killed_max', 'injured_min', 'injured_max', 'cumulative', 'means', 'methods', 'headline', 'url'];
+    const v = (r, k) => k === 'url' ? 'https://violationswatch.org/i/' + r.id + '/' : k === 'alleged_state' ? stateOf(r) : /^(killed|injured)_(min|max)$/.test(k) ? (Array.isArray(r[k.split('_')[0]]) && r[k.split('_')[0]][k.endsWith('min') ? 0 : 1] != null ? String(r[k.split('_')[0]][k.endsWith('min') ? 0 : 1]) : '') : Array.isArray(r[k]) ? r[k].join('; ') : r[k] == null ? '' : String(r[k]);
+    const t = '﻿' + [cols.join(','), ...filtered().map((r) => cols.map((k) => csvCell(v(r, k))).join(','))].join('\r\n');
+    const a = el('a'); a.href = URL.createObjectURL(new Blob([t], {type: 'text/csv;charset=utf-8'})); a.download = 'violations-watch-means-methods-' + String(updated || '').slice(0, 10) + '.csv'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0); }
 
-  async function init() {
-    try { all = await load(); } catch (e) { all = []; }
-    if (!REF || !all.length) { $('list').replaceChildren(el('div', 'empty', 'The incidents could not be loaded. Reload the page to try again.')); return; }
-    [...REF.means, ...REF.methods].forEach((x) => { LAB[x.code] = x.label; DEF[x.code] = x; });
+  function render() {
+    base = ALL.filter((r) => pageMatch(r, true)); all = base.filter((r) => inPeriod(r, $('pd').value));
+    const active = PF.some((id) => $(id).value); $('p-reset').hidden = !active;
+    $('p-count').textContent = active ? all.length + ' of ' + ALL.length + ' tagged incidents in this view' : '';
     const c = (f, ks) => all.filter((r) => ks.some((k) => has(r, k, f))).length;
     const expl = REF.means.filter((x) => x.group === 'explosive').map((x) => x.code);
-    $('s-upd').textContent = updated ? fd(updated).toUpperCase() : '—'; $('s-n').textContent = all.length;
+    $('s-n').textContent = all.length;
     const ew = c('methods', ['ewipa']), ex = c('means', expl); $('k-ewipa').textContent = ew; $('k-ewipa-n').textContent = ex ? Math.round(100 * ew / ex) + '% of ' + ex + ' explosive-weapon incidents' : 'incidents';
     const dr = c('means', ['drone']); $('k-drone').textContent = dr; $('k-drone-n').textContent = ex ? Math.round(100 * dr / ex) + '% of explosive-weapon incidents' : 'incidents';
     $('k-air').textContent = c('means', AIR); $('k-mine').textContent = c('means', ['landmine_erw', 'cluster']);
     $('k-surv').textContent = c('methods', ['indispensable_objects', 'siege_starvation']); $('k-med').textContent = c('methods', ['medical_targeted', 'aid_targeted']);
     const ds = all.map((r) => r.first_reported).filter(Boolean).sort(); $('p-win').textContent = ds.length ? fd(ds[0]) + ' – ' + fd(ds[ds.length - 1]) : '—';
-    bars($('b-means'), REF.means, 'means'); bars($('b-methods'), REF.methods, 'methods'); trend();
+    bars($('b-means'), REF.means, 'means'); bars($('b-methods'), REF.methods, 'methods'); trend(); harm(); spikes(); repeats();
     matrix($('t-where'), (r) => short(r.location), 'Country or territory', 10);
-    matrix($('t-who'), party, 'Alleged perpetrator', 10);
+    matrix($('t-who'), party, 'Alleged perpetrator', 10); treaties();
     laws($('l-means'), REF.means, 'means'); laws($('l-methods'), REF.methods, 'methods');
+    const fl = $('fl'), keep = fl.value; fl.replaceChildren(new Option('All countries', ''), ...[...new Set(all.map((r) => r.location))].sort().map((x) => new Option(short(x), x))); fl.value = [...fl.options].some((o) => o.value === keep) ? keep : '';
+    shown = 50; update();
+  }
+  async function init() {
+    try { ALL = await load(); } catch (e) { ALL = []; }
+    if (!REF || !ALL.length) { $('list').replaceChildren(el('div', 'empty', 'The incidents could not be loaded. Reload the page to try again.')); return; }
+    [...REF.means, ...REF.methods].forEach((x) => { LAB[x.code] = x.label; DEF[x.code] = x; });
+    LATEST = ALL.map(evDay).filter((d) => d.length === 10 && (!updated || d <= String(updated).slice(0, 10))).sort().pop() || '';
+    $('s-upd').textContent = updated ? fd(updated).toUpperCase() : '—';
+    $('pc').append(...[...new Set(ALL.map((r) => r.location))].sort().map((x) => new Option(short(x), x)));
+    const pc = new Map(); ALL.forEach((r) => { const p = party(r); if (p) pc.set(p, (pc.get(p) || 0) + 1); });
+    $('pp').append(...[...pc.entries()].filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]).map(([p, n]) => new Option(p + ' (' + n + ')', p)));
+    const months = [...new Set(ALL.map((r) => evDay(r).slice(0, 7)).filter((m) => m.length === 7))].sort().reverse(), yrs = [...new Set(months.map((m) => m.slice(0, 4)))];
+    $('pd').append(new Option('Latest 7 days', 'last:7'), new Option('Latest 28 days', 'last:28'), new Option('Latest 90 days', 'last:90'),
+      ...months.map((m) => new Option(new Date(m + '-01T00:00:00Z').toLocaleDateString('en-GB', {month: 'long', year: 'numeric', timeZone: 'UTC'}), 'm:' + m)), ...(yrs.length > 1 ? yrs.map((y) => new Option(y, 'y:' + y)) : []));
     $('fm').append(...REF.means.map((x) => new Option(x.label, x.code))); $('fh').append(...REF.methods.map((x) => new Option(x.label, x.code)));
-    $('fl').append(...[...new Set(all.map((r) => r.location))].sort().map((x) => new Option(short(x), x)));
+    readUrl();
+    PF.forEach((id) => $(id).addEventListener('input', render));
     ['q', 'fm', 'fh', 'fl'].forEach((id) => $(id).addEventListener('input', () => { shown = 50; update(); }));
-    $('dl-csv').onclick = csv; update();
+    $('p-reset').onclick = () => { PF.forEach((id) => { $(id).value = ''; }); render(); };
+    $('p-link').onclick = async () => { writeUrl(); const b = $('p-link'); try { await navigator.clipboard.writeText(location.href); b.textContent = 'Link copied'; } catch (e) { b.textContent = 'Copy the address bar'; } setTimeout(() => { b.textContent = 'Copy link to this view'; }, 2000); };
+    $('dl-csv').onclick = csv; render();
   }
   init();
 })();

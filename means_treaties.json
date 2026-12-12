@@ -1,0 +1,165 @@
+{
+ "checked": "12 December 2026",
+ "treaties": {
+  "ccm": {
+   "name": "Convention on Cluster Munitions",
+   "short": "CCM",
+   "means": [
+    "cluster"
+   ],
+   "binding": true,
+   "status": {
+    "Russia": "not_party",
+    "Israel": "not_party",
+    "Myanmar": "not_party",
+    "Ukraine": "not_party",
+    "Saudi Arabia": "not_party",
+    "Lebanon": "party",
+    "Sudan": "not_party",
+    "Ethiopia": "not_party",
+    "Iran": "not_party",
+    "Mozambique": "party",
+    "Iraq": "party",
+    "Mexico": "party",
+    "United States": "not_party",
+    "Yemen": "not_party",
+    "Syria": "not_party",
+    "Nigeria": "party",
+    "South Sudan": "party",
+    "Afghanistan": "party",
+    "State of Palestine": "party",
+    "Somalia": "party",
+    "Pakistan": "not_party",
+    "India": "not_party",
+    "Türkiye": "not_party",
+    "Thailand": "not_party",
+    "DR Congo": "signatory",
+    "Colombia": "party",
+    "Philippines": "party",
+    "Mali": "party",
+    "Azerbaijan": "not_party",
+    "Cambodia": "not_party",
+    "China": "not_party"
+   },
+   "notes": {
+    "Lebanon": "Party since 2010.",
+    "DR Congo": "Signed 2008; ratification pending."
+   }
+  },
+  "mbt": {
+   "name": "Mine Ban Treaty (Ottawa Convention)",
+   "short": "Mine Ban Treaty",
+   "means": [
+    "landmine_erw"
+   ],
+   "binding": true,
+   "status": {
+    "Russia": "not_party",
+    "Israel": "not_party",
+    "Myanmar": "not_party",
+    "Ukraine": "party",
+    "Saudi Arabia": "not_party",
+    "Lebanon": "party",
+    "Sudan": "party",
+    "Ethiopia": "party",
+    "Iran": "not_party",
+    "Mozambique": "party",
+    "Iraq": "party",
+    "Mexico": "party",
+    "United States": "not_party",
+    "Yemen": "party",
+    "Syria": "not_party",
+    "Nigeria": "party",
+    "South Sudan": "party",
+    "Afghanistan": "party",
+    "State of Palestine": "party",
+    "Somalia": "party",
+    "Pakistan": "not_party",
+    "India": "not_party",
+    "Türkiye": "party",
+    "Thailand": "party",
+    "DR Congo": "party",
+    "Colombia": "party",
+    "Philippines": "party",
+    "Mali": "party",
+    "Azerbaijan": "not_party",
+    "Cambodia": "party",
+    "China": "not_party"
+   },
+   "caveat": "The treaty bans anti-personnel mines only. The \"Landmines and remnants\" tag also covers anti-vehicle mines and old explosive remnants, so a tag is not by itself a sign of a breach.",
+   "notes": {
+    "Ukraine": "Notified the UN in 2025 that it would \"suspend\" the treaty during the war with Russia; Landmine Monitor 2026 says suspension is not allowed and Ukraine remains fully bound.",
+    "Lebanon": "Acceded 1 May 2026; in force for Lebanon from 1 November 2026."
+   }
+  },
+  "cwc": {
+   "name": "Chemical Weapons Convention",
+   "short": "CWC",
+   "means": [
+    "chemical"
+   ],
+   "binding": true,
+   "default": "party",
+   "status": {
+    "Israel": "signatory",
+    "South Sudan": "not_party",
+    "Egypt": "not_party",
+    "North Korea": "not_party"
+   },
+   "notes": {
+    "Israel": "Signed 1993, not ratified."
+   }
+  },
+  "ewipa": {
+   "name": "2022 Political Declaration on explosive weapons in populated areas",
+   "short": "EWIPA Declaration",
+   "methods": [
+    "ewipa"
+   ],
+   "binding": false,
+   "endorsed": [
+    "United States",
+    "Nigeria",
+    "State of Palestine",
+    "Somalia",
+    "Türkiye",
+    "Thailand",
+    "Philippines",
+    "Colombia",
+    "Mexico"
+   ],
+   "caveat": "A political commitment, not a treaty. Endorsement and non-endorsement are shown only where the sources confirm them; a blank means the status was not confirmed.",
+   "not_endorsed": [
+    "Ukraine",
+    "Afghanistan",
+    "Azerbaijan"
+   ]
+  }
+ },
+ "sources": [
+  {
+   "title": "Cluster Munition Monitor 2026 (ICBL-CMC), data to July 2026",
+   "url": "https://the-monitor.org/online-reader/cluster-munition-monitor-2026"
+  },
+  {
+   "title": "Landmine Monitor 2026 (ICBL-CMC), data to 1 November 2026",
+   "url": "https://the-monitor.org/online-reader/landmine-monitor-2026"
+  },
+  {
+   "title": "Explosive Weapons Monitor 2025 report (June 2026)",
+   "url": "https://www.insecurityinsight.org/wp-content/uploads/2026/06/Explosive-Weapons-Monitor-2025.pdf"
+  },
+  {
+   "title": "Explosive Weapons Monitor: state positions",
+   "url": "https://explosiveweaponsmonitor.org/state-positions/"
+  },
+  {
+   "title": "Explosive Weapons Monitor: Ukraine",
+   "url": "https://ewm-staging.netlify.app/state-positions/ukraine"
+  },
+  {
+   "title": "OPCW: member states",
+   "url": "https://www.opcw.org/about-us/member-states"
+  }
+ ]
+}
