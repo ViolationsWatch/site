@@ -11,6 +11,9 @@
   // then the incident preview images. If the previews fail, the site still deploys without them.
   "build": { "command": "node scripts/build-blog.js && node scripts/build-archive.mjs && node scripts/build-geojson.mjs && (npm ci --no-audit --no-fund && node scripts/build-previews.mjs || echo 'Preview build failed; deploying without previews')" },
   // email sign-ups from the homepage form (POST /subscribe); only address, time and consent text, never published
+  // one email to Sara per new sign-up, sent through Cloudflare Email Routing (the destination must be verified there)
+  "send_email": [{ "name": "NOTIFY", "destination_address": "violationswatch@proton.me" }],
+  "vars": { "NOTIFY_TO": "violationswatch@proton.me", "NOTIFY_FROM": "signups@violationswatch.org" },
   "d1_databases": [{ "binding": "SIGNUPS", "database_name": "vw-signups", "database_id": "a4351fc9-d167-4f85-9c8e-3885987b4256" }],
   "assets": {
     "directory": ".",
