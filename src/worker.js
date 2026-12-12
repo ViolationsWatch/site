@@ -363,9 +363,12 @@ async function subscribe(request, env, ctx) {
     await env.SIGNUPS.prepare('CREATE TABLE IF NOT EXISTS signups (email TEXT PRIMARY KEY, created_at TEXT NOT NULL, source TEXT, consent TEXT)').run();
     const r = await env.SIGNUPS.prepare('INSERT OR IGNORE INTO signups (email, created_at, source, consent) VALUES (?1, ?2, ?3, ?4)')
       .bind(email, new Date().toISOString(), 'homepage', CONSENT).run();
-    if (r && r.meta && r.meta.changes > 0 && ctx) ctx.waitUntil((async () => {
+    // A new address: hand it to Buttondown and tell Sara. An address already in D1 (signed up before, perhaps before
+    // Buttondown was connected, or never confirmed): hand it to Buttondown again, which ignores real duplicates.
+    const isNew = !!(r && r.meta && r.meta.changes > 0);
+    if (ctx) ctx.waitUntil((async () => {
       const bd = await toButtondown(env, email, request.headers.get('Referer'), regions);
-      if (env.NOTIFY && env.NOTIFY_TO) await notify(env, email, bd + (bd ? ' Regions: ' + regions.join('; ') + '.' : ''));
+      if (env.NOTIFY && env.NOTIFY_TO && (isNew || /added/.test(bd) && !/not added/.test(bd))) await notify(env, email, (isNew ? '' : 'Signed up again. ') + bd + (bd ? ' Regions: ' + regions.join('; ') + '.' : ''));
     })().catch(() => {}));
   } catch (e) { return done(500, 'error'); }
   return done(200, 'ok');
