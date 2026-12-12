@@ -14,7 +14,7 @@
     "directory": ".",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    // only these paths run the Worker; every other request is served straight from the files (no Worker cost)
-    "run_worker_first": ["/i/*", "/sitemap-incidents.xml"]
+    // only these paths run the Worker (/subscribe is the email sign-up form); every other request is served straight from the files (no Worker cost)
+    "run_worker_first": ["/i/*", "/sitemap-incidents.xml", "/subscribe"]
   }
 }

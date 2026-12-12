@@ -1,6 +1,7 @@
 // Violations Watch Worker. Everything is still served from the static files in this repository, except:
 //   /i/VW-YYYY-NNNN/        a real, indexable page for one incident, rendered from data.json or the archive
 //   /sitemap-incidents.xml  every published incident, for search engines
+//   /subscribe              POST only: the email sign-up form; stores the address in the SIGNUPS D1 database
 // and a redirect from www.violationswatch.org to violationswatch.org for the paths that reach this code.
 // wrangler.jsonc sends only those paths here first ("run_worker_first"); all other requests go straight to the files.
 // The data is read from the deployed static files (env.ASSETS), so the daily data commit updates these pages too.
@@ -11,7 +12,7 @@ const TTL = 60 * 1000; // re-read the data files at most once a minute per Worke
 
 // the same security headers as _headers (which only applies to static files)
 const SECURITY = {
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action https://buttondown.com; upgrade-insecure-requests",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests",
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
@@ -320,10 +321,44 @@ function sitemap(rows) {
 
 const html = (body, status = 200, extra = {}) => new Response(body, {status, headers: {'Content-Type': 'text/html; charset=utf-8', ...SECURITY, ...extra}});
 
+/* ---------- email sign-up ---------- */
+// The homepage form posts here. Only the address, the time and the form's consent text are stored, in Sara's own
+// D1 database (binding SIGNUPS); no IP address, no tracking. Nothing is ever emailed from here. A hidden "website"
+// field catches simple bots. If TURNSTILE_SECRET is set (Cloudflare Turnstile), the form's token is checked too.
+const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
+const CONSENT = 'Get exclusive content and updates by email. Address used only to send these emails; unsubscribe any time.';
+async function subscribe(request, env) {
+  const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
+  const done = (status, code) => wantsJson
+    ? new Response(JSON.stringify({ok: code === 'ok', result: code}), {status, headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...SECURITY}})
+    : new Response(null, {status: 303, headers: {Location: '/?subscribe=' + code + '#subscribe', 'Cache-Control': 'no-store'}});
+  if (!env.SIGNUPS) return done(503, 'closed');
+  let form;
+  try { form = await request.formData(); } catch (e) { return done(400, 'invalid'); }
+  if (String(form.get('website') || '').trim()) return done(200, 'ok'); // honeypot filled in: pretend it worked, store nothing
+  const email = String(form.get('email') || '').trim().toLowerCase();
+  if (email.length > 254 || !EMAIL.test(email)) return done(400, 'invalid');
+  if (env.TURNSTILE_SECRET) {
+    const body = new FormData();
+    body.append('secret', env.TURNSTILE_SECRET);
+    body.append('response', String(form.get('cf-turnstile-response') || ''));
+    let ok = false;
+    try { const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {method: 'POST', body}); ok = !!(await r.json()).success; } catch (e) { ok = false; }
+    if (!ok) return done(400, 'check');
+  }
+  try {
+    await env.SIGNUPS.prepare('CREATE TABLE IF NOT EXISTS signups (email TEXT PRIMARY KEY, created_at TEXT NOT NULL, source TEXT, consent TEXT)').run();
+    await env.SIGNUPS.prepare('INSERT OR IGNORE INTO signups (email, created_at, source, consent) VALUES (?1, ?2, ?3, ?4)')
+      .bind(email, new Date().toISOString(), 'homepage', CONSENT).run();
+  } catch (e) { return done(500, 'error'); }
+  return done(200, 'ok');
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.hostname.startsWith('www.')) { url.hostname = url.hostname.slice(4); url.protocol = 'https:'; return Response.redirect(url.toString(), 301); }
+    if (url.pathname === '/subscribe') return request.method === 'POST' ? subscribe(request, env) : Response.redirect(url.origin + '/#subscribe', 303);
     if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
     const origin = url.origin;
 

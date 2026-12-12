@@ -217,6 +217,17 @@ footer { margin-top: 28px; border-top: 1px solid var(--line); padding-block: 16p
 @media (max-width: 359px) { .sysbar nav { flex-wrap: wrap; } }
 
 /* Follow buttons in the masthead */
+.signup { display: grid; gap: 8px; max-width: 520px; padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: var(--r); background: var(--panel); }
+.signup > label { font-weight: 600; font-size: 15px; }
+.su-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.su-row input { flex: 1 1 220px; min-width: 0; font: inherit; font-size: 14px; color: #ffffff; background: #13233a; border: 1px solid #13233a; border-radius: var(--r); padding: 9px 12px; min-height: 44px; color-scheme: dark; }
+.dark .su-row input { background: #1d3557; border-color: rgba(255, 255, 255, .45); }
+.su-row input::placeholder { color: #b8c8da; opacity: 1; }
+.su-row button { font: inherit; font-size: 14px; font-weight: 700; color: #13233a; background: #f0c46b; border: 0; border-radius: var(--r); padding: 10px 18px; min-height: 44px; cursor: pointer; }
+.su-row button:hover { background: #f6d68f; } .su-row button:disabled { opacity: .6; cursor: wait; }
+.su-note { margin: 0; font-size: 12px; color: var(--muted); }
+.signup.done .su-note { color: var(--ink); font-weight: 600; }
+.su-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 .follow-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .follow-row .k { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-right: 2px; }
 .fbtn { display: inline-flex; align-items: center; gap: 7px; padding: 6px 13px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 500; line-height: 1.2; }
