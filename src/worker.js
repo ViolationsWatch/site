@@ -381,11 +381,11 @@ async function toButtondown(env, email, referer, regions) {
     const post = (tags) => fetch('https://api.buttondown.com/v1/subscribers', {
       method: 'POST',
       headers: {'Authorization': 'Token ' + env.BUTTONDOWN_API_KEY, 'Content-Type': 'application/json'},
-      body: JSON.stringify({email_address: email, type: 'unactivated', tags, utm_source: 'homepage-form', referrer_url: referer || 'https://violationswatch.org/'}),
+      body: JSON.stringify({email_address: email, type: 'unactivated', ...(tags.length ? {tags} : {}), metadata: {regions: (regions || []).join('; ')}, utm_source: 'homepage-form', referrer_url: referer || 'https://violationswatch.org/'}),
     });
     let r = await post(regions || []);
     let note = '';
-    if (r.status === 403 && regions && regions.length) { r = await post([]); note = ' (region tags refused by Buttondown, so added without them)'; }
+    if (r.status === 403 && regions && regions.length) { r = await post([]); note = ' (Buttondown tags need its Basic plan, so the regions were saved in the subscriber\'s metadata instead)'; }
     if (r.status === 201) return 'Buttondown: added; they have been sent a confirmation email' + note + '.';
     let code = ''; try { const j = await r.json(); code = j.code || j.detail || ''; } catch (e) { /* no body */ }
     return 'Buttondown: not added (HTTP ' + r.status + (code ? ', ' + code : '') + '). Add them by hand if needed.';
