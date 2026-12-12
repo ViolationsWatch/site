@@ -6,7 +6,17 @@
 <description>New incidents reported in Iran. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/iran.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 11 Dec 2026 13:40:00 GMT</pubDate>
+<pubDate>Fri, 11 Dec 2026 16:03:19 GMT</pubDate>
+<item>
+<title>Iran executes two prisoners in Shahroud and Bam prisons on 28 and 30 Nov, one of them on drug-related charges (HRANA)</title>
+<link>https://violationswatch.org/#VW-2026-4595</link>
+<guid isPermaLink="false">VW-2026-4595</guid>
+<pubDate>Fri, 11 Dec 2026 16:03:19 GMT</pubDate>
+<category>Iran</category>
+<category>Executions</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (Medium priority). Shahroud, Iran. Types: Executions, Killing of civilians. Alleged perpetrator: Iranian judiciary. Reported casualties: 2 killed. Disputed or caveats: ICCPR art. 6(2) limits the death penalty to the most serious crimes (intentional killing); drug offences do not meet that threshold (HRC General Comment 36). The second prisoner was convicted of murder. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4595</description>
+</item>
 <item>
 <title>Basij patrol forces allegedly shoot dead a 19-year-old man from Izeh, Moein Hargoli, who drove on past a patrol in Baharestan, Isfahan, on 7 Dec; a passenger is arrested and the family is made to bury him in Isfahan (Hengaw)</title>
 <link>https://violationswatch.org/#VW-2026-4554</link>
@@ -37,6 +47,16 @@
 <category>Arbitrary detention &amp; disappearance</category>
 <category>Persecution &amp; repression</category>
 <description>Unverified lead (Medium priority). Ardakan, Yazd, Iran. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: Iranian Ministry of Intelligence (per Hengaw). Disputed or caveats: Single rights-group source (Hengaw); Hengaw notes she had deactivated an electronic ankle monitor before the arrest, and it is unclear whether that led to it. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4556</description>
+</item>
+<item>
+<title>Khuzestan appeals court upholds the prison sentence of Javad Chirehnejad of Bahmai County on 6 Dec (HRANA)</title>
+<link>https://violationswatch.org/#VW-2026-4596</link>
+<guid isPermaLink="false">VW-2026-4596</guid>
+<pubDate>Fri, 11 Dec 2026 08:15:46 GMT</pubDate>
+<category>Iran</category>
+<category>Persecution &amp; repression</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<description>Unverified lead (Medium priority). Bahmai, Khuzestan, Iran. Types: Persecution &amp; repression, Arbitrary detention &amp; disappearance. Alleged perpetrator: Iranian judiciary (Khuzestan Court of Appeals). Disputed or caveats: Charges not given in the excerpt; similar Bahmai protest cases recorded (VW-2026-4377, VW-2026-4433). 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4596</description>
 </item>
 <item>
 <title>Court upholds a two-year prison sentence for Farshad Jaba of Bahmaei, detained at the 40th-day memorial for people killed in the protests (Kolbarnews, translated from Persian)</title>
@@ -572,25 +592,6 @@
 <category>Persecution &amp; repression</category>
 <category>Arbitrary detention &amp; disappearance</category>
 <description>Unverified lead (Medium priority). Kashan, Iran. Types: Persecution &amp; repression, Arbitrary detention &amp; disappearance. Alleged perpetrator: Iranian judiciary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1940</description>
-</item>
-<item>
-<title>Revolutionary court sentences January protest detainee Mohammad Sharghi to death (HRANA)</title>
-<link>https://violationswatch.org/#VW-2026-1939</link>
-<guid isPermaLink="false">VW-2026-1939</guid>
-<pubDate>Mon, 23 Nov 2026 09:40:19 GMT</pubDate>
-<category>Iran</category>
-<category>Executions</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (Medium priority). Iran. Types: Executions, Persecution &amp; repression. Alleged perpetrator: Iranian judiciary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1939</description>
-</item>
-<item>
-<title>Economist Mohammad Maljoo sentenced to one year in prison (HRANA)</title>
-<link>https://violationswatch.org/#VW-2026-1941</link>
-<guid isPermaLink="false">VW-2026-1941</guid>
-<pubDate>Mon, 23 Nov 2026 09:15:11 GMT</pubDate>
-<category>Iran</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (Medium priority). Iran. Types: Persecution &amp; repression. Alleged perpetrator: Iranian judiciary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1941</description>
 </item>
 </channel>
 </rss>

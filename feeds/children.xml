@@ -6,7 +6,17 @@
 <description>New incidents tagged with one of the six grave violations against children (UN Security Council resolution 1612). Open-source leads, not UN-verified cases.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/children.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 11 Dec 2026 16:39:00 GMT</pubDate>
+<pubDate>Fri, 11 Dec 2026 16:58:57 GMT</pubDate>
+<item>
+<title>Myanmar military airstrike on residential areas of Thayar Kone village, Paletwa Township, Chin State, kills two people, including a child, and injures six (Narinjara)</title>
+<link>https://violationswatch.org/#VW-2026-4589</link>
+<guid isPermaLink="false">VW-2026-4589</guid>
+<pubDate>Fri, 11 Dec 2026 16:58:57 GMT</pubDate>
+<category>Myanmar</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (High priority). Paletwa, Chin, Myanmar. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Myanmar military (Tatmadaw). Reported casualties: 2 killed, 6 injured. Grave violations against children: Killing and maiming. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4589</description>
+</item>
 <item>
 <title>Russian strike on Zaporizhzhia's Dniprovskyi district on the evening of 11 Dec hits a residential building, injuring 7 to 12 people, including a child (regional head Semikin)</title>
 <link>https://violationswatch.org/#VW-2026-4558</link>
@@ -15,6 +25,17 @@
 <category>Ukraine</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (High priority). Zaporizhzhia, Zaporizhzhia Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 7-12 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Injured count differs between reports (7 in two districts; 12). 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4558</description>
+</item>
+<item>
+<title>Israeli air strike on a prayer room inside the Gaza Girls' School in al-Daraj, Gaza City, which shelters displaced people, kills two people and wounds others on 11 Dec (WAFA, Middle East Eye)</title>
+<link>https://violationswatch.org/#VW-2026-4577</link>
+<guid isPermaLink="false">VW-2026-4577</guid>
+<pubDate>Fri, 11 Dec 2026 14:45:31 GMT</pubDate>
+<category>Palestine (Gaza)</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<category>Forced displacement</category>
+<description>Unverified lead (High priority). al-Daraj, Gaza City, Palestine (Gaza). Types: Killing of civilians, Air / drone / artillery strike, Forced displacement. Alleged perpetrator: Israel Defense Forces. Reported casualties: 2 killed. Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: WAFA is the Palestinian Authority news agency; Middle East Eye reports a strike killing one and injuring others in central Gaza. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4577</description>
 </item>
 <item>
 <title>Two air strikes on a house in Al Salem district, Saada, on 5 Dec kill four children and two women, Houthi-run Al-Masirah says, blaming Saudi Arabia (IANS, UNI)</title>
@@ -56,6 +77,16 @@
 <description>Unverified lead (High priority). Kherson, Kherson Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 3 killed, 10-11 injured. Grave violations against children: Attacks on schools and hospitals. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4562</description>
 </item>
 <item>
+<title>Saudi air strikes on fuel stations in Yemen kill one person and wound nine, including three children and a man in his seventies, the Houthis say (Xinhua)</title>
+<link>https://violationswatch.org/#VW-2026-4572</link>
+<guid isPermaLink="false">VW-2026-4572</guid>
+<pubDate>Fri, 11 Dec 2026 09:12:30 GMT</pubDate>
+<category>Yemen</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (High priority). Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Saudi-led coalition. Reported casualties: 1 killed, 9 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from Houthi authorities reported by Xinhua; party-affiliated Telegram channels also relay them. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4572</description>
+</item>
+<item>
 <title>Russian missile and drone attacks across Ukraine over the night and day of 11 Dec (28 to 33 missiles, 150+ drones) kill at least eight civilians and injure 27 to 67, including children, in Dnipropetrovsk, Kyiv, Chernihiv, Odesa and other oblasts (ZMINA, Kyiv Independent)</title>
 <link>https://violationswatch.org/#VW-2026-4560</link>
 <guid isPermaLink="false">VW-2026-4560</guid>
@@ -64,6 +95,36 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Medium priority). Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 8 killed, 27-67 injured. Grave violations against children: Killing and maiming. Disputed or caveats: National round-up; single-town strikes are recorded separately (Dnipro VW-2026-4409, Kyiv Oblast VW-2026-4410, Zaporizhzhia buses). Totals differ between sources. 9 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4560</description>
+</item>
+<item>
+<title>Israeli strikes across Gaza on 11 Dec, the first full day of the Eisenkot government, kill at least 10 Palestinians, including basketball player Musa Khaled Musa, a girl and a woman, and injure at least 18, including a man in a wheelchair (Middle East Eye, AFP, Al Jazeera)</title>
+<link>https://violationswatch.org/#VW-2026-4576</link>
+<guid isPermaLink="false">VW-2026-4576</guid>
+<pubDate>Fri, 11 Dec 2026 07:11:00 GMT</pubDate>
+<category>Palestine (Gaza)</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Critical priority). Palestine (Gaza). Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Israel Defense Forces. Reported casualties: 10 killed, 18+ injured. Grave violations against children: Killing and maiming. Disputed or caveats: Day total from Gaza health and civil defence officials; the Israeli military acknowledged three strikes and said it was looking into five deaths (AFP). Specific strikes recorded separately: tent in Gaza City (VW-2026-4424), Gaza Girls' School. 17 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4576</description>
+</item>
+<item>
+<title>An 11-day-old baby dies of hypothermia in a shelter camp in Khan Younis on 10 Dec, the second child killed by cold in Gaza this winter, the Health Ministry says; the UN says Israel continues to block durable shelter materials</title>
+<link>https://violationswatch.org/#VW-2026-4579</link>
+<guid isPermaLink="false">VW-2026-4579</guid>
+<pubDate>Fri, 11 Dec 2026 06:47:00 GMT</pubDate>
+<category>Palestine (Gaza)</category>
+<category>Starvation &amp; siege</category>
+<description>Unverified lead (Medium priority). Khan Younis, Palestine (Gaza). Types: Starvation &amp; siege. Alleged perpetrator: Israeli authorities (restrictions on shelter materials, as reported). Reported casualties: 1 killed. Grave violations against children: Denial of humanitarian access. Disputed or caveats: Death from exposure; responsibility rests on reported Israeli restrictions on shelter materials (UN, AP), which Israel disputes. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4579</description>
+</item>
+<item>
+<title>Houthi shelling and drone attacks on residential areas of Taiz on 11 Dec kill four civilians, including a young girl, and injure up to 20, including seven children; a Houthi drone hits an ambulance, the eighth vehicle targeted (Yemen Monitor, Middle East Eye)</title>
+<link>https://violationswatch.org/#VW-2026-4569</link>
+<guid isPermaLink="false">VW-2026-4569</guid>
+<pubDate>Fri, 11 Dec 2026 05:44:20 GMT</pubDate>
+<category>Yemen</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<category>Attacks on healthcare &amp; aid</category>
+<description>Unverified lead (High priority). Taiz, Yemen. Types: Killing of civilians, Air / drone / artillery strike, Attacks on healthcare &amp; aid. Alleged perpetrator: Houthis (Ansar Allah). Reported casualties: 4 killed, 11-20 injured. Grave violations against children: Killing and maiming, Attacks on schools and hospitals. Disputed or caveats: Yemen Monitor and NewsYemen are close to Yemen's internationally recognised government; Middle East Eye reports the four deaths. AFP reports more than 100 killed in fighting around Taiz, mostly combatants (not counted here). 8 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4569</description>
 </item>
 <item>
 <title>Improvised explosive device explodes on the outskirts of the Savo plain, Djugu territory, Ituri, killing five people, including a child of about five (Radio Okapi)</title>
@@ -539,65 +600,6 @@
 <category>Killing of civilians</category>
 <category>Destruction of property</category>
 <description>Unverified lead (High priority). Kyiv, Ukraine. Types: Air / drone / artillery strike, Killing of civilians, Destruction of property. Alleged perpetrator: Russian armed forces. Reported casualties: 2 killed, 17 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from Ukrainian officials (party to the conflict). 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3828</description>
-</item>
-<item>
-<title>Russian drone strikes a roadway in Kremenchuk, Poltava Oblast, on 4 Dec, killing two people and injuring 16, including four children, according to the regional governor (Radio Svoboda, ZMINA, Ukrinform)</title>
-<link>https://violationswatch.org/#VW-2026-3836</link>
-<guid isPermaLink="false">VW-2026-3836</guid>
-<pubDate>Fri, 04 Dec 2026 15:06:00 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Kremenchuk, Poltava, Ukraine. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Russian armed forces. Reported casualties: 2 killed, 16 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from Ukrainian officials (party to the conflict). 6 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3836</description>
-</item>
-<item>
-<title>Myanmar military airstrikes reported to have killed 32 children since the ICJ genocide ruling of 19 Nov, including in attacks on schools (The Irrawaddy)</title>
-<link>https://violationswatch.org/#VW-2026-3824</link>
-<guid isPermaLink="false">VW-2026-3824</guid>
-<pubDate>Fri, 04 Dec 2026 12:50:40 GMT</pubDate>
-<category>Myanmar</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Myanmar. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Myanmar military. Grave violations against children: Killing and maiming, Attacks on schools and hospitals. Disputed or caveats: Cumulative figure compiled from local reports since 19 Nov; individual strikes are recorded separately. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3824</description>
-</item>
-<item>
-<title>Russian FPV drone strikes the grounds of Semenivka City Hospital, Chernihiv Oblast, on 4 Dec, injuring a 60-year-old man (Ukrinform, LB.ua)</title>
-<link>https://violationswatch.org/#VW-2026-3832</link>
-<guid isPermaLink="false">VW-2026-3832</guid>
-<pubDate>Fri, 04 Dec 2026 09:50:00 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Attacks on healthcare &amp; aid</category>
-<description>Unverified lead (Medium priority). Semenivka, Chernihiv, Ukraine. Types: Air / drone / artillery strike, Attacks on healthcare &amp; aid. Alleged perpetrator: Russian armed forces. Reported casualties: 1 injured. Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: Figures from Ukrainian officials (party to the conflict). 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3832</description>
-</item>
-<item>
-<title>Russian-installed authorities say a Ukrainian drone attack on a hotel in occupied Kherson region overnight into 4 Dec killed four civilians and injured eight, including a one-year-old child (Anadolu, CGTN)</title>
-<link>https://violationswatch.org/#VW-2026-3831</link>
-<guid isPermaLink="false">VW-2026-3831</guid>
-<pubDate>Fri, 04 Dec 2026 08:53:20 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Skadovsk, Kherson (occupied), Ukraine. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Ukrainian armed forces (as alleged). Reported casualties: 4 killed, 8 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Claim by the Russian-installed governor (party to the conflict); not independently verified. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3831</description>
-</item>
-<item>
-<title>Israeli gunfire and shelling across Gaza on 4 Dec kill a man near Khan Younis (Nasser Hospital) and a three-year-old girl near al-Mazraa school east of Deir al-Balah, and wound others in al-Mawasi (Anadolu, WAFA)</title>
-<link>https://violationswatch.org/#VW-2026-3860</link>
-<guid isPermaLink="false">VW-2026-3860</guid>
-<pubDate>Fri, 04 Dec 2026 06:10:08 GMT</pubDate>
-<category>Palestine (Gaza)</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Deir al-Balah, Palestine (Gaza). Types: Killing of civilians. Alleged perpetrator: Israeli forces. Reported casualties: 2 killed, 3+ injured. Grave violations against children: Killing and maiming. Disputed or caveats: The child's death was reported by WAFA (Palestinian Authority news agency) citing medical sources and relayed on social media; casualty details from Palestinian sources. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3860</description>
-</item>
-<item>
-<title>Russian attacks across Ukraine over the day to 4 Dec kill at least 11 civilians and injure 77, including a 10-year-old girl injured in Kharkiv Oblast and reportedly two children in Kyiv Oblast (national round-up: Kyiv Independent, LB.ua, Censor.NET)</title>
-<link>https://violationswatch.org/#VW-2026-3838</link>
-<guid isPermaLink="false">VW-2026-3838</guid>
-<pubDate>Fri, 04 Dec 2026 05:59:00 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Ukraine. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Russian armed forces. Reported casualties: 11 killed, 77 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from Ukrainian officials (party to the conflict). Round-up of regional reports covering events of 3 Dec as reported on 4 Dec; single-town strikes (e.g. Kremenchuk, Sloviansk, Sumy) are recorded separately. Kyiv Independent says Kyiv Oblast's 1 killed and 16 injured included two children without saying whether they were injured; the 10-year-old girl in Zolochiv (Kharkiv Oblast) had an acute stress reaction, per the regional administration via LB.ua and Censor.NET. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3838</description>
 </item>
 </channel>
 </rss>
