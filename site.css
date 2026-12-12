@@ -432,3 +432,17 @@ body { font-size: 16px; }
 .rdlist .sub { flex-basis: 100%; }
 .rdlist .ok { color: #6cc49a; } .rdlist .no { color: var(--muted); }
 .dark .ledger .kidcount { color: #c9b5f5; }
+
+/* phone menu: a Menu button that opens the main menu */
+.navtoggle { display: none; align-items: center; gap: 6px; order: 2; font: 600 14px/1 var(--brand); color: var(--ink); background: transparent; border: 1px solid var(--line-strong); border-radius: 6px; padding: 8px 12px; min-height: 40px; cursor: pointer; }
+.navtoggle svg { width: 18px; height: 18px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+@media (max-width: 720px) {
+  .navtoggle { display: inline-flex; margin-left: auto; }
+  .getdata + .navtoggle, .meta + .navtoggle { margin-left: 0; }
+  .sysbar .meta { display: none; }
+  .sysbar nav.mainnav { display: none; }
+  .sysbar nav.mainnav.open { display: flex; flex-direction: column; align-items: stretch; gap: 2px; padding-top: 6px; }
+  .sysbar nav.mainnav.open a { padding: 10px 12px; font-size: 15px; }
+}
+@media (max-width: 480px) { .navtoggle { padding: 8px 10px; font-size: 0; gap: 0; } .navtoggle svg { width: 20px; height: 20px; } .brand { font-size: 13px; letter-spacing: .03em; } .getdata { padding: 7px 9px; } }
+@media (max-width: 720px) { .sysbar nav.mainnav.open a, .sysbar nav.mainnav.open a.two { text-align: left; } }

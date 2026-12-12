@@ -56,7 +56,7 @@
   <div class="wrap">
     <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#2a74b8"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#f0c46b" stroke-width="2.5"/><circle cx="16" cy="16" r="2.8" fill="#f0c46b"/></svg>VIOLATIONS WATCH</a>
     <div class="meta"><span><i class="dot" aria-hidden="true"></i>UPDATED <b id="s-upd">—</b></span><span>INCIDENTS <b id="s-n">—</b></span></div>
-    <nav class="mainnav" aria-label="Main menu"><a href="/">Incident log</a><a href="/archive">Archive</a><a class="two" href="/children" aria-current="page">Children and Armed Conflict</a><a href="/mechanisms">Mechanisms</a><a href="/toolkit/">Toolkit</a><a href="/triage/">Triage</a><a href="/blog/">Blog</a></nav>
+    <button type="button" class="navtoggle" aria-expanded="false" aria-label="Menu" onclick="var n=this.parentNode.querySelector('.mainnav'),o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button><nav class="mainnav" aria-label="Main menu"><a href="/">Incident log</a><a href="/archive">Archive</a><a class="two" href="/children" aria-current="page">Children and Armed Conflict</a><a href="/mechanisms">Mechanisms</a><a href="/toolkit/">Toolkit</a><a href="/triage/">Triage</a><a href="/blog/">Blog</a></nav>
   </div>
 </div>
 
@@ -74,7 +74,7 @@
     <div class="kpi"><span class="lab">Attacks on schools and hospitals</span><span class="num" id="k-sh">—</span><span class="note">incidents</span></div>
     <div class="kpi"><span class="lab">Abduction</span><span class="num" id="k-ab">—</span><span class="note">incidents</span></div>
     <div class="kpi"><span class="lab">Countries &amp; territories</span><span class="num" id="k-loc">—</span><span class="note">with at least one incident</span></div>
-    <div class="kpi"><span class="lab">Well sourced</span><span class="num" id="k-conf">—</span><span class="note" id="k-conf-note">with 2 or more reports and an archived copy</span></div>
+    <div class="kpi"><span class="lab">Well sourced</span><span class="num" id="k-conf">—</span><span class="note" id="k-conf-note">from 2 or more outlets, with an archived copy</span></div>
   </section>
 </div>
 </div>
@@ -98,7 +98,7 @@
       <div class="ph"><span class="no">04</span><h2 id="h-mon">For UN monitors and investigators</h2></div>
       <p class="prose">These leads come from news outlets, UN bodies, rights groups and local media, read every day in eight languages. Each is checked for when and where it happened and how it is sourced, and claims from parties to a conflict are flagged. They have not been verified on the ground: the UN verifies cases through its <a href="https://childrenandarmedconflict.un.org/en/tools-for-action/monitoring-and-reporting" target="_blank" rel="noopener noreferrer">Monitoring and Reporting Mechanism</a>.</p>
       <p class="prose">Please cite incidents by VW number, for example <span class="mono">VW-2026-0001</span>. Each has its own page with the sources and archived copies. For corrections or questions, write to <a href="mailto:violationswatch@proton.me">violationswatch@proton.me</a>. <a href="/mechanisms#global">Where else to send information.</a></p>
-      <p class="prose"><b>Reporting periods and readiness.</b> The date filter with the incident list below also offers calendar quarters and years by incident date, to match quarterly and annual reporting; downloads follow every filter you set. Each lead shows a <b>verification readiness</b> score out of 5: two or more reports, an archived copy, a town- or district-level location, an exact date and stated numbers of children. It shows how much there is to start from, not whether the report is true.</p>
+      <p class="prose"><b>Reporting periods and readiness.</b> The date filter with the incident list below also offers calendar quarters and years by incident date, to match quarterly and annual reporting; downloads follow every filter you set. Each lead shows a <b>verification readiness</b> score out of 5: two or more outlets (separate websites, not counting social media), an archived copy, a town- or district-level location, an exact date and stated numbers of children. It shows how much there is to start from, not whether the report is true.</p>
       <div class="dl">
         <button class="btn" type="button" id="dl-csv" disabled>Download CSV</button>
         <button class="btn ghost" type="button" id="dl-json" disabled>Download JSON</button>
@@ -173,12 +173,19 @@
   }
 
   // verification readiness: how much a monitor has to start from (not a judgement of whether the report is true)
+  // distinct publishers among the links (by web address), leaving out social media and aggregators: two outlets
+  // repeating one wire story still count twice, but ten links to one outlet's live blog count once
+  const NOT_OUTLET = /(^|\.)(x\.com|twitter\.com|t\.me|facebook\.com|instagram\.com|youtube\.com|youtu\.be|tiktok\.com|news\.google\.com|bsky\.app|threads\.net|rss-bridge\.org)$/;
+  const outCache = new WeakMap();
+  function outlets(r) { if (outCache.has(r)) return outCache.get(r); const hs = new Set();
+    for (const u of r.links || []) { let h = ''; try { h = new URL(u).hostname.toLowerCase().replace(/^(www|m|amp|mobile)\./, ''); } catch (e) { continue; } if (h && !NOT_OUTLET.test(h)) hs.add(h); }
+    outCache.set(r, hs.size); return hs.size; }
   const rdCache = new WeakMap();
   function rd(r) {
     if (rdCache.has(r)) return rdCache.get(r);
     const kids = [...(r.children_killed || []), ...(r.children_injured || [])].some((x) => x != null);
     const checks = [
-      {k: 'sources', ok: (r.sources || 0) >= 2, yes: (r.sources || 0) + ' reports', no: (r.sources || 0) === 1 ? 'Single report' : 'No report count'},
+      {k: 'sources', ok: outlets(r) >= 2, yes: outlets(r) + ' outlets', no: outlets(r) === 1 ? 'Single outlet' : 'Social media only'},
       {k: 'archived', ok: (r.archives || []).some((a) => a.archived_url), yes: 'Archived copy', no: 'Not archived yet'},
       {k: 'place', ok: r.precision === 'town' || r.precision === 'district', yes: r.precision === 'district' ? 'District located' : 'Town located', no: r.precision === 'region' ? 'Region only' : 'Country only'},
       {k: 'date', ok: String(r.incident_date || '').length === 10, yes: 'Exact date', no: r.incident_date ? 'Month only' : 'Date not stated'},
@@ -195,7 +202,7 @@
     $('s-upd').textContent = updated ? fd(updated).toUpperCase() : '—'; $('s-n').textContent = rows.length;
     $('k-n').textContent = rows.length; $('k-km').textContent = c('killing_maiming'); $('k-sh').textContent = c('attacks_schools_hospitals'); $('k-ab').textContent = c('abduction');
     $('k-loc').textContent = new Set(rows.map((r) => r.location)).size;
-    { const w = rows.filter((r) => rd(r).checks[0].ok && rd(r).checks[1].ok).length; $('k-conf').textContent = w; $('k-conf-note').textContent = rows.length ? Math.round(100 * w / rows.length) + '% have 2 or more reports and an archived copy' : 'with 2 or more reports and an archived copy'; }
+    { const w = rows.filter((r) => rd(r).checks[0].ok && rd(r).checks[1].ok).length; $('k-conf').textContent = w; $('k-conf-note').textContent = rows.length ? Math.round(100 * w / rows.length) + '% come from 2 or more outlets and have an archived copy' : 'from 2 or more outlets, with an archived copy'; }
     const f = rows.map((r) => r.first_reported).filter(Boolean).sort(), l = rows.map((r) => r.last_reported).filter(Boolean).sort();
     const win = rows.length ? fd(f[0]) + ' – ' + fd(l[l.length - 1]) : 'No incidents yet';
     $('p-win').textContent = win; $('foot').textContent = rows.length ? 'Covers incidents reported ' + win + '.' : (all.length ? 'No incidents involving children in this date range.' : 'No incidents involving children yet.');
@@ -382,8 +389,8 @@
 
   // downloads, built from the same records the page shows (no children's names are ever in the data)
   const COLS = ['id', 'status', 'priority', 'grave_violations', 'children_killed', 'children_injured', 'location', 'subregion', 'place', 'incident_date', 'first_reported', 'last_reported',
-    'headline', 'types', 'perpetrator', 'actor_type', 'killed', 'injured', 'disputed', 'cumulative', 'sources', 'precision', 'reporting_quarter', 'readiness', 'readiness_gaps', 'url', 'links', 'archives'];
-  const val = (r, k) => k === 'reporting_quarter' ? quarterOf(evDay(r)) : k === 'readiness' ? rd(r).n + '/5' : k === 'readiness_gaps' ? rd(r).checks.filter((x) => !x.ok).map((x) => x.no).join('; ') : k === 'url' ? 'https://violationswatch.org/i/' + r.id + '/' : k === 'grave_violations' ? gvOf(r).join('; ') :
+    'headline', 'types', 'perpetrator', 'actor_type', 'killed', 'injured', 'disputed', 'cumulative', 'sources', 'precision', 'reporting_quarter', 'readiness', 'outlets', 'readiness_gaps', 'url', 'links', 'archives'];
+  const val = (r, k) => k === 'outlets' ? String(outlets(r)) : k === 'reporting_quarter' ? quarterOf(evDay(r)) : k === 'readiness' ? rd(r).n + '/5' : k === 'readiness_gaps' ? rd(r).checks.filter((x) => !x.ok).map((x) => x.no).join('; ') : k === 'url' ? 'https://violationswatch.org/i/' + r.id + '/' : k === 'grave_violations' ? gvOf(r).join('; ') :
     k === 'archives' ? (r.archives || []).map((a) => a.archived_url).filter(Boolean).join(' ') : k === 'links' ? (r.links || []).join(' ') :
     k === 'children_killed' || k === 'children_injured' || k === 'killed' || k === 'injured' ? rng(r[k]) : Array.isArray(r[k]) ? r[k].join('; ') : r[k] == null ? '' : String(r[k]);
   const csvCell = (s) => /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
@@ -410,7 +417,7 @@
     $('dl-csv').onclick = () => save(fname() + '.csv', 'text/csv;charset=utf-8',
       '﻿' + [COLS.join(','), ...filtered().map((r) => COLS.map((k) => csvCell(val(r, k))).join(','))].join('\r\n'));
     $('dl-json').onclick = () => save(fname() + '.json', 'application/json',
-      JSON.stringify({source: 'Violations Watch, https://violationswatch.org/children', note: 'Open-source leads, not verified findings. readiness = how much a monitor has to start from (2+ reports, archived copy, town or district location, exact date, child numbers stated), not whether the report is true.', updated, filters: {country: $('fl').value || null, period: $('fd').value || null, violation: $('fg').value || null}, incidents: filtered().map((r) => ({...r, reporting_quarter: quarterOf(evDay(r)), readiness: rd(r).n, readiness_gaps: rd(r).checks.filter((x) => !x.ok).map((x) => x.no)}))}, null, 1));
+      JSON.stringify({source: 'Violations Watch, https://violationswatch.org/children', note: 'Open-source leads, not verified findings. readiness = how much a monitor has to start from (2+ outlets, archived copy, town or district location, exact date, child numbers stated), not whether the report is true.', updated, filters: {country: $('fl').value || null, period: $('fd').value || null, violation: $('fg').value || null}, incidents: filtered().map((r) => ({...r, reporting_quarter: quarterOf(evDay(r)), readiness: rd(r).n, readiness_gaps: rd(r).checks.filter((x) => !x.ok).map((x) => x.no)}))}, null, 1));
     const h = decodeURIComponent(location.hash.slice(1)); if (/^VW-/.test(h)) { const d = document.getElementById(h); if (d) { d.open = true; d.scrollIntoView({block: 'start'}); } }
   }
   init();
