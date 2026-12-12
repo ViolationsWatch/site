@@ -378,14 +378,16 @@ async function subscribe(request, env, ctx) {
 async function toButtondown(env, email, referer, regions) {
   if (!env.BUTTONDOWN_API_KEY) return '';
   try {
-    const post = (tags) => fetch('https://api.buttondown.com/v1/subscribers', {
+    const post = (tags, meta) => fetch('https://api.buttondown.com/v1/subscribers', {
       method: 'POST',
       headers: {'Authorization': 'Token ' + env.BUTTONDOWN_API_KEY, 'Content-Type': 'application/json'},
-      body: JSON.stringify({email_address: email, type: 'unactivated', ...(tags.length ? {tags} : {}), metadata: {regions: (regions || []).join('; ')}, utm_source: 'homepage-form', referrer_url: referer || 'https://violationswatch.org/'}),
+      body: JSON.stringify({email_address: email, type: 'unactivated', ...(tags && tags.length ? {tags} : {}), ...(meta ? {metadata: {regions: (regions || []).join('; ')}} : {}), utm_source: 'homepage-form', referrer_url: referer || 'https://violationswatch.org/'}),
     });
-    let r = await post(regions || []);
+    // regions as Buttondown tags (Basic plan or higher); if refused, keep them in metadata; if that is refused too, add the address alone
+    let r = await post(regions || [], true);
     let note = '';
-    if (r.status === 403 && regions && regions.length) { r = await post([]); note = ' (Buttondown tags need its Basic plan, so the regions were saved in the subscriber\'s metadata instead)'; }
+    if (r.status === 403) { r = await post([], true); note = ' (regions saved in Buttondown metadata, as tags need its Basic plan)'; }
+    if (r.status === 403 || r.status === 400 && note) { r = await post([], false); note = ' (regions not saved in Buttondown; see this email)'; }
     if (r.status === 201) return 'Buttondown: added; they have been sent a confirmation email' + note + '.';
     let code = ''; try { const j = await r.json(); code = j.code || j.detail || ''; } catch (e) { /* no body */ }
     return 'Buttondown: not added (HTTP ' + r.status + (code ? ', ' + code : '') + '). Add them by hand if needed.';
