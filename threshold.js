@@ -8,7 +8,7 @@
    "video"): "video", Sara's animation of Athena with her owl flying (art/athena-owl.mp4, light lines on black, blended
    onto the navy), on wide screens only (3:2 or wider); narrower screens, phones and data-saver visitors get "bust" instead. "bust", Athena with her owl perched on her shield, from Sara's drawing (art/athena-bust.webp); she emerges
    outward from her eye and lifts away as the quote fades into the log. "figure", Athena with spear and shield; "lines", original drawings
-   of her helmet and owl and Hermes' caduceus. In the video scene the quote sits lower right, clear of Athena and the owl's flight. */
+   of her helmet and owl and Hermes' caduceus. */
 (function () {
   var QUOTES = [
     ["Tutti fratelli. (All are brothers.)", "The women of Castiglione, tending the wounded of every army, as recorded by Henry Dunant", "A Memory of Solferino, 1862", "video"],
