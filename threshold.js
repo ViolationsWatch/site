@@ -51,7 +51,7 @@
     : kind === "lines" ? LINES
     : kind === "bust" ? '<div class="myth myth-bust"><img class="bust-base" src="/art/athena-bust.webp" alt=""></div>'
     : '<img class="myth myth-img myth-' + kind + '" src="/art/athena-' + kind + '.webp" alt="" decoding="async">';
-  el.innerHTML = '<div class="myth-wrap" aria-hidden="true">' + scene + '</div>' + '<figure><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="16" r="2.8" fill="currentColor"/></svg>' +
+  el.innerHTML = '<div class="myth-wrap" aria-hidden="true">' + scene + '</div>' + '<figure><span class="mark"><i class="ripple"></i><i class="ripple r2"></i><svg viewBox="0 0 32 32"><circle class="ring" pathLength="1" cx="16" cy="16" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle class="pupil" cx="16" cy="16" r="2.8" fill="currentColor"/></svg></span>' +
     '<blockquote></blockquote><figcaption><span class="who"></span><span class="when"></span></figcaption></figure><p class="skip">Click or tap to continue</p>';
   el.querySelector("blockquote").textContent = q[0];
   el.querySelector(".who").textContent = q[1];
