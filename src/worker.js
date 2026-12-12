@@ -363,9 +363,12 @@ async function subscribe(request, env, ctx) {
     await env.SIGNUPS.prepare('CREATE TABLE IF NOT EXISTS signups (email TEXT PRIMARY KEY, created_at TEXT NOT NULL, source TEXT, consent TEXT)').run();
     const r = await env.SIGNUPS.prepare('INSERT OR IGNORE INTO signups (email, created_at, source, consent) VALUES (?1, ?2, ?3, ?4)')
       .bind(email, new Date().toISOString(), 'homepage', CONSENT).run();
-    if (r && r.meta && r.meta.changes > 0 && ctx) ctx.waitUntil((async () => {
+    // A new address: hand it to Buttondown and tell Sara. An address already in D1 (signed up before, perhaps before
+    // Buttondown was connected, or never confirmed): hand it to Buttondown again, which ignores real duplicates.
+    const isNew = !!(r && r.meta && r.meta.changes > 0);
+    if (ctx) ctx.waitUntil((async () => {
       const bd = await toButtondown(env, email, request.headers.get('Referer'), regions);
-      if (env.NOTIFY && env.NOTIFY_TO) await notify(env, email, bd + (bd ? ' Regions: ' + regions.join('; ') + '.' : ''));
+      if (env.NOTIFY && env.NOTIFY_TO && (isNew || /added/.test(bd) && !/not added/.test(bd))) await notify(env, email, (isNew ? '' : 'Signed up again. ') + bd + (bd ? ' Regions: ' + regions.join('; ') + '.' : ''));
     })().catch(() => {}));
   } catch (e) { return done(500, 'error'); }
   return done(200, 'ok');
@@ -384,13 +387,16 @@ async function toButtondown(env, email, referer, regions) {
       body: JSON.stringify({email_address: email, type: 'unactivated', ...(tags && tags.length ? {tags} : {}), ...(meta ? {metadata: {regions: (regions || []).join('; ')}} : {}), utm_source: 'homepage-form', referrer_url: referer || 'https://violationswatch.org/'}),
     });
     // regions as Buttondown tags (Basic plan or higher); if refused, keep them in metadata; if that is refused too, add the address alone
+    const why = async (res) => { try { const j = await res.json(); return [j.code, j.detail].filter(Boolean).join(': ').slice(0, 200); } catch (e) { return ''; } };
     let r = await post(regions || [], true);
-    let note = '';
-    if (r.status === 403) { r = await post([], true); note = ' (regions saved in Buttondown metadata, as tags need its Basic plan)'; }
-    if (r.status === 403 || r.status === 400 && note) { r = await post([], false); note = ' (regions not saved in Buttondown; see this email)'; }
-    if (r.status === 201) return 'Buttondown: added; they have been sent a confirmation email' + note + '.';
-    let code = ''; try { const j = await r.json(); code = j.code || j.detail || ''; } catch (e) { /* no body */ }
-    return 'Buttondown: not added (HTTP ' + r.status + (code ? ', ' + code : '') + '). Add them by hand if needed.';
+    if (r.status === 201) return 'Buttondown: added with regions as tags; they have been sent a confirmation email.';
+    const w1 = await why(r); const first = 'HTTP ' + r.status + (w1 ? ', ' + w1 : '');
+    r = await post([], true);   // without tags, regions kept in metadata
+    if (r.status === 201) return 'Buttondown: added (tags refused: ' + first + '; regions saved in metadata); they have been sent a confirmation email.';
+    r = await post([], false);  // the address alone
+    if (r.status === 201) return 'Buttondown: added without regions (first try: ' + first + '); they have been sent a confirmation email.';
+    const last = await why(r);
+    return 'Buttondown: not added (first try: ' + first + '; last: HTTP ' + r.status + (last ? ', ' + last : '') + '). Add them by hand if needed.';
   } catch (e) { return 'Buttondown: could not be reached. Add them by hand if needed.'; }
 }
 
