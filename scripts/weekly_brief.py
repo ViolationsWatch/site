@@ -3,7 +3,8 @@
 Builds the email from data.json (incidents first reported in the 7 days up to now) and, when BUTTONDOWN_API_KEY is
 set, saves it in Buttondown as a DRAFT. Nothing is ever sent from here: Sara reviews the draft and sends it herself.
 Run by .github/workflows/weekly-brief.yml every Friday morning, or by hand: python3 scripts/weekly_brief.py [data.json] [preview.html]
-Light, table-based layout with inline styles so it displays the same in Gmail, Outlook and Apple Mail.
+Light, table-based layout with inline styles so it displays the same in Gmail, Outlook and Apple Mail. It is sent to
+Buttondown in Markdown mode, which keeps the HTML as written (Fancy mode re-converts it and drops the styling).
 """
 import json, datetime, collections, html, sys, os, urllib.request, urllib.error
 data = json.load(open(sys.argv[1] if len(sys.argv) > 1 else 'data.json'))['incidents']
@@ -45,15 +46,13 @@ highrows = ''.join(f'''<tr><td style="padding:10px 0;border-top:1px solid #d3e1e
 where = ' · '.join(f'{E(c)} {n}' for c, n in top)
 period = f"{(START + datetime.timedelta(days=1)).strftime('%-d')}–{END.strftime('%-d %B %Y')}"
 pre = f"{len(wk)} incidents in {len(countries)} countries this week, {pri['Critical']} critical. Leads from open sources, not findings."
-doc = f'''<!-- buttondown-editor-mode: fancy -->
+doc = f'''<!-- buttondown-editor-mode: plaintext -->
 <div style="display:none;max-height:0;overflow:hidden;opacity:0">{E(pre)}</div>
 <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#eaf2f9"><tr><td align="center" style="padding:24px 12px">
 <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="width:100%;max-width:600px">
 
 <tr><td style="background:#0b1a2c;border-radius:8px 8px 0 0;padding:26px 28px 24px">
-<table role="presentation" cellspacing="0" cellpadding="0"><tr>
-<td style="padding-right:10px;vertical-align:middle"><img src="https://violationswatch.org/apple-touch-icon.png" width="28" height="28" alt="" style="display:block;border-radius:6px"></td>
-<td style="font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:14px;letter-spacing:.08em;color:#e6eef7;vertical-align:middle">VIOLATIONS WATCH</td></tr></table>
+<div style="font-family:Arial,Helvetica,sans-serif;font-weight:800;font-size:14px;letter-spacing:.08em;color:#e6eef7"><img src="https://violationswatch.org/apple-touch-icon.png" width="24" height="24" alt="" style="vertical-align:middle;border-radius:5px;margin-right:8px">VIOLATIONS WATCH</div>
 <div style="font-family:{MONO};font-size:12px;letter-spacing:.08em;color:#f0c46b;text-transform:uppercase;margin-top:22px">Weekly brief · {period}</div>
 <div style="font-family:{SERIF};font-size:28px;line-height:1.25;color:#ffffff;margin-top:8px">{len(wk)} incidents in {len(countries)} countries and territories</div>
 <div style="font-family:{SANS};font-size:15px;line-height:1.5;color:#9fb2c8;margin-top:10px">{pri['Critical']} critical and {pri['High']} high priority · {kids} involving children</div>
@@ -82,6 +81,8 @@ Violations Watch · OSINT for Human Rights · violationswatch@proton.me</td></tr
 
 </table></td></tr></table>'''
 
+# Markdown mode: no blank lines or indented lines inside the HTML, so Markdown never breaks it into paragraphs or code blocks
+doc = '\n'.join(l.strip() for l in doc.splitlines() if l.strip())
 subject = f"Weekly brief, {period}: {len(wk)} incidents in {len(countries)} countries"
 out = sys.argv[2] if len(sys.argv) > 2 else 'weekly-brief-preview.html'
 open(out, 'w').write(doc)
@@ -90,7 +91,7 @@ key = os.environ.get('BUTTONDOWN_API_KEY', '').strip()
 if not key:
     print('No BUTTONDOWN_API_KEY: preview written to', out, '(no draft created)'); sys.exit(0)
 req = urllib.request.Request('https://api.buttondown.com/v1/emails', method='POST',
-    data=json.dumps({'subject': subject, 'body': doc, 'status': 'draft', 'description': pre}).encode(),
+    data=json.dumps({'subject': subject, 'body': doc, 'status': 'draft'}).encode(),
     headers={'Authorization': 'Token ' + key, 'Content-Type': 'application/json'})
 try:
     with urllib.request.urlopen(req, timeout=60) as r:
