@@ -5,10 +5,10 @@
    Preview: add ?threshold to the address to see it again (?threshold=3 shows quote 3).
    Every quote is from a public-domain or freely reproducible text; keep the source and year exact.
    Behind the quote, white line art in one of four scenes (the last field of each quote; for now every quote uses
-   "video"): "video", Sara's animation of Athena with her owl flying (art/athena-owl.mp4, light lines on black, blended
-   onto the navy), on wide screens only (3:2 or wider); narrower screens, phones and data-saver visitors get "bust" instead. "bust", Athena with her owl perched on her shield, from Sara's drawing (art/athena-bust.webp); she emerges
-   outward from her eye and lifts away as the quote fades into the log. "figure", Athena with spear and shield; "lines", original drawings
-   of her helmet and owl and Hermes' caduceus. */
+   "video"): "video", the owl from Sara's animation flying across the top of the screen (art/owl.mp4, Athena removed;
+   light lines on black, blended onto the navy); data-saver visitors get no art. Also available: "bust", Athena with her
+   owl perched, from Sara's drawing (art/athena-bust.webp); "figure", Athena with spear and shield; "lines", original
+   drawings of her helmet and owl and Hermes' caduceus. */
 (function () {
   var QUOTES = [
     ["Tutti fratelli. (All are brothers.)", "The women of Castiglione, tending the wounded of every army, as recorded by Henry Dunant", "A Memory of Solferino, 1862", "video"],
@@ -46,8 +46,9 @@
   el.className = "threshold";
   el.setAttribute("aria-hidden", "true"); // a brief visual moment; screen readers go straight to the log
   var kind = q[3];
-  if (kind === "video" && (!window.matchMedia("(min-aspect-ratio: 3/2)").matches || (navigator.connection && navigator.connection.saveData))) kind = "bust";
-  var scene = kind === "video" ? '<video class="myth myth-video" src="/art/athena-owl.mp4" muted autoplay playsinline preload="auto"></video>'
+  if (kind === "video" && navigator.connection && navigator.connection.saveData) kind = "none"; // no 150 KB video for data savers
+  var scene = kind === "none" ? ""
+    : kind === "video" ? '<video class="myth myth-video" src="/art/owl.mp4" muted autoplay playsinline preload="auto"></video>'
     : kind === "lines" ? LINES
     : kind === "bust" ? '<div class="myth myth-bust"><img class="bust-base" src="/art/athena-bust.webp" alt=""></div>'
     : '<img class="myth myth-img myth-' + kind + '" src="/art/athena-' + kind + '.webp" alt="" decoding="async">';
