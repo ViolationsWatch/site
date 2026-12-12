@@ -1,0 +1,31 @@
+# Weekly brief: every Friday morning, builds the newsletter from the log and saves it in Buttondown as a DRAFT.
+# Nothing is sent automatically: Sara reviews the draft in Buttondown and sends it herself.
+# Needs the repository secret BUTTONDOWN_API_KEY (Settings > Secrets and variables > Actions).
+name: weekly-brief
+
+on:
+  schedule:
+    - cron: "37 6 * * 5"        # Fridays 06:37 UTC, after the morning log update
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the brief and save it in Buttondown as a draft
+        env:
+          BUTTONDOWN_API_KEY: ${{ secrets.BUTTONDOWN_API_KEY }}
+        run: python3 scripts/weekly_brief.py data.json weekly-brief-preview.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: weekly-brief-preview
+          path: weekly-brief-preview.html
+          retention-days: 14
