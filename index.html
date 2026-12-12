@@ -632,13 +632,13 @@
   var text = {ok: 'Thank you. Please check your inbox and confirm your address to start receiving emails.', invalid: 'That doesn\u2019t look like an email address. Please check it.', check: 'The spam check failed. Please try again.', closed: 'Sign-ups are not open yet. Please try again soon.', error: 'Something went wrong. Please try again later.'};
   function show(code) { if (text[code]) { msg.textContent = text[code]; f.classList.toggle('done', code === 'ok'); } }
   var q = new URLSearchParams(location.search).get('subscribe'); if (q) show(q);
-  var em = document.getElementById('su-email'); if (em) em.addEventListener('input', function () { f.classList.toggle('has-email', !!em.value); });
+  var em = document.getElementById('su-email'); if (em) em.addEventListener('input', function () { f.classList.toggle('has-email', !!em.value); if (em.value) f.classList.remove('done'); });
   f.addEventListener('submit', function (e) {
     if (!window.fetch || !window.FormData) return;
     e.preventDefault();
     var b = f.querySelector('button'); b.disabled = true;
     fetch(f.action, {method: 'POST', body: new FormData(f), headers: {Accept: 'application/json'}})
-      .then(function (r) { return r.json(); }).then(function (d) { show(d.result); if (d.ok) f.reset(); })
+      .then(function (r) { return r.json(); }).then(function (d) { show(d.result); if (d.ok) { f.reset(); f.classList.remove('has-email'); if (document.activeElement) document.activeElement.blur(); } })
       .catch(function () { show('error'); }).then(function () { b.disabled = false; });
   });
 })();
