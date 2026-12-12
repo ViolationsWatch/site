@@ -50,6 +50,8 @@
   .law .d { margin: 0; font-size: 14px; } .law .l { margin: 0; font-size: 13.5px; color: var(--muted); }
   .chip2 { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 0 8px; line-height: 18px; white-space: nowrap; background: #12304d; color: #8cc4f2; }
   .chip2.m { background: #2a2148; color: #c9b5f5; }
+  .chip2.inf { background: transparent; border: 1px dashed #8cc4f2; line-height: 16px; }
+  .mitem .ws { font-size: 13px; color: #b9cde0; }
   .mlist { display: grid; gap: 0; }
   .mitem { display: grid; gap: 6px; padding: 14px 16px; border-bottom: 1px solid var(--line); }
   .mitem a.h { color: var(--ink); text-decoration: none; font-size: 15px; } .mitem a.h:hover { text-decoration: underline; }
@@ -123,7 +125,7 @@
   <div class="row2">
     <section class="panel" aria-labelledby="h-means">
       <div class="ph"><h2 id="h-means">Weapons reported</h2></div>
-      <p class="cap">Incidents by weapon, split by alleged perpetrator: <span style="color:#c2412a">&#9632;</span> state forces, <span style="color:#e5896b">&#9632;</span> non-state groups, <span style="color:#8aa3bd">&#9632;</span> not identified. One incident can involve several weapons. Click a weapon to list its incidents.</p>
+      <p class="cap">Incidents by weapon, split by alleged perpetrator (in the list below, a dashed tag means the weapon was read from the description, not named in the sources): <span style="color:#c2412a">&#9632;</span> state forces, <span style="color:#e5896b">&#9632;</span> non-state groups, <span style="color:#8aa3bd">&#9632;</span> not identified. One incident can involve several weapons. Click a weapon to list its incidents.</p>
       <div class="bars" id="b-means"></div>
     </section>
     <section class="panel" aria-labelledby="h-methods">
@@ -390,7 +392,7 @@
   function filtered() {
     const q = $('q').value.trim().toLowerCase(), m = $('fm').value, h = $('fh').value, l = $('fl').value;
     return all.filter((r) => (!m || hasM(r, m)) && (!h || has(r, h, 'methods')) && (!l || r.location === l) &&
-      (!q || [r.id, r.headline, r.location, r.place, r.perpetrator].join(' ').toLowerCase().includes(q))).sort((a, b) => evDay(b).localeCompare(evDay(a)));
+      (!q || [r.id, r.headline, r.location, r.place, r.perpetrator, r.weapon_system].join(' ').toLowerCase().includes(q))).sort((a, b) => evDay(b).localeCompare(evDay(a)));
   }
   function update() {
     writeUrl();
@@ -399,13 +401,13 @@
     const list = $('list'); if (!fr.length) { list.replaceChildren(el('div', 'empty', 'No incidents match these filters.')); return; }
     const items = fr.slice(0, shown).map((r) => { const d = el('div', 'mitem'); const a = el('a', 'h', r.headline); a.href = '/i/' + r.id + '/'; const m = el('span', 'meta');
       m.append(el('span', 'mono', r.id), el('span', null, [r.place, short(r.location)].filter(Boolean).join(', ')), el('span', null, fd(evDay(r))), el('span', 'pr ' + r.priority, r.priority));
-      (r.means || []).forEach((k) => m.append(el('span', 'chip2', LAB[k] || k))); (r.methods || []).forEach((k) => m.append(el('span', 'chip2 m', LAB[k] || k)));
-      d.append(a, m); return d; });
+      (r.means || []).forEach((k) => { const c = el('span', 'chip2' + (r.means_basis === 'inferred' ? ' inf' : ''), LAB[k] || k); if (r.means_basis === 'inferred') c.title = 'Read from the description; the sources do not name the weapon'; m.append(c); }); (r.methods || []).forEach((k) => m.append(el('span', 'chip2 m', LAB[k] || k)));
+      d.append(a, m); if (r.weapon_system) d.append(el('span', 'ws', 'Weapon named in sources: ' + r.weapon_system)); return d; });
     if (fr.length > shown) { const mo = el('div', 'more'); const b = el('button', 'btn ghost', 'Show more (' + (fr.length - shown) + ' left)'); b.type = 'button'; b.onclick = () => { shown += 50; update(); }; mo.append(b); items.push(mo); }
     list.replaceChildren(...items);
   }
   const csvCell = (s) => /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
-  function csv() { const cols = ['id', 'priority', 'incident_date', 'first_reported', 'location', 'subregion', 'place', 'perpetrator', 'actor_type', 'alleged_state', 'killed_min', 'killed_max', 'injured_min', 'injured_max', 'cumulative', 'means', 'methods', 'headline', 'url'];
+  function csv() { const cols = ['id', 'priority', 'incident_date', 'first_reported', 'location', 'subregion', 'place', 'perpetrator', 'actor_type', 'alleged_state', 'killed_min', 'killed_max', 'injured_min', 'injured_max', 'cumulative', 'means', 'means_basis', 'weapon_system', 'methods', 'headline', 'url'];
     const v = (r, k) => k === 'url' ? 'https://violationswatch.org/i/' + r.id + '/' : k === 'alleged_state' ? stateOf(r) : /^(killed|injured)_(min|max)$/.test(k) ? (Array.isArray(r[k.split('_')[0]]) && r[k.split('_')[0]][k.endsWith('min') ? 0 : 1] != null ? String(r[k.split('_')[0]][k.endsWith('min') ? 0 : 1]) : '') : Array.isArray(r[k]) ? r[k].join('; ') : r[k] == null ? '' : String(r[k]);
     const t = '﻿' + [cols.join(','), ...filtered().map((r) => cols.map((k) => csvCell(v(r, k))).join(','))].join('\r\n');
     const a = el('a'); a.href = URL.createObjectURL(new Blob([t], {type: 'text/csv;charset=utf-8'})); a.download = 'violations-watch-means-methods-' + String(updated || '').slice(0, 10) + '.csv'; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0); }
