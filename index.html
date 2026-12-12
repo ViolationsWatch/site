@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0b1d33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Source+Serif+4:opsz,wght@8..60,400..700&family=Source+Sans+3:ital,wght@0,400..600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/site.css">
 </head>
 <body>
@@ -33,16 +33,20 @@
 <div class="sysbar">
   <div class="wrap">
     <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#2a74b8"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#f0c46b" stroke-width="2.5"/><circle cx="16" cy="16" r="2.8" fill="#f0c46b"/></svg>VIOLATIONS WATCH</a>
-    <div class="meta"><span><i class="dot" aria-hidden="true"></i>UPDATED <b id="s-upd">—</b></span><span>RECORDS <b id="s-n">—</b></span><span>NEXT UPDATE <b id="s-next">—</b></span><span><a class="datal" href="data.json">DATA ↓</a></span></div>
-    <nav class="mainnav" aria-label="Main menu"><a href="/" aria-current="page">Incident log</a><a href="/archive">Archive</a><a class="two" href="/children">Children and<br>Armed Conflict</a><a href="/mechanisms">Mechanisms</a><a href="/toolkit/">Toolkit</a><a href="/triage/">Triage</a><a href="/blog/">Blog</a></nav>
+    <a class="getdata" href="#downloads">Get the data</a>
+    <nav class="mainnav" aria-label="Main menu"><a href="/" aria-current="page">Incident log</a><a href="/archive">Archive</a><a class="two" href="/children">Children and Armed Conflict</a><a href="/mechanisms">Mechanisms</a><a href="/toolkit/">Toolkit</a><a href="/triage/">Triage</a><a href="/blog/">Blog</a></nav>
   </div>
 </div>
 
 <div class="wrap">
-  <header class="mast">
+  <header class="mast hero2">
+    <div class="hero-main">
+    <p class="eyebrow"><span>Open-source log</span> <span aria-hidden="true">&#183;</span> <b id="p-win">Loading…</b> <span class="upd"><i class="dot" aria-hidden="true"></i>Updated <b id="s-upd">—</b> <span aria-hidden="true">&#183;</span> next <b id="s-next">—</b><span hidden> &#183; <b id="s-n">—</b> records</span></span></p>
     <h1>OSINT for Human Rights</h1>
-    <p class="period"><span class="k">Time period</span> <b id="p-win">Loading…</b> <span class="d" id="p-note">Incidents reported in the 28 days up to the last update. Updated twice a day, by about 06:30 and 18:30 UK time.</span></p>
     <p class="tag">An open log of reported violations of international humanitarian and human rights law, collected from news and social media and shared as leads for investigators, journalists and researchers. Every entry links to its original reports and, where possible, to archived copies.</p>
+    <p class="sr-only"><span class="d" id="p-note">Incidents reported in the 28 days up to the last update. Updated twice a day, by about 06:30 and 18:30 UK time.</span></p>
+    </div>
+    <div class="hero-side">
     <form class="signup" id="subscribe" method="post" action="/subscribe">
       <label for="su-email">Get exclusive content and updates by email</label>
       <div class="su-row"><input id="su-email" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.org"><button type="submit">Subscribe</button></div>
@@ -50,8 +54,9 @@
       <p class="su-note" id="su-msg" role="status">We store only your address and the date, in our own database, and use it only to send these emails. No tracking. To be removed, email <a href="mailto:violationswatch@proton.me">violationswatch@proton.me</a>.</p>
     </form>
     <div class="follow-row" aria-label="Follow Violations Watch"><span class="k">Follow</span><a class="fbtn" href="https://bsky.app/profile/violationswatch.bsky.social" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.298-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/></svg>Bluesky</a><a class="fbtn" href="https://x.com/Violations_W" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>X</a><a class="fbtn" href="https://www.linkedin.com/company/violations-watch-osint-for-human-rights/" target="_blank" rel="noopener me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a><a class="fbtn" href="/feed.xml"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2.6"/><path d="M2.4 9.6v3.5a8.5 8.5 0 0 1 8.5 8.5h3.5A12 12 0 0 0 2.4 9.6zm0-7v3.5a15.5 15.5 0 0 1 15.5 15.5h3.5A19 19 0 0 0 2.4 2.6z"/></svg>RSS</a></div>
-    <div class="warn" role="note"><b>Most entries are unverified leads, not findings.</b> Each one records what was reported, by whom and when. Check the sources before relying on it.</div>
+    </div>
   </header>
+    <div class="warn" role="note"><b>Most entries are unverified leads, not findings.</b> Each one records what was reported, by whom and when. Check the sources before relying on it.</div>
 
   <section class="kpis" aria-label="Summary figures">
     <div class="kpi"><span class="lab">Incidents</span><span class="num" id="k-n">—</span><span class="note" id="k-n-note">in this period</span></div>
@@ -61,15 +66,67 @@
     <div class="kpi"><span class="lab">State actors alleged</span><span class="num" id="k-state">—</span><span class="note" id="k-state-note">of incidents with a named perpetrator</span></div>
     <div class="kpi"><span class="lab">Sources archived</span><span class="num" id="k-arch">—</span><span class="note" id="k-arch-note">incidents with a Wayback Machine copy of a source</span></div>
   </section>
-  <section class="fresh" id="fresh" hidden aria-label="New in the last 24 hours">
+</div>
+</div>
+
+<div class="lightband">
+<div class="wrap">
+
+  <div class="row2 row-map">
+    <section class="panel map-panel" aria-labelledby="h-map">
+      <div class="ph"><span class="no">01</span><h2 id="h-map">Where incidents were reported</h2></div>
+      <p class="cap">Circle size is the number of incidents at that point; colour is the highest priority among them. Incidents sit at the town they name or, failing that, the centre of their region; those with neither sit at the country's centre. Click or tap a circle for its incidents. Zoom with the + and − buttons, by scrolling after clicking the map, or by pinching with two fingers; drag to move around.</p>
+      <div class="legend"><span><i class="sw Critical"></i>Critical</span><span><i class="sw High"></i>High</span><span><i class="sw Medium"></i>Medium</span><span><i class="sw Low"></i>Low</span></div>
+      <div class="mapwrap"><div id="map" class="chart" role="img" aria-label="Zoomable world map of incident locations"></div><div class="coords" id="coords" aria-hidden="true">LAT — · LON —</div><div class="zoombtns" role="group" aria-label="Map zoom"><button type="button" id="z-in" aria-label="Zoom in">+</button><button type="button" id="z-out" aria-label="Zoom out">−</button><button type="button" id="z-reset" aria-label="Reset map view">⟲</button></div><div class="maphint" id="maphint" hidden></div></div>
+          <div class="daybox" role="group" aria-labelledby="h-day">
+      <div class="ph sub-ph"><h3 id="h-day">Incidents by day and priority</h3></div>
+      <p class="cap">By the day an incident was first reported (UTC). Hover over or tap a day for its incidents; click a day to show only that day.</p>
+      <div class="legend"><span><i class="sw Critical"></i>Critical</span><span><i class="sw High"></i>High</span><span><i class="sw Medium"></i>Medium</span><span><i class="sw Low"></i>Low</span></div>
+      <div id="c-day" class="chart"></div>
+      </div>
+    </section>
+  <section class="fresh panel" id="fresh" hidden aria-label="New in the last 24 hours">
     <div class="fresh-head"><span class="k">New in the last 24 hours</span> <b id="fresh-n"></b> <button type="button" class="btn ghost" id="fresh-all">Show all new incidents</button></div>
     <ul class="fresh-list" id="fresh-list"></ul>
   </section>
+  </div>
+  <div class="row2">
+    <section class="panel" aria-labelledby="h-loc">
+      <div class="ph"><span class="no">02</span><h2 id="h-loc">Most incidents</h2></div>
+      <p class="cap">By country or territory, split by priority. Click or tap a bar for details and to filter.</p>
+      <div class="legend"><span><i class="sw Critical"></i>Critical</span><span><i class="sw High"></i>High</span><span><i class="sw Medium"></i>Medium</span><span><i class="sw Low"></i>Low</span></div>
+      <div id="c-loc" class="chart"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-type">
+      <div class="ph"><span class="no">05</span><h2 id="h-type">What kind of violation</h2></div>
+      <p class="cap">Incidents by type of reported violation. One incident can have several types. Click or tap to filter.</p>
+      <div id="c-type" class="chart"></div>
+
+    </section>
+  </div>
+  <div hidden aria-hidden="true">
+    <section class="panel w4" aria-labelledby="h-actor">
+      <div class="ph"><span class="no">04</span><h2 id="h-actor">Alleged perpetrator</h2></div>
+      <p class="cap">Who reports say carried out the act. An allegation, not a finding of responsibility. Click or tap to filter.</p>
+      <div id="c-actor" class="chart"></div>
+    </section>
+    <section class="panel" aria-labelledby="h-sub">
+      <div class="ph"><span class="no">06</span><h2 id="h-sub">Within a country</h2></div>
+      <p class="cap" id="sub-cap">By state, province or region named in the reports.</p>
+      <div class="row" style="margin-bottom:8px"><select id="fsub" aria-label="Country to break down"></select></div>
+      <div id="c-sub" class="chart"></div>
+    </section>
+    <section class="panel"><h3 class="sub" id="h-gv" style="margin:18px 0 4px">Grave violations against children</h3>
+      <p class="cap">Incidents tagged with the six grave violations used by the UN Monitoring and Reporting Mechanism. These are open-source leads, not UN-verified cases. One incident can have several. Click or tap to filter.</p>
+      <div id="c-gv" class="chart" aria-labelledby="h-gv"></div></section>
+  </div>
+
 </div>
 </div>
 
+<div class="dark logband">
 <div class="wrap">
-
+  <div class="band" id="log"><h2>Incident log</h2></div>
   <div class="filters" id="filters">
     <div class="row" role="search">
       <span class="lab">Filter</span>
@@ -87,53 +144,7 @@
     </div>
     <div class="chips" id="chips" aria-live="polite"></div>
   </div>
-
-  <div class="grid">
-    <section class="panel w8" aria-labelledby="h-map">
-      <div class="ph"><span class="no">01</span><h2 id="h-map">Where incidents were reported</h2></div>
-      <p class="cap">Circle size is the number of incidents at that point; colour is the highest priority among them. Incidents sit at the town they name or, failing that, the centre of their region; those with neither sit at the country's centre. Click or tap a circle for its incidents. Zoom with the + and − buttons, by scrolling after clicking the map, or by pinching with two fingers; drag to move around.</p>
-      <div class="legend"><span><i class="sw Critical"></i>Critical</span><span><i class="sw High"></i>High</span><span><i class="sw Medium"></i>Medium</span><span><i class="sw Low"></i>Low</span></div>
-      <div class="mapwrap"><div id="map" class="chart" role="img" aria-label="Zoomable world map of incident locations"></div><div class="coords" id="coords" aria-hidden="true">LAT — · LON —</div><div class="zoombtns" role="group" aria-label="Map zoom"><button type="button" id="z-in" aria-label="Zoom in">+</button><button type="button" id="z-out" aria-label="Zoom out">−</button><button type="button" id="z-reset" aria-label="Reset map view">⟲</button></div><div class="maphint" id="maphint" hidden></div></div>
-    </section>
-    <section class="panel w4" aria-labelledby="h-loc">
-      <div class="ph"><span class="no">02</span><h2 id="h-loc">Most incidents</h2></div>
-      <p class="cap">By country or territory, split by priority. Click or tap a bar for details and to filter.</p>
-      <div class="legend"><span><i class="sw Critical"></i>Critical</span><span><i class="sw High"></i>High</span><span><i class="sw Medium"></i>Medium</span><span><i class="sw Low"></i>Low</span></div>
-      <div id="c-loc" class="chart"></div>
-    </section>
-    <section class="panel w8" aria-labelledby="h-day">
-      <div class="ph"><span class="no">03</span><h2 id="h-day">Incidents by day and priority</h2></div>
-      <p class="cap">By the day an incident was first reported (UTC). Hover over or tap a day for its incidents; click a day to show only that day.</p>
-      <div class="legend"><span><i class="sw Critical"></i>Critical</span><span><i class="sw High"></i>High</span><span><i class="sw Medium"></i>Medium</span><span><i class="sw Low"></i>Low</span></div>
-      <div id="c-day" class="chart"></div>
-    </section>
-    <section class="panel w4" aria-labelledby="h-actor">
-      <div class="ph"><span class="no">04</span><h2 id="h-actor">Alleged perpetrator</h2></div>
-      <p class="cap">Who reports say carried out the act. An allegation, not a finding of responsibility. Click or tap to filter.</p>
-      <div id="c-actor" class="chart"></div>
-    </section>
-    <section class="panel" aria-labelledby="h-type">
-      <div class="ph"><span class="no">05</span><h2 id="h-type">What kind of violation</h2></div>
-      <p class="cap">Incidents by type of reported violation. One incident can have several types. Click or tap to filter.</p>
-      <div id="c-type" class="chart"></div>
-      <h3 class="sub" id="h-gv" style="margin:18px 0 4px">Grave violations against children</h3>
-      <p class="cap">Incidents tagged with the six grave violations used by the UN Monitoring and Reporting Mechanism. These are open-source leads, not UN-verified cases. One incident can have several. Click or tap to filter.</p>
-      <div id="c-gv" class="chart" aria-labelledby="h-gv"></div>
-    </section>
-    <section class="panel" aria-labelledby="h-sub">
-      <div class="ph"><span class="no">06</span><h2 id="h-sub">Within a country</h2></div>
-      <p class="cap" id="sub-cap">By state, province or region named in the reports.</p>
-      <div class="row" style="margin-bottom:8px"><select id="fsub" aria-label="Country to break down"></select></div>
-      <div id="c-sub" class="chart"></div>
-    </section>
-  </div>
-
-</div>
-
-<div class="dark logband">
-<div class="wrap">
-  <div class="band" id="log"><span class="no">07</span><h2>Incident log</h2></div>
-  <div class="loghead">
+  <div class="loghead" id="downloads">
     <span class="count" id="count2" style="margin-left:0"></span>
     <label class="sortby">Sort by <select id="so" aria-label="Sort incidents"><option value="">Priority</option><option value="new">Newest reported</option><option value="old">Oldest reported</option><option value="updated">Recently updated</option></select></label>
     <a class="btn" href="incidents.csv" download="violations-watch-incidents.csv">Download CSV</a>
@@ -142,13 +153,15 @@
     <a class="btn ghost" href="data.geojson" download="violations-watch-incidents.geojson">GeoJSON</a>
     <label class="compact-toggle"><input type="checkbox" id="compact"> Compact view</label>
   </div>
-  <div class="ledger" id="ledger"><div class="empty" id="loading">Loading the incident log…</div></div>
+  <div class="ledger-cols" aria-hidden="true"><span>Priority</span><span>Incident</span><span>Place</span><span>Reported</span><span>Sources</span></div>
+  <div class="ledger rows" id="ledger"><div class="empty" id="loading">Loading the incident log…</div></div>
 </div>
 </div>
 
+<div class="dark methodband">
 <div class="wrap">
 
-  <div class="band" id="method"><span class="no">08</span><h2>Method and status labels</h2></div>
+  <div class="band" id="method"><h2>Method and status labels</h2></div>
   <p class="method-link">The full methodology, our corrections policy and how AI is used are on the <a href="/methodology">methodology page</a>.</p>
   <div class="cols">
     <section>
@@ -204,6 +217,7 @@
   </div>
 
   <footer><span id="foot">Data covers reports from —.</span><span>Violations Watch links to third-party reporting and does not endorse the sources it lists. <a href="/methodology">Methodology and corrections</a>.</span><span class="follow">Follow: <a href="https://bsky.app/profile/violationswatch.bsky.social" target="_blank" rel="noopener me">Bluesky</a> · <a href="https://x.com/Violations_W" target="_blank" rel="noopener me">X</a> · <a href="https://www.linkedin.com/company/violations-watch-osint-for-human-rights/" target="_blank" rel="noopener me">LinkedIn</a> · <a href="/feed.xml">RSS</a></span></footer>
+</div>
 </div>
 <div class="tip" id="tip" hidden></div>
 
@@ -455,11 +469,15 @@
   function fact(dl, k, v) { if (v == null || v === '') return; const d = el('div'); d.append(el('dt', null, k), el('dd', null, v)); dl.append(d); }
   function card(r) {
     const d = el('details', 'inc'); d.id = r.id;
-    const s = el('summary'); const body = el('span'); const m = el('span', 'meta'); const st = statusOf(r);
-    m.append(el('span', 'mono', r.id), el('span', 'st st-' + st, STL[st]), el('span', 'pr ' + r.priority, r.priority), ...(gvOf(r).length ? [el('span', 'cv', 'Children')] : []), el('span', null, [r.place, short(r.location)].filter(Boolean).join(', ')), el('span', null, $('so').value === 'updated' ? 'last reported ' + fd(r.last_reported) : 'first reported ' + fd(r.first_reported)), el('span', 'ev', r.sources + (r.sources === 1 ? ' source' : ' sources')), ...(r.archives.length ? [el('span', 'arch', 'Archived')] : []));
+    const s = el('summary'); const body = el('span', 'c-main'); const m = el('span', 'meta'); const st = statusOf(r);
+    // one row of the log: priority | headline with its id and labels | place | date reported | number of sources
+    const pr = el('span', 'c-pr'); const dot = el('i', 'pdot'); dot.style.background = PCOL[r.priority]; pr.append(dot, document.createTextNode(r.priority));
+    m.append(el('span', 'mono', r.id), el('span', 'st st-' + st, STL[st]), ...(gvOf(r).length ? [el('span', 'cv', 'Children')] : []), ...(r.archives.length ? [el('span', 'arch', 'Archived')] : []));
     body.append(el('span', 'hl', r.headline), m);
-    const stripe = el('span', 'stripe'); stripe.style.background = PCOL[r.priority];
-    s.append(stripe, body); d.append(s);
+    const upd = $('so').value === 'updated';
+    const date = el('span', 'c-date', fd(upd ? r.last_reported : r.first_reported)); date.title = upd ? 'Last reported' : 'First reported';
+    const src = el('span', 'c-src', String(r.sources)); src.title = r.sources + (r.sources === 1 ? ' source' : ' sources');
+    s.append(pr, body, el('span', 'c-place', [r.place, short(r.location)].filter(Boolean).join(', ')), date, src); d.append(s);
     d.addEventListener('toggle', () => { if (d.open && !d.dataset.built) { d.dataset.built = 1; try { d.append(details(r)); } catch (e) { d.append(el('div', 'body', 'The details of this incident could not be displayed.')); } } // the address bar shows the share link, so copying it keeps the incident's own preview
       const own = '/i/' + r.id + '/'; if (d.open) history.replaceState(null, '', own); else if (location.pathname === own) history.replaceState(null, '', '/' + location.search); });
     return d;

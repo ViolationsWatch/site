@@ -10,7 +10,7 @@ img, svg { max-width: 100%; height: auto; }
   --line: #d3e1ee; --line-strong: #b9cde0; --accent: #1b5c96; --accent-soft: #dce9f6;
   --display: "Source Serif 4", Georgia, "Times New Roman", serif;
   --brand: "Archivo", "Arial Narrow", system-ui, sans-serif;
-  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
   --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --r: 6px;
 }
@@ -90,3 +90,18 @@ footer { border-top: 1px solid var(--line); padding-block: 16px 32px; font-size:
 h1, h2, h3 { font-stretch: normal; }
 .mast h1, .hero h1, .fm-head h1, .band h2 { font-weight: 700; letter-spacing: -0.01em; }
 body { font-size: 16px; }
+
+/* 2026-12 redesign: same one-row header and navy as the main site */
+.dark { --ink: #e6eef7; --muted: #9fb2c8; --line: #1f3858; --accent: #7cb8ef; background-color: #0b1a2c;
+  background-image: linear-gradient(rgba(42, 116, 184, .07) 1px, transparent 1px), linear-gradient(90deg, rgba(42, 116, 184, .07) 1px, transparent 1px); }
+.dark .sysbar, .sysbar { background: rgba(9, 21, 36, .92); border-bottom-color: #1f3858; }
+.sysbar .wrap { gap: 8px 20px; padding-block: 10px; }
+.brand { font-size: 16px; letter-spacing: .04em; gap: 10px; color: #ffffff; } .brand svg { width: 26px; height: 26px; }
+.sysbar nav.mainnav { order: 1; flex: 0 1 auto; margin: 0; padding: 0; border-top: 0; display: flex; flex-wrap: wrap; justify-content: flex-start; align-items: center; gap: 2px;
+  font-family: var(--brand); font-stretch: 100%; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.sysbar nav.mainnav a, .sysbar nav.mainnav a.two { padding: 7px 11px; border-radius: 6px; border: 0; font-size: 14px; line-height: 1.2; color: #c9d6e4; background: none; white-space: nowrap; }
+.sysbar nav.mainnav a:hover { background: #142b45; color: #ffffff; }
+.sysbar nav.mainnav a[aria-current="page"] { background: #1b3352; color: #ffffff; border: 0; }
+@media (max-width: 720px) { .sysbar nav.mainnav { order: 3; flex: 1 0 100%; overflow: visible; margin-inline: 0; justify-content: flex-start; } .sysbar nav.mainnav a { padding: 6px 9px; } }
+@media (max-width: 480px) { .brand { font-size: 14px; } .brand svg { width: 22px; height: 22px; } }
+.dark .sysbar nav.mainnav a[aria-current="page"] { background: #1b3352; color: #ffffff; } .dark .sysbar nav.mainnav a:hover { border: 0; background: #142b45; }

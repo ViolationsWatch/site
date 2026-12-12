@@ -12,7 +12,7 @@ const TTL = 60 * 1000; // re-read the data files at most once a minute per Worke
 
 // the same security headers as _headers (which only applies to static files)
 const SECURITY = {
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests",
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self' https://cloudflareinsights.com; frame-ancestors 'none'; base-uri 'self'; form-action 'self' https://buttondown.com; upgrade-insecure-requests",
   'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'no-referrer',
@@ -225,7 +225,7 @@ ${canonical ? `<meta property="og:url" content="${canonical}">\n` : ''}<meta pro
 <meta name="theme-color" content="#0b1d33">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..800&family=Source+Serif+4:opsz,wght@8..60,400..700&family=Source+Sans+3:ital,wght@0,400..600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400..700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/site.css">
 ${extraHead}</head>
 <body>
@@ -233,7 +233,7 @@ ${extraHead}</head>
 <div class="sysbar">
   <div class="wrap">
     <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#2a74b8"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#f0c46b" stroke-width="2.5"/><circle cx="16" cy="16" r="2.8" fill="#f0c46b"/></svg>VIOLATIONS WATCH</a>
-    <nav class="mainnav" aria-label="Main menu"><a href="/" aria-current="page">Incident log</a><a href="/archive">Archive</a><a class="two" href="/children">Children and<br>Armed Conflict</a><a href="/mechanisms">Mechanisms</a><a href="/toolkit/">Toolkit</a><a href="/triage/">Triage</a><a href="/blog/">Blog</a></nav>
+    <nav class="mainnav" aria-label="Main menu"><a href="/" aria-current="page">Incident log</a><a href="/archive">Archive</a><a class="two" href="/children">Children and Armed Conflict</a><a href="/mechanisms">Mechanisms</a><a href="/toolkit/">Toolkit</a><a href="/triage/">Triage</a><a href="/blog/">Blog</a></nav>
   </div>
 </div>
 ${body}
