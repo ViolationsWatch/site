@@ -295,3 +295,18 @@ body { font-size: 16px; }
 .ledger.compact details.inc:not([open]) .hl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 14px; }
 .ledger.compact details.inc:not([open]) .meta { margin-top: 2px; }
 .method-link { margin: -4px 0 14px; font-size: 14px; color: var(--muted); }
+
+/* Threshold: one line from the founding texts of IHL and human rights, shown once on a visitor's first look at the log (threshold.js) */
+.threshold { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 24px; background: #0b1d33; color: #eaf2f9; opacity: 0; transition: opacity 1.2s ease; cursor: pointer; }
+.threshold.in { opacity: 1; }
+.threshold.out { opacity: 0; pointer-events: none; }
+html.threshold-on { overflow: hidden; }
+.threshold figure { margin: 0; max-width: 40rem; text-align: center; transform: translateY(6px); transition: transform 1.6s ease; }
+.threshold.in figure { transform: none; }
+.threshold svg { width: 26px; height: 26px; color: #f0c46b; margin-bottom: 22px; }
+.threshold blockquote { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(21px, 2.6vw, 30px); line-height: 1.4; text-wrap: balance; }
+.threshold blockquote::before { content: "“"; } .threshold blockquote::after { content: "”"; }
+.threshold figcaption { margin-top: 22px; font-family: var(--mono); font-size: 12px; letter-spacing: .04em; color: #9fb4ca; display: flex; flex-direction: column; gap: 4px; }
+.threshold .when { color: #f0c46b; }
+.threshold .skip { position: absolute; bottom: max(20px, env(safe-area-inset-bottom, 0px)); left: 0; right: 0; margin: 0; text-align: center; font-family: var(--mono); font-size: 11px; color: #6f86a0; }
+@media print { .threshold { display: none; } }
