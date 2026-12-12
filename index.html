@@ -44,7 +44,7 @@
     <p class="eyebrow"><span>Open-source log</span> <span aria-hidden="true">&#183;</span> <b id="p-win">Loading…</b> <span class="upd"><i class="dot" aria-hidden="true"></i>Updated <b id="s-upd">—</b> <span aria-hidden="true">&#183;</span> next <b id="s-next">—</b><span hidden> &#183; <b id="s-n">—</b> records</span></span></p>
     <h1>OSINT for Human Rights</h1>
     <p class="tag">An open log of reported violations of international humanitarian and human rights law, collected from news and social media and shared as leads for investigators, journalists and researchers. Every entry links to its original reports and, where possible, to archived copies.</p>
-    <p class="sr-only"><span class="d" id="p-note">Incidents reported in the 28 days up to the last update. Updated twice a day, by about 06:30 and 18:30 UK time.</span></p>
+    <p class="sr-only"><span class="d" id="p-note">Incidents first reported in the 28 days up to the last update. Updated twice a day, by about 06:30 and 18:30 UK time.</span></p>
     </div>
     <div class="hero-side">
     <form class="signup" id="subscribe" method="post" action="/subscribe">
@@ -600,7 +600,7 @@
     const start = new Date(Math.max(LOG_START, up.getTime() - 28 * 864e5)), building = start.getTime() === LOG_START && up.getTime() - LOG_START < 28 * 864e5;
     const win = fd(start) + ' – ' + fd(up);
     $('p-win').textContent = win; $('foot').textContent = 'Data covers incidents reported ' + win + '.';
-    $('p-note').textContent = (building ? 'Incidents reported since this log began on ' + fd(start) + '; from ' + fd(new Date(LOG_START + 28 * 864e5)) + ' it shows a rolling 28 days.' : 'Incidents reported in the 28 days up to the last update.') + ' Updated twice a day, by about 06:30 and 18:30 UK time.';
+    $('p-note').textContent = (building ? 'Incidents reported since this log began on ' + fd(start) + '; from ' + fd(new Date(LOG_START + 28 * 864e5)) + ' it shows a rolling 28 days.' : 'Incidents first reported in the 28 days up to the last update.') + ' Updated twice a day, by about 06:30 and 18:30 UK time.';
     $('fl').append(...[...new Set(rows.map((r) => r.location))].sort().map((x) => new Option(short(x), x)));
     $('ft').append(...[...new Set(rows.flatMap((r) => r.types))].sort().map((x) => new Option(x)));
     buildFv(); $('fv').addEventListener('input', onFv);

@@ -40,7 +40,7 @@
 <div class="wrap">
   <header class="mast">
     <h1>Archive</h1>
-    <p class="period"><span class="k">Time period</span> <b id="p-win">Loading…</b> <span class="d">Incidents last reported more than 28 days before the latest update. They move here from <a href="/" style="color:inherit">the main log</a> automatically and stay permanently.</span></p>
+    <p class="period"><span class="k">Time period</span> <b id="p-win">Loading…</b> <span class="d">Incidents first reported more than 28 days before the latest update. They move here from <a href="/" style="color:inherit">the main log</a> automatically, stay permanently and are still updated when new reports come in.</span></p>
     <p class="tag">The full record of older incidents in Violations Watch's open log of reported violations of international humanitarian and human rights law. Each entry keeps its VW number, its original reports and archived copies, so links and citations keep working.</p>
     <div class="warn" role="note"><b>Most entries are unverified leads, not findings.</b> Each one records what was reported, by whom and when. Check the sources before relying on it.</div>
   </header>
@@ -186,7 +186,7 @@
     const so = $('so').value, S = (x) => String(x || ''), pri = (a, b) => PRI[a.priority] - PRI[b.priority];
     const sorted = fr.slice().sort((a, b) => so === 'new' ? S(b.first_reported).localeCompare(S(a.first_reported)) || pri(a, b) : so === 'old' ? S(a.first_reported).localeCompare(S(b.first_reported)) || pri(a, b) : so === 'priority' ? pri(a, b) || S(b.last_reported).localeCompare(S(a.last_reported)) : S(b.last_reported).localeCompare(S(a.last_reported)) || pri(a, b));
     const L = $('ledger');
-    if (!rows.length) { L.replaceChildren(el('div', 'empty', 'The archive is empty for now. Incidents move here once they were last reported more than 28 days ago; the first ones arrive in early December 2026.')); return; }
+    if (!rows.length) { L.replaceChildren(el('div', 'empty', 'The archive is empty for now. Incidents move here once they were first reported more than 28 days ago; the first ones arrive in early December 2026.')); return; }
     if (!sorted.length) { L.replaceChildren(el('div', 'empty', 'No incidents match these filters.')); return; }
     const frag = document.createDocumentFragment(); sorted.slice(0, shown).forEach((r) => frag.append(card(r)));
     if (sorted.length > shown) { const m = el('div', 'more'); const btn = el('button', 'btn ghost', 'Show ' + Math.min(50, sorted.length - shown) + ' more'); btn.type = 'button'; btn.onclick = () => { shown += 50; drawLog(filtered()); }; m.append(btn); frag.append(m); }
