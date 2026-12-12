@@ -330,7 +330,8 @@ const html = (body, status = 200, extra = {}) => new Response(body, {status, hea
 
 /* ---------- email sign-up ---------- */
 // The homepage form posts here. Only the address, the time and the form's consent text are stored, in Sara's own
-// D1 database (binding SIGNUPS); no IP address, no tracking. Nothing is ever emailed from here. A hidden "website"
+// D1 database (binding SIGNUPS); no IP address, no tracking. With the BUTTONDOWN_API_KEY secret set, the address is also
+// passed to Buttondown, which emails the person once to confirm (double opt-in); this Worker only ever emails Sara. A hidden "website"
 // field catches simple bots. If TURNSTILE_SECRET is set (Cloudflare Turnstile), the form's token is checked too.
 const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 const CONSENT = 'Get exclusive content and updates by email. Address used only to send these emails; unsubscribe any time.';
@@ -357,13 +358,33 @@ async function subscribe(request, env, ctx) {
     await env.SIGNUPS.prepare('CREATE TABLE IF NOT EXISTS signups (email TEXT PRIMARY KEY, created_at TEXT NOT NULL, source TEXT, consent TEXT)').run();
     const r = await env.SIGNUPS.prepare('INSERT OR IGNORE INTO signups (email, created_at, source, consent) VALUES (?1, ?2, ?3, ?4)')
       .bind(email, new Date().toISOString(), 'homepage', CONSENT).run();
-    if (r && r.meta && r.meta.changes > 0 && env.NOTIFY && env.NOTIFY_TO && ctx) ctx.waitUntil(notify(env, email).catch(() => {}));
+    if (r && r.meta && r.meta.changes > 0 && ctx) ctx.waitUntil((async () => {
+      const bd = await toButtondown(env, email, request.headers.get('Referer'));
+      if (env.NOTIFY && env.NOTIFY_TO) await notify(env, email, bd);
+    })().catch(() => {}));
   } catch (e) { return done(500, 'error'); }
   return done(200, 'ok');
 }
 
 // one short plain-text email to Sara per new address (send_email binding NOTIFY; the destination is fixed in wrangler.jsonc)
-async function notify(env, email) {
+// Buttondown (optional, only when the BUTTONDOWN_API_KEY secret is set): adds the address to the newsletter list. Buttondown
+// then sends its own confirmation email, and nothing else is sent until the person confirms (double opt-in). The address
+// is also kept here in D1 as before. Returns a short line for the notification email.
+async function toButtondown(env, email, referer) {
+  if (!env.BUTTONDOWN_API_KEY) return '';
+  try {
+    const r = await fetch('https://api.buttondown.com/v1/subscribers', {
+      method: 'POST',
+      headers: {'Authorization': 'Token ' + env.BUTTONDOWN_API_KEY, 'Content-Type': 'application/json'},
+      body: JSON.stringify({email_address: email, type: 'unactivated', utm_source: 'homepage-form', referrer_url: referer || 'https://violationswatch.org/'}),
+    });
+    if (r.status === 201) return 'Buttondown: added; they have been sent a confirmation email.';
+    let code = ''; try { const j = await r.json(); code = j.code || j.detail || ''; } catch (e) { /* no body */ }
+    return 'Buttondown: not added (HTTP ' + r.status + (code ? ', ' + code : '') + '). Add them by hand if needed.';
+  } catch (e) { return 'Buttondown: could not be reached. Add them by hand if needed.'; }
+}
+
+async function notify(env, email, bd) {
   const from = env.NOTIFY_FROM || 'signups@violationswatch.org';
   const when = new Date().toLocaleString('en-GB', {timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'});
   let total = '';
@@ -384,6 +405,7 @@ async function notify(env, email) {
     email,
     when + ' (UK time)' + (total ? ', ' + total + ' sign-ups in total' : ''),
     '',
+    ...(bd ? [bd, ''] : []),
     'The full list is in Cloudflare: D1 SQLite Database > vw-signups > Console.',
   ].join('\r\n');
   await env.NOTIFY.send(new EmailMessage(from, env.NOTIFY_TO, raw));
