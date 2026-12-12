@@ -509,3 +509,7 @@ html.threshold-on { overflow: hidden; }
   .threshold .myth-bust { left: -12vw; bottom: 8vh; height: 32vh; }
   .threshold .myth-bust img { opacity: .13; }
 }
+/* Video scene: Sara's animation (light lines on black) blended onto the navy, so the black disappears and only the lines show */
+.threshold .myth-video { inset: 4vh 0; width: 100%; height: 92vh; object-fit: contain; object-position: 6% 50%; mix-blend-mode: screen; opacity: 0; transition: opacity 1.6s ease .2s, transform 1.4s ease; }
+.threshold.in .myth-video { opacity: .22; }
+.threshold.out .myth-video { opacity: 0; transform: translateY(-18px) scale(1.02); transition: opacity 1.1s ease, transform 1.4s ease; }
