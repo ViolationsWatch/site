@@ -482,3 +482,17 @@ html.threshold-on { overflow: hidden; }
   .threshold .myth-r { right: -6vw; top: 5vh; height: 34vh; }
   .threshold .myth-key { opacity: .09; }
 }
+/* Threshold scenes from Sara's Athena drawings: revealed top to bottom, drifting, lifting away on close */
+.threshold .myth-img { opacity: .17; -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 55%); mask-image: linear-gradient(to bottom, #000 45%, transparent 55%);
+  -webkit-mask-size: 100% 300%; mask-size: 100% 300%; -webkit-mask-position: 0 100%; mask-position: 0 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  transition: -webkit-mask-position 3.6s cubic-bezier(.3,.1,.2,1), mask-position 3.6s cubic-bezier(.3,.1,.2,1), transform 1.4s ease, opacity 1.2s ease, filter 1.2s ease;
+  animation: myth-drift 9s ease-in-out both; }
+.threshold.in .myth-img { -webkit-mask-position: 0 0; mask-position: 0 0; }
+.threshold .myth-figure { left: 4vw; bottom: 5vh; height: 86vh; width: auto; }
+.threshold .myth-bust { left: -3vw; bottom: 7vh; height: 64vh; width: auto; }
+.threshold.out .myth-img { transform: translate(-16px, -28px) scale(1.03); opacity: 0; filter: blur(2px); }
+@media (max-aspect-ratio: 1/1) {
+  .threshold .myth-img { opacity: .12; }
+  .threshold .myth-figure { left: -8vw; bottom: 4vh; height: 44vh; }
+  .threshold .myth-bust { left: -12vw; bottom: 8vh; height: 32vh; }
+}
