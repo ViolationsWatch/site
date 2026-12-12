@@ -461,3 +461,24 @@ html.threshold-on { overflow: hidden; }
 .threshold .when { color: #f0c46b; }
 .threshold .skip { position: absolute; bottom: max(20px, env(safe-area-inset-bottom, 0px)); left: 0; right: 0; margin: 0; text-align: center; font-family: var(--mono); font-size: 11px; color: #6f86a0; }
 @media print { .threshold { display: none; } }
+/* Threshold line art: original drawings in white, drawn in, drifting, then unwinding as the quote fades */
+.threshold .myth-wrap { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.threshold .myth { position: absolute; fill: none; stroke: #eaf2f9; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; opacity: .2; transition: transform 1.4s ease, opacity 1.2s ease; }
+.threshold .myth path, .threshold .myth circle { stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; transition: stroke-dashoffset 3.4s cubic-bezier(.3,.1,.2,1); transition-delay: var(--d, 0s); }
+.threshold.in .myth path, .threshold.in .myth circle { stroke-dashoffset: 0; }
+.threshold.out .myth path, .threshold.out .myth circle { stroke-dashoffset: -1; transition-duration: 1.3s; transition-delay: 0s; }
+.threshold .myth-l { left: 3vw; top: 6vh; height: 88vh; width: auto; animation: myth-drift 9s ease-in-out both; }
+.threshold .myth-r { right: 3vw; top: 4vh; height: 90vh; width: auto; animation: myth-drift 9s ease-in-out .4s both reverse; }
+.threshold .myth-key { left: 0; width: 100%; height: 22px; opacity: .12; }
+.threshold .myth-top { top: 14px; } .threshold .myth-bot { bottom: 14px; transform: scaleY(-1); }
+.threshold.out .myth-l { transform: translate(-18px, -26px) scale(1.04); opacity: 0; }
+.threshold.out .myth-r { transform: translate(18px, -26px) scale(1.04); opacity: 0; }
+.threshold.out .myth-key { opacity: 0; }
+.threshold figure { position: relative; }
+@keyframes myth-drift { from { translate: 0 10px; } to { translate: 0 -10px; } }
+@media (max-aspect-ratio: 1/1) {
+  .threshold .myth { opacity: .14; }
+  .threshold .myth-l { left: -4vw; top: auto; bottom: 5vh; height: 34vh; }
+  .threshold .myth-r { right: -6vw; top: 5vh; height: 34vh; }
+  .threshold .myth-key { opacity: .09; }
+}
