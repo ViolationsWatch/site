@@ -3,9 +3,8 @@
 # Needs the repository secret BUTTONDOWN_API_KEY (Settings > Secrets and variables > Actions).
 name: weekly-brief
 
+# The Friday schedule was switched off on 12 Dec 2026: the regional subscriber briefs replace it. It can still be run by hand.
 on:
-  schedule:
-    - cron: "37 6 * * 5"        # Fridays 06:37 UTC, after the morning log update
   workflow_dispatch: {}
 
 permissions:

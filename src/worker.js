@@ -335,6 +335,9 @@ const html = (body, status = 200, extra = {}) => new Response(body, {status, hea
 // field catches simple bots. If TURNSTILE_SECRET is set (Cloudflare Turnstile), the form's token is checked too.
 const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 const CONSENT = 'Get exclusive content and updates by email. Address used only to send these emails; unsubscribe any time.';
+// Regional issues: each box on the form is one Buttondown tag; each day's issue goes only to that region's subscribers.
+const REGIONS = {ea: 'Eastern Africa and the Great Lakes', wcsa: 'West, Central and Southern Africa', mena: 'Middle East and North Africa',
+  eca: 'Europe and Central Asia', asia: 'Asia', americas: 'Americas'};
 async function subscribe(request, env, ctx) {
   const wantsJson = (request.headers.get('Accept') || '').includes('application/json');
   const done = (status, code) => wantsJson
@@ -346,6 +349,8 @@ async function subscribe(request, env, ctx) {
   if (String(form.get('website') || '').trim()) return done(200, 'ok'); // honeypot filled in: pretend it worked, store nothing
   const email = String(form.get('email') || '').trim().toLowerCase();
   if (email.length > 254 || !EMAIL.test(email)) return done(400, 'invalid');
+  let regions = [...new Set(form.getAll('region').map(String))].filter((k) => REGIONS[k]).map((k) => REGIONS[k]);
+  if (!regions.length) regions = [REGIONS.ea]; // nothing ticked: the Eastern Africa issue, as the form shows by default
   if (env.TURNSTILE_SECRET) {
     const body = new FormData();
     body.append('secret', env.TURNSTILE_SECRET);
@@ -359,8 +364,8 @@ async function subscribe(request, env, ctx) {
     const r = await env.SIGNUPS.prepare('INSERT OR IGNORE INTO signups (email, created_at, source, consent) VALUES (?1, ?2, ?3, ?4)')
       .bind(email, new Date().toISOString(), 'homepage', CONSENT).run();
     if (r && r.meta && r.meta.changes > 0 && ctx) ctx.waitUntil((async () => {
-      const bd = await toButtondown(env, email, request.headers.get('Referer'));
-      if (env.NOTIFY && env.NOTIFY_TO) await notify(env, email, bd);
+      const bd = await toButtondown(env, email, request.headers.get('Referer'), regions);
+      if (env.NOTIFY && env.NOTIFY_TO) await notify(env, email, bd + (bd ? ' Regions: ' + regions.join('; ') + '.' : ''));
     })().catch(() => {}));
   } catch (e) { return done(500, 'error'); }
   return done(200, 'ok');
@@ -370,15 +375,20 @@ async function subscribe(request, env, ctx) {
 // Buttondown (optional, only when the BUTTONDOWN_API_KEY secret is set): adds the address to the newsletter list. Buttondown
 // then sends its own confirmation email, and nothing else is sent until the person confirms (double opt-in). The address
 // is also kept here in D1 as before. Returns a short line for the notification email.
-async function toButtondown(env, email, referer) {
+async function toButtondown(env, email, referer, regions) {
   if (!env.BUTTONDOWN_API_KEY) return '';
   try {
-    const r = await fetch('https://api.buttondown.com/v1/subscribers', {
+    const post = (tags, meta) => fetch('https://api.buttondown.com/v1/subscribers', {
       method: 'POST',
       headers: {'Authorization': 'Token ' + env.BUTTONDOWN_API_KEY, 'Content-Type': 'application/json'},
-      body: JSON.stringify({email_address: email, type: 'unactivated', utm_source: 'homepage-form', referrer_url: referer || 'https://violationswatch.org/'}),
+      body: JSON.stringify({email_address: email, type: 'unactivated', ...(tags && tags.length ? {tags} : {}), ...(meta ? {metadata: {regions: (regions || []).join('; ')}} : {}), utm_source: 'homepage-form', referrer_url: referer || 'https://violationswatch.org/'}),
     });
-    if (r.status === 201) return 'Buttondown: added; they have been sent a confirmation email.';
+    // regions as Buttondown tags (Basic plan or higher); if refused, keep them in metadata; if that is refused too, add the address alone
+    let r = await post(regions || [], true);
+    let note = '';
+    if (r.status === 403) { r = await post([], true); note = ' (regions saved in Buttondown metadata, as tags need its Basic plan)'; }
+    if (r.status === 403 || r.status === 400 && note) { r = await post([], false); note = ' (regions not saved in Buttondown; see this email)'; }
+    if (r.status === 201) return 'Buttondown: added; they have been sent a confirmation email' + note + '.';
     let code = ''; try { const j = await r.json(); code = j.code || j.detail || ''; } catch (e) { /* no body */ }
     return 'Buttondown: not added (HTTP ' + r.status + (code ? ', ' + code : '') + '). Add them by hand if needed.';
   } catch (e) { return 'Buttondown: could not be reached. Add them by hand if needed.'; }
