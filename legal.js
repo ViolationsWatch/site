@@ -1,3 +1,12 @@
+// What binds a non-state perpetrator, by conflict classification (reviewed 13 Dec 2026).
+const VW_NONSTATE = (ctx) => {
+  const st = 'Human rights treaties bind the state, which must take steps to protect people and investigate.';
+  if (ctx === 'none') return 'No armed conflict is recorded here, so international humanitarian law does not apply: the acts fall under domestic criminal law and the state’s human rights duties. ' + st + ' Some acts, such as crimes against humanity, can be international crimes without an armed conflict.';
+  if (ctx === 'niac' || ctx === 'mixed') return 'Armed groups that are party to a non-international armed conflict are bound by Common Article 3 and customary IHL, and by Additional Protocol II where its conditions are met. ' + st;
+  if (ctx === 'iac') return 'Armed groups taking part in the fighting are bound by customary IHL. ' + st;
+  return 'If the violence amounts to an armed conflict, armed groups that are party to it are bound by Common Article 3 and customary IHL; if it does not, domestic criminal law and the state’s human rights duties apply. ' + st;
+};
+
 // Civic-space cases (speech, protest, association, the press) are human rights cases even where the country is at war,
 // unless the reports tie them to the fighting. Returns 'hr' (human rights law only), 'hr-first' (a killing in a contested
 // or unclassified context with no sign of a link to hostilities) or null (use the country's conflict context as usual).
@@ -87,7 +96,7 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       if (c.maritime) s.push(SEA_WHY);
       const p = r.perpetrator ? 'The alleged perpetrator, ' + String(r.perpetrator).replace(/\.$/, '') + ',' : null;
       if (r.actor_type === 'state') s.push((p || 'The alleged perpetrator') + ' is a state actor, so that state’s human rights treaty obligations apply directly' + (mode === 'hr' ? '.' : ', alongside IHL where there is an armed conflict.'));
-      else if (r.actor_type === 'non-state') s.push((p || 'The alleged perpetrator') + ' is a non-state actor: armed groups are bound by ' + (c.context === 'niac' || c.context === 'contested' ? 'Common Article 3 and customary IHL' : 'customary IHL') + ', while human rights treaties bind the state, which must protect people and investigate.');
+      else if (r.actor_type === 'non-state') s.push((p || 'The alleged perpetrator') + ' is a non-state actor. ' + VW_NONSTATE(c.context));
       else if (r.category === 'violation' && 'actor_type' in r) s.push('The perpetrator is not identified, which matters for attribution and for whether IHL governs the act.');
       if (c.context !== 'none' && mode !== 'hr') s.push('The Rome Statute provisions indicate which international crimes the facts could amount to; ICC jurisdiction depends on the state concerned.');
       const cav = r.counterclaim || r.contested;
