@@ -6,7 +6,18 @@
 <description>New incidents reported in Nigeria. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/nigeria.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 11 Dec 2026 11:25:03 GMT</pubDate>
+<pubDate>Sat, 12 Dec 2026 14:18:15 GMT</pubDate>
+<item>
+<title>Bandits attack Kungurki Ward, Kaura Namoda LGA, Zamfara State, on the night of 11 Dec, killing at least 10 people, abducting several and setting properties ablaze; Amnesty International condemns the attack (Daily Nigerian, Blueprint)</title>
+<link>https://violationswatch.org/#VW-2026-4631</link>
+<guid isPermaLink="false">VW-2026-4631</guid>
+<pubDate>Sat, 12 Dec 2026 14:18:15 GMT</pubDate>
+<category>Nigeria</category>
+<category>Killing of civilians</category>
+<category>Abduction &amp; hostage-taking</category>
+<category>Destruction of property</category>
+<description>Unverified lead (High priority). Kungurki (Kaura Namoda), Zamfara, Nigeria. Types: Killing of civilians, Abduction &amp; hostage-taking, Destruction of property. Alleged perpetrator: Armed bandits. Reported casualties: 10 killed. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4631</description>
+</item>
 <item>
 <title>Gunmen kill two Fulani herders and rustle 120 cattle in Plateau State, MACBAN says; troops later recover 36 cattle from Berom militias (Daily Trust, TheCable, Zagazola)</title>
 <link>https://violationswatch.org/#VW-2026-4583</link>
@@ -14,7 +25,7 @@
 <pubDate>Fri, 11 Dec 2026 11:25:03 GMT</pubDate>
 <category>Nigeria</category>
 <category>Killing of civilians</category>
-<description>Unverified lead (High priority). Dorowan Dan Mallam (Jos South), Plateau, Nigeria. Types: Killing of civilians. Alleged perpetrator: Berom militias (as alleged by MACBAN and Zagazola). Reported casualties: 2 killed. Disputed or caveats: Attribution to Berom militias comes from MACBAN (herders association) and Zagazola Makama (security-aligned). 9 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4583</description>
+<description>Unverified lead (High priority). Dorowan Dan Mallam (Jos South), Plateau, Nigeria. Types: Killing of civilians. Alleged perpetrator: Berom militias (as alleged by MACBAN and Zagazola). Reported casualties: 2 killed. Disputed or caveats: Attribution to Berom militias comes from MACBAN (herders association) and Zagazola Makama (security-aligned). 10 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4583</description>
 </item>
 <item>
 <title>Bandits kill a police corporal and abduct 45 people in fresh attacks on communities in Taraba and Zamfara states (Leadership, Daily Trust)</title>
@@ -254,7 +265,7 @@
 <pubDate>Mon, 30 Nov 2026 14:34:31 GMT</pubDate>
 <category>Nigeria</category>
 <category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Barkin Ladi, Plateau, Nigeria. Types: Killing of civilians. Alleged perpetrator: suspected Berom militia (as reported). Reported casualties: 1-5 killed. Disputed or caveats: Five deaths reported only by a Facebook video of community leaders; attribution by the victims' community. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3057</description>
+<description>Unverified lead (Medium priority). Barkin Ladi, Plateau, Nigeria. Types: Killing of civilians. Alleged perpetrator: suspected Berom militia (as reported). Reported casualties: 1-5 killed. Disputed or caveats: Five deaths reported only by a Facebook video of community leaders; attribution by the victims' community. 11 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3057</description>
 </item>
 <item>
 <title>A 13-year-old herder is reported killed while grazing in Kimis village, Bassa LGA, Plateau State, on 28 Nov; the attackers are not identified (Daily Trust)</title>
@@ -566,15 +577,6 @@
 <category>Nigeria</category>
 <category>Abduction &amp; hostage-taking</category>
 <description>Unverified lead (High priority). Chikun, Kaduna, Nigeria. Types: Abduction &amp; hostage-taking. Alleged perpetrator: Armed bandits. Grave violations against children: Abduction. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1019</description>
-</item>
-<item>
-<title>Suspected militia kill two travellers on the Taddai-Hurti road, Bokkos LGA, Plateau State (Daily Post)</title>
-<link>https://violationswatch.org/#VW-2026-1017</link>
-<guid isPermaLink="false">VW-2026-1017</guid>
-<pubDate>Tue, 17 Nov 2026 16:58:01 GMT</pubDate>
-<category>Nigeria</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Bokkos, Plateau, Nigeria. Types: Killing of civilians. Alleged perpetrator: Suspected Fulani militia. Reported casualties: 2 killed. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1017</description>
 </item>
 </channel>
 </rss>
