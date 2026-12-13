@@ -6,7 +6,17 @@
 <description>New incidents reported in Yemen. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/yemen.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sun, 13 Dec 2026 03:55:50 GMT</pubDate>
+<pubDate>Sun, 13 Dec 2026 18:28:25 GMT</pubDate>
+<item>
+<title>Houthi shelling and sniper fire on residential areas of Taiz city and its countryside on 13 Dec kill two children and injure 17 civilians, including children, women and older people, the Yemeni government-affiliated news agency and Taiz siege affairs office say (Middle East Eye, Al Jazeera)</title>
+<link>https://violationswatch.org/#VW-2026-4692</link>
+<guid isPermaLink="false">VW-2026-4692</guid>
+<pubDate>Sun, 13 Dec 2026 18:28:25 GMT</pubDate>
+<category>Yemen</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (High priority). Taiz, Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Houthis (Ansar Allah). Reported casualties: 2 killed, 17 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from the Saudi-backed Yemeni government-affiliated news agency and the Taiz siege affairs office (a party to the conflict); NewsYemen is close to the government; no Houthi comment reported. Same campaign of shelling as VW-2026-4641 (11-12 Dec). 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4692</description>
+</item>
 <item>
 <title>Saudi air strikes on Saada and Hodeidah on 12-13 Dec kill nine people, including six children, the Houthis say (AP); Riyadh says it intercepted a Houthi drone</title>
 <link>https://violationswatch.org/#VW-2026-4655</link>
@@ -15,7 +25,7 @@
 <category>Yemen</category>
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Saada, Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Saudi-led coalition (alleged). Reported casualties: 9 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Houthi account reported by AP; Saudi Arabia has not commented on the strike in these reports. First reported by a partisan Telegram channel. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4655</description>
+<description>Unverified lead (High priority). Saada, Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Saudi-led coalition (alleged). Reported casualties: 9 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Houthi account reported by AP; Saudi Arabia has not commented on the strike in these reports. First reported by a partisan Telegram channel. 9 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4655</description>
 </item>
 <item>
 <title>Houthis say Saudi-led coalition air strikes hit the Faculty of Veterinary Medicine at Sanaa University around 10 Dec, wounding 8 to 12 students and staff; the coalition calls the allegation baseless (Xinhua)</title>
@@ -594,16 +604,6 @@
 <category>Yemen</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (Medium priority). Razih district, Saada, Yemen. Types: Killing of civilians. Alleged perpetrator: Saudi border guards (attributed). Reported casualties: 1 killed, 3 injured. Disputed or caveats: Single party-affiliated source (Houthi-run health ministry via pro-Axis channel). 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0627</description>
-</item>
-<item>
-<title>Houthi shelling of a residential area south of Taiz kills a child; a woman killed or injured and up to six civilians wounded (pro-government outlet)</title>
-<link>https://violationswatch.org/#VW-2026-0618</link>
-<guid isPermaLink="false">VW-2026-0618</guid>
-<pubDate>Sat, 14 Nov 2026 17:04:00 GMT</pubDate>
-<category>Yemen</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Al-Misrakh and Saber Al-Mawadim districts, south of Taiz, Yemen. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Houthis (Ansar Allah) (attributed). Reported casualties: 1-2 killed, 1-7 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Single pro-government outlet (Yemen Online); its two reports give different figures. Also reported by Sabq (Saudi outlet, citing Yemen's Interior Ministry), which names the Al-Aqrud area and gives a 12-year-old killed and 6 wounded incl. 2 women; both sources are aligned with one side. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0618</description>
 </item>
 </channel>
 </rss>
