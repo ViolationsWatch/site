@@ -6,8 +6,6 @@
 // wrangler.jsonc sends only those paths here first ("run_worker_first"); all other requests go straight to the files.
 // The data is read from the deployed static files (env.ASSETS), so the daily data commit updates these pages too.
 
-import {EmailMessage} from 'cloudflare:email';
-
 const SITE = 'https://violationswatch.org';
 const ID = /^VW-\d{4}-\d{4}$/;
 const TTL = 60 * 1000; // re-read the data files at most once a minute per Worker instance
@@ -331,7 +329,7 @@ const html = (body, status = 200, extra = {}) => new Response(body, {status, hea
 /* ---------- email sign-up ---------- */
 // The homepage form posts here. Only the address, the time and the form's consent text are stored, in Sara's own
 // D1 database (binding SIGNUPS); no IP address, no tracking. With the BUTTONDOWN_API_KEY secret set, the address is also
-// passed to Buttondown, which emails the person once to confirm (double opt-in); this Worker only ever emails Sara. A hidden "website"
+// passed to Buttondown, which emails the person once to confirm (double opt-in); this Worker sends no email itself. A hidden "website"
 // field catches simple bots. If TURNSTILE_SECRET is set (Cloudflare Turnstile), the form's token is checked too.
 const EMAIL = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/;
 const CONSENT = 'Get exclusive content and updates by email. Address used only to send these emails; unsubscribe any time.';
@@ -363,21 +361,20 @@ async function subscribe(request, env, ctx) {
     await env.SIGNUPS.prepare('CREATE TABLE IF NOT EXISTS signups (email TEXT PRIMARY KEY, created_at TEXT NOT NULL, source TEXT, consent TEXT)').run();
     const r = await env.SIGNUPS.prepare('INSERT OR IGNORE INTO signups (email, created_at, source, consent) VALUES (?1, ?2, ?3, ?4)')
       .bind(email, new Date().toISOString(), 'homepage', CONSENT).run();
-    // A new address: hand it to Buttondown and tell Sara. An address already in D1 (signed up before, perhaps before
-    // Buttondown was connected, or never confirmed): hand it to Buttondown again, which ignores real duplicates.
-    const isNew = !!(r && r.meta && r.meta.changes > 0);
+    // Every address (new, or already in D1 from an earlier sign-up) is handed to Buttondown, which ignores real duplicates.
+    // No alert email to Sara any more (stopped 14 Dec 2026 at her choice: Cloudflare-sent mail fails the domain's
+    // Proton SPF/DKIM/DMARC). A Buttondown failure is only written to the Worker log (Workers > violationswatch > Logs).
     if (ctx) ctx.waitUntil((async () => {
       const bd = await toButtondown(env, email, request.headers.get('Referer'), regions);
-      if (env.NOTIFY && env.NOTIFY_TO && (isNew || /added/.test(bd) && !/not added/.test(bd))) await notify(env, email, (isNew ? '' : 'Signed up again. ') + bd + (bd ? ' Regions: ' + regions.join('; ') + '.' : ''));
+      if (/not added|could not be reached/.test(bd)) console.log('sign-up not passed to Buttondown: ' + bd.replace(/^Buttondown: /, ''));
     })().catch(() => {}));
   } catch (e) { return done(500, 'error'); }
   return done(200, 'ok');
 }
 
-// one short plain-text email to Sara per new address (send_email binding NOTIFY; the destination is fixed in wrangler.jsonc)
 // Buttondown (optional, only when the BUTTONDOWN_API_KEY secret is set): adds the address to the newsletter list. Buttondown
 // then sends its own confirmation email, and nothing else is sent until the person confirms (double opt-in). The address
-// is also kept here in D1 as before. Returns a short line for the notification email.
+// is also kept here in D1 as before. Returns a short line saying what happened.
 async function toButtondown(env, email, referer, regions) {
   if (!env.BUTTONDOWN_API_KEY) return '';
   try {
@@ -398,33 +395,6 @@ async function toButtondown(env, email, referer, regions) {
     const last = await why(r);
     return 'Buttondown: not added (first try: ' + first + '; last: HTTP ' + r.status + (last ? ', ' + last : '') + '). Add them by hand if needed.';
   } catch (e) { return 'Buttondown: could not be reached. Add them by hand if needed.'; }
-}
-
-async function notify(env, email, bd) {
-  const from = env.NOTIFY_FROM || 'signups@violationswatch.org';
-  const when = new Date().toLocaleString('en-GB', {timeZone: 'Europe/London', day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'});
-  let total = '';
-  try { const c = await env.SIGNUPS.prepare('SELECT COUNT(*) AS n FROM signups').first(); total = c ? String(c.n) : ''; } catch (e) { total = ''; }
-  const id = '<' + crypto.randomUUID() + '@violationswatch.org>';
-  const raw = [
-    'From: Violations Watch sign-ups <' + from + '>',
-    'To: ' + env.NOTIFY_TO,
-    'Subject: New email sign-up' + (total ? ' (' + total + ' in total)' : ''),
-    'Message-ID: ' + id,
-    'Date: ' + new Date().toUTCString(),
-    'MIME-Version: 1.0',
-    'Content-Type: text/plain; charset=utf-8',
-    'Content-Transfer-Encoding: 8bit',
-    '',
-    'New sign-up from the violationswatch.org homepage form:',
-    '',
-    email,
-    when + ' (UK time)' + (total ? ', ' + total + ' sign-ups in total' : ''),
-    '',
-    ...(bd ? [bd, ''] : []),
-    'The full list is in Cloudflare: D1 SQLite Database > vw-signups > Console.',
-  ].join('\r\n');
-  await env.NOTIFY.send(new EmailMessage(from, env.NOTIFY_TO, raw));
 }
 
 export default {
