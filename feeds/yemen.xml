@@ -6,7 +6,17 @@
 <description>New incidents reported in Yemen. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/yemen.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sun, 13 Dec 2026 18:28:25 GMT</pubDate>
+<pubDate>Sun, 13 Dec 2026 22:36:37 GMT</pubDate>
+<item>
+<title>Houthi shelling hits Al-Thawra hospital in Taiz city on 13 Dec amid heavy fighting on the city's fronts, with deaths and injuries reported, Yemeni government forces say (Al Jazeera, Middle East Eye)</title>
+<link>https://violationswatch.org/#VW-2026-4701</link>
+<guid isPermaLink="false">VW-2026-4701</guid>
+<pubDate>Sun, 13 Dec 2026 22:36:37 GMT</pubDate>
+<category>Yemen</category>
+<category>Attacks on healthcare &amp; aid</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (High priority). Taiz city, Yemen. Types: Attacks on healthcare &amp; aid, Air / drone / artillery strike. Alleged perpetrator: Houthis (Ansar Allah). Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: Account of Yemeni government forces and Al Jazeera's sources; the Houthis have not commented. The 'over 100 killed' in the same reports refers mainly to fighters in the clashes, not to this shelling. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4701</description>
+</item>
 <item>
 <title>Houthi shelling and sniper fire on residential areas of Taiz city and its countryside on 13 Dec kill two children and injure 17 civilians, including children, women and older people, the Yemeni government-affiliated news agency and Taiz siege affairs office say (Middle East Eye, Al Jazeera)</title>
 <link>https://violationswatch.org/#VW-2026-4692</link>
@@ -595,15 +605,6 @@
 <category>Killing of civilians</category>
 <category>Forced displacement</category>
 <description>Unverified lead (High priority). Khor Umairah (Lahj), Yemen. Types: Air / drone / artillery strike, Killing of civilians, Forced displacement. Alleged perpetrator: Houthis (Ansar Allah). Reported casualties: 8 killed, 14 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Attribution and toll from the Yemeni government side; 17 killed and injured combined. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0761</description>
-</item>
-<item>
-<title>Saudi border guard fire kills one civilian and injures three in Razih district, Saada (Houthi-run health ministry)</title>
-<link>https://violationswatch.org/#VW-2026-0627</link>
-<guid isPermaLink="false">VW-2026-0627</guid>
-<pubDate>Sat, 14 Nov 2026 18:36:23 GMT</pubDate>
-<category>Yemen</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Razih district, Saada, Yemen. Types: Killing of civilians. Alleged perpetrator: Saudi border guards (attributed). Reported casualties: 1 killed, 3 injured. Disputed or caveats: Single party-affiliated source (Houthi-run health ministry via pro-Axis channel). 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0627</description>
 </item>
 </channel>
 </rss>
