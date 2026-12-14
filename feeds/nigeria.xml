@@ -6,7 +6,26 @@
 <description>New incidents reported in Nigeria. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/nigeria.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sat, 12 Dec 2026 14:18:15 GMT</pubDate>
+<pubDate>Mon, 14 Dec 2026 16:10:19 GMT</pubDate>
+<item>
+<title>Suspected militia kill farmer Yakubu Sunday, 40, while he travels to his farm near Anvia village, Plateau State (Zagazola Makama)</title>
+<link>https://violationswatch.org/#VW-2026-4737</link>
+<guid isPermaLink="false">VW-2026-4737</guid>
+<pubDate>Mon, 14 Dec 2026 16:10:19 GMT</pubDate>
+<category>Nigeria</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (Medium priority). Anvia, Plateau, Nigeria. Types: Killing of civilians. Alleged perpetrator: Suspected Fulani militia (as reported). Reported casualties: 1 killed. Disputed or caveats: Attribution as reported by Zagazola Makama, a security-focused outlet; no police statement in the summary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4737</description>
+</item>
+<item>
+<title>Gunmen attack a commercial bus and travellers around Agbungbun, Ede South LGA, Osun State, on 13 Dec, killing one to five people and abducting others (Legit.ng, Truth Nigeria)</title>
+<link>https://violationswatch.org/#VW-2026-4736</link>
+<guid isPermaLink="false">VW-2026-4736</guid>
+<pubDate>Mon, 14 Dec 2026 12:41:02 GMT</pubDate>
+<category>Nigeria</category>
+<category>Killing of civilians</category>
+<category>Abduction &amp; hostage-taking</category>
+<description>Unverified lead (Medium priority). Agbungbun, Ede South, Osun, Nigeria. Types: Killing of civilians, Abduction &amp; hostage-taking. Alleged perpetrator: Unidentified gunmen (suspected herder militia per Truth Nigeria). Reported casualties: 1-5 killed. Disputed or caveats: Legit.ng reports one passenger killed; Truth Nigeria (advocacy outlet) reports five killed and attributes the attack to Fulani militia. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4736</description>
+</item>
 <item>
 <title>Bandits attack Kungurki Ward, Kaura Namoda LGA, Zamfara State, on the night of 11 Dec, killing at least 10 people, abducting several and setting properties ablaze; Amnesty International condemns the attack (Daily Nigerian, Blueprint)</title>
 <link>https://violationswatch.org/#VW-2026-4631</link>
@@ -559,24 +578,6 @@
 <category>Killing of civilians</category>
 <category>Abduction &amp; hostage-taking</category>
 <description>Unverified lead (Medium priority). Sabon Gida, Zamfara, Nigeria. Types: Killing of civilians, Abduction &amp; hostage-taking. Alleged perpetrator: Suspected bandits. Reported casualties: 2 killed. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1177</description>
-</item>
-<item>
-<title>Gunmen kill 11 in a Plateau State community; nine buried in a mass grave, a local leader says (The Sun Nigeria)</title>
-<link>https://violationswatch.org/#VW-2026-1018</link>
-<guid isPermaLink="false">VW-2026-1018</guid>
-<pubDate>Wed, 18 Nov 2026 02:24:39 GMT</pubDate>
-<category>Nigeria</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Zwaghal village, Jipal District, Mangu LGA, Plateau, Nigeria. Types: Killing of civilians. Alleged perpetrator: Gunmen; a local leader alleges Fulani militia. Reported casualties: 11 killed. Disputed or caveats: Tolls differ: 11 (The Sun), at least 9 (Daily Trust, citing the Mwaghavul Development Association), 3 killed and several missing in an early count (Leadership); Sahara Reporters says 10 were buried. Attackers not named by the new sources; the mass grave detail is from The Sun only. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1018</description>
-</item>
-<item>
-<title>Armed bandits abduct nine people, including five children, in attacks on three communities in Chikun LGA, Kaduna State</title>
-<link>https://violationswatch.org/#VW-2026-1019</link>
-<guid isPermaLink="false">VW-2026-1019</guid>
-<pubDate>Tue, 17 Nov 2026 17:31:30 GMT</pubDate>
-<category>Nigeria</category>
-<category>Abduction &amp; hostage-taking</category>
-<description>Unverified lead (High priority). Chikun, Kaduna, Nigeria. Types: Abduction &amp; hostage-taking. Alleged perpetrator: Armed bandits. Grave violations against children: Abduction. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1019</description>
 </item>
 </channel>
 </rss>
