@@ -6,7 +6,16 @@
 <description>New incidents reported in Nigeria. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/nigeria.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Mon, 14 Dec 2026 18:58:39 GMT</pubDate>
+<pubDate>Tue, 15 Dec 2026 05:19:00 GMT</pubDate>
+<item>
+<title>Youths protest at a police station in Ovwian, Udu LGA, Delta State, after Isaac Samali is allegedly killed by officers of the Police Anti-Cultism Unit on Igbiki Road (Daily Trust)</title>
+<link>https://violationswatch.org/#VW-2026-4807</link>
+<guid isPermaLink="false">VW-2026-4807</guid>
+<pubDate>Tue, 15 Dec 2026 05:19:00 GMT</pubDate>
+<category>Nigeria</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (Medium priority). Ovwian (Udu LGA), Delta, Nigeria. Types: Killing of civilians. Alleged perpetrator: Nigeria Police Force (Anti-Cultism Unit), allegedly. Reported casualties: 1 killed. Disputed or caveats: Allegation by residents; police account not given in the summary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4807</description>
+</item>
 <item>
 <title>Suspected bandits kill five residents of Gigani village, Rabah LGA, Sokoto State, and rustle camels and sheep</title>
 <link>https://violationswatch.org/#VW-2026-4767</link>
@@ -568,15 +577,6 @@
 <category>Nigeria</category>
 <category>Abduction &amp; hostage-taking</category>
 <description>Unverified lead (Medium priority). Dukkuma community, Sabon Birni LGA, Sokoto, Nigeria. Types: Abduction &amp; hostage-taking. Alleged perpetrator: Bandits. 6 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1359</description>
-</item>
-<item>
-<title>Farmer–herder clash in Jigawa State, Nigeria, leaves three dead and two injured (Daily Trust, New Telegraph, Daily Post)</title>
-<link>https://violationswatch.org/#VW-2026-1358</link>
-<guid isPermaLink="false">VW-2026-1358</guid>
-<pubDate>Wed, 18 Nov 2026 23:47:32 GMT</pubDate>
-<category>Nigeria</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Wauta Fulani Settlement, Rafin Marke Ward, Kanya District, Garki LGA, Jigawa, Nigeria. Types: Killing of civilians. Alleged perpetrator: Farmers and herders (communal clash). Reported casualties: 3 killed, 2 injured. 8 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1358</description>
 </item>
 </channel>
 </rss>
