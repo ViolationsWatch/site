@@ -6,7 +6,17 @@
 <description>New incidents reported in Yemen. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/yemen.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Mon, 14 Dec 2026 03:22:14 GMT</pubDate>
+<pubDate>Mon, 14 Dec 2026 22:04:52 GMT</pubDate>
+<item>
+<title>Houthi shelling of residential areas of Taiz city and countryside on 14 Dec kills five civilians and injures 19, including a mother and daughter killed in al-Matar neighbourhood, government sources say</title>
+<link>https://violationswatch.org/#VW-2026-4771</link>
+<guid isPermaLink="false">VW-2026-4771</guid>
+<pubDate>Mon, 14 Dec 2026 22:04:52 GMT</pubDate>
+<category>Yemen</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (High priority). Taiz city (al-Matar), Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Houthi forces (Ansar Allah). Reported casualties: 2-5 killed, 5-19 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from the Taiz governorate siege office and outlets close to the Yemeni government (Yemen Monitor, Saba); no independent confirmation yet. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4771</description>
+</item>
 <item>
 <title>Saudi-led coalition airstrike on Bajil hospital, Hodeidah governorate, early on 14 Dec kills seven people and wounds nine, the Houthis say; AFP could not independently verify (L'Orient Today, Straits Times, Naharnet)</title>
 <link>https://violationswatch.org/#VW-2026-4703</link>
@@ -16,7 +26,7 @@
 <category>Killing of civilians</category>
 <category>Attacks on healthcare &amp; aid</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Bajil, Hodeidah, Yemen. Types: Killing of civilians, Attacks on healthcare &amp; aid, Air / drone / artillery strike. Alleged perpetrator: Saudi-led coalition (alleged by the Houthis). Reported casualties: 6-7 killed, 9 injured. Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: Houthi (party) account; AFP could not independently verify; the earlier pro-Axis Telegram figure was six killed. No coalition comment reported. 13 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4703</description>
+<description>Unverified lead (High priority). Bajil, Hodeidah, Yemen. Types: Killing of civilians, Attacks on healthcare &amp; aid, Air / drone / artillery strike. Alleged perpetrator: Saudi-led coalition (alleged by the Houthis). Reported casualties: 6-7 killed, 9 injured. Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: Houthi (party) account; AFP could not independently verify; the earlier pro-Axis Telegram figure was six killed. No coalition comment reported. 25 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4703</description>
 </item>
 <item>
 <title>Houthi shelling hits Al-Thawra hospital in Taiz city on 13 Dec amid heavy fighting on the city's fronts, with deaths and injuries reported, Yemeni government forces say (Al Jazeera, Middle East Eye)</title>
@@ -115,7 +125,7 @@
 <category>Yemen</category>
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (Critical priority). Saada, Sa'dah, Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Saudi-led coalition (Saudi air force). Reported casualties: 32-57 killed, 27 injured. Disputed or caveats: Casualty figures come from the Houthi-run health ministry and Houthi-aligned media, reported by Middle East Eye and Xinhua; the coalition has not commented in these reports. Detainees are protected persons; whether the facility had any military use is not reported. 25 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4568</description>
+<description>Unverified lead (Critical priority). Saada, Sa'dah, Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Saudi-led coalition (Saudi air force). Reported casualties: 32-57 killed, 27 injured. Disputed or caveats: Casualty figures come from the Houthi-run health ministry and Houthi-aligned media, reported by Middle East Eye and Xinhua; the coalition has not commented in these reports. Detainees are protected persons; whether the facility had any military use is not reported. 40 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4568</description>
 </item>
 <item>
 <title>Houthis tighten the siege of Taiz: vehicle movement halted, roads closed, water supplies blocked and communications cut as the siege passes its 70th day (Taiz siege-affairs office; AFP)</title>
@@ -595,16 +605,6 @@
 <category>Air / drone / artillery strike</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (High priority). Al Sarar quarter, Sanaa, Yemen. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Saudi-led coalition (alleged). Reported casualties: 3 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Houthi accusation (party to the conflict); not independently verified. 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0913</description>
-</item>
-<item>
-<title>Strike on a private fuel station in Harf Sufyan, Amran, Yemen, on 16 Nov: two reported killed and eight injured; Houthi health ministry blames Saudi Arabia (AP)</title>
-<link>https://violationswatch.org/#VW-2026-0762</link>
-<guid isPermaLink="false">VW-2026-0762</guid>
-<pubDate>Mon, 16 Nov 2026 03:20:03 GMT</pubDate>
-<category>Yemen</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Harf Sufyan, Amran, Yemen. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Saudi forces (as claimed). Reported casualties: 2 killed, 8 injured. Disputed or caveats: Figures from the Houthi-run health ministry, relayed by AP; Saudi Arabia made no immediate comment; not independently verified. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0762</description>
 </item>
 </channel>
 </rss>
