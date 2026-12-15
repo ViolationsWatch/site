@@ -6,7 +6,16 @@
 <description>New incidents reported in Iran. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/iran.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Mon, 14 Dec 2026 15:36:03 GMT</pubDate>
+<pubDate>Tue, 15 Dec 2026 10:53:10 GMT</pubDate>
+<item>
+<title>Iran executes a prisoner convicted of drug-related offences in Semnan or Birjand prison on 5 Dec, alongside a prisoner convicted of murder (HRANA)</title>
+<link>https://violationswatch.org/#VW-2026-4800</link>
+<guid isPermaLink="false">VW-2026-4800</guid>
+<pubDate>Tue, 15 Dec 2026 10:53:10 GMT</pubDate>
+<category>Iran</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (Medium priority). Iran. Types: Killing of civilians. Alleged perpetrator: Iranian judiciary. Reported casualties: 1 killed. Disputed or caveats: ICCPR art. 6(2) limits the death penalty to the most serious crimes (intentional killing); drug offences do not meet that threshold (HRC General Comment 36). 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4800</description>
+</item>
 <item>
 <title>Revolutionary Court of Yazd sentences Mohammad Saleh Mohammadi, arrested over the January 2026 protests, to 10 years in prison (HRANA)</title>
 <link>https://violationswatch.org/#VW-2026-4779</link>
@@ -583,15 +592,6 @@
 <category>Attacks on journalists</category>
 <category>Persecution &amp; repression</category>
 <description>Unverified lead (Medium priority). Iran. Types: Attacks on journalists, Persecution &amp; repression. Alleged perpetrator: Iranian judiciary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2272</description>
-</item>
-<item>
-<title>Iran executes three prisoners convicted of drug-related offences and murder in Nain and Sirjan prisons (HRANA)</title>
-<link>https://violationswatch.org/#VW-2026-2269</link>
-<guid isPermaLink="false">VW-2026-2269</guid>
-<pubDate>Wed, 25 Nov 2026 09:55:55 GMT</pubDate>
-<category>Iran</category>
-<category>Executions</category>
-<description>Unverified lead (Medium priority). Iran. Types: Executions. Alleged perpetrator: Iranian judiciary / prison authorities. Reported casualties: 3 killed. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2269</description>
 </item>
 </channel>
 </rss>
