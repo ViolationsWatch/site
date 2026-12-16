@@ -6,7 +6,27 @@
 <description>New incidents reported in Palestine (Gaza). Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/palestine-gaza.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Tue, 15 Dec 2026 13:04:38 GMT</pubDate>
+<pubDate>Tue, 15 Dec 2026 17:41:10 GMT</pubDate>
+<item>
+<title>Israeli drone strike on Salah al-Din Street near al-Zawayda, central Gaza, on 15 Dec kills a Palestinian, and a separate drone strike wounds two people in a tent sheltering displaced people in Khan Younis (Anadolu via US Muslims, Drop Site)</title>
+<link>https://violationswatch.org/#VW-2026-4882</link>
+<guid isPermaLink="false">VW-2026-4882</guid>
+<pubDate>Tue, 15 Dec 2026 17:41:10 GMT</pubDate>
+<category>Palestine (Gaza)</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). al-Zawayda, Deir al-Balah, Palestine (Gaza). Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Israeli armed forces. Reported casualties: 1 killed, 2 injured. Disputed or caveats: Casualty figures from Gaza hospital officials; the Israeli military has not commented in these reports. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4882</description>
+</item>
+<item>
+<title>A 29-year-old Gaza student shortlisted for an Irish scholarship dies in hospital on 12 Dec after being wounded in an Israeli airstrike in Gaza City (Trinity News)</title>
+<link>https://violationswatch.org/#VW-2026-4902</link>
+<guid isPermaLink="false">VW-2026-4902</guid>
+<pubDate>Tue, 15 Dec 2026 16:49:38 GMT</pubDate>
+<category>Palestine (Gaza)</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Gaza City, Palestine (Gaza). Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Israeli armed forces. Reported casualties: 1 killed. Disputed or caveats: Single source; date of the airstrike not given (he died on 12 Dec). 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4902</description>
+</item>
 <item>
 <title>Two Israeli missiles strike the gate of Al-Nibras Girls' School in Tel al-Hawa, Gaza City, on 15 Dec, causing panic among students (Drop Site News on X)</title>
 <link>https://violationswatch.org/#VW-2026-4797</link>
@@ -581,27 +601,6 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Medium priority). Palestine (Gaza). Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Israel Defense Forces. Reported casualties: 3 killed. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0508</description>
-</item>
-<item>
-<title>Israeli drone strike in the al-Nasr neighbourhood, west of Gaza City, kills one and wounds others, per Al-Shifa Medical Complex</title>
-<link>https://violationswatch.org/#VW-2026-0523</link>
-<guid isPermaLink="false">VW-2026-0523</guid>
-<pubDate>Wed, 11 Nov 2026 08:17:41 GMT</pubDate>
-<category>Palestine (Gaza)</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). al-Nasr neighbourhood, Gaza City, Palestine (Gaza). Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Israel Defense Forces (attributed). Reported casualties: 1 killed. Disputed or caveats: Relayed by a party-affiliated Telegram aggregator citing the hospital. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0523</description>
-</item>
-<item>
-<title>Israeli strikes hit a tent camp in Gaza, five killed</title>
-<link>https://violationswatch.org/#VW-2026-0428</link>
-<guid isPermaLink="false">VW-2026-0428</guid>
-<pubDate>Wed, 11 Nov 2026 02:27:08 GMT</pubDate>
-<category>Palestine (Gaza)</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<category>Forced displacement</category>
-<description>Unverified lead (Medium priority). Al-Nasr neighbourhood, Gaza City, Palestine (Gaza). Types: Killing of civilians, Air / drone / artillery strike, Forced displacement. Alleged perpetrator: Israel Defense Forces. Reported casualties: 2-5 killed. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0428</description>
 </item>
 </channel>
 </rss>

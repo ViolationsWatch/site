@@ -6,7 +6,16 @@
 <description>New incidents reported in Nigeria. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/nigeria.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Tue, 15 Dec 2026 05:19:00 GMT</pubDate>
+<pubDate>Tue, 15 Dec 2026 14:52:12 GMT</pubDate>
+<item>
+<title>Nigerian Press Council condemns an attack on Amadin Uyi, Bureau Chief of News Central Television, and demands an immediate investigation (Daily Trust)</title>
+<link>https://violationswatch.org/#VW-2026-4900</link>
+<guid isPermaLink="false">VW-2026-4900</guid>
+<pubDate>Tue, 15 Dec 2026 14:52:12 GMT</pubDate>
+<category>Nigeria</category>
+<category>Attacks on journalists</category>
+<description>Unverified lead (Medium priority). Nigeria. Types: Attacks on journalists. Alleged perpetrator: Unidentified attackers. Disputed or caveats: Details of the attack and the attackers not given in the summary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4900</description>
+</item>
 <item>
 <title>Youths protest at a police station in Ovwian, Udu LGA, Delta State, after Isaac Samali is allegedly killed by officers of the Police Anti-Cultism Unit on Igbiki Road (Daily Trust)</title>
 <link>https://violationswatch.org/#VW-2026-4807</link>
@@ -33,7 +42,7 @@
 <category>Nigeria</category>
 <category>Killing of civilians</category>
 <category>Abduction &amp; hostage-taking</category>
-<description>Unverified lead (Medium priority). Alagbede (Ifedayo LGA), Osun, Nigeria. Types: Killing of civilians, Abduction &amp; hostage-taking. Alleged perpetrator: Unidentified gunmen (bandits). Reported casualties: 2 killed. Disputed or caveats: Place and date not given in the snippet; may overlap the 14 Dec attacks in Sekona (Ede South) and Oke-Ila (Ifedayo). 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4769</description>
+<description>Unverified lead (Medium priority). Alagbede (Ifedayo LGA), Osun, Nigeria. Types: Killing of civilians, Abduction &amp; hostage-taking. Alleged perpetrator: Unidentified gunmen (bandits). Reported casualties: 2 killed. Disputed or caveats: Place and date not given in the snippet; may overlap the 14 Dec attacks in Sekona (Ede South) and Oke-Ila (Ifedayo). 6 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4769</description>
 </item>
 <item>
 <title>Anglican priest killed in Nasarawa State and a second pastor slain in Plateau State (Morning Star News)</title>
@@ -61,7 +70,7 @@
 <category>Nigeria</category>
 <category>Killing of civilians</category>
 <category>Abduction &amp; hostage-taking</category>
-<description>Unverified lead (Medium priority). Agbungbun, Ede South, Osun, Nigeria. Types: Killing of civilians, Abduction &amp; hostage-taking. Alleged perpetrator: Unidentified gunmen (suspected herder militia per Truth Nigeria). Reported casualties: 1-5 killed. Disputed or caveats: Legit.ng reports one passenger killed; Truth Nigeria (advocacy outlet) reports five killed and attributes the attack to Fulani militia. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4736</description>
+<description>Unverified lead (Medium priority). Agbungbun, Ede South, Osun, Nigeria. Types: Killing of civilians, Abduction &amp; hostage-taking. Alleged perpetrator: Unidentified gunmen (suspected herder militia per Truth Nigeria). Reported casualties: 1-5 killed. Disputed or caveats: Legit.ng reports one passenger killed; Truth Nigeria (advocacy outlet) reports five killed and attributes the attack to Fulani militia. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4736</description>
 </item>
 <item>
 <title>Bandits attack Kungurki Ward, Kaura Namoda LGA, Zamfara State, on the night of 11 Dec, killing at least 10 people, abducting several and setting properties ablaze; Amnesty International condemns the attack (Daily Nigerian, Blueprint)</title>
@@ -568,15 +577,6 @@
 <category>Nigeria</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (Medium priority). Takum, Taraba, Nigeria. Types: Killing of civilians. Alleged perpetrator: Unidentified gunmen. Reported casualties: 3 killed. Disputed or caveats: Single faith-focused outlet; date not stated. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1360</description>
-</item>
-<item>
-<title>Bandits abduct six residents and rustle livestock in an attack on a Sokoto State community (Daily Post, Vicinity FM)</title>
-<link>https://violationswatch.org/#VW-2026-1359</link>
-<guid isPermaLink="false">VW-2026-1359</guid>
-<pubDate>Thu, 19 Nov 2026 12:32:55 GMT</pubDate>
-<category>Nigeria</category>
-<category>Abduction &amp; hostage-taking</category>
-<description>Unverified lead (Medium priority). Dukkuma community, Sabon Birni LGA, Sokoto, Nigeria. Types: Abduction &amp; hostage-taking. Alleged perpetrator: Bandits. 6 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1359</description>
 </item>
 </channel>
 </rss>
