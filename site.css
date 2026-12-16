@@ -298,7 +298,7 @@ body { font-size: 16px; }
 .fresh-list a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 6px 8px; border-radius: 4px; color: var(--ink); text-decoration: none; font-size: 14px; }
 .fresh-list a:hover, .fresh-list a:focus-visible { background: var(--tint); }
 .fresh-hl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.fresh-loc { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.fresh-loc { font-size: 12px; color: var(--muted); white-space: normal; overflow-wrap: anywhere; min-width: 0; }
 @media (max-width: 700px) { .fresh-list a { grid-template-columns: auto minmax(0, 1fr); } .fresh-loc { display: none; } .fresh-hl { white-space: normal; } }
 
 /* Evidence at a glance on each incident row */
@@ -404,6 +404,7 @@ body { font-size: 16px; }
 .c-main { min-width: 0; }
 .c-main .meta { margin-top: 6px; }
 .c-place, .c-date, .c-src { font-size: 14px; color: #c9d6e4; padding-top: 1px; }
+.c-place { min-width: 0; overflow-wrap: anywhere; }
 .c-date, .c-src { font-family: var(--mono); font-size: 13px; }
 .dark .ledger .hl { font-weight: 500; }
 .dark .ledger .st-lead { background: #3a2e12; color: #f0c46b; }
