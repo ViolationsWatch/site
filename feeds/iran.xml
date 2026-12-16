@@ -6,7 +6,17 @@
 <description>New incidents reported in Iran. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/iran.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Tue, 15 Dec 2026 23:16:42 GMT</pubDate>
+<pubDate>Wed, 16 Dec 2026 13:39:41 GMT</pubDate>
+<item>
+<title>Iranian authorities arrest Kurdish blogger and citizen journalist Soheil Arabi when he reports to the Tehran prosecutor's office on 16 Dec, to serve a five-year prison sentence (Kolbarnews)</title>
+<link>https://violationswatch.org/#VW-2026-4941</link>
+<guid isPermaLink="false">VW-2026-4941</guid>
+<pubDate>Wed, 16 Dec 2026 13:39:41 GMT</pubDate>
+<category>Iran</category>
+<category>Attacks on journalists</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<description>Unverified lead (Medium priority). Tehran, Iran. Types: Attacks on journalists, Arbitrary detention &amp; disappearance. Alleged perpetrator: Iranian judiciary. Disputed or caveats: Single source: Kolbarnews (Kurdish rights outlet); the charges behind the sentence are not stated in the report. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4941</description>
+</item>
 <item>
 <title>Iranian Revolutionary Courts in Yazd Province sentence a 22-year-old Baloch prisoner, Younes Yousefzahi, to a total of 20 years and one day in prison over the January 2026 protests (Balochwarna citing the Balochistan Human Rights Documentation Network)</title>
 <link>https://violationswatch.org/#VW-2026-4896</link>
@@ -582,16 +592,6 @@
 <category>Torture &amp; ill-treatment</category>
 <category>Arbitrary detention &amp; disappearance</category>
 <description>Unverified lead (Medium priority). Tehran, Iran. Types: Attacks on journalists, Torture &amp; ill-treatment, Arbitrary detention &amp; disappearance. Alleged perpetrator: Iranian authorities. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2384</description>
-</item>
-<item>
-<title>Iran arrests and sentences journalists and suspends five news outlets; CPJ calls for their release</title>
-<link>https://violationswatch.org/#VW-2026-2385</link>
-<guid isPermaLink="false">VW-2026-2385</guid>
-<pubDate>Thu, 26 Nov 2026 14:00:52 GMT</pubDate>
-<category>Iran</category>
-<category>Attacks on journalists</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (Medium priority). Tehran; Kermanshah, Iran. Types: Attacks on journalists, Persecution &amp; repression. Alleged perpetrator: Iranian authorities. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2385</description>
 </item>
 </channel>
 </rss>
