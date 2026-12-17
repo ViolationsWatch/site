@@ -6,7 +6,16 @@
 <description>New incidents reported in Russia. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/russia.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 16 Dec 2026 14:34:15 GMT</pubDate>
+<pubDate>Thu, 17 Dec 2026 15:39:48 GMT</pubDate>
+<item>
+<title>Bryansk Oblast magistrate sentences OVD-Info analyst and lawyer Denis Shedov in absentia to 400 hours of compulsory labour on 10 Dec (OVD-Info)</title>
+<link>https://violationswatch.org/#VW-2026-5006</link>
+<guid isPermaLink="false">VW-2026-5006</guid>
+<pubDate>Thu, 17 Dec 2026 15:39:48 GMT</pubDate>
+<category>Russia</category>
+<category>Persecution &amp; repression</category>
+<description>Unverified lead (Medium priority). Bryansk Oblast, Russia. Types: Persecution &amp; repression. Alleged perpetrator: Russian judiciary. Disputed or caveats: Reported by OVD-Info, his own organisation (a recognised Russian rights group); the charge is described only as an administrative-turned-criminal 'violation' article in the summary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5006</description>
+</item>
 <item>
 <title>St Petersburg magistrate court punishes three activists of the anti-war Vesna movement, Ekaterina Goncharova, Bogdan Litvin and Ekaterina Bushkova, under the 'LGBT propaganda' article (OVD-Info)</title>
 <link>https://violationswatch.org/#VW-2026-4942</link>
@@ -165,7 +174,7 @@
 <category>Russia</category>
 <category>Arbitrary detention &amp; disappearance</category>
 <category>Persecution &amp; repression</category>
-<description>Unverified lead (Medium priority). Russia. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: Russian security services. Disputed or caveats: Friends reject the reported suspicion; her whereabouts after 11 Dec are not reported. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4712</description>
+<description>Unverified lead (Medium priority). Russia. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: Russian security services. Disputed or caveats: Friends reject the reported suspicion; her whereabouts after 11 Dec are not reported. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4712</description>
 </item>
 <item>
 <title>Russia's Justice Ministry adds four people and an independent school of journalism to its 'foreign agents' register (OVD-Info)</title>
@@ -565,16 +574,6 @@
 <category>Attacks on journalists</category>
 <category>Arbitrary detention &amp; disappearance</category>
 <description>Unverified lead (Medium priority). Sakhalin, Russia. Types: Attacks on journalists, Arbitrary detention &amp; disappearance. Alleged perpetrator: Russian authorities. Reported casualties: 0 killed. 9 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0503</description>
-</item>
-<item>
-<title>Ukrainian drone attack on Belgorod region kills one civilian and injures two</title>
-<link>https://violationswatch.org/#VW-2026-0458</link>
-<guid isPermaLink="false">VW-2026-0458</guid>
-<pubDate>Wed, 11 Nov 2026 13:11:18 GMT</pubDate>
-<category>Russia</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Belgorod Oblast, Russia. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Ukrainian armed forces. Reported casualties: 1 killed, 2 injured. Disputed or caveats: Russian official figures. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0458</description>
 </item>
 </channel>
 </rss>
