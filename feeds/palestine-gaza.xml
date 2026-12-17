@@ -6,12 +6,21 @@
 <description>New incidents reported in Palestine (Gaza). Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/palestine-gaza.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 16 Dec 2026 14:49:33 GMT</pubDate>
+<pubDate>Wed, 16 Dec 2026 17:38:06 GMT</pubDate>
+<item>
+<title>X account says shrapnel from an Israeli drone bomb injured four people, including an elderly woman and a child, in the Qatari-built Hamad camp east of Hamad city, north of Khan Younis, on 16 Dec</title>
+<link>https://violationswatch.org/#VW-2026-4969</link>
+<guid isPermaLink="false">VW-2026-4969</guid>
+<pubDate>Wed, 16 Dec 2026 17:38:06 GMT</pubDate>
+<category>Palestine (Gaza)</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Hamad (Qatari) camp, Khan Younis, Palestine (Gaza). Types: Air / drone / artillery strike. Alleged perpetrator: Israel Defense Forces. Reported casualties: 4 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Reported by one side only: an X/Telegram account (Resistance Toast, partisan/activist account, not verified); no independent confirmation. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4969</description>
+</item>
 <item>
 <title>Two-day-old conjoined twins die in Gaza after the Israeli siege blocks their urgent medical evacuation, the Gaza health ministry had warned (Middle East Eye)</title>
 <link>https://violationswatch.org/#VW-2026-4926</link>
 <guid isPermaLink="false">VW-2026-4926</guid>
-<pubDate>Wed, 16 Dec 2026 14:49:33 GMT</pubDate>
+<pubDate>Wed, 16 Dec 2026 12:04:20 GMT</pubDate>
 <category>Palestine (Gaza)</category>
 <category>Starvation &amp; siege</category>
 <category>Attacks on healthcare &amp; aid</category>
@@ -25,7 +34,7 @@
 <category>Palestine (Gaza)</category>
 <category>Air / drone / artillery strike</category>
 <category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Nuseirat, Deir al-Balah, Palestine (Gaza). Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Israel Defense Forces. Reported casualties: 1 killed, 2+ injured. Disputed or caveats: Reported by one side only: partisan Telegram channels (Sonia, Resistance Toast); no independent confirmation. The man killed is the son of a Hamas political bureau member; whether he took part in hostilities is not stated. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4924</description>
+<description>Unverified lead (Medium priority). Nuseirat, Deir al-Balah, Palestine (Gaza). Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Israel Defense Forces. Reported casualties: 1 killed, 2+ injured. Disputed or caveats: Reported by one side only: partisan Telegram channels (Sonia, Resistance Toast); no independent confirmation. The man killed is the son of a Hamas political bureau member; whether he took part in hostilities is not stated. 6 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4924</description>
 </item>
 <item>
 <title>Palestinian girl critically injured by Israeli army gunfire in Halawa displacement camp, Jabalia al-Balad, northern Gaza, on 16 Dec (WAFA)</title>
@@ -34,7 +43,7 @@
 <pubDate>Wed, 16 Dec 2026 10:07:06 GMT</pubDate>
 <category>Palestine (Gaza)</category>
 <category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Jabalia (Halawa camp), North Gaza, Palestine (Gaza). Types: Killing of civilians. Alleged perpetrator: Israel Defense Forces. Reported casualties: 1 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Palestinian Authority news agency (WAFA) and partisan channels; no independent confirmation. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4925</description>
+<description>Unverified lead (Medium priority). Jabalia (Halawa camp), North Gaza, Palestine (Gaza). Types: Killing of civilians. Alleged perpetrator: Israel Defense Forces. Reported casualties: 1 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Palestinian Authority news agency (WAFA) and partisan channels; no independent confirmation. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4925</description>
 </item>
 <item>
 <title>Israeli drone strike on Salah al-Din Street near al-Zawayda, central Gaza, on 15 Dec kills a Palestinian, and a separate drone strike wounds two people in a tent sheltering displaced people in Khan Younis (Anadolu via US Muslims, Drop Site)</title>
@@ -590,15 +599,6 @@
 <category>Air / drone / artillery strike</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (Medium priority). East of Deir al-Balah, Palestine (Gaza). Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Israel Defense Forces (attributed). Reported casualties: 2 killed, 10+ injured. Disputed or caveats: Single party-affiliated Telegram aggregator; not independently confirmed. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0545</description>
-</item>
-<item>
-<title>Israeli drone strikes injure people in Khan Younis and Beit Lahia, per Gaza ambulance and emergency services</title>
-<link>https://violationswatch.org/#VW-2026-0536</link>
-<guid isPermaLink="false">VW-2026-0536</guid>
-<pubDate>Thu, 12 Nov 2026 21:49:33 GMT</pubDate>
-<category>Palestine (Gaza)</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Palestine (Gaza). Types: Air / drone / artillery strike. Alleged perpetrator: Israel Defense Forces (attributed). Disputed or caveats: Relayed by a party-affiliated Telegram aggregator; numbers not stated. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0536</description>
 </item>
 </channel>
 </rss>
