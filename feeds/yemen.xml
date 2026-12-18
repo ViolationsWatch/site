@@ -6,7 +6,27 @@
 <description>New incidents reported in Yemen. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/yemen.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Thu, 17 Dec 2026 13:05:43 GMT</pubDate>
+<pubDate>Thu, 17 Dec 2026 20:50:06 GMT</pubDate>
+<item>
+<title>Houthi-run Saba says a Saudi airstrike on a house in Al-Aqroud, Al-Misrakh district, Taiz, on 17 Dec killed a woman and her two children</title>
+<link>https://violationswatch.org/#VW-2026-5025</link>
+<guid isPermaLink="false">VW-2026-5025</guid>
+<pubDate>Thu, 17 Dec 2026 20:50:06 GMT</pubDate>
+<category>Yemen</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Al-Aqroud, Al-Misrakh, Taiz, Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Saudi-led coalition (as claimed by Houthi-run Saba). Reported casualties: 3 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Reported by one side only: Houthi-run Saba news agency (party to the conflict); no independent confirmation. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5025</description>
+</item>
+<item>
+<title>Houthi shelling, sniper fire and an attack on an ambulance in Taiz on 17 Dec kill two civilians and injure several, including two children; the ambulance driver is wounded on the Jabal Saber road, the tenth attack on ambulances there (Yemen Monitor, Saba, X)</title>
+<link>https://violationswatch.org/#VW-2026-5033</link>
+<guid isPermaLink="false">VW-2026-5033</guid>
+<pubDate>Thu, 17 Dec 2026 19:03:59 GMT</pubDate>
+<category>Yemen</category>
+<category>Killing of civilians</category>
+<category>Attacks on healthcare &amp; aid</category>
+<description>Unverified lead (Medium priority). Jabal Saber, Taiz, Yemen. Types: Killing of civilians, Attacks on healthcare &amp; aid. Alleged perpetrator: Houthis (Ansar Allah). Reported casualties: 2 killed, 4-7 injured. Grave violations against children: Killing and maiming, Attacks on schools and hospitals. Disputed or caveats: Sources are government-aligned (Yemen Monitor, government Saba) and an X account; figures differ between reports. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5033</description>
+</item>
 <item>
 <title>Houthi-run Saba says a Saudi airstrike on the al-Jirat area of al-Misrakh district, southern Taiz governorate, damaged civilians' property (Saba via partisan channel)</title>
 <link>https://violationswatch.org/#VW-2026-4998</link>
@@ -574,25 +594,6 @@
 <category>Air / drone / artillery strike</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (High priority). Abs, Yemen. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Saudi-led coalition. Reported casualties: 4+ killed, 5+ injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from the Houthi-run health ministry and Houthi media (party-affiliated); the coalition says it strikes Houthi military targets. 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2360</description>
-</item>
-<item>
-<title>Houthi shelling of villages in the Sabir al-Mawadim and al-Misrakh districts of Taiz kills a woman and injures seven to nine civilians, according to Saba and local sources</title>
-<link>https://violationswatch.org/#VW-2026-2358</link>
-<guid isPermaLink="false">VW-2026-2358</guid>
-<pubDate>Thu, 26 Nov 2026 08:08:38 GMT</pubDate>
-<category>Yemen</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Sabir al-Mawadim, Taiz, Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Houthis (Ansar Allah). Reported casualties: 1 killed, 7-9 injured. Disputed or caveats: Reported by government-run Saba and Yemen TV (party-affiliated); also reported by Al Jazeera Arabic. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2358</description>
-</item>
-<item>
-<title>Houthi gunfire in Sabir al-Mawadim district, Taiz, kills a girl and injures a 12-year-old boy, Yemeni government media report</title>
-<link>https://violationswatch.org/#VW-2026-2233</link>
-<guid isPermaLink="false">VW-2026-2233</guid>
-<pubDate>Wed, 25 Nov 2026 16:16:06 GMT</pubDate>
-<category>Yemen</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Sabir al-Mawadim, Taiz, Yemen. Types: Killing of civilians. Alleged perpetrator: Houthis (Ansar Allah). Reported casualties: 1 killed, 1 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Reported by Yemeni government-aligned media; Houthis have not commented. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2233</description>
 </item>
 </channel>
 </rss>
