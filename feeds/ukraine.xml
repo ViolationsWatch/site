@@ -6,7 +6,53 @@
 <description>New incidents reported in Ukraine. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/ukraine.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 18 Dec 2026 15:16:00 GMT</pubDate>
+<pubDate>Fri, 18 Dec 2026 20:58:58 GMT</pubDate>
+<item>
+<title>Russian strike hits residential buildings in Zhytomyr on 18 Dec, injuring four people, including a child; all are hospitalised, the regional administration says (Radio Svoboda)</title>
+<link>https://violationswatch.org/#VW-2026-5105</link>
+<guid isPermaLink="false">VW-2026-5105</guid>
+<pubDate>Fri, 18 Dec 2026 20:58:58 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Zhytomyr, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 4 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from the Ukrainian regional administration. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5105</description>
+</item>
+<item>
+<title>Russian jet-powered drone attack on Lutsk on the evening of 18 Dec leaves part of the city without power (Censor.NET)</title>
+<link>https://violationswatch.org/#VW-2026-5107</link>
+<guid isPermaLink="false">VW-2026-5107</guid>
+<pubDate>Fri, 18 Dec 2026 19:37:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Lutsk, Volyn, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Disputed or caveats: No casualties reported; based on Ukrainian officials via Censor.NET. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5107</description>
+</item>
+<item>
+<title>Russian attack damages a school building in Vinnytsia Oblast on 18 Dec and injures a 19-year-old woman and an 18-year-old man; no classes were under way, the regional administration says (Radio Svoboda)</title>
+<link>https://violationswatch.org/#VW-2026-5106</link>
+<guid isPermaLink="false">VW-2026-5106</guid>
+<pubDate>Fri, 18 Dec 2026 19:27:03 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Vinnytsia, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 2 injured. Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: Figures from the Ukrainian regional administration; the settlement is not named in the snippet. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5106</description>
+</item>
+<item>
+<title>Russian strike on the Voznesenivskyi district of Zaporizhzhia on the evening of 18 Dec kills a 44-year-old man and injures three, including a 5-year-old girl, and damages a high-rise residential building (Kyiv Independent, Ukrainska Pravda)</title>
+<link>https://violationswatch.org/#VW-2026-5092</link>
+<guid isPermaLink="false">VW-2026-5092</guid>
+<pubDate>Fri, 18 Dec 2026 19:11:35 GMT</pubDate>
+<category>Ukraine</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Zaporizhzhia, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 3 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from Ukrainian regional officials (Semikin, Fedorov). Single-town strike; the national round-up for the day is VW-2026-5062. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5092</description>
+</item>
+<item>
+<title>Drone damages a roof at the Russian-occupied Zaporizhzhia nuclear power plant, which again loses external power and switches to emergency diesel generators, IAEA reports (LB.ua)</title>
+<link>https://violationswatch.org/#VW-2026-5097</link>
+<guid isPermaLink="false">VW-2026-5097</guid>
+<pubDate>Fri, 18 Dec 2026 17:03:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Enerhodar, Zaporizhzhia, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: unattributed. Disputed or caveats: The IAEA did not attribute the drone in the report; no casualties reported. Attacks on nuclear plants endanger the civilian population (works containing dangerous forces). 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5097</description>
+</item>
 <item>
 <title>Russian forces drop two FAB-250 aerial bombs on the village of Prylisne, Kramatorsk district, Donetsk Oblast, killing a woman and injuring four (LB.ua)</title>
 <link>https://violationswatch.org/#VW-2026-5064</link>
@@ -15,7 +61,7 @@
 <category>Ukraine</category>
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Prylisne (Kramatorsk district), Donetsk, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 4 injured. Disputed or caveats: Date inferred from the 18 Dec report. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5064</description>
+<description>Unverified lead (Medium priority). Prylisne (Kramatorsk district), Donetsk, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 4 injured. Disputed or caveats: Date inferred from the 18 Dec report. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5064</description>
 </item>
 <item>
 <title>Russian FPV drone hits a Donetskoblgaz gas-service vehicle in Kramatorsk on 18 Dec, killing the driver and injuring another person, the city council says (Ukrainska Pravda, LB.ua, Censor.NET)</title>
@@ -537,58 +583,6 @@
 <category>Air / drone / artillery strike</category>
 <category>Destruction of property</category>
 <description>Unverified lead (Medium priority). Synelnykove, Dnipropetrovsk Oblast, Ukraine. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian armed forces. Reported casualties: 2 injured. Disputed or caveats: Ukrainian officials' account (Dnipropetrovsk Oblast Military Administration head Oleksandr Hanzha). 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4696</description>
-</item>
-<item>
-<title>Russian forces shelled the Kramatorsk community, Donetsk Oblast, 24 times in a week, killing a woman and injuring eight people, including four medics (LB.ua)</title>
-<link>https://violationswatch.org/#VW-2026-4671</link>
-<guid isPermaLink="false">VW-2026-4671</guid>
-<pubDate>Sun, 13 Dec 2026 16:44:00 GMT</pubDate>
-<category>Ukraine</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<category>Attacks on healthcare &amp; aid</category>
-<description>Unverified lead (Medium priority). Kramatorsk, Donetsk Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike, Attacks on healthcare &amp; aid. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 8 injured. Disputed or caveats: Weekly total from Ukrainian officials; individual strikes may already be recorded separately. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4671</description>
-</item>
-<item>
-<title>Fire after a reported Russian drone strike destroys the Church of the Intercession in Mayaki village, part of the Sviatohirsk Lavra, Donetsk Oblast, the monastery reported on 11 Dec (Euromaidan Press, Censor.NET)</title>
-<link>https://violationswatch.org/#VW-2026-4670</link>
-<guid isPermaLink="false">VW-2026-4670</guid>
-<pubDate>Sun, 13 Dec 2026 10:01:00 GMT</pubDate>
-<category>Ukraine</category>
-<category>Destruction of property</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Mayaki, Donetsk Oblast, Ukraine. Types: Destruction of property, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces (per the monastery and a parishioner). Disputed or caveats: Attribution rests on the monastery's report and a parishioner's account; the Lavra belongs to the Moscow Patriarchate-affiliated church. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4670</description>
-</item>
-<item>
-<title>Russian aircraft drop nine guided bombs near Virivka and Kachkarivka, Beryslav district, Kherson Oblast; five hit the area of a previously destroyed poultry farm, Kherson regional police say (MOST)</title>
-<link>https://violationswatch.org/#VW-2026-4668</link>
-<guid isPermaLink="false">VW-2026-4668</guid>
-<pubDate>Sun, 13 Dec 2026 08:32:47 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Destruction of property</category>
-<description>Unverified lead (Medium priority). Virivka, Kherson Oblast, Ukraine. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian armed forces. Disputed or caveats: Ukrainian police account; no casualties reported in the summary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4668</description>
-</item>
-<item>
-<title>Russian strikes on Zaporizhzhia on 13 Dec hit a medical facility and the Shipping Museum on Khortytsia Island, injuring at least one to four people, including a 41-year-old woman in Voznesenivskyi district (Radio Svoboda, Ukrainska Pravda, citing regional authorities)</title>
-<link>https://violationswatch.org/#VW-2026-4664</link>
-<guid isPermaLink="false">VW-2026-4664</guid>
-<pubDate>Sun, 13 Dec 2026 07:11:51 GMT</pubDate>
-<category>Ukraine</category>
-<category>Attacks on healthcare &amp; aid</category>
-<category>Air / drone / artillery strike</category>
-<category>Destruction of property</category>
-<description>Unverified lead (Medium priority). Zaporizhzhia, Zaporizhzhia Oblast, Ukraine. Types: Attacks on healthcare &amp; aid, Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian armed forces. Reported casualties: 1-6 injured. Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: Ukrainian officials' accounts; casualty figures differ between reports and the strike on the medical facility may overlap with the 12 Dec strike recorded as VW-2026-4647. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4664</description>
-</item>
-<item>
-<title>Russian drone attacks in Mykolaiv Oblast over the day to 13 Dec injure two civilians and damage a heating facility and a farm (Ukrinform)</title>
-<link>https://violationswatch.org/#VW-2026-4667</link>
-<guid isPermaLink="false">VW-2026-4667</guid>
-<pubDate>Sun, 13 Dec 2026 07:01:00 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Destruction of property</category>
-<description>Unverified lead (Medium priority). Mykolaiv Oblast, Ukraine. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian armed forces. Reported casualties: 2 injured. Disputed or caveats: Ukrainian officials' account. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4667</description>
 </item>
 </channel>
 </rss>

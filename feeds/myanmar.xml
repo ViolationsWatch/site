@@ -6,7 +6,17 @@
 <description>New incidents reported in Myanmar. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/myanmar.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 18 Dec 2026 17:23:59 GMT</pubDate>
+<pubDate>Sat, 19 Dec 2026 03:03:41 GMT</pubDate>
+<item>
+<title>Myanmar military gyrocopter bombing of Leiptin village, Kyaukphyu Township, Rakhine State, kills three civilians (Narinjara)</title>
+<link>https://violationswatch.org/#VW-2026-5091</link>
+<guid isPermaLink="false">VW-2026-5091</guid>
+<pubDate>Sat, 19 Dec 2026 03:03:41 GMT</pubDate>
+<category>Myanmar</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Leiptin, Kyaukphyu, Rakhine, Myanmar. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Myanmar military. Reported casualties: 3 killed. Disputed or caveats: Single source: Narinjara (independent Rakhine outlet); no other report found; exact date not in the snippet. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5091</description>
+</item>
 <item>
 <title>Arakan Army reportedly detains two Rohingya teenagers, aged 17 and 18, from Sein Daung village and takes them to Buthidaung Jail on 10 Dec, local sources say (Rohingya Khobor)</title>
 <link>https://violationswatch.org/#VW-2026-5055</link>
@@ -92,7 +102,7 @@
 <category>Myanmar</category>
 <category>Air / drone / artillery strike</category>
 <category>Destruction of property</category>
-<description>Unverified lead (Medium priority). Kalo Day (Bu Tho), Kayin (Karen), Myanmar. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Myanmar military. Reported casualties: 0 killed, 0 injured. Disputed or caveats: Reported by one side only: the KNLA (armed group, party to the conflict), relayed by Khaosod English; no casualty figures given. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4887</description>
+<description>Unverified lead (Medium priority). Kalo Day (Bu Tho), Kayin (Karen), Myanmar. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Myanmar military. Reported casualties: 0 killed, 0 injured. Disputed or caveats: Reported by one side only: the KNLA (armed group, party to the conflict), relayed by Khaosod English; no casualty figures given. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4887</description>
 </item>
 <item>
 <title>Myanmar military airstrikes over two consecutive days in Duwethathu (Thaton) and Mutraw (Hpapun) districts kill six civilians, injure 15 and damage a church and homes, the KNLA says (Mizzima)</title>
@@ -152,7 +162,7 @@
 <category>Myanmar</category>
 <category>Arbitrary detention &amp; disappearance</category>
 <category>Attacks on healthcare &amp; aid</category>
-<description>Unverified lead (High priority). Shwebo, Sagaing, Myanmar. Types: Arbitrary detention &amp; disappearance, Attacks on healthcare &amp; aid. Alleged perpetrator: Myanmar military (Tatmadaw). Disputed or caveats: The visible text gives no separate count of aid workers; the Anti-Junta Forces Coordination Committee-Mandalay confirmed two of its members were among those held. No releases reported. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4590</description>
+<description>Unverified lead (High priority). Shwebo, Sagaing, Myanmar. Types: Arbitrary detention &amp; disappearance, Attacks on healthcare &amp; aid. Alleged perpetrator: Myanmar military (Tatmadaw). Disputed or caveats: The visible text gives no separate count of aid workers; the Anti-Junta Forces Coordination Committee-Mandalay confirmed two of its members were among those held. No releases reported. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4590</description>
 </item>
 <item>
 <title>Nearly 30 people abducted for forced military conscription in Wundwin Township, Meiktila District, Mandalay Region, in just over a week (Mizzima)</title>
@@ -593,16 +603,6 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (High priority). Mrauk-U, Rakhine, Myanmar. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Myanmar military. Reported casualties: 2 killed. 6 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0011</description>
-</item>
-<item>
-<title>Airstrike on a residence in Mrauk-U kills a pregnant woman and injures 10 civilians</title>
-<link>https://violationswatch.org/#VW-2026-0007</link>
-<guid isPermaLink="false">VW-2026-0007</guid>
-<pubDate>Fri, 06 Nov 2026 15:48:12 GMT</pubDate>
-<category>Myanmar</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Mrauk-U, Rakhine, Myanmar. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Myanmar military. Reported casualties: 1 killed, 10 injured. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0007</description>
 </item>
 </channel>
 </rss>

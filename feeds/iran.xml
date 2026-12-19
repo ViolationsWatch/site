@@ -6,7 +6,16 @@
 <description>New incidents reported in Iran. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/iran.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 18 Dec 2026 10:15:10 GMT</pubDate>
+<pubDate>Fri, 18 Dec 2026 20:03:02 GMT</pubDate>
+<item>
+<title>Fathollah Moradivandan, from Abdanan and living in Isfahan, remains held incommunicado ten days after his arrest, with no information on his fate or whereabouts and no access to a lawyer or family (Kolbarnews)</title>
+<link>https://violationswatch.org/#VW-2026-5108</link>
+<guid isPermaLink="false">VW-2026-5108</guid>
+<pubDate>Fri, 18 Dec 2026 20:03:02 GMT</pubDate>
+<category>Iran</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<description>Unverified lead (Medium priority). Isfahan, Iran. Types: Arbitrary detention &amp; disappearance. Alleged perpetrator: Iranian security forces. Disputed or caveats: Single source: Kolbarnews (Persian-language rights outlet); the reason for the arrest is not stated; no other report found. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5108</description>
+</item>
 <item>
 <title>Mehdi Gholian, brother of civil activist Sepideh Gholian, remains held in Dezful Prison for more than 30 days in legal limbo; their father and sister have been released (HRANA)</title>
 <link>https://violationswatch.org/#VW-2026-5084</link>
@@ -579,16 +588,6 @@
 <category>Iran</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Medium priority). Sirik, Hormozgan, Iran. Types: Air / drone / artillery strike. Alleged perpetrator: US forces (per Iranian army). Disputed or caveats: Iranian army claim reported by Anadolu and Arab News; not independently verified. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2766</description>
-</item>
-<item>
-<title>Taraneh Rahimi, a 21-year-old protester sentenced to death over the January 2026 protests, is taken to hospital in Isfahan with injuries from a fall in detention (Iran Human Rights)</title>
-<link>https://violationswatch.org/#VW-2026-2815</link>
-<guid isPermaLink="false">VW-2026-2815</guid>
-<pubDate>Sat, 28 Nov 2026 20:15:28 GMT</pubDate>
-<category>Iran</category>
-<category>Arbitrary detention &amp; disappearance</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (Medium priority). Isfahan, Iran. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: Iranian authorities. Reported casualties: 1 injured. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2815</description>
 </item>
 </channel>
 </rss>
