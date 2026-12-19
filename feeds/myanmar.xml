@@ -6,7 +6,17 @@
 <description>New incidents reported in Myanmar. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/myanmar.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sat, 19 Dec 2026 03:03:41 GMT</pubDate>
+<pubDate>Sat, 19 Dec 2026 11:06:10 GMT</pubDate>
+<item>
+<title>Myanmar junta troops and allied militia kill at least one civilian and arrest three in home raids and shootings in Hpakant, Kachin State (BNI)</title>
+<link>https://violationswatch.org/#VW-2026-5143</link>
+<guid isPermaLink="false">VW-2026-5143</guid>
+<pubDate>Sat, 19 Dec 2026 11:06:10 GMT</pubDate>
+<category>Myanmar</category>
+<category>Killing of civilians</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<description>Unverified lead (Medium priority). Hpakant, Kachin State, Myanmar. Types: Killing of civilians, Arbitrary detention &amp; disappearance. Alleged perpetrator: Myanmar military and allied militia. Reported casualties: 1 killed, 0 injured. Disputed or caveats: Single source: Burma News International; exact date not given. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5143</description>
+</item>
 <item>
 <title>Myanmar military gyrocopter bombing of Leiptin village, Kyaukphyu Township, Rakhine State, kills three civilians (Narinjara)</title>
 <link>https://violationswatch.org/#VW-2026-5091</link>
@@ -593,16 +603,6 @@
 <category>Air / drone / artillery strike</category>
 <category>Attacks on healthcare &amp; aid</category>
 <description>Unverified lead (Medium priority). Kawlin Township, Sagaing, Myanmar. Types: Killing of civilians, Air / drone / artillery strike, Attacks on healthcare &amp; aid. Alleged perpetrator: Myanmar military. Reported casualties: 5 killed. Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: Hospital run by the resistance. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0030</description>
-</item>
-<item>
-<title>Airstrike on the Mrauk-U Township Education Office kills two; later reports describe both as university students</title>
-<link>https://violationswatch.org/#VW-2026-0011</link>
-<guid isPermaLink="false">VW-2026-0011</guid>
-<pubDate>Fri, 06 Nov 2026 16:00:10 GMT</pubDate>
-<category>Myanmar</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Mrauk-U, Rakhine, Myanmar. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Myanmar military. Reported casualties: 2 killed. 6 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0011</description>
 </item>
 </channel>
 </rss>

@@ -6,7 +6,16 @@
 <description>New incidents reported in Palestine (Gaza). Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/palestine-gaza.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sat, 19 Dec 2026 14:00:00 GMT</pubDate>
+<pubDate>Sat, 19 Dec 2026 16:46:31 GMT</pubDate>
+<item>
+<title>Israeli airstrike west of Khan Younis, southern Gaza, on 19 Dec injures six Palestinians, three of them critically, according to Palestinian reports</title>
+<link>https://violationswatch.org/#VW-2026-5122</link>
+<guid isPermaLink="false">VW-2026-5122</guid>
+<pubDate>Sat, 19 Dec 2026 16:46:31 GMT</pubDate>
+<category>Palestine (Gaza)</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). west Khan Younis, Khan Younis Governorate, Palestine (Gaza). Types: Air / drone / artillery strike. Alleged perpetrator: Israeli forces. Reported casualties: 0 killed, 6 injured. Disputed or caveats: Reported by one side only: WAFA (Palestinian Authority news agency, via Google News) and a pro-Hezbollah Telegram channel; no independent confirmation and no Israeli comment found. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5122</description>
+</item>
 <item>
 <title>An Israeli tank shell kills one Palestinian in Beit Lahia, northern Gaza, on 19 Dec, according to reports cited by AFP and WAFA; the Israeli military says it is checking the reports</title>
 <link>https://violationswatch.org/#VW-2026-5115</link>
@@ -35,6 +44,15 @@
 <category>Palestine (Gaza)</category>
 <category>Indiscriminate attacks</category>
 <description>Unverified lead (Medium priority). Khan Younis, Khan Younis Governorate, Palestine (Gaza). Types: Indiscriminate attacks. Alleged perpetrator: Israeli military (alleged). Reported casualties: 0 killed, 2 injured. Disputed or caveats: Single source: medical sources quoted by Anadolu (Middle East Monitor); no other report found and no Israeli comment. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5117</description>
+</item>
+<item>
+<title>Israeli drone strike on the al-Nasr neighbourhood of Gaza City on 19 Dec critically injures a Palestinian, al-Shifa Medical Complex says (via a Telegram channel)</title>
+<link>https://violationswatch.org/#VW-2026-5124</link>
+<guid isPermaLink="false">VW-2026-5124</guid>
+<pubDate>Sat, 19 Dec 2026 10:11:01 GMT</pubDate>
+<category>Palestine (Gaza)</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). al-Nasr, Gaza City, Palestine (Gaza). Types: Air / drone / artillery strike. Alleged perpetrator: Israeli forces. Reported casualties: 0 killed, 1 injured. Disputed or caveats: Single source: an activist Telegram account citing al-Shifa Medical Complex, not verified; no independent confirmation. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5124</description>
 </item>
 <item>
 <title>Israeli air strike on a house in Maghazi refugee camp, central Gaza, overnight into 19 Dec kills two Palestinians and wounds several, al-Aqsa Hospital sources tell Al Jazeera (Middle East Eye)</title>
@@ -578,26 +596,6 @@
 <category>Killing of civilians</category>
 <category>Attacks on healthcare &amp; aid</category>
 <description>Unverified lead (High priority). Tel al-Hawa, Gaza City, Palestine (Gaza). Types: Air / drone / artillery strike, Killing of civilians, Attacks on healthcare &amp; aid. Alleged perpetrator: Israeli military. Reported casualties: 3 killed. Disputed or caveats: Israel's military says it targeted Islamic Jihad militants and that the food was for the group; World Central Kitchen said the vehicle was not affiliated with it (Reuters). 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1683</description>
-</item>
-<item>
-<title>Other Israeli drone strikes, shelling and gunfire across Gaza on 21 Nov (Khan Younis, al-Mawasi, al-Maslakh, Jabalia, Bureij) kill at least one and wound 14–17, including a child and a woman</title>
-<link>https://violationswatch.org/#VW-2026-1684</link>
-<guid isPermaLink="false">VW-2026-1684</guid>
-<pubDate>Sat, 21 Nov 2026 06:29:18 GMT</pubDate>
-<category>Palestine (Gaza)</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Khan Younis, Palestine (Gaza). Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Israeli military. Reported casualties: 1-2 killed, 14-17 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from Gaza hospitals and civil defence; daily totals may include the Tel al-Hawa food-vehicle strike recorded separately; some reports from party-affiliated channels. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1684</description>
-</item>
-<item>
-<title>Israeli air and drone strikes in central Gaza (Bureij, Nuseirat and Deir al-Balah) on 20 Nov kill six to seven Palestinians</title>
-<link>https://violationswatch.org/#VW-2026-1409</link>
-<guid isPermaLink="false">VW-2026-1409</guid>
-<pubDate>Fri, 20 Nov 2026 07:33:00 GMT</pubDate>
-<category>Palestine (Gaza)</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Bureij, Deir al-Balah (central Gaza), Palestine (Gaza). Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Israeli forces. Reported casualties: 6-7 killed. Disputed or caveats: Tolls from Gaza civil defence (6, AFP) and Al Jazeera (7); Israel says the Bureij strike hit Hamas operatives planning attacks. No source gives an injured total. 16 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1409</description>
 </item>
 </channel>
 </rss>
