@@ -6,7 +6,16 @@
 <description>New incidents reported in Nigeria. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/nigeria.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 18 Dec 2026 14:21:09 GMT</pubDate>
+<pubDate>Sun, 20 Dec 2026 01:32:17 GMT</pubDate>
+<item>
+<title>Unidentified gunmen shoot dead youth activist Ezekiel Musa Yelwa outside his home in Lamingo, Jos North LGA, Plateau State, on the night of 18 Dec (Leadership)</title>
+<link>https://violationswatch.org/#VW-2026-5162</link>
+<guid isPermaLink="false">VW-2026-5162</guid>
+<pubDate>Sun, 20 Dec 2026 01:32:17 GMT</pubDate>
+<category>Nigeria</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (Medium priority). Lamingo (Jos North), Plateau, Nigeria. Types: Killing of civilians. Alleged perpetrator: Unidentified gunmen. Reported casualties: 1 killed, 0 injured. Disputed or caveats: Single source: Leadership newspaper; the attackers and their motive are not known. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5162</description>
+</item>
 <item>
 <title>Gunmen kill five people and injure two in two ambushes in Bokkos LGA, Plateau State, on 18 Dec, including three farmers in Mushere District (Sahara Reporters, Daily Trust, Leadership, ThisDay)</title>
 <link>https://violationswatch.org/#VW-2026-5075</link>
@@ -568,15 +577,6 @@
 <category>Abduction &amp; hostage-taking</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (High priority). Belango, Taraba State, Nigeria. Types: Abduction &amp; hostage-taking, Killing of civilians. Alleged perpetrator: Unidentified gunmen. Reported casualties: 1 killed. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1856</description>
-</item>
-<item>
-<title>Farmer–herder clash in Adamawa State leaves two dead and five injured (Leadership, Legit.ng)</title>
-<link>https://violationswatch.org/#VW-2026-1859</link>
-<guid isPermaLink="false">VW-2026-1859</guid>
-<pubDate>Mon, 23 Nov 2026 16:22:03 GMT</pubDate>
-<category>Nigeria</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Adamawa, Nigeria. Types: Killing of civilians. Alleged perpetrator: Farmers and herders (communal clash). Reported casualties: 2 killed, 5 injured. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1859</description>
 </item>
 </channel>
 </rss>
