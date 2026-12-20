@@ -6,7 +6,16 @@
 <description>New incidents reported in Russia. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/russia.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sat, 19 Dec 2026 14:25:23 GMT</pubDate>
+<pubDate>Sun, 20 Dec 2026 09:48:00 GMT</pubDate>
+<item>
+<title>Debris from a Ukrainian drone falls on a private house in Tsibanobalka near Anapa, Krasnodar Krai, injuring two people, Russian officials say (Caucasian Knot)</title>
+<link>https://violationswatch.org/#VW-2026-5195</link>
+<guid isPermaLink="false">VW-2026-5195</guid>
+<pubDate>Sun, 20 Dec 2026 09:48:00 GMT</pubDate>
+<category>Russia</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Tsibanobalka, Krasnodar Krai, Russia. Types: Air / drone / artillery strike. Alleged perpetrator: Ukrainian armed forces (per Russian officials). Reported casualties: 2 injured. Disputed or caveats: Reported by one side only: Russian officials, relayed by Caucasian Knot; no independent confirmation. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5195</description>
+</item>
 <item>
 <title>Moscow court places Dagestani blogger Shamil Chupanov under arrest for 'offending the feelings of believers' over a video of him drinking an energy drink in a church (Caucasian Knot)</title>
 <link>https://violationswatch.org/#VW-2026-5146</link>
@@ -565,15 +574,6 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Medium priority). Kaluga, Kaluga Oblast, Russia. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Ukrainian forces. Reported casualties: 1 killed, 1 injured. Disputed or caveats: Possible IHL violation, not established. The target was a military objective; civilians keep their protection against direct attack, but incidental harm to them is unlawful only if excessive in relation to the expected military advantage, or if the attack was indiscriminate. The reports do not establish either. The enterprise's nature is not stated in the reports. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2939</description>
-</item>
-<item>
-<title>Russian drone strikes on cars in Belgorod Oblast on 29 Nov kill a civilian man in Veselaya Lopan and injure another, the regional operational headquarters says; a second report gives one more man killed near Krasivoe, Borisovsky district (Interfax)</title>
-<link>https://violationswatch.org/#VW-2026-2931</link>
-<guid isPermaLink="false">VW-2026-2931</guid>
-<pubDate>Sun, 29 Nov 2026 12:13:00 GMT</pubDate>
-<category>Russia</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Veselaya Lopan, Belgorod Oblast, Russia. Types: Killing of civilians. Alleged perpetrator: Ukrainian forces (per Russian authorities). Reported casualties: 1-2 killed, 1-2 injured. Disputed or caveats: Russian regional authorities' account reported by Interfax; whether the Veselaya Lopan and Krasivoe deaths are separate is unclear; no Ukrainian comment. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2931</description>
 </item>
 </channel>
 </rss>
