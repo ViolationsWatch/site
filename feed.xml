@@ -6,7 +6,17 @@
 <description>New entries in the open log of reported violations of international humanitarian and human rights law. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feed.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Mon, 21 Dec 2026 05:22:14 GMT</pubDate>
+<pubDate>Mon, 21 Dec 2026 09:20:00 GMT</pubDate>
+<item>
+<title>Drone strike hits a food market in Nyala's Domaya neighbourhood, South Darfur, on 18 Dec, the day before the strikes at Dereig camp, MSF says; casualties not stated</title>
+<link>https://violationswatch.org/#VW-2026-5255</link>
+<guid isPermaLink="false">VW-2026-5255</guid>
+<pubDate>Mon, 21 Dec 2026 09:20:00 GMT</pubDate>
+<category>Sudan</category>
+<category>Air / drone / artillery strike</category>
+<category>Attacks on civilian property</category>
+<description>Unverified lead (High priority). Nyala (Domaya), South Darfur, Sudan. Types: Air / drone / artillery strike, Attacks on civilian property. Disputed or caveats: No casualty figures given. MSF does not name a perpetrator; the RSF-aligned Tasis alliance also reported an attack on Dumaya market (Radio Dabanga), and Darfur24 a strike in the Doumaia suburb, neither with a toll or a date. The army has not commented. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5255</description>
+</item>
 <item>
 <title>A woman dies in Kathmandu police custody at about 5:45 am on 21 Dec, some four hours after police detained her in the middle of the night (Setopati)</title>
 <link>https://violationswatch.org/#VW-2026-5246</link>
@@ -570,15 +580,6 @@
 <category>Ukraine</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (High priority). Kharkiv, Kharkiv Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 12 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Casualty figures from Ukrainian officials (Kharkiv mayor Ihor Terekhov and regional authorities). 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5187</description>
-</item>
-<item>
-<title>US military strike on a boat in the Caribbean on 19 Dec kills four people US Southern Command calls 'narco-terrorists', its third boat strike in three days (Al Jazeera, Drop Site)</title>
-<link>https://violationswatch.org/#VW-2026-5156</link>
-<guid isPermaLink="false">VW-2026-5156</guid>
-<pubDate>Sun, 20 Dec 2026 03:54:00 GMT</pubDate>
-<category>Caribbean Sea (international waters)</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Caribbean Sea (international waters). Types: Killing of civilians. Alleged perpetrator: US armed forces (Southern Command). Reported casualties: 4 killed. Disputed or caveats: The US calls this a non-international armed conflict with drug cartels; most legal experts and UN experts dispute that an armed conflict exists, in which case human rights law applies and lethal force is lawful only to protect life against an imminent threat. The US did not identify the dead or give evidence of drug trafficking. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5156</description>
 </item>
 </channel>
 </rss>
