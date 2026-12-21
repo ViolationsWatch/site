@@ -57,6 +57,8 @@ const rng = (r) => { r = Array.isArray(r) ? r : []; return r[0] == null && r[1] 
 const txt = (v) => Array.isArray(v) ? v.join(', ') : (v || '');
 const shortLoc = (s) => String(s || '').replace(/^Palestine \((.+)\)$/, 'Palestine: $1');
 const GV = {killing_maiming: 'Killing and maiming', recruitment_use: 'Recruitment and use', sexual_violence: 'Rape and other sexual violence', attacks_schools_hospitals: 'Attacks on schools and hospitals', abduction: 'Abduction', denial_access: 'Denial of humanitarian access'};
+const SHT = {school: 'School', health_facility: 'Health facility', medical_transport: 'Ambulance or medical vehicle', education_person: 'Teacher, school staff or student', health_person: 'Medical staff or patient', education_unspecified: 'Educational institution, type not stated', higher_education: 'University'};
+const SHA = {damage: 'damaged or destroyed', looting: 'looted', harm_person: 'people killed, injured, abducted or detained', threat: 'threat, raid or forced evacuation', military_use: 'military use reported', military_use_alleged: 'military use alleged by a party, not established'};
 const STATUS = {
   lead: ['Lead', 'st-lead', 'Unverified lead, not a finding.', 'This entry records what was reported, by whom and when. It has not been checked by an analyst. Read the original reports before relying on it.'],
   confirmed: ['Confirmed', 'st-confirmed', 'Reviewed by an analyst.', 'An analyst has reviewed the reports: they describe a real event within scope, with the details as given. It has not been independently verified.'],
@@ -268,6 +270,7 @@ function incidentPage(found, sources, ogIndex) {
     ['Methods reported', (r.methods || []).map((x) => MM[x] || x).join(', ')],
     ['Priority', r.priority],
     ...(gv.length ? [['Grave violations against children', gv.map((g) => GV[g]).join(', ')]] : []),
+    ['School or health site hit', (r.sh_target || []).map((x) => SHT[x] || x).join(', ') + ((r.sh_act || []).length ? ' (' + r.sh_act.map((x) => SHA[x] || x).join('; ') + ')' : '')],
     ...(gv.length && (ck || cj) ? [['Children among casualties', [ck && ck + ' killed', cj && cj + ' injured'].filter(Boolean).join(', ')]] : []),
     ['Sources', srcLine(r.links || [], (u) => sourceType(sources, u)) + (r.cumulative ? ' · aggregate or period report' : '')],
   ].filter(([, v]) => v != null && v !== '');
