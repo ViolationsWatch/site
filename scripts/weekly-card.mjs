@@ -40,7 +40,7 @@ const groupOf = (r) => { const t = r.types || []; if ((r.grave_violations || [])
 const all = (read('data.json').incidents || []).filter((r) => { const t = Date.parse(r.first_reported); return t >= from && t <= to; });
 const placed = all.filter((r) => typeof r.lat === 'number' && typeof r.lon === 'number');
 const countries = new Set(all.map((r) => r.location && r.location.replace(/^Palestine \(.+\)$/, 'Palestine')).filter((l) => l && l !== 'Unlocated'));
-const kids = all.filter((r) => r.children === true || (r.grave_violations || []).length).length;
+const kids = all.filter((r) => r.children === true).length;
 const severe = (r) => ({Critical: 3, High: 2, Medium: 1, Low: 1}[r.priority] || 1);
 const fmt = (d, o) => d.toLocaleDateString('en-GB', {timeZone: 'UTC', ...o});
 const range = from.getUTCMonth() === to.getUTCMonth() ? fmt(from, {day: 'numeric'}) + '–' + fmt(to, {day: 'numeric', month: 'long', year: 'numeric'})
@@ -61,7 +61,7 @@ o.push(`<rect x="${M}" y="44" width="32" height="32" rx="6" fill="#2a74b8"/><cir
 o.push(text(F.brand, 'VIOLATIONS WATCH', M + 44, 67, 20, '#fff', 0.07));
 o.push(text(F.mono, 'WEEKLY ROUNDUP', M, 136, 18, '#cdb4ea', 0.09));
 o.push(text(F.bold, range, M, 196, 50, '#fff'));
-const stats = [[String(all.length), all.length === 1 ? 'incident logged' : 'incidents logged'], [String(countries.size), countries.size === 1 ? 'country' : 'countries'], [String(kids), 'involving children']];
+const stats = [[String(all.length), all.length === 1 ? 'incident logged' : 'incidents logged'], [String(countries.size), countries.size === 1 ? 'country' : 'countries'], [String(kids), 'with child victims']];
 let sx = M; stats.forEach(([n, l]) => { o.push(text(F.bold, n, sx, 270, 44, '#fff')); const nw = width(F.bold, n, 44); o.push(text(F.sans, l, sx + nw + 10, 268, 22, '#c4d3e3')); sx += nw + 10 + width(F.sans, l, 22) + 44; });
 // legend: two columns, only groups that occur
 const used = GROUPS.map((g, i) => [g, counts[i]]).filter(([, n]) => n);
