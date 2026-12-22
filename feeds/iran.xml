@@ -6,7 +6,17 @@
 <description>New incidents reported in Iran. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/iran.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Mon, 21 Dec 2026 15:34:24 GMT</pubDate>
+<pubDate>Tue, 22 Dec 2026 09:59:14 GMT</pubDate>
+<item>
+<title>Iranian security forces arrest journalist Marjan Mirghafari on the afternoon of 20 Dec; the reasons were not disclosed (HRANA)</title>
+<link>https://violationswatch.org/#VW-2026-5362</link>
+<guid isPermaLink="false">VW-2026-5362</guid>
+<pubDate>Tue, 22 Dec 2026 09:59:14 GMT</pubDate>
+<category>Iran</category>
+<category>Attacks on journalists</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<description>Unverified lead (Medium priority). Iran. Types: Attacks on journalists, Arbitrary detention &amp; disappearance. Alleged perpetrator: Iranian security forces. Disputed or caveats: Reasons for the arrest not disclosed. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5362</description>
+</item>
 <item>
 <title>Security forces raid the home of Ali Aghapour in Bukan on the evening of 20 Dec, arrest him without a warrant and take him to an unknown place (Kolbarnews)</title>
 <link>https://violationswatch.org/#VW-2026-5293</link>
@@ -579,15 +589,6 @@
 <category>Arbitrary detention &amp; disappearance</category>
 <category>Persecution &amp; repression</category>
 <description>Unverified lead (Medium priority). Piranshahr, West Azerbaijan, Iran. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: Iranian security forces. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3991</description>
-</item>
-<item>
-<title>Iran executes four prisoners in Semnan, Tabriz, Ramhormoz and Jiroft prisons between 21 Nov and 3 Dec, two on drug charges and two for murder (HRANA)</title>
-<link>https://violationswatch.org/#VW-2026-3936</link>
-<guid isPermaLink="false">VW-2026-3936</guid>
-<pubDate>Fri, 04 Dec 2026 11:19:39 GMT</pubDate>
-<category>Iran</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Iran. Types: Killing of civilians. Alleged perpetrator: Iranian judiciary. Reported casualties: 4 killed. Disputed or caveats: ICCPR art. 6(2) limits the death penalty to the most serious crimes (intentional killing); drug offences do not meet that threshold (HRC General Comment 36). Per HRANA, two of the four were executed for drug offences (Semnan, Ramhormoz) and two for murder (Tabriz, Jiroft); the authorities had not announced the executions. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3936</description>
 </item>
 </channel>
 </rss>

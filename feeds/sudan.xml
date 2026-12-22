@@ -6,7 +6,17 @@
 <description>New incidents reported in Sudan. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/sudan.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Mon, 21 Dec 2026 20:24:31 GMT</pubDate>
+<pubDate>Tue, 22 Dec 2026 17:31:42 GMT</pubDate>
+<item>
+<title>Sudanese military intelligence arrests Dirar Ahmed Dirar ('Sheiba Dirar'), head of the Beja National Congress and an eastern Sudan coalition, in Port Sudan on 19 Dec on a charge of insulting the state leadership and takes him to an unknown location; supporters rally on 22 Dec (Radio Dabanga)</title>
+<link>https://violationswatch.org/#VW-2026-5358</link>
+<guid isPermaLink="false">VW-2026-5358</guid>
+<pubDate>Tue, 22 Dec 2026 17:31:42 GMT</pubDate>
+<category>Sudan</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<category>Persecution &amp; repression</category>
+<description>Unverified lead (Medium priority). Port Sudan, Red Sea. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: Sudanese Armed Forces military intelligence. Disputed or caveats: Radio Dabanga account; the army has not commented. Taken to an unknown location. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5358</description>
+</item>
 <item>
 <title>Drone strike attributed to the Sudanese army hits al-Zaraf market near the al-Zaraf mine, North Kordofan, on 21 Dec, killing two civilians, the Emergency Lawyers group says (Radio Dabanga)</title>
 <link>https://violationswatch.org/#VW-2026-5320</link>
@@ -24,7 +34,7 @@
 <pubDate>Mon, 21 Dec 2026 11:51:02 GMT</pubDate>
 <category>Sudan</category>
 <category>Starvation &amp; siege</category>
-<description>Unverified lead (High priority). Heiban, South Kordofan, Sudan. Types: Starvation &amp; siege. Alleged perpetrator: Not established; sources point to obstruction of aid in SPLM-N-held areas. Grave violations against children: Denial of humanitarian access. Disputed or caveats: Single source: preliminary figures from local volunteers given to Sudan Tribune; no medical or UN confirmation. The deaths are suspected, not established, to be from malnutrition, so no toll is entered. Community sources say Otoro areas have had no aid for weeks and that a convoy from Nyala could not reach Kauda; who blocked it is not established. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5294</description>
+<description>Unverified lead (High priority). Heiban, South Kordofan, Sudan. Types: Starvation &amp; siege. Alleged perpetrator: Not established; sources point to obstruction of aid in SPLM-N-held areas. Grave violations against children: Denial of humanitarian access. Disputed or caveats: Single source: preliminary figures from local volunteers given to Sudan Tribune; no medical or UN confirmation. The deaths are suspected, not established, to be from malnutrition, so no toll is entered. Community sources say Otoro areas have had no aid for weeks and that a convoy from Nyala could not reach Kauda; who blocked it is not established. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5294</description>
 </item>
 <item>
 <title>Drone strike hits a food market in Nyala's Domaya neighbourhood, South Darfur, on 18 Dec, the day before the strikes at Dereig camp, MSF says; casualties not stated</title>
@@ -64,7 +74,7 @@
 <category>Sudan</category>
 <category>Killing of civilians</category>
 <category>Abduction &amp; hostage-taking</category>
-<description>Unverified lead (Medium priority). Mellit, North Darfur, Sudan. Types: Killing of civilians, Abduction &amp; hostage-taking. Reported casualties: 1 killed. Disputed or caveats: Single source: Radio Dabanga (independent Sudanese outlet, Arabic service); perpetrators not named in the report seen; no other report found. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5200</description>
+<description>Unverified lead (Medium priority). Mellit, North Darfur, Sudan. Types: Killing of civilians, Abduction &amp; hostage-taking. Reported casualties: 1 killed. Disputed or caveats: Single source: Radio Dabanga (independent Sudanese outlet, Arabic service); perpetrators not named in the report seen; no other report found. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5200</description>
 </item>
 <item>
 <title>Rapid Support Forces detain several civilians in Rehaid al-Birdi, South Darfur, including the director of the local Zakat office, as they prepare to travel to army-held Port Sudan, witnesses tell Darfur24</title>
@@ -588,17 +598,6 @@
 <category>Attacks on healthcare &amp; aid</category>
 <category>Forced displacement</category>
 <description>Unverified lead (Medium priority). West Kordofan, Sudan. Types: Attacks on healthcare &amp; aid, Forced displacement. Alleged perpetrator: Rapid Support Forces (RSF). Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: Single partisan source (Sudanese Echo). 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0261</description>
-</item>
-<item>
-<title>At least 17 civilians killed in Kordofan, 2–4 Nov; army bombing destroys a water station</title>
-<link>https://violationswatch.org/#VW-2026-0001</link>
-<guid isPermaLink="false">VW-2026-0001</guid>
-<pubDate>Fri, 06 Nov 2026 15:05:00 GMT</pubDate>
-<category>Sudan</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<category>Destruction of property</category>
-<description>Unverified lead (High priority). Kordofan, Sudan. Types: Killing of civilians, Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Sudanese Armed Forces and RSF (separate attacks). Reported casualties: 17 killed. Disputed or caveats: Period 2–4 Nov. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0001</description>
 </item>
 </channel>
 </rss>
