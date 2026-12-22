@@ -6,7 +6,17 @@
 <description>New incidents reported in Myanmar. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/myanmar.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Mon, 21 Dec 2026 07:33:18 GMT</pubDate>
+<pubDate>Tue, 22 Dec 2026 02:29:54 GMT</pubDate>
+<item>
+<title>Myanmar military artillery fired from Dhamma Tha village, Kyaikmaraw Township, hits Kawtbein village, Kawkareik Township, Karen State, on 18 Dec, injuring a monk and a woman; a woman is also injured by shells near Kawk Paok High School, and residents flee</title>
+<link>https://violationswatch.org/#VW-2026-5315</link>
+<guid isPermaLink="false">VW-2026-5315</guid>
+<pubDate>Tue, 22 Dec 2026 02:29:54 GMT</pubDate>
+<category>Myanmar</category>
+<category>Air / drone / artillery strike</category>
+<category>Forced displacement</category>
+<description>Unverified lead (Medium priority). Kawtbein (Kawkareik), Kayin (Karen), Myanmar. Types: Air / drone / artillery strike, Forced displacement. Alleged perpetrator: Myanmar military (troops stationed in Dhamma Tha village). Reported casualties: 2-3 injured. Disputed or caveats: Local residents quoted by Independent Mon News Agency; no comment from the military in the reports. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5315</description>
+</item>
 <item>
 <title>Myanmar military airstrike on a village in the Mawchi area, Pasaung (Hpasawng) Township, Karenni State, on the afternoon of 20 Dec kills eight civilians, including five children</title>
 <link>https://violationswatch.org/#VW-2026-5297</link>
@@ -34,7 +44,7 @@
 <category>Myanmar</category>
 <category>Air / drone / artillery strike</category>
 <category>Killing of civilians</category>
-<description>Unverified lead (High priority). Baw Paw Htar (Bilin Township), Mon, Myanmar. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Myanmar military. Reported casualties: 8 killed, 13 injured. Disputed or caveats: Accounts of local residents and a KNU district official, reported by two ethnic-area outlets; no military comment in the reports seen. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5240</description>
+<description>Unverified lead (High priority). Baw Paw Htar (Bilin Township), Mon, Myanmar. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Myanmar military. Reported casualties: 8 killed, 13 injured. Disputed or caveats: Accounts of local residents and a KNU district official, reported by two ethnic-area outlets; no military comment in the reports seen. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5240</description>
 </item>
 <item>
 <title>Myanmar military bombs residential areas of Ramree town, Rakhine State, for a second day on 20 Dec; seven people, including women, are killed over the two days, Narinjara says</title>
@@ -122,7 +132,7 @@
 <category>Myanmar</category>
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Mindat, Chin, Myanmar. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Myanmar military. Reported casualties: 2 killed, 3 injured. Disputed or caveats: Mizzima's daily notes give combined figures for Kanpetlet and Mindat without a breakdown or exact date; BNI reports jet strikes on Kanpetlet on 15-16 Dec. A separate early-December wave of strikes on Mindat is reported by The Irrawaddy. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5053</description>
+<description>Unverified lead (Medium priority). Mindat, Chin, Myanmar. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Myanmar military. Reported casualties: 2-3 killed, 3 injured. Disputed or caveats: Mizzima's daily notes give combined figures for Kanpetlet and Mindat without a breakdown or exact date; BNI reports jet strikes on Kanpetlet on 15-16 Dec. A separate early-December wave of strikes on Mindat is reported by The Irrawaddy. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5053</description>
 </item>
 <item>
 <title>Myanmar military jet airstrikes in KNU-controlled Mutraw (Hpapun) and Kler Lwee Htoo (Nyaunglebin) districts on 14-15 Dec injure five civilians, including four children, and damage an orphan boarding school and a library (Mizzima)</title>
@@ -587,16 +597,6 @@
 <category>Myanmar</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Medium priority). Thandwe, Rakhine, Myanmar. Types: Air / drone / artillery strike. Alleged perpetrator: Myanmar military. Reported casualties: 2 injured. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1023</description>
-</item>
-<item>
-<title>Myanmar military airstrikes hit Swan Re bridge and Swan Re village, Ann Township, Rakhine (partisan local outlet)</title>
-<link>https://violationswatch.org/#VW-2026-0622</link>
-<guid isPermaLink="false">VW-2026-0622</guid>
-<pubDate>Sat, 14 Nov 2026 05:50:04 GMT</pubDate>
-<category>Myanmar</category>
-<category>Air / drone / artillery strike</category>
-<category>Destruction of property</category>
-<description>Unverified lead (Medium priority). Swan Re, Ann Township, Rakhine, Myanmar. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Myanmar military (Tatmadaw). Disputed or caveats: Single partisan outlet (Global Arakan Network); no casualty figures. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0622</description>
 </item>
 </channel>
 </rss>
