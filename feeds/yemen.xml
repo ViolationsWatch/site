@@ -6,7 +6,17 @@
 <description>New incidents reported in Yemen. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/yemen.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 23 Dec 2026 00:20:07 GMT</pubDate>
+<pubDate>Wed, 23 Dec 2026 14:07:45 GMT</pubDate>
+<item>
+<title>Air strikes hit homes in al-Haraba, Sahar district, west of Saada city, on 23 Dec, killing and injuring people, Houthi-run Saba news agency says, blaming Saudi Arabia</title>
+<link>https://violationswatch.org/#VW-2026-5430</link>
+<guid isPermaLink="false">VW-2026-5430</guid>
+<pubDate>Wed, 23 Dec 2026 14:07:45 GMT</pubDate>
+<category>Yemen</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). al-Haraba, Sahar district, Saada, Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Saudi-led coalition (per Houthi-run media). Disputed or caveats: Reported by one side only: Houthi-run Saba news agency, relayed by a partisan channel; no independent confirmation and no figures given. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5430</description>
+</item>
 <item>
 <title>Strikes hit the 'Nour al-Asima' clothing market in the Daris area of Bani al-Harith district, Sanaa, overnight on 22-23 Dec, injuring five people and setting shops on fire, Houthi-run Saba agency says, blaming Saudi Arabia</title>
 <link>https://violationswatch.org/#VW-2026-5398</link>
@@ -579,16 +589,6 @@
 <category>Starvation &amp; siege</category>
 <category>Persecution &amp; repression</category>
 <description>Unverified lead (High priority). Taiz, Yemen. Types: Starvation &amp; siege, Persecution &amp; repression. Alleged perpetrator: Houthi forces (Ansar Allah). Grave violations against children: Denial of humanitarian access. Disputed or caveats: Figures from Yemen's internationally recognised government and Taiz authorities (a party); &quot;last access route&quot; and &quot;total siege&quot; are the government's terms. The blocked vehicles carried families, patients and travellers (not supply trucks, corrected 14 Dec); before the siege about 10,000 vehicles entered daily. The Houthis accuse the coalition of strikes on civilian areas, and a Houthi spokesperson told HRW in October that government forces block the roads. OCHA says nearly 250,000 people, including more than 186,000 children under five, lost access to essential healthcare; HRW said in October the siege may amount to the war crime of starvation. Communications cut: date not given; counted here as part of the siege. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4642</description>
-</item>
-<item>
-<title>Saudi air strikes on the security and intelligence detention centre (reformatory) in Saada city on 11 Dec kill 32 to 57 people, mostly detainees, and injure 23 to 27, Houthi authorities and Houthi-run media say; Reuters matched the site to satellite imagery showing new damage</title>
-<link>https://violationswatch.org/#VW-2026-4568</link>
-<guid isPermaLink="false">VW-2026-4568</guid>
-<pubDate>Fri, 11 Dec 2026 18:38:00 GMT</pubDate>
-<category>Yemen</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (Critical priority). Saada, Sa'dah, Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Saudi-led coalition (Saudi air force). Reported casualties: 32-57 killed, 23-27 injured. Disputed or caveats: Casualty figures come from the Houthi-run health ministry and Houthi-aligned media, reported by Middle East Eye and Xinhua; the coalition has not commented in these reports. Detainees are protected persons; whether the facility had any military use is not reported. Reuters (12 Dec) could not verify the toll but matched the facility in satellite imagery, with damage visible on 12 Dec and not on 10 Dec; Saudi Arabia's International Communication Center said it was looking into a request for comment. 40 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4568</description>
 </item>
 </channel>
 </rss>
