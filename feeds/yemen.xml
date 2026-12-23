@@ -6,26 +6,16 @@
 <description>New incidents reported in Yemen. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/yemen.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 23 Dec 2026 00:44:38 GMT</pubDate>
+<pubDate>Wed, 23 Dec 2026 00:20:07 GMT</pubDate>
 <item>
-<title>Three drone strikes attributed to Saudi Arabia hit the Panda market in the Daras district of Sanaa city on the night of 22-23 Dec, a pro-Houthi channel says</title>
-<link>https://violationswatch.org/#VW-2026-5397</link>
-<guid isPermaLink="false">VW-2026-5397</guid>
-<pubDate>Wed, 23 Dec 2026 00:44:38 GMT</pubDate>
-<category>Yemen</category>
-<category>Air / drone / artillery strike</category>
-<category>Destruction of property</category>
-<description>Unverified lead (Medium priority). Sanaa, Yemen. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Saudi-led coalition (per Houthi-aligned sources). Disputed or caveats: Reported by one side only: a partisan pro-Houthi Telegram channel (Resistance Toast); no casualty figures given; no independent confirmation. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5397</description>
-</item>
-<item>
-<title>Saudi air strike hits the 'Nour al-Asima' clothing market in Bani al-Harith district, Sanaa, Yemen's Houthi-run Saba agency says (relayed by Iran's Fars, 23 Dec)</title>
+<title>Strikes hit the 'Nour al-Asima' clothing market in the Daris area of Bani al-Harith district, Sanaa, overnight on 22-23 Dec, injuring five people and setting shops on fire, Houthi-run Saba agency says, blaming Saudi Arabia</title>
 <link>https://violationswatch.org/#VW-2026-5398</link>
 <guid isPermaLink="false">VW-2026-5398</guid>
 <pubDate>Wed, 23 Dec 2026 00:20:07 GMT</pubDate>
 <category>Yemen</category>
 <category>Air / drone / artillery strike</category>
 <category>Destruction of property</category>
-<description>Unverified lead (Medium priority). Bani al-Harith, Sanaa, Yemen. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Saudi-led coalition (per Houthi-run media). Disputed or caveats: Reported by one side only: Houthi-run Saba agency via Iranian state agency Fars; no casualty figures given; no independent confirmation. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5398</description>
+<description>Unverified lead (Medium priority). Bani al-Harith (Daris), Sanaa, Yemen. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Saudi-led coalition (per Houthi-run media). Reported casualties: 5 injured. Disputed or caveats: The casualty figure (5 injured, described as not final) and the attribution come from Houthi-run Saba and Houthi-aligned outlets only. Crater Sky reports the strike and fire without a toll or attribution, and residents quoted by Ahdath Alyom reported explosions in the Daris area. Sources differ on the weapon: three attack drones (Houthi authorities) or warplanes (Yemen Press Agency). One pro-Houthi channel calls it the 'Panda market'. No coalition comment found. 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5398</description>
 </item>
 <item>
 <title>Strike on camps of the marginalised Muhamasheen ('Ahfad Bilal') community and displaced people in Bani al-Harith, on the outskirts of Sanaa, on 22 Dec: the Houthi-run health ministry says 19 people were killed, 12 of them children, and 35 injured and blames a Saudi air strike; a government-aligned outlet says a Houthi ballistic missile fell there</title>
@@ -589,6 +579,16 @@
 <category>Starvation &amp; siege</category>
 <category>Persecution &amp; repression</category>
 <description>Unverified lead (High priority). Taiz, Yemen. Types: Starvation &amp; siege, Persecution &amp; repression. Alleged perpetrator: Houthi forces (Ansar Allah). Grave violations against children: Denial of humanitarian access. Disputed or caveats: Figures from Yemen's internationally recognised government and Taiz authorities (a party); &quot;last access route&quot; and &quot;total siege&quot; are the government's terms. The blocked vehicles carried families, patients and travellers (not supply trucks, corrected 14 Dec); before the siege about 10,000 vehicles entered daily. The Houthis accuse the coalition of strikes on civilian areas, and a Houthi spokesperson told HRW in October that government forces block the roads. OCHA says nearly 250,000 people, including more than 186,000 children under five, lost access to essential healthcare; HRW said in October the siege may amount to the war crime of starvation. Communications cut: date not given; counted here as part of the siege. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4642</description>
+</item>
+<item>
+<title>Saudi air strikes on the security and intelligence detention centre (reformatory) in Saada city on 11 Dec kill 32 to 57 people, mostly detainees, and injure 23 to 27, Houthi authorities and Houthi-run media say; Reuters matched the site to satellite imagery showing new damage</title>
+<link>https://violationswatch.org/#VW-2026-4568</link>
+<guid isPermaLink="false">VW-2026-4568</guid>
+<pubDate>Fri, 11 Dec 2026 18:38:00 GMT</pubDate>
+<category>Yemen</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Critical priority). Saada, Sa'dah, Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Saudi-led coalition (Saudi air force). Reported casualties: 32-57 killed, 23-27 injured. Disputed or caveats: Casualty figures come from the Houthi-run health ministry and Houthi-aligned media, reported by Middle East Eye and Xinhua; the coalition has not commented in these reports. Detainees are protected persons; whether the facility had any military use is not reported. Reuters (12 Dec) could not verify the toll but matched the facility in satellite imagery, with damage visible on 12 Dec and not on 10 Dec; Saudi Arabia's International Communication Center said it was looking into a request for comment. 40 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4568</description>
 </item>
 </channel>
 </rss>
