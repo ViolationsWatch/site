@@ -6,7 +6,16 @@
 <description>New incidents reported in Russia. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/russia.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 23 Dec 2026 22:43:00 GMT</pubDate>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<item>
+<title>Moscow's Gagarinsky court sentences Maria Turchaninova, an employee of the Russian Academy of Sciences' Institute of Bioorganic Chemistry, to 3.5 years in a penal colony on 4 Dec for donations to Navalny's Anti-Corruption Foundation ('financing extremism') (OVD-Info)</title>
+<link>https://violationswatch.org/#VW-2026-5491</link>
+<guid isPermaLink="false">VW-2026-5491</guid>
+<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<category>Russia</category>
+<category>Persecution &amp; repression</category>
+<description>Unverified lead (Medium priority). Moscow, Russia. Types: Persecution &amp; repression. Alleged perpetrator: Russian judiciary (Gagarinsky district court, Moscow). Disputed or caveats: Sentence handed down on 4 Dec; reported by OVD-Info (Russian rights monitor) and picked up late by Violations Watch on 24 Dec. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5491</description>
+</item>
 <item>
 <title>Ukrainian drone attack on Rostov Oblast, including Rostov-on-Don and Aksay, overnight into 24 Dec kills one person and injures six, Russian officials say (Caucasian Knot)</title>
 <link>https://violationswatch.org/#VW-2026-5443</link>
@@ -561,15 +570,6 @@
 <category>Russia</category>
 <category>Persecution &amp; repression</category>
 <description>Unverified lead (Medium priority). St Petersburg, Russia. Types: Persecution &amp; repression. Alleged perpetrator: Russian judiciary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4380</description>
-</item>
-<item>
-<title>Ukrainian drone attack on Dinskoy district, Krasnodar Krai, on the evening of 8 Dec sets a Rosneft oil depot on fire; debris falls on homes and five to six people are injured, Russian regional officials say</title>
-<link>https://violationswatch.org/#VW-2026-4219</link>
-<guid isPermaLink="false">VW-2026-4219</guid>
-<pubDate>Tue, 08 Dec 2026 20:25:24 GMT</pubDate>
-<category>Russia</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Dinskaya, Krasnodar Krai, Russia. Types: Air / drone / artillery strike. Alleged perpetrator: Ukrainian armed forces. Reported casualties: 1 killed, 5-6 injured. Disputed or caveats: Russian regional officials' figures (reported by Meduza and Kyiv Post). Possible IHL violation, not established: an oil depot supplying the armed forces may be a military objective; incidental harm to civilians is unlawful only if excessive in relation to the expected military advantage, or if the attack was indiscriminate. The reports do not establish either. 10 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4219</description>
 </item>
 </channel>
 </rss>

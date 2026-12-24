@@ -6,7 +6,25 @@
 <description>New incidents reported in Ukraine. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/ukraine.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 23 Dec 2026 15:08:00 GMT</pubDate>
+<pubDate>Thu, 24 Dec 2026 11:55:29 GMT</pubDate>
+<item>
+<title>Russian strike on a critical infrastructure facility in Kramatorsk on 24 Dec, the first day of the Christmas ceasefire, leaves the city without electricity and gas, the city military administration says</title>
+<link>https://violationswatch.org/#VW-2026-5476</link>
+<guid isPermaLink="false">VW-2026-5476</guid>
+<pubDate>Thu, 24 Dec 2026 11:55:29 GMT</pubDate>
+<category>Ukraine</category>
+<category>Attacks on civilian property</category>
+<description>Unverified lead (Medium priority). Kramatorsk, Donetsk Oblast, Ukraine. Types: Attacks on civilian property. Alleged perpetrator: Russian armed forces. Disputed or caveats: Reported by Kramatorsk city military administration head Oleksandr Honcharenko (Ukrainian authorities); no casualties reported; Russia accused Ukraine of ceasefire violations. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5476</description>
+</item>
+<item>
+<title>Russian FPV drone strikes a civilian vehicle in Kherson Oblast on 24 Dec, during the Christmas ceasefire, injuring three people, Ukraine's Southern Defence Forces say; a volunteer says drones burned four civilian cars in Beryslav district</title>
+<link>https://violationswatch.org/#VW-2026-5475</link>
+<guid isPermaLink="false">VW-2026-5475</guid>
+<pubDate>Thu, 24 Dec 2026 09:26:14 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Beryslav district, Kherson Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 3 injured. Disputed or caveats: Reported by Ukrainian military spokesperson Maksym Kravchuk (party to the conflict) and, for the Beryslav cars, by a volunteer quoted on a Ukrainian-government-aligned Telegram channel; no independent confirmation. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5475</description>
+</item>
 <item>
 <title>Russian aerial bomb hits a residential district of Kramatorsk on 23 Dec, injuring two women and damaging 21 blocks of flats, garages and a car (LB.ua)</title>
 <link>https://violationswatch.org/#VW-2026-5442</link>
@@ -76,7 +94,7 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <category>Destruction of property</category>
-<description>Unverified lead (High priority). Kyiv, Ukraine. Types: Killing of civilians, Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian armed forces. Reported casualties: 6-7 killed, 10-14 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from Kyiv's mayor (six killed, 10 injured during the day) and the prosecutor's office (seven killed, 14 injured); NV reports 19 injured including two children since the start of the day, which includes the overnight strikes listed as VW-2026-5376. The dam claim is Ukraine's foreign minister's. 15 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5417</description>
+<description>Unverified lead (High priority). Kyiv, Ukraine. Types: Killing of civilians, Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian armed forces. Reported casualties: 6-7 killed, 10-14 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from Kyiv's mayor (six killed, 10 injured during the day) and the prosecutor's office (seven killed, 14 injured); NV reports 19 injured including two children since the start of the day, which includes the overnight strikes listed as VW-2026-5376. The dam claim is Ukraine's foreign minister's. 19 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5417</description>
 </item>
 <item>
 <title>Russian combined missile and drone attack on Ukraine in six waves from the evening of 22 Dec to 23 Dec, ahead of the holiday ceasefire, kills at least 15 people and injures 66 across the country (Kyiv Independent); some 36 ballistic missiles, more than 40 cruise and other missiles and about 240 drones hit Kyiv, Zaporizhzhia, Dnipro, Odesa, Vinnytsia, Poltava and other regions, cutting power in Kyiv and six regions</title>
@@ -87,7 +105,7 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <category>Destruction of property</category>
-<description>Unverified lead (High priority). Ukraine. Types: Killing of civilians, Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian armed forces. Reported casualties: 15+ killed, 66+ injured. Grave violations against children: Killing and maiming. Disputed or caveats: National total from Ukrainian officials, reported by the Kyiv Independent; it overlaps with the single-town incidents listed separately (Kyiv VW-2026-5376 and the 23 Dec daytime Kyiv strikes, Zaporizhzhia VW-2026-5377 and VW-2026-5378, Dnipro and Synelnykove). The Russian Defence Ministry says it struck military and energy targets. Missile counts differ: Zelenskyy says about 30 to 36 ballistic missiles; the Air Force reports more than 40 missiles and 243 drones, of which 238 targets were downed or jammed. 12 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5418</description>
+<description>Unverified lead (High priority). Ukraine. Types: Killing of civilians, Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian armed forces. Reported casualties: 15+ killed, 66+ injured. Grave violations against children: Killing and maiming. Disputed or caveats: National total from Ukrainian officials, reported by the Kyiv Independent; it overlaps with the single-town incidents listed separately (Kyiv VW-2026-5376 and the 23 Dec daytime Kyiv strikes, Zaporizhzhia VW-2026-5377 and VW-2026-5378, Dnipro and Synelnykove). The Russian Defence Ministry says it struck military and energy targets. Missile counts differ: Zelenskyy says about 30 to 36 ballistic missiles; the Air Force reports more than 40 missiles and 243 drones, of which 238 targets were downed or jammed. 23 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5418</description>
 </item>
 <item>
 <title>Russian aerial bomb strike in Dnipropetrovsk Oblast overnight into 23 Dec kills a 58-year-old woman and injures a 79-year-old man and damages homes and cars; the oblast reports nearly 30 attacks over the day, killing two and injuring nine</title>
@@ -107,7 +125,7 @@
 <category>Ukraine</category>
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Kherson, Kherson Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 1 injured. Disputed or caveats: Ukrainian officials' figures; the weapon used in the morning attack on the city centre is not stated. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5441</description>
+<description>Unverified lead (Medium priority). Kherson, Kherson Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 1 injured. Disputed or caveats: Ukrainian officials' figures; the weapon used in the morning attack on the city centre is not stated. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5441</description>
 </item>
 <item>
 <title>Russian morning strike on the Dniprovskyi district of Zaporizhzhia on 23 Dec hits a three-storey apartment block, private houses and hospital grounds, killing four people, a 34-year-old woman, her two daughters aged 11 and 13 and a 61-year-old man, the regional military administration says</title>
@@ -574,26 +592,6 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Medium priority). Zaporizhzhia, Zaporizhzhia Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1-3 killed, 3-20 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from the Zaporizhzhia regional military administration (Ivan Fedorov / Semikin) relayed by Ukrainian outlets; counts grew during the day (one injured, three injured, six injured). An Al Jazeera video headline says a Russian strike killed a child in Zaporizhzhia; the official figures in the sources do not say so. 20 Dec update: an overnight attack injured four, including a five-year-old child (Censor.NET); the regional administration later gave 2 killed and 8 injured (Radio Svoboda, TRT), and the Kyiv Independent, citing the State Emergency Service, 3 killed and 20 injured at two locations. 12 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5129</description>
-</item>
-<item>
-<title>Russian ballistic missile and jet-powered drone attack on Cherkasy Oblast overnight into 19 Dec kills a 65-year-old man in a house in Cherkasy and injures four; one house destroyed, five apartment blocks and critical infrastructure damaged</title>
-<link>https://violationswatch.org/#VW-2026-5128</link>
-<guid isPermaLink="false">VW-2026-5128</guid>
-<pubDate>Sat, 19 Dec 2026 06:13:52 GMT</pubDate>
-<category>Ukraine</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Cherkasy, Cherkasy Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 4-6 injured. Disputed or caveats: Figures from the Cherkasy regional military administration (Ihor Taburets), relayed by Ukrainian outlets; two of the injured later diagnosed with contusions. 8 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5128</description>
-</item>
-<item>
-<title>Russian attacks across Ukraine over the day to 19 Dec kill eight people and injure at least 42, including at least four children in three regions (Kyiv Independent, citing regional authorities)</title>
-<link>https://violationswatch.org/#VW-2026-5150</link>
-<guid isPermaLink="false">VW-2026-5150</guid>
-<pubDate>Sat, 19 Dec 2026 06:00:17 GMT</pubDate>
-<category>Ukraine</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 8 killed, 39-42 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Daily national total compiled from regional authorities; overlaps with the separate incidents for Zaporizhzhia, Cherkasy, Donetsk and Sumy oblasts. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5150</description>
 </item>
 </channel>
 </rss>

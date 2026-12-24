@@ -6,7 +6,26 @@
 <description>New incidents reported in Palestine (West Bank). Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/palestine-west-bank.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 23 Dec 2026 13:07:45 GMT</pubDate>
+<pubDate>Thu, 24 Dec 2026 09:06:47 GMT</pubDate>
+<item>
+<title>Israeli forces demolish an inhabited home in al-Simia, south of Hebron, displacing 15 Palestinians (WAFA)</title>
+<link>https://violationswatch.org/#VW-2026-5489</link>
+<guid isPermaLink="false">VW-2026-5489</guid>
+<pubDate>Thu, 24 Dec 2026 09:06:47 GMT</pubDate>
+<category>Palestine (West Bank)</category>
+<category>Forced displacement</category>
+<category>Destruction of property</category>
+<description>Unverified lead (Medium priority). Al-Simia, south of Hebron, Palestine (West Bank). Types: Forced displacement, Destruction of property. Alleged perpetrator: Israeli forces. Disputed or caveats: Reported by WAFA (Palestinian Authority news agency) and Al-Quds (Palestinian outlet); no Israeli comment seen. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5489</description>
+</item>
+<item>
+<title>Israeli forces detain 14 to 16 Palestinians in West Bank raids on 24 Dec, including a 14-year-old girl and a 74-year-old woman from al-Hadidiya in the northern Jordan Valley, and a boy</title>
+<link>https://violationswatch.org/#VW-2026-5488</link>
+<guid isPermaLink="false">VW-2026-5488</guid>
+<pubDate>Thu, 24 Dec 2026 07:43:29 GMT</pubDate>
+<category>Palestine (West Bank)</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<description>Unverified lead (Medium priority). Palestine (West Bank). Types: Arbitrary detention &amp; disappearance. Alleged perpetrator: Israeli forces. Disputed or caveats: Figures from Palestinian prisoner groups via Anadolu and A News (14 or 16 detained). 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5488</description>
+</item>
 <item>
 <title>Israeli forces expel Palestinian farmers from the plain of al-Sawiya, south of Nablus, at gunpoint, confiscate their tractors and issue a notice to uproot olive trees (Anadolu, citing a local official)</title>
 <link>https://violationswatch.org/#VW-2026-5456</link>
@@ -558,25 +577,6 @@
 <category>Arbitrary detention &amp; disappearance</category>
 <category>Attacks on journalists</category>
 <description>Unverified lead (Medium priority). Burqin, Jenin, Palestine (West Bank). Types: Arbitrary detention &amp; disappearance, Attacks on journalists. Alleged perpetrator: Israeli forces. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0751</description>
-</item>
-<item>
-<title>At least five journalists arrested or attacked while covering the olive harvest in the West Bank</title>
-<link>https://violationswatch.org/#VW-2026-0373</link>
-<guid isPermaLink="false">VW-2026-0373</guid>
-<pubDate>Tue, 10 Nov 2026 12:57:11 GMT</pubDate>
-<category>Palestine (West Bank)</category>
-<category>Attacks on journalists</category>
-<category>Arbitrary detention &amp; disappearance</category>
-<description>Unverified lead (Low priority). Occupied West Bank, Palestine (West Bank). Types: Attacks on journalists, Arbitrary detention &amp; disappearance. Alleged perpetrator: Israeli forces and settlers. Reported casualties: 0 killed. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0373</description>
-</item>
-<item>
-<title>Israeli forces kill a 14-year-old Palestinian boy during a raid in the occupied West Bank</title>
-<link>https://violationswatch.org/#VW-2026-0351</link>
-<guid isPermaLink="false">VW-2026-0351</guid>
-<pubDate>Tue, 10 Nov 2026 06:17:32 GMT</pubDate>
-<category>Palestine (West Bank)</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Occupied West Bank, Palestine (West Bank). Types: Killing of civilians. Alleged perpetrator: Israeli security forces. Reported casualties: 1 killed. Grave violations against children: Killing and maiming. 8 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0351</description>
 </item>
 </channel>
 </rss>
