@@ -6,7 +6,16 @@
 <description>New incidents reported in Palestine (West Bank). Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/palestine-west-bank.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Thu, 24 Dec 2026 21:06:44 GMT</pubDate>
+<pubDate>Fri, 25 Dec 2026 15:19:22 GMT</pubDate>
+<item>
+<title>Five-year-old Palestinian child injured by a stun grenade fired by Israeli forces during a raid on Beit Duqqu, northwest of occupied East Jerusalem, on 25 Dec (Middle East Eye, citing Wafa)</title>
+<link>https://violationswatch.org/#VW-2026-5554</link>
+<guid isPermaLink="false">VW-2026-5554</guid>
+<pubDate>Fri, 25 Dec 2026 15:19:22 GMT</pubDate>
+<category>Palestine (West Bank)</category>
+<category>Torture &amp; ill-treatment</category>
+<description>Unverified lead (Medium priority). Beit Duqqu, Jerusalem governorate, Palestine (West Bank). Types: Torture &amp; ill-treatment. Alleged perpetrator: Israeli forces. Reported casualties: 1 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Reported by Wafa (Palestinian Authority news agency) relayed by Middle East Eye; no Israeli comment reported. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5554</description>
+</item>
 <item>
 <title>Israeli forces open fire on a vehicle during a raid on al-Bireh, north of Ramallah, on 24 Dec, injuring two Fatah officials (Middle East Eye, citing WAFA and Palestinian security sources)</title>
 <link>https://violationswatch.org/#VW-2026-5521</link>
@@ -567,15 +576,6 @@
 <category>Attacks on journalists</category>
 <category>Arbitrary detention &amp; disappearance</category>
 <description>Unverified lead (Medium priority). Palestine (West Bank). Types: Attacks on journalists, Arbitrary detention &amp; disappearance. Alleged perpetrator: Israeli authorities. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1944</description>
-</item>
-<item>
-<title>A Palestinian is killed and another wounded when a guard from an Israeli settlement opens fire near Dura, Hebron, on 20 Nov</title>
-<link>https://violationswatch.org/#VW-2026-1410</link>
-<guid isPermaLink="false">VW-2026-1410</guid>
-<pubDate>Fri, 20 Nov 2026 22:30:01 GMT</pubDate>
-<category>Palestine (West Bank)</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Dura, Hebron, Palestine (West Bank). Types: Killing of civilians. Alleged perpetrator: Israeli settlement guard. Reported casualties: 1 killed, 1 injured. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1410</description>
 </item>
 </channel>
 </rss>
