@@ -6,7 +6,17 @@
 <description>New incidents reported in Sudan. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/sudan.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 23 Dec 2026 22:38:29 GMT</pubDate>
+<pubDate>Thu, 24 Dec 2026 13:40:00 GMT</pubDate>
+<item>
+<title>Drone strike on the Sisban area of Kutayla locality, about 130 km south-west of Nyala, South Darfur, on the evening of 23 Dec reportedly kills four civilians (X accounts citing four local sources)</title>
+<link>https://violationswatch.org/#VW-2026-5504</link>
+<guid isPermaLink="false">VW-2026-5504</guid>
+<pubDate>Thu, 24 Dec 2026 13:40:00 GMT</pubDate>
+<category>Sudan</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Sisban, Kutayla locality, South Darfur, Sudan. Types: Killing of civilians, Air / drone / artillery strike. Reported casualties: 4 killed. Disputed or caveats: Reported by one side only: X accounts (Newsdarfur1, relayed by aggregator accounts) citing four concurring local sources, not verified; no independent confirmation. Perpetrator not stated. May be one of the four Darfur drone attacks of 22-23 Dec in VW-2026-5481. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5504</description>
+</item>
 <item>
 <title>Drone strike on two commercial trucks in Um Kaddada locality, North Darfur, on 23 Dec kills 16 civilians and injures more than 10, an RSF-aligned health ministry says, blaming the Sudanese army</title>
 <link>https://violationswatch.org/#VW-2026-5438</link>
@@ -589,15 +599,6 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Critical priority). Abu Qalb, Abu Zabad, Sudan. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Sudanese Armed Forces (attributed). Reported casualties: 13-30 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Toll rose from 13–15 to 30 per Radio Dabanga and Emergency Lawyers; attribution to the Sudanese army from monitors. 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0912</description>
-</item>
-<item>
-<title>Celebratory gunfire, including anti-aircraft weapons, in El Obeid, North Kordofan, on 14 Nov after false reports that the army had taken En Nahud kills one person and injures more than 45 (Radio Dabanga)</title>
-<link>https://violationswatch.org/#VW-2026-0753</link>
-<guid isPermaLink="false">VW-2026-0753</guid>
-<pubDate>Sun, 15 Nov 2026 12:12:00 GMT</pubDate>
-<category>Sudan</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). El Obeid, North Kordofan, Sudan. Types: Killing of civilians. Alleged perpetrator: Not stated. Reported casualties: 1 killed, 45+ injured. Disputed or caveats: No party blamed; the shooting followed false reports of an army capture of En Nahud. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0753</description>
 </item>
 </channel>
 </rss>

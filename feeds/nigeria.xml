@@ -6,7 +6,16 @@
 <description>New incidents reported in Nigeria. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/nigeria.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Thu, 24 Dec 2026 17:34:53 GMT</pubDate>
+<pubDate>Thu, 24 Dec 2026 18:08:24 GMT</pubDate>
+<item>
+<title>Gunmen abduct 19 passengers, 11 adults and eight children, from a commercial bus on the Takum–Katsina-Ala road in Benue State; police say they rescued all 19 (PM News, Vanguard, 24 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-5517</link>
+<guid isPermaLink="false">VW-2026-5517</guid>
+<pubDate>Thu, 24 Dec 2026 18:08:24 GMT</pubDate>
+<category>Nigeria</category>
+<category>Abduction &amp; hostage-taking</category>
+<description>Unverified lead (Medium priority). Takum–Katsina-Ala road, Benue, Nigeria. Types: Abduction &amp; hostage-taking. Alleged perpetrator: Kidnappers (unidentified armed group). Grave violations against children: Abduction. Disputed or caveats: Date of the abduction not stated in the reports; rescue announced on 24 Dec. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5517</description>
+</item>
 <item>
 <title>Suspected herders kill a farmer irrigating his farm at Tashan Mai Karfi village, Bokkos LGA, Plateau State (Zagazola Makama)</title>
 <link>https://violationswatch.org/#VW-2026-5484</link>
@@ -566,15 +575,6 @@
 <category>Killing of civilians</category>
 <category>Abduction &amp; hostage-taking</category>
 <description>Unverified lead (High priority). Jol (Riyom LGA); Kafi Abu and Rakwok (Barkin Ladi LGA), Plateau, Nigeria. Types: Killing of civilians, Abduction &amp; hostage-taking. Alleged perpetrator: Suspected armed herders / bandits (as reported). Reported casualties: 5-6 killed, 2 injured. Disputed or caveats: Attribution disputed: the Berom Youth Moulders Association blames armed Fulani and alleges passengers were picked by ethnicity and religion (not independently established, per Premium Times); MACBAN rejects the allegation. Zagazola Makama, a security outlet close to the military, reports at least five killed and one injured and frames the attacks as possible reprisals after a Fulani man was killed at Chit-Heipang on 29 Nov. Police had not confirmed the attacks. A forest guard is a security auxiliary, not a combatant in the reports. 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3244</description>
-</item>
-<item>
-<title>Suspected armed herders allegedly ambush farmers at Ajejima, Omala LGA, Kogi State, on 30 Nov; four bodies recovered, including a husband and wife (Treasure Times, Blueprint)</title>
-<link>https://violationswatch.org/#VW-2026-3059</link>
-<guid isPermaLink="false">VW-2026-3059</guid>
-<pubDate>Mon, 30 Nov 2026 17:44:26 GMT</pubDate>
-<category>Nigeria</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Ajejima (Opada/Ofejiji ward), Omala LGA, Kogi, Nigeria. Types: Killing of civilians. Alleged perpetrator: suspected armed herders (per Blueprint; Treasure Times says armed Fulani herders). Reported casualties: 4 killed. Disputed or caveats: Attribution comes from local reports (Treasure Times says armed Fulani herders, Blueprint says suspected armed herders). No statement from police or security agencies as of filing. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-3059</description>
 </item>
 </channel>
 </rss>
