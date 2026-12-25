@@ -6,7 +6,17 @@
 <description>New entries in the open log of reported violations of international humanitarian and human rights law. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feed.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 25 Dec 2026 02:38:00 GMT</pubDate>
+<pubDate>Fri, 25 Dec 2026 15:00:00 GMT</pubDate>
+<item>
+<title>Saudi air strikes on a pharmaceutical factory in Sanaa on 23 Dec injure five people, the Houthi-run health ministry says (Shafaq News)</title>
+<link>https://violationswatch.org/#VW-2026-5529</link>
+<guid isPermaLink="false">VW-2026-5529</guid>
+<pubDate>Fri, 25 Dec 2026 15:00:00 GMT</pubDate>
+<category>Yemen</category>
+<category>Air / drone / artillery strike</category>
+<category>Attacks on civilian property</category>
+<description>Unverified lead (Medium priority). Sanaa, Amanat al-Asimah, Yemen. Types: Air / drone / artillery strike, Attacks on civilian property. Alleged perpetrator: Saudi-led coalition (per the Houthi-run health ministry). Reported casualties: 5 injured. Disputed or caveats: Reported by one side only: the Houthi-run health ministry and Houthi-run Al-Masirah, relayed by Shafaq News; no independent confirmation and no coalition comment. Whether the factory had any military use is not reported. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5529</description>
+</item>
 <item>
 <title>Convicted Talysh activist Kamal Isayev is placed in a punishment cell on arrival at his penal colony in Azerbaijan without explanation and held there for more than two weeks (Caucasian Knot)</title>
 <link>https://violationswatch.org/#VW-2026-5509</link>
@@ -561,16 +571,6 @@
 <category>Yemen</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Medium priority). Taiz, Yemen. Types: Air / drone / artillery strike. Alleged perpetrator: Houthi forces (per Yemeni army). Reported casualties: 4 injured. Disputed or caveats: Reported by one side only: the Yemeni government army, a party to the conflict (via Anadolu); no independent confirmation. Whether the paramedic was hit while working is not stated. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5459</description>
-</item>
-<item>
-<title>Israeli drone strike on a vehicle in western Khan Younis (al-Mawasi area) on the evening of 23 Dec kills one Palestinian and wounds several others, Shehab News Agency and local reporters say</title>
-<link>https://violationswatch.org/#VW-2026-5408</link>
-<guid isPermaLink="false">VW-2026-5408</guid>
-<pubDate>Wed, 23 Dec 2026 16:01:12 GMT</pubDate>
-<category>Palestine (Gaza)</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Khan Younis (al-Mawasi), Palestine (Gaza). Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Israeli forces. Reported casualties: 1 killed. Disputed or caveats: Reported by one side only: Shehab News Agency (Hamas-aligned) and Gaza-based accounts relayed by Drop Site and a partisan channel; no independent confirmation. Number of wounded not given. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5408</description>
 </item>
 </channel>
 </rss>
