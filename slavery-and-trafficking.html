@@ -49,6 +49,9 @@
   .prose { font-size: 15px; margin: 8px 0 0; max-width: 78ch; }
   .lf { display: grid; gap: 10px; margin: 0; } .lf dt { font-size: 13px; color: var(--muted); } .lf dd { margin: 2px 0 0; max-width: 80ch; }
   .gt { font-size: 11px; font-weight: 600; border-radius: 999px; padding: 0 8px; line-height: 18px; border: 1px solid var(--line-strong); }
+  .fnote { margin: -6px 0 12px; }
+  .recs { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 10px; max-width: 80ch; } .recs p { margin: 3px 0 0; font-size: 14px; color: var(--muted); }
+  .recs .gt { margin-right: 6px; } .recs a { overflow-wrap: anywhere; }
   .may { margin: 14px 0 0; font-weight: 600; max-width: 80ch; }
   .sysbar nav a[aria-current="page"] { font-weight: 600; }
 </style>
@@ -101,9 +104,16 @@
     <input type="search" id="q" placeholder="Search place, group or keyword" aria-label="Search leads">
     <select id="fp" aria-label="Practice"><option value="">All practices</option></select>
     <select id="fg" aria-label="Type of group"><option value="">All types of group</option></select>
+    <select id="fl" aria-label="Country"><option value="">All countries</option></select>
+    <select id="fr" aria-label="Court cases and official records"><option value="">With or without records</option><option value="any">Any court or official record</option><option value="court">Court case</option><option value="sanctions">Sanctions</option><option value="un">UN report or statement</option></select>
+    <select id="fi" aria-label="Priority"><option value="">All priorities</option><option>Critical</option><option>High</option><option>Medium</option><option>Low</option></select>
+    <select id="fd" aria-label="Date first reported"><option value="">All report dates</option><option value="7">Reported in last 7 days</option><option value="30">Reported in last 30 days</option><option value="custom">Custom report dates</option></select>
+    <span class="dates" id="drange" hidden><label>From <input type="date" id="df" aria-label="First reported from"></label><label>to <input type="date" id="dt" aria-label="First reported to"></label></span>
+    <label class="sortby">Sort by <select id="so" aria-label="Sort leads"><option value="">Newest reported</option><option value="old">Oldest reported</option><option value="pri">Priority</option></select></label>
     <button class="btn ghost" type="button" id="clr" hidden>Clear</button>
     <span class="count" id="count" role="status"></span>
   </div></div>
+  <p class="cap fnote">Dates are when a lead was first reported. Few reports give the date of the event itself. Open a lead to see whether it has one.</p>
   <div class="ledger-cols" aria-hidden="true"><span>Priority</span><span>Incident</span><span>Place</span><span>Reported</span><span>Sources</span></div>
   <div class="ledger rows" id="ledger"><div class="empty">Loading leads…</div></div>
 </div></div>
@@ -156,6 +166,10 @@
   const PR = [['trafficking', 'Trafficking', 'trafficking in persons'], ['labour', 'Forced labour', 'forced labour'], ['crime', 'Forced crime or scams', 'exploitation through forced crime'], ['fight', 'Forced or deceptive recruitment', 'forced or deceptive recruitment to fight'], ['sexual', 'Sexual slavery or exploitation', 'sexual slavery or sexual exploitation'], ['debt', 'Debt bondage', 'debt bondage'], ['marriage', 'Forced marriage', 'forced marriage'], ['child', 'Child exploitation', 'child exploitation'], ['slavery', 'Slavery', 'slavery']];
   const GR = [['network', 'Trafficking network'], ['scam', 'Scam compound operator'], ['cartel', 'Cartel or gang'], ['armed', 'Armed group'], ['militia', 'State-backed militia'], ['state', 'State forces or officials'], ['company', 'Recruiter or company']];
   const FACTS = [['how', 'How it started'], ['control', 'Who was in control'], ['made', 'What people were made to do'], ['leave', 'Whether they could leave'], ['refuse', 'What happened if they refused'], ['property', 'Treated like property'], ['long', 'How long it lasted'], ['age', 'Under 18'], ['says', 'Who says so']];
+  const RK = {court: 'Court case', sanctions: 'Sanctions', un: 'UN', rights: 'Full report'}, RR = {same: 'Same case', related: 'Related case', background: 'Background only'};
+  const F = ['q', 'fp', 'fg', 'fl', 'fr', 'fi', 'fd', 'df', 'dt'], QP = {q: 'q', fp: 'practice', fg: 'group', fl: 'country', fr: 'record', fi: 'priority', fd: 'reported', df: 'from', dt: 'to', so: 'sort'};
+  const day = (r) => String(r.log ? r.log.first_reported : r.published).slice(0, 10), where = (r) => r.log ? r.log.location : r.country;
+  const official = (r) => r.records.filter((x) => x.kind !== 'rights');
   const OC = ['network', 'scam', 'cartel'], AR = ['armed', 'militia', 'state'];
   const name = (L, k) => (L.find((x) => x[0] === k) || [k, k])[1], any = (a, b) => a.some((x) => b.includes(x));
   const joinAnd = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
@@ -166,7 +180,7 @@
     const ps = PR.filter((p) => GR.some((g) => n(p[0], g[0]))), gs = GR.filter((g) => PR.some((p) => n(p[0], g[0])));
     const btn = (p, g, cls) => { const c = n(p[0], g[0]), b = el('button', cls + (c > 2 ? ' n3' : c === 2 ? ' n2' : '')); b.type = 'button'; b.setAttribute('aria-pressed', $('fp').value === p[0] && $('fg').value === g[0]);
       b.setAttribute('aria-label', c + (c === 1 ? ' lead: ' : ' leads: ') + p[1] + ', ' + g[1]); if (cls) b.append(el('span', null, p[1]), el('b', null, c)); else b.textContent = c;
-      b.onclick = () => { $('fp').value = p[0]; $('fg').value = g[0]; update(); $('log').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }; return b; };
+      b.onclick = () => { F.forEach((i) => { $(i).value = ''; }); $('fp').value = p[0]; $('fg').value = g[0]; update(); $('log').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }; return b; };
     const w = el('div', 'mx'), t = el('table'), hr = el('tr'), th = el('thead'), tb = el('tbody'); const x0 = el('td'); x0.style.background = 'none'; hr.append(x0);
     gs.forEach((g) => { const h = el('th', null, g[1]); h.scope = 'col'; hr.append(h); }); th.append(hr);
     ps.forEach((p) => { const r = el('tr'), h = el('th', null, p[1]); h.scope = 'row'; r.append(h); gs.forEach((g) => { const d = el('td'); if (n(p[0], g[0])) d.append(btn(p, g, '')); r.append(d); }); tb.append(r); });
@@ -208,6 +222,13 @@
     if (r.links.length > MAXL) { const li = el('li', 'more-links'); li.append(link('/i/' + r.id + '/', (r.links.length - MAXL) + ' more on the incident page')); ul.append(li); }
     const w = el('div'); w.append(el('div', 'sub', 'Original reports'), ul); return w;
   }
+  // court cases, sanctions and UN records we matched by hand (slavery.json); each says whether it is about the same case
+  function recordList(r) {
+    const w = el('div'), ul = el('ul', 'recs'); w.append(el('div', 'sub', 'Court cases and official records'), ul);
+    r.records.forEach((x) => { if (!/^https:\/\//.test(x.url)) return; const li = el('li'), a = el('a', null, x.title); a.href = x.url; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
+      li.append(el('span', 'gt', RK[x.kind] || 'Record'), el('span', 'gt', RR[x.relation] || RR.background), a, el('p', null, [x.date && fd(/^\d{4}-\d{2}$/.test(x.date) ? x.date + '-01' : x.date).replace(/^1 /, /^\d{4}-\d{2}$/.test(x.date) ? '' : '1 '), x.note].filter(Boolean).join('. '))); ul.append(li); });
+    return w;
+  }
   function item(r) {
     const g = r.log, d = el('details', 'inc'), s = el('summary'), b = el('span', 'c-main'), m = el('span', 'meta'), vw = /^VW-/.test(r.id); d.id = r.id;
     // one row, as in the incident log: priority | headline with its id and labels | place | date reported | number of sources
@@ -217,6 +238,7 @@
     m.append(el('span', 'st st-' + st, STL[st]));
     if (g && gvOf(g).length) m.append(el('span', 'cv', 'Children')); if (g && g.archives.length) m.append(el('span', 'arch', 'Archived'));
     r.practices.forEach((k) => m.append(el('span', 'cv', name(PR, k)))); r.groups.forEach((k) => m.append(el('span', 'gt', name(GR, k))));
+    if (r.records.some((x) => x.kind === 'court')) m.append(el('span', 'gt', r.records.some((x) => x.kind === 'court' && x.relation === 'same') ? 'Court case' : 'Related court case'));
     b.append(el('span', 'hl', r.title), m);
     const place = g ? [g.place, short(g.location)].filter(Boolean).join(', ') : r.country;
     const date = el('span', 'c-date', fd(g ? g.first_reported : r.published)); date.title = 'First reported';
@@ -228,6 +250,7 @@
     add('Latest in the log', r.latest); FACTS.forEach(([k, l]) => add(l, r.facts[k])); if (r.group && (!g || r.group !== g.perpetrator)) add('Group alleged', r.group); add('Link to the group alleged by', r.alleged_by); if (!g || r.missing !== g.disputed) add('What is missing or disputed', r.missing);
     if (dl.children.length) { const w = el('div'); w.append(el('div', 'sub', 'What the definitions turn on'), dl); y.append(w); }
     y.append(el('p', 'may', (r.practices.length ? 'If accurate, this may indicate ' + joinAnd(r.practices.map((k) => (PR.find((p) => p[0] === k) || [])[2])) + '. ' : '') + 'We have not verified it.'));
+    if (r.records.length) y.append(recordList(r));
     if (g) { y.append(...logLegal(g), logLinks(g)); }
     else { const p = el('p'), a = el('a', null, r.source); if (/^https:\/\//.test(r.url)) a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; p.append('Source: ', a, vw ? '.' : '. Not in the incident log, so it has no VW number.'); y.append(p); }
     if (vw) { const pl = el('div', 'permalink'); const pa = el('a', 'btn', 'Permanent page (cite or share)'); pa.href = '/i/' + r.id + '/'; pl.append(pa, el('span', 'note', 'violationswatch.org/i/' + r.id + '/')); y.append(pl);
@@ -235,9 +258,17 @@
     d.append(y); return d;
   }
   function update() {
-    const q = $('q').value.trim().toLowerCase(), p = $('fp').value, g = $('fg').value;
-    const L = all.filter((r) => (!p || r.practices.includes(p)) && (!g || r.groups.includes(g)) && (!q || [r.id, r.title, r.country, r.group, r.source, ...Object.values(r.facts)].join(' ').toLowerCase().includes(q)));
-    $('count').textContent = L.length + ' of ' + all.length + ' leads'; $('clr').hidden = !(q || p || g);
+    const v = Object.fromEntries(F.map((i) => [i, $(i).value.trim()])), q = v.q.toLowerCase(), so = $('so').value;
+    const since = /^\d+$/.test(v.fd) ? new Date(Date.now() - v.fd * 864e5).toISOString().slice(0, 10) : v.df;
+    const L = all.filter((r) => (!v.fp || r.practices.includes(v.fp)) && (!v.fg || r.groups.includes(v.fg)) && (!v.fl || where(r) === v.fl) && (!v.fi || (r.log || {}).priority === v.fi)
+      && (!v.fr || (v.fr === 'any' ? official(r).length : r.records.some((x) => x.kind === v.fr))) && (!since || day(r) >= since) && (!v.dt || day(r) <= v.dt)
+      && (!q || [r.id, r.title, r.country, where(r), r.group, r.source, ...Object.values(r.facts), ...r.records.map((x) => x.title)].join(' ').toLowerCase().includes(q)));
+    L.sort((a, b) => (so === 'old' ? day(a).localeCompare(day(b)) : so === 'pri' ? (PRI[(a.log || {}).priority] ?? 9) - (PRI[(b.log || {}).priority] ?? 9) : 0) || (so === 'old' ? 0 : day(b).localeCompare(day(a))));
+    $('drange').hidden = v.fd !== 'custom';
+    // filters live in the page address, so a filtered view can be bookmarked and shared
+    const u = new URLSearchParams(); [...F, 'so'].forEach((i) => { const x = $(i).value.trim(); if (x) u.set(QP[i], x); });
+    try { history.replaceState(null, '', location.pathname + (String(u) ? '?' + u : '') + location.hash); } catch (e) { /* address stays as it was */ }
+    $('count').textContent = L.length + ' of ' + all.length + ' leads'; $('clr').hidden = !F.some((i) => v[i]);
     $('ledger').replaceChildren(...(L.length ? L.map(item) : [el('div', 'empty', 'No leads match these filters.')])); matrix();
   }
   // newer entries come straight from the incident log; practice and group are read from the wording of the entry
@@ -271,11 +302,15 @@
     let d = null; try { const r = await fetch('/slavery.json', {cache: 'no-cache'}); d = r.ok ? await r.json() : null; } catch (e) { /* shown below */ }
     if (!d) { $('ledger').replaceChildren(el('div', 'empty', 'The leads could not be loaded. Reload the page to try again.')); $('matrix').replaceChildren(el('div', 'empty', 'The chart could not be loaded.')); return; }
     all = d.leads.concat(await fromLog(d)).sort((a, b) => String(b.published).localeCompare(String(a.published)));
+    all.forEach((r) => { r.records = (d.records || {})[r.id] || []; });
     const oc = all.filter((r) => any(r.groups, OC)), ar = all.filter((r) => any(r.groups, AR));
     $('s-upd').textContent = fd(logUpdated || d.updated).toUpperCase(); $('s-n').textContent = $('k-n').textContent = all.length;
     $('k-oc').textContent = oc.length; $('k-ar').textContent = ar.length; $('k-bo').textContent = oc.filter((r) => ar.includes(r)).length;
     $('fp').append(...PR.filter((x) => all.some((r) => r.practices.includes(x[0]))).map((x) => new Option(x[1], x[0]))); $('fg').append(...GR.filter((x) => all.some((r) => r.groups.includes(x[0]))).map((x) => new Option(x[1], x[0])));
-    ['q', 'fp', 'fg'].forEach((i) => $(i).addEventListener('input', update)); $('clr').onclick = () => { ['q', 'fp', 'fg'].forEach((i) => { $(i).value = ''; }); update(); };
+    $('fl').append(...[...new Set(all.map(where))].sort((a, b) => a.localeCompare(b)).map((c) => new Option(c, c)));
+    const u0 = new URLSearchParams(location.search); [...F, 'so'].forEach((i) => { const x = u0.get(QP[i]); if (x != null) $(i).value = x; if ($(i).selectedIndex < 0) $(i).value = ''; }); if ($('df').value || $('dt').value) $('fd').value = 'custom';
+    $('fd').addEventListener('input', () => { if ($('fd').value !== 'custom') $('df').value = $('dt').value = ''; });
+    [...F, 'so'].forEach((i) => $(i).addEventListener('input', update)); $('clr').onclick = () => { F.forEach((i) => { $(i).value = ''; }); update(); };
     bars(); update();
     const h = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (h && h.matches('details')) { h.open = true; h.scrollIntoView(); }
   }
