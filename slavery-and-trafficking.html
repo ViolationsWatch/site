@@ -165,7 +165,7 @@
     if (log) { const a = el('a', 'mono permalink', r.id); a.href = '/i/' + r.id + '/'; a.onclick = (e) => e.stopPropagation(); m.prepend(a); }
     r.practices.forEach((k) => m.append(el('span', 'cv', name(PR, k)))); r.groups.forEach((k) => m.append(el('span', 'gt', name(GR, k)))); b.append(m); s.append(el('span', 'stripe'), b);
     const y = el('div', 'body'), dl = el('dl', 'lf'), add = (k, v) => { if (!v) return; const x = el('div'); x.append(el('dt', null, k), el('dd', null, dot(v))); dl.append(x); };
-    FACTS.forEach(([k, l]) => add(l, r.facts[k])); if (r.group) add('Group alleged', r.group); add('Link to the group alleged by', r.alleged_by); add('What is missing or disputed', r.missing);
+    add('Latest in the log', r.latest); FACTS.forEach(([k, l]) => add(l, r.facts[k])); if (r.group) add('Group alleged', r.group); add('Link to the group alleged by', r.alleged_by); add('What is missing or disputed', r.missing);
     y.append(dl, el('p', 'may', (r.practices.length ? 'If accurate, this may indicate ' + joinAnd(r.practices.map((k) => (PR.find((p) => p[0] === k) || [])[2])) + '. ' : '') + 'We have not verified it.'));
     const p = el('p'), a = el('a', null, r.source); if (/^https:\/\//.test(r.url)) a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; p.append('Source: ', a, log ? '. See the VW number above for the full log entry.' : '. Not in the incident log, so it has no VW number.'); y.append(p); d.append(s, y); return d;
   }
@@ -180,11 +180,13 @@
   const GW = [['network', /trafficking (network|ring)|traffickers/i], ['scam', /scam/i], ['cartel', /cartel|gang|criminal group/i], ['armed', /armed group/i], ['militia', /militia/i], ['state', /state forces|officials|army|military|police/i], ['company', /company|employer|recruiter/i]];
   const hit = (L, t) => L.filter(([, re]) => re.test(t || '')).map(([k]) => k);
   let logUpdated = '';
-  async function fromLog(have) {
+  async function fromLog(d) {
     const get = async (u) => { try { const r = await fetch(u, {cache: 'no-cache'}); return r.ok ? await r.json() : null; } catch (e) { return null; } };
     const [live, old] = await Promise.all([get('/data.json'), get('/archive.json')]);
     if (live && live.updated) logUpdated = live.updated;
-    const seen = new Set(have), rows = [...((live || {}).incidents || []), ...((old || {}).incidents || [])].filter((r) => (r.types || []).includes('Slavery & trafficking') && !seen.has(r.id) && seen.add(r.id));
+    // our own notes on the first leads can fall behind the log: show the log's newer headline beside them
+    [...((live || {}).incidents || []), ...((old || {}).incidents || [])].forEach((r) => { const l = d.leads.find((x) => x.id === r.id); if (l && String(r.last_reported || '').slice(0, 10) > d.updated) l.latest = r.headline; });
+    const seen = new Set(d.leads.map((l) => l.id)), rows = [...((live || {}).incidents || []), ...((old || {}).incidents || [])].filter((r) => (r.types || []).includes('Slavery & trafficking') && !seen.has(r.id) && seen.add(r.id));
     return rows.map((r) => { const url = (r.links || [])[0] || '', by = /\(as alleged by ([^)]+)\)/.exec(r.perpetrator || '');
       let host = ''; try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (e) { /* no link */ }
       return {id: r.id, title: r.headline, source: host || 'See the log entry', url, published: String(r.first_reported || '').slice(0, 10), country: r.location, practices: hit(PW, r.headline + ' ' + (Array.isArray(r.victims) ? r.victims.join(' ') : r.victims || '')), groups: hit(GW, r.perpetrator), group: r.perpetrator, alleged_by: by ? by[1] : '', facts: {made: '', says: '', age: r.children ? 'Yes, children are among those affected' : ''}, missing: r.disputed}; });
@@ -192,7 +194,7 @@
   async function init() {
     let d = null; try { const r = await fetch('/slavery.json', {cache: 'no-cache'}); d = r.ok ? await r.json() : null; } catch (e) { /* shown below */ }
     if (!d) { $('ledger').replaceChildren(el('div', 'empty', 'The leads could not be loaded. Reload the page to try again.')); $('matrix').replaceChildren(el('div', 'empty', 'The chart could not be loaded.')); return; }
-    all = d.leads.concat(await fromLog(new Set(d.leads.map((l) => l.id)))).sort((a, b) => String(b.published).localeCompare(String(a.published)));
+    all = d.leads.concat(await fromLog(d)).sort((a, b) => String(b.published).localeCompare(String(a.published)));
     const oc = all.filter((r) => any(r.groups, OC)), ar = all.filter((r) => any(r.groups, AR));
     $('s-upd').textContent = fd(logUpdated || d.updated).toUpperCase(); $('s-n').textContent = $('k-n').textContent = all.length;
     $('k-oc').textContent = oc.length; $('k-ar').textContent = ar.length; $('k-bo').textContent = oc.filter((r) => ar.includes(r)).length;
