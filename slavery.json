@@ -1,0 +1,292 @@
+{
+ "updated": "2026-12-26",
+ "note": "Open-source leads, not verified findings. Practices and group links are as alleged by the sources named.",
+ "leads": [
+  {
+   "id": "VW-2026-5598",
+   "title": "Libyan prosecutors order the detention of seven people over the alleged trafficking of nine Bangladeshis",
+   "source": "The Financial Express",
+   "url": "https://thefinancialexpress.com.bd/national/seven-arrested-in-libya-on-human-trafficking-charges-9-bangladeshis-among-the-victims",
+   "published": "2026-12-23",
+   "country": "Libya",
+   "practices": [
+    "trafficking"
+   ],
+   "groups": [
+    "network",
+    "state"
+   ],
+   "group": "Security personnel and an alleged trafficking ring",
+   "alleged_by": "Libya's attorney general's office, reported by The Libya Observer",
+   "facts": {
+    "how": "Nine Bangladeshi migrants were allegedly seized by force in Misrata",
+    "control": "Five security personnel, one other Libyan and one Bangladeshi, according to prosecutors",
+    "property": "They were allegedly handed to a trafficking ring for 95,000 Libyan dinars",
+    "says": "Libya's attorney general's office. No response from the accused is reported"
+   },
+   "missing": "Where the nine people are now, what they were wanted for, and the accused's response. The report also gives two different counts of those arrested."
+  },
+  {
+   "id": "VW-2026-5602",
+   "title": "Kenyans promised civilian jobs were sent to fight for Russia, a journalist reports",
+   "source": "ZMINA",
+   "url": "https://zmina.info/en/columns-en/the-price-of-an-african-life-is-7500-how-russia-recruits-kenyans/",
+   "published": "2026-12-23",
+   "country": "Kenya, Russia and Ukraine",
+   "practices": [
+    "trafficking",
+    "fight"
+   ],
+   "groups": [
+    "company",
+    "state"
+   ],
+   "group": "Recruitment agents working for Russia's armed forces",
+   "alleged_by": "The journalist who wrote the column",
+   "facts": {
+    "how": "Kenyans were promised work as drivers, guards or cooks",
+    "control": "Recruiting agents, then Russia's armed forces",
+    "made": "They signed contracts in Russian and were sent to the front",
+    "property": "Agents reportedly shared about $7,500 for each recruit",
+    "says": "A journalist's column, not a court or official finding"
+   },
+   "missing": "An official or court finding, whether recruits could leave, and what happened if they refused to fight."
+  },
+  {
+   "id": "VW-2026-5600",
+   "title": "Thai police investigate a suspected trafficking network after 240 people are found on islands",
+   "source": "DVB / Reuters",
+   "url": "https://english.dvb.no/thailand-rescues-240-migrants-from-island-camps-probes-human-trafficking-ring/",
+   "published": "2026-12-21",
+   "country": "Thailand",
+   "practices": [
+    "trafficking"
+   ],
+   "groups": [
+    "network"
+   ],
+   "group": "",
+   "alleged_by": "Thai police",
+   "facts": {
+    "how": "People from Bangladesh and Rohingya refugees were promised jobs in Malaysia",
+    "control": "A suspected trafficking network. Police issued warrants for three people",
+    "leave": "They were held in camps on islands, and some escaped",
+    "refuse": "People were reportedly given one meal a day, beaten if they tried to escape and held for ransom of about $2,400. A police document says the bodies of some who died were dumped at sea",
+    "long": "More than two months in some cases",
+    "says": "A police document and people who escaped"
+   },
+   "missing": "What the people were to be used for. Trafficking needs a purpose of exploitation, and the reports describe ransom."
+  },
+  {
+   "id": "VW-2026-5601",
+   "title": "Argentine court holds five suspects over recruiting homeless young people to fight for Russia",
+   "source": "La Nación",
+   "url": "https://www.lanacion.com.ar/seguridad/como-reclutaban-a-jovenes-en-situacion-de-calle-para-combatir-en-la-guerra-entre-rusia-y-ucrania-nid21122026/",
+   "published": "2026-12-21",
+   "country": "Argentina and Russia",
+   "practices": [
+    "trafficking",
+    "fight"
+   ],
+   "groups": [
+    "network"
+   ],
+   "group": "",
+   "alleged_by": "Argentine investigators and a federal court",
+   "facts": {
+    "how": "Recruiters approached young people sleeping in city shelters with gifts and promises of $25,000 on signing and at least $3,000 a month",
+    "control": "A group of recruiters. Five suspects are in pre-trial detention",
+    "leave": "Phones had no data, and were taken away once they signed. They did not speak Russian",
+    "refuse": "Gifts were reportedly used as a debt to put pressure on them",
+    "made": "They signed contracts with Russia's armed forces and some were sent to the front",
+    "says": "Investigators and the court. No statement from the suspects is reported"
+   },
+   "missing": "What the suspects say, where most of the seven people identified are now, and whether the network reaches further."
+  },
+  {
+   "id": "VW-2026-5599",
+   "title": "Egyptian workers say false job offers in Libya led to forced building work at a military site",
+   "source": "The New Arab",
+   "url": "https://www.newarab.com/investigations/libyas-haftar-lures-egyptians-forced-labour",
+   "published": "2026-12-18",
+   "country": "Libya",
+   "practices": [
+    "trafficking",
+    "labour",
+    "debt"
+   ],
+   "groups": [
+    "armed",
+    "company"
+   ],
+   "group": "Forces under the Libyan National Army, and a Libyan company",
+   "alleged_by": "Workers' accounts reported by The New Arab",
+   "facts": {
+    "how": "Egyptian workers answered job adverts placed through a Libyan company and were taken to military-held areas instead",
+    "control": "The 87th Rapid Intervention Battalion of the Libyan National Army, at a site in the south-west",
+    "leave": "Their passports were taken and they had to pay about $950 to get them back",
+    "refuse": "Workers said they were beaten and threatened with guns",
+    "made": "Building barracks and walls around gold-prospecting land",
+    "long": "From about four and a half months to nearly a year",
+    "says": "Workers' accounts, with comment from Amnesty International. The company did not respond"
+   },
+   "missing": "What the forces and the company say, any contract the workers signed, and whether anyone was under 18."
+  },
+  {
+   "id": "VW-2026-5603",
+   "title": "US sanctions a Laos internet firm it says served the Tai Chang scam compound",
+   "source": "Mizzima",
+   "url": "https://eng.mizzima.com/2026/12/17/42044",
+   "published": "2026-12-17",
+   "country": "Myanmar",
+   "practices": [
+    "trafficking",
+    "crime"
+   ],
+   "groups": [
+    "scam",
+    "militia",
+    "company"
+   ],
+   "group": "Operators of the compound, and a Laos internet provider, in an area the US says the DKBA controls",
+   "alleged_by": "US Treasury",
+   "facts": {
+    "control": "Compound operators, in an area the US says is controlled by the DKBA, an armed group that has supported the military",
+    "refuse": "Trafficked people have reportedly been tortured",
+    "made": "They are forced to run online scams, the US Treasury says",
+    "says": "The US government. The claims have not been tested in court"
+   },
+   "missing": "How people were brought in, how many are held and for how long, and the firm’s and the armed group’s responses."
+  },
+  {
+   "id": "VW-2026-5605",
+   "title": "UN report cites a criminal group in Mexico that abducted children and trained them for crime",
+   "source": "Expansión Política",
+   "url": "https://politica.expansion.mx/mexico/2026/12/05/trata-personas-onu-explotacion-menores-grupos-criminales",
+   "published": "2026-12-05",
+   "country": "Mexico",
+   "practices": [
+    "trafficking",
+    "crime",
+    "child"
+   ],
+   "groups": [
+    "cartel"
+   ],
+   "group": "A criminal group, not named in the article",
+   "alleged_by": "A Mexican court ruling of June 2024, cited by the UN drugs and crime office",
+   "facts": {
+    "how": "Children were taken from the streets of a small town",
+    "control": "A criminal group that ran ranches with dormitories",
+    "leave": "They were kept from leaving under threat of death",
+    "refuse": "Death threats, limited food and drugs to keep them awake",
+    "made": "About two months of training, then roles such as lookout, driver or hitman",
+    "age": "Yes, some were children",
+    "says": "A 2024 court ruling and the UN Global Report on Trafficking in Persons 2026"
+   },
+   "missing": "Where in Mexico this happened and the group's name, which the article does not give."
+  },
+  {
+   "id": "VW-2026-5604",
+   "title": "Karen rights group says militias allied with Myanmar’s army protect scam compounds",
+   "source": "Mizzima",
+   "url": "https://eng.mizzima.com/2026/12/03/41486",
+   "published": "2026-12-03",
+   "country": "Myanmar",
+   "practices": [
+    "trafficking",
+    "crime",
+    "labour",
+    "sexual"
+   ],
+   "groups": [
+    "scam",
+    "militia"
+   ],
+   "group": "Chinese crime syndicates and military-allied militias, including the KNA and DKBA",
+   "alleged_by": "Karen Worldwide Advocacy Network, which also cites US sanctions",
+   "facts": {
+    "control": "Chinese crime syndicates and militias allied with the Myanmar military, including the KNA and DKBA",
+    "refuse": "Survivors describe beatings and electrocution. The network says the UN human rights office has documented torture, sexual abuse and forced labour",
+    "made": "Running online scams",
+    "says": "An advocacy group’s press statement, citing the UN and the US Treasury",
+    "leave": "The compounds are described as heavily guarded"
+   },
+   "missing": "The UN findings themselves, which we have not checked, how people were brought in, how long they were held, and any response from the militias or the military."
+  },
+  {
+   "id": "VW-2026-2819",
+   "title": "Bangladeshi fishermen say the Arakan Army held them and made them work",
+   "source": "The Daily Star and TOB News",
+   "url": "https://www.thedailystar.net/news/news/41-bangladeshi-fishermen-boatmen-return-home-arakan-army-captivity-4334076",
+   "published": "2026-11-28",
+   "country": "Myanmar",
+   "practices": [
+    "labour"
+   ],
+   "groups": [
+    "armed"
+   ],
+   "group": "Arakan Army",
+   "alleged_by": "Returned fishermen and a Bangladeshi border guard commander",
+   "facts": {
+    "how": "They were detained at different times after crossing into Myanmar waters while fishing",
+    "control": "The Arakan Army, an armed group",
+    "refuse": "They said people who refused or hesitated were beaten, and that food was limited",
+    "made": "Farm work, construction, breaking rocks and demolishing houses",
+    "long": "Reported periods range from three months to a year and a half",
+    "says": "Returned fishermen and a border guard commander"
+   },
+   "missing": "The Arakan Army's response. One outlet puts the number returned at 43, not 41."
+  },
+  {
+   "id": "VW-2026-5606",
+   "title": "Mothers in Mexico say false job offers led to their sons being taken by criminal groups",
+   "source": "N+",
+   "url": "https://www.nmas.com.mx/jalisco/seguridad/desaparecidos/no-es-trabajo-es-reclutamiento-madres-narran-como-engancharon-a-sus-hijos-con-falsas-ofertas/",
+   "published": "2026-11-20",
+   "country": "Mexico",
+   "practices": [
+    "trafficking",
+    "crime"
+   ],
+   "groups": [
+    "cartel"
+   ],
+   "group": "Criminal groups, not named in the article",
+   "alleged_by": "Mothers of the young men",
+   "facts": {
+    "how": "False job offers on social media, including construction work with good pay",
+    "control": "Criminal groups, not named",
+    "leave": "One family has had no contact since. The other later found their son, who now faces a legal process",
+    "made": "One mother says her son may have been forced to commit crimes",
+    "age": "One was reportedly first approached while under 18",
+    "says": "Two mothers, and specialists quoted in the article"
+   },
+   "missing": "Which groups were involved, what the first young man was made to do, and any response from the authorities."
+  },
+  {
+   "id": "VW-2026-2733",
+   "title": "Colombian army says a FARC dissident group forcibly recruited four adolescents",
+   "source": "Radio Santa Fe, Minuto30 and Diario La Libertad",
+   "url": "https://www.minuto30.com/adolescentes-reclutados-en-el-catatumbo/1732655/",
+   "published": "2026-11-20",
+   "country": "Colombia",
+   "practices": [
+    "child",
+    "fight"
+   ],
+   "groups": [
+    "armed"
+   ],
+   "group": "A FARC dissident group",
+   "alleged_by": "The Colombian army, a party to the conflict",
+   "facts": {
+    "control": "A FARC dissident group, according to the army",
+    "age": "Yes, adolescents",
+    "says": "The Colombian army and the President"
+   },
+   "missing": "Exact ages, when they were recruited, what they were made to do, and a source outside the conflict."
+  }
+ ]
+}

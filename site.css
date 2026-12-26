@@ -330,6 +330,7 @@ body { font-size: 16px; }
 .sysbar nav.mainnav { order: 0; flex: 0 1 auto; margin: 0; padding: 0; border-top: 0; justify-content: flex-start; gap: 2px;
   font-family: var(--brand); font-stretch: 100%; font-size: 14px; font-weight: 600; letter-spacing: 0; }
 .sysbar nav.mainnav a, .sysbar nav.mainnav a.two { padding: 7px 11px; border-radius: 6px; border: 0; font-size: 14px; line-height: 1.2; color: #c9d6e4; }
+@media (min-width: 721px) { .sysbar nav.mainnav { gap: 0; } .sysbar nav.mainnav a, .sysbar nav.mainnav a.two { padding-inline: 6px; font-size: 13.5px; } .sysbar .wrap { column-gap: 12px; } }
 .sysbar nav.mainnav a:hover { background: var(--tint); color: #ffffff; border: 0; }
 .sysbar nav.mainnav a[aria-current="page"] { background: #1b3352; color: #ffffff; }
 .sysbar .meta { margin-left: auto; font-size: 12px; }
