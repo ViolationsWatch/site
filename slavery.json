@@ -292,6 +292,74 @@
    "missing": "When they were recruited, what they were made to do, the group’s response, and a source outside the conflict."
   }
  ],
+ "facts": {
+  "VW-2026-5607": {
+   "how": "Girls were allegedly recruited in San Antonio with false promises of work",
+   "control": "Eleven people charged in an indictment. Prosecutors tie them to the gang Tren de Aragua. Three were reported to be still at large",
+   "made": "Prosecutors allege they were sexually exploited for money in motels in the Dallas and Fort Worth area",
+   "leave": "They were allegedly told they could not leave until they had paid a claimed debt of $2,000, and their phones were controlled",
+   "long": "Prosecutors allege it ran from 1 May to 31 October",
+   "age": "Yes. Ages reported as 14 to 16",
+   "says": "US federal prosecutors and court filings. No response from the accused is reported"
+  },
+  "VW-2026-5608": {
+   "how": "Ethiopians travelling towards Saudi Arabia relied on smugglers, and some were then seized or handed to traffickers in Yemen",
+   "control": "Yemeni and Ethiopian traffickers, in areas held by Yemen's government, according to Human Rights Watch",
+   "made": "Pay a ransom, reported as about $250 to $925. The report does not describe forced work in Yemen",
+   "leave": "People were held until relatives paid",
+   "refuse": "Beatings, burns and electric shocks are described. Relatives were sent videos of the abuse",
+   "long": "From about one month to six or seven months in the accounts given",
+   "says": "Survivors interviewed by Human Rights Watch. Of 40 people interviewed, 18 described being held this way. No response from the authorities is reported"
+  },
+  "VW-2026-5609": {
+   "control": "Houthi forces, according to a Yemeni rights group",
+   "made": "Some were reportedly given military training and light weapons. Others were reportedly used to smuggle drugs, qat and people",
+   "refuse": "Detention and torture are alleged. The reports do not say whether this was for refusing",
+   "says": "A Yemeni rights group, reported by SANA and Yemen Monitor. No response from the Houthis is reported"
+  },
+  "VW-2026-5610": {
+   "how": "Women were allegedly recruited by deception in Colombia and moved to Europe",
+   "control": "A network that investigators call “Los Soles”",
+   "made": "Sexual exploitation in rented flats in France, organised through call centres in Spain, according to investigators",
+   "leave": "Investigators describe constant control",
+   "refuse": "Threats against families, threats to share intimate images, and forced drug use are alleged",
+   "property": "They reportedly had to hand over half of what was earned",
+   "long": "The investigation covers about two years. How long each woman was held is not stated",
+   "says": "Colombian investigators working with European authorities. No response from the accused is reported"
+  },
+  "VW-2026-5611": {
+   "how": "Promises of jobs or university places, made through social media, agents and visa consultancies",
+   "control": "Recruiting agents first, then Russia's armed forces, as alleged by Indian officials and families in press reports",
+   "made": "Combat roles, which relatives say were against their wishes",
+   "leave": "Some passports were reportedly taken. India's government says 140 of 325 recruits have returned and 122 are still there",
+   "says": "India's government, and relatives in a Supreme Court case. Russia says the men signed contracts, and some reportedly joined willingly"
+  },
+  "VW-2026-5612": {
+   "how": "Offers of work as welders, technicians, chefs or farm workers, or of army support roles away from the fighting",
+   "control": "Job brokers first, then Russia's armed forces, according to relatives",
+   "made": "Front-line duties such as shooting down drones, after one or two weeks of training",
+   "leave": "Not stated clearly. Contracts were reportedly in Russian",
+   "refuse": "Some say they were threatened with being shot if they retreated",
+   "says": "Relatives, the Pavena Foundation and Thailand's foreign minister. Russia says recruiting Thais is not its policy, and some reportedly went willingly"
+  },
+  "VW-2026-5613": {
+   "how": "Workers were allegedly drawn in by fake job offers, and their documents were taken",
+   "control": "An alleged Chinese criminal group running the KK Park, Baoli Park and Shunda Park compounds, according to US prosecutors",
+   "made": "Run online scams",
+   "leave": "They were allegedly held against their will and moved between compounds under armed escort",
+   "refuse": "Torture is alleged for disobeying or missing targets, including electric shocks and solitary confinement",
+   "long": "Shunda Park is said to have run from about January to November 2025. How long each person was held is not stated",
+   "says": "US prosecutors, citing FBI interviews with 18 workers. The charges are for fraud, not trafficking"
+  },
+  "VW-2026-5614": {
+   "how": "Labour transfers under state quotas, with officials taking workers to their jobs, according to the report",
+   "control": "Chinese government officials",
+   "made": "Take assigned paid work",
+   "refuse": "Penalties and compulsory “re-education” sessions are described in official documents",
+   "long": "Not stated for individuals. The report counts 660,000 transfers in 2025",
+   "says": "A researcher working from Chinese official documents, who describes a high risk of forced labour. There are no first-hand accounts. China denies it"
+  }
+ },
  "records": {
   "VW-2026-5601": [
    {
@@ -300,7 +368,8 @@
     "title": "Federal court of Lomas de Zamora: Argentina's public prosecutors on the charges and detention order",
     "url": "https://www.fiscales.gob.ar/trata/lomas-de-zamora-imputan-y-dictan-prision-preventiva-a-cuatro-extranjeros-acusados-de-reclutar-jovenes-en-situacion-de-calle-de-caba-para-combatir-en-rusia/",
     "date": "2026-12-21",
-    "note": "Trafficking charges for forced labour or services (Penal Code, Arts 145 bis and 145 ter), seven counts, with 90 days of detention before trial. Not yet tried."
+    "note": "Trafficking charges for forced labour or services (Penal Code, Arts 145 bis and 145 ter), seven counts, with 90 days of detention before trial. Not yet tried.",
+    "archived": "https://web.archive.org/web/20261226214222/https://www.fiscales.gob.ar/trata/lomas-de-zamora-imputan-y-dictan-prision-preventiva-a-cuatro-extranjeros-acusados-de-reclutar-jovenes-en-situacion-de-calle-de-caba-para-combatir-en-rusia/"
    }
   ],
   "VW-2026-5602": [
@@ -310,7 +379,8 @@
     "title": "Kahawa Law Courts, Kenya: trafficking charge against a recruiter",
     "url": "https://www.aljazeera.com/news/2026/2/26/kenyan-man-charged-with-duping-people-to-fight-for-russia-in-ukraine-war",
     "date": "2026-02-26",
-    "note": "A man is accused of recruiting 22 people for Russia by deception. He pleaded not guilty. We found no record of a verdict. The column does not say its cases are part of this trial."
+    "note": "A man is accused of recruiting 22 people for Russia by deception. He pleaded not guilty. We found no record of a verdict. The column does not say its cases are part of this trial.",
+    "archived": "https://web.archive.org/web/20261226215357/https://www.aljazeera.com/news/2026/2/26/kenyan-man-charged-with-duping-people-to-fight-for-russia-in-ukraine-war"
    }
   ],
   "VW-2026-5603": [
@@ -320,7 +390,8 @@
     "title": "United States: criminal complaint over internet service to the Tai Chang compound (US Attorney, District of Columbia)",
     "url": "https://www.justice.gov/usao-dc/pr/strike-force-unseals-charges-against-chinese-national-facilitating-internet-burma-scam",
     "date": "2026-12-15",
-    "note": "The accused was arrested in Thailand on 15 November 2026. The case is about supporting investment fraud, not trafficking. An allegation, not a finding."
+    "note": "The accused was arrested in Thailand on 15 November 2026. The case is about supporting investment fraud, not trafficking. An allegation, not a finding.",
+    "archived": "https://web.archive.org/web/20261226214559/https://www.justice.gov/usao-dc/pr/strike-force-unseals-charges-against-chinese-national-facilitating-internet-burma-scam"
    },
    {
     "kind": "sanctions",
@@ -328,7 +399,8 @@
     "title": "US Treasury statement on the sanctions",
     "url": "https://home.treasury.gov/news/press-releases/sb0711/",
     "date": "2026-12-15",
-    "note": "Says trafficked people are forced to take part in scams at Tai Chang and have reportedly been tortured."
+    "note": "Says trafficked people are forced to take part in scams at Tai Chang and have reportedly been tortured.",
+    "archived": "https://web.archive.org/web/20261226214543/https://home.treasury.gov/news/press-releases/sb0711/"
    },
    {
     "kind": "sanctions",
@@ -336,7 +408,8 @@
     "title": "US sanctions list entry for the Laos internet firm",
     "url": "https://ofac.treasury.gov/recent-actions/20261215",
     "date": "2026-12-15",
-    "note": "The formal listing, under the US cyber sanctions programme."
+    "note": "The formal listing, under the US cyber sanctions programme.",
+    "archived": "https://web.archive.org/web/20261226215415/https://ofac.treasury.gov/recent-actions/20261215"
    },
    {
     "kind": "sanctions",
@@ -344,7 +417,8 @@
     "title": "US Treasury sanctions on the DKBA and four of its leaders",
     "url": "https://home.treasury.gov/news/press-releases/sb0312",
     "date": "2025-11-12",
-    "note": "An earlier action. It says the DKBA provides security for Tai Chang, and that one of its leaders co-founded the compound."
+    "note": "An earlier action. It says the DKBA provides security for Tai Chang, and that one of its leaders co-founded the compound.",
+    "archived": "https://web.archive.org/web/20261224145723/https://home.treasury.gov/news/press-releases/sb0312"
    }
   ],
   "VW-2026-5604": [
@@ -354,7 +428,8 @@
     "title": "US Treasury sanctions on the DKBA and four of its leaders",
     "url": "https://home.treasury.gov/news/press-releases/sb0312",
     "date": "2025-11-12",
-    "note": "Covers one of the militias the network names. It says DKBA soldiers were filmed beating handcuffed workers."
+    "note": "Covers one of the militias the network names. It says DKBA soldiers were filmed beating handcuffed workers.",
+    "archived": "https://web.archive.org/web/20261224145723/https://home.treasury.gov/news/press-releases/sb0312"
    },
    {
     "kind": "sanctions",
@@ -362,7 +437,8 @@
     "title": "US Treasury sanctions on the Karen National Army, its leader and two of his sons",
     "url": "https://home.treasury.gov/news/press-releases/sb0129",
     "date": "2025-05-05",
-    "note": "Covers the other militia the network names. It says the KNA guards scam compounds and supports human trafficking."
+    "note": "Covers the other militia the network names. It says the KNA guards scam compounds and supports human trafficking.",
+    "archived": "https://web.archive.org/web/20261208010415/https://home.treasury.gov/news/press-releases/sb0129"
    },
    {
     "kind": "un",
@@ -370,7 +446,8 @@
     "title": "UN human rights office report on scam centres in Southeast Asia",
     "url": "https://news.un.org/en/story/2026/02/1167012",
     "date": "2026-02-20",
-    "note": "A UN News summary. It describes torture, sexual violence and forced labour, including in Myanmar. It does not name the militias."
+    "note": "A UN News summary. It describes torture, sexual violence and forced labour, including in Myanmar. It does not name the militias.",
+    "archived": "https://web.archive.org/web/20261217200641/https://news.un.org/en/story/2026/02/1167012"
    },
    {
     "kind": "un",
@@ -378,7 +455,8 @@
     "title": "UN human rights report on Myanmar, A/HRC/63/21",
     "url": "https://bangkok.ohchr.org/sites/default/files/documents/2026-08/a_hrc_63_21-hc-report-myanmar-final.pdf",
     "date": "2026-08",
-    "note": "Paragraph 31 links the online scam industry in Kayin (Karen) and other areas to trafficking, torture, sexual abuse and forced labour. It does not name the KNA or DKBA."
+    "note": "Paragraph 31 links the online scam industry in Kayin (Karen) and other areas to trafficking, torture, sexual abuse and forced labour. It does not name the KNA or DKBA.",
+    "archived": "https://web.archive.org/web/20261203184158/https://bangkok.ohchr.org/sites/default/files/documents/2026-08/a_hrc_63_21-hc-report-myanmar-final.pdf"
    }
   ],
   "VW-2026-5607": [
@@ -388,7 +466,8 @@
     "title": "United States: indictment in the Northern District of Texas, case 4:26-cr-00463",
     "url": "https://www.justice.gov/usao-ndtx/pr/grand-jury-indicts-11-illegal-aliens-tied-brutal-transnational-gang-north-texas-child",
     "date": "2026-12-14",
-    "note": "Ten counts: sex trafficking of a minor, sex trafficking by force, fraud or coercion, and two conspiracy counts. The defendants are presumed innocent."
+    "note": "Ten counts: sex trafficking of a minor, sex trafficking by force, fraud or coercion, and two conspiracy counts. The defendants are presumed innocent.",
+    "archived": "https://web.archive.org/web/20261226110305/https://www.justice.gov/usao-ndtx/pr/grand-jury-indicts-11-illegal-aliens-tied-brutal-transnational-gang-north-texas-child"
    }
   ],
   "VW-2026-5613": [
@@ -398,7 +477,8 @@
     "title": "United States: superseding indictment unsealed in the District of Columbia",
     "url": "https://www.justice.gov/usao-dc/pr/scam-center-strike-force-announces-extradition-chinese-scam-boss-who-ran-notorious-scam",
     "date": "2026-12-22",
-    "note": "Wire fraud and money laundering charges, not trafficking. Two other accused men are under arrest in Thailand. An allegation, not a finding."
+    "note": "Wire fraud and money laundering charges, not trafficking. Two other accused men are under arrest in Thailand. An allegation, not a finding.",
+    "archived": "https://web.archive.org/web/20261226213354/https://www.justice.gov/usao-dc/pr/scam-center-strike-force-announces-extradition-chinese-scam-boss-who-ran-notorious-scam"
    },
    {
     "kind": "court",
@@ -406,7 +486,8 @@
     "title": "United States: earlier charges over the Shunda compound",
     "url": "https://www.justice.gov/opa/pr/scam-center-strike-force-takes-major-actions-against-southeast-asian-scam-centers-targeting",
     "date": "2026-04-23",
-    "note": "Alleges workers were lured by false job offers, had their documents taken and were forced to commit fraud under threat of violence."
+    "note": "Alleges workers were lured by false job offers, had their documents taken and were forced to commit fraud under threat of violence.",
+    "archived": "https://web.archive.org/web/20261226213439/https://www.justice.gov/opa/pr/scam-center-strike-force-takes-major-actions-against-southeast-asian-scam-centers-targeting"
    }
   ],
   "VW-2026-5610": [
@@ -416,7 +497,8 @@
     "title": "Colombia: trafficking charges before a judge, reported by Cambio",
     "url": "https://cambiocolombia.com/pais/articulo/2026/12/desarticulan-red-transnacional-de-trata-de-personas-con-operaciones-en-colombia-espana-y-francia",
     "date": "2026-12-21",
-    "note": "Prosecutors charged the two people arrested in Colombia with trafficking and aggravated conspiracy. We have not found the court record, or the charges in Spain and France."
+    "note": "Prosecutors charged the two people arrested in Colombia with trafficking and aggravated conspiracy. We have not found the court record, or the charges in Spain and France.",
+    "archived": "https://web.archive.org/web/20261226214258/https://cambiocolombia.com/pais/articulo/2026/12/desarticulan-red-transnacional-de-trata-de-personas-con-operaciones-en-colombia-espana-y-francia"
    }
   ],
   "VW-2026-5611": [
@@ -426,7 +508,8 @@
     "title": "Supreme Court of India: Divya and others v. Union of India, Writ Petition (C) 451/2026",
     "url": "https://www.verdictum.in/supreme-court/mea-compensation-details-clarify-action-against-illegal-agents-recruitment-indians-russian-army-1623976",
     "date": "2026-10-14",
-    "note": "Families of 26 men say they were deceived into the Russian army. The court asked what action the government has taken against recruitment agents. It has not ruled on whether this was trafficking."
+    "note": "Families of 26 men say they were deceived into the Russian army. The court asked what action the government has taken against recruitment agents. It has not ruled on whether this was trafficking.",
+    "archived": "https://web.archive.org/web/20261226215444/https://www.verdictum.in/supreme-court/mea-compensation-details-clarify-action-against-illegal-agents-recruitment-indians-russian-army-1623976"
    }
   ],
   "VW-2026-5612": [
@@ -436,7 +519,8 @@
     "title": "Buriram Provincial Court, Thailand: broker held over recruitment for Russia",
     "url": "https://thethaiger.com/hot-news/crime/buriram-job-broker-detained-for-sending-thais-to-fight-for-russia",
     "date": "2026-12-22",
-    "note": "The charge is recruiting workers without a licence, not trafficking. He has since said he sent six men and denied deceiving them. The report does not say which of the 39 they are."
+    "note": "The charge is recruiting workers without a licence, not trafficking. He has since said he sent six men and denied deceiving them. The report does not say which of the 39 they are.",
+    "archived": "https://web.archive.org/web/20261226213153/https://thethaiger.com/hot-news/crime/buriram-job-broker-detained-for-sending-thais-to-fight-for-russia"
    }
   ],
   "VW-2026-5600": [
@@ -446,7 +530,8 @@
     "title": "Krabi Provincial Court: five arrest warrants, reported by The Nation",
     "url": "https://www.nationthailand.com/news/general/40075075",
     "date": "2026-12-26",
-    "note": "Warrants for five suspects by 25 December. One of those questioned denied all charges. We have not found the court record."
+    "note": "Warrants for five suspects by 25 December. One of those questioned denied all charges. We have not found the court record.",
+    "archived": "https://web.archive.org/web/20261226212913/https://www.nationthailand.com/news/general/40075075"
    }
   ],
   "VW-2026-5608": [
@@ -456,7 +541,8 @@
     "title": "Human Rights Watch: the full report",
     "url": "https://www.hrw.org/report/2026/12/16/i-lost-so-much/killings-and-abuses-of-ethiopian-migrants-across-the-eastern-route",
     "date": "2026-12-16",
-    "note": "Gives the areas, the ransom sums and the interviews behind the summary."
+    "note": "Gives the areas, the ransom sums and the interviews behind the summary.",
+    "archived": "https://web.archive.org/web/20261226214634/https://www.hrw.org/report/2026/12/16/i-lost-so-much/killings-and-abuses-of-ethiopian-migrants-across-the-eastern-route"
    }
   ],
   "VW-2026-5609": [
@@ -466,7 +552,8 @@
     "title": "UN Panel of Experts on Yemen, final report S/2024/731, paragraph 32",
     "url": "https://documents.un.org/doc/undoc/gen/n24/259/53/pdf/n2425953.pdf",
     "date": "2024-10",
-    "note": "Said the Houthis were forcing Ethiopian migrants to join their ranks and to traffic drugs. An earlier finding, separate from the rights group’s report."
+    "note": "Said the Houthis were forcing Ethiopian migrants to join their ranks and to traffic drugs. An earlier finding, separate from the rights group’s report.",
+    "archived": "https://web.archive.org/web/20261214170507/https://documents.un.org/doc/undoc/gen/n24/259/53/pdf/n2425953.pdf"
    }
   ],
   "VW-2026-5614": [
@@ -484,7 +571,8 @@
     "title": "UN human rights experts on forced labour of Uyghur, Tibetan and other minorities",
     "url": "https://www.ohchr.org/en/press-releases/2026/01/un-experts-alarmed-reports-forced-labour-uyghur-tibetan-and-other-minorities",
     "date": "2026-01-22",
-    "note": "Independent experts said coercion may in many cases amount to forcible transfer or enslavement. This is a statement of concern, not a UN finding."
+    "note": "Independent experts said coercion may in many cases amount to forcible transfer or enslavement. This is a statement of concern, not a UN finding.",
+    "archived": "https://web.archive.org/web/20261211034939/https://www.ohchr.org/en/press-releases/2026/01/un-experts-alarmed-reports-forced-labour-uyghur-tibetan-and-other-minorities"
    }
   ],
   "VW-2026-5599": [
@@ -494,7 +582,8 @@
     "title": "UN Fact-Finding Mission on Libya, final report A/HRC/52/83",
     "url": "https://news.un.org/en/story/2023/03/1135052",
     "date": "2023-03-27",
-    "note": "A UN News summary. It found that migrants were enslaved and subjected to forced labour in Libya. It is not about these workers or this battalion."
+    "note": "A UN News summary. It found that migrants were enslaved and subjected to forced labour in Libya. It is not about these workers or this battalion.",
+    "archived": "https://web.archive.org/web/20261206133637/https://news.un.org/en/story/2023/03/1135052"
    }
   ],
   "VW-2026-2819": [
@@ -504,7 +593,8 @@
     "title": "UN human rights report on Myanmar, A/HRC/63/21, paragraphs 19 to 21",
     "url": "https://bangkok.ohchr.org/sites/default/files/documents/2026-08/a_hrc_63_21-hc-report-myanmar-final.pdf",
     "date": "2026-08",
-    "note": "Describes the Arakan Army making Rohingya people in northern Rakhine do forced labour. It is not about the fishermen."
+    "note": "Describes the Arakan Army making Rohingya people in northern Rakhine do forced labour. It is not about the fishermen.",
+    "archived": "https://web.archive.org/web/20261203184158/https://bangkok.ohchr.org/sites/default/files/documents/2026-08/a_hrc_63_21-hc-report-myanmar-final.pdf"
    }
   ],
   "VW-2026-2733": [
@@ -514,7 +604,8 @@
     "title": "Colombia: charges against leaders of Frente 33, including unlawful recruitment",
     "url": "https://www.infobae.com/colombia/2026/03/04/fiscalia-imputo-cargos-a-cabecillas-de-las-disidencias-por-violencia-en-el-catatumbo-ordenes-de-captura-estaban-suspendidas/",
     "date": "2026-03-04",
-    "note": "A hearing before a judge in Cúcuta about violence in January to April 2025, so not about these four adolescents. The accused rejected the charges."
+    "note": "A hearing before a judge in Cúcuta about violence in January to April 2025, so not about these four adolescents. The accused rejected the charges.",
+    "archived": "https://web.archive.org/web/20261226215509/https://www.infobae.com/colombia/2026/03/04/fiscalia-imputo-cargos-a-cabecillas-de-las-disidencias-por-violencia-en-el-catatumbo-ordenes-de-captura-estaban-suspendidas/"
    }
   ]
  }

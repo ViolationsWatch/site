@@ -226,7 +226,8 @@
   function recordList(r) {
     const w = el('div'), ul = el('ul', 'recs'); w.append(el('div', 'sub', 'Court cases and official records'), ul);
     r.records.forEach((x) => { if (!/^https:\/\//.test(x.url)) return; const li = el('li'), a = el('a', null, x.title); a.href = x.url; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow';
-      li.append(el('span', 'gt', RK[x.kind] || 'Record'), el('span', 'gt', RR[x.relation] || RR.background), a, el('p', null, [x.date && fd(/^\d{4}-\d{2}$/.test(x.date) ? x.date + '-01' : x.date).replace(/^1 /, /^\d{4}-\d{2}$/.test(x.date) ? '' : '1 '), x.note].filter(Boolean).join('. '))); ul.append(li); });
+      li.append(el('span', 'gt', RK[x.kind] || 'Record'), el('span', 'gt', RR[x.relation] || RR.background), a, el('p', null, [x.date && fd(/^\d{4}-\d{2}$/.test(x.date) ? x.date + '-01' : x.date).replace(/^1 /, /^\d{4}-\d{2}$/.test(x.date) ? '' : '1 '), x.note].filter(Boolean).join('. ')));
+      if (/^https:\/\/web\.archive\.org\/web\/\d{14}\//.test(x.archived || '')) a.after(' · ', link(x.archived, 'archived ' + fd(x.archived.slice(28, 36).replace(/(\d{4})(\d\d)/, '$1-$2-')))); ul.append(li); });
     return w;
   }
   function item(r) {
@@ -296,7 +297,7 @@
     const seen = new Set(d.leads.map((l) => l.id)), rows = [...((live || {}).incidents || []), ...((old || {}).incidents || [])].filter((r) => (r.types || []).includes('Slavery & trafficking') && !seen.has(r.id) && seen.add(r.id));
     return rows.map((r) => { const url = (r.links || [])[0] || '', by = /\(as alleged by ([^)]+)\)/.exec(r.perpetrator || '');
       let host = ''; try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (e) { /* no link */ }
-      return {log: LOG.get(r.id), id: r.id, title: r.headline, source: host || 'See the log entry', url, published: String(r.first_reported || '').slice(0, 10), country: r.location, practices: hit(PW, r.headline + ' ' + (Array.isArray(r.victims) ? r.victims.join(' ') : r.victims || '')), groups: hit(GW, r.perpetrator), group: r.perpetrator, alleged_by: by ? by[1] : '', facts: {made: '', says: '', age: r.children ? 'Yes, children are among those affected' : ''}, missing: r.disputed}; });
+      return {log: LOG.get(r.id), id: r.id, title: r.headline, source: host || 'See the log entry', url, published: String(r.first_reported || '').slice(0, 10), country: r.location, practices: hit(PW, r.headline + ' ' + (Array.isArray(r.victims) ? r.victims.join(' ') : r.victims || '')), groups: hit(GW, r.perpetrator), group: r.perpetrator, alleged_by: by ? by[1] : '', facts: {made: '', says: '', age: r.children ? 'Yes, children are among those affected' : '', ...(d.facts || {})[r.id]}, missing: r.disputed}; });
   }
   async function init() {
     let d = null; try { const r = await fetch('/slavery.json', {cache: 'no-cache'}); d = r.ok ? await r.json() : null; } catch (e) { /* shown below */ }
