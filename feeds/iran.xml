@@ -6,7 +6,17 @@
 <description>New incidents reported in Iran. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/iran.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 25 Dec 2026 14:27:31 GMT</pubDate>
+<pubDate>Sat, 26 Dec 2026 14:12:02 GMT</pubDate>
+<item>
+<title>Civil and women's rights activist and former political prisoner Baran Saedi is transferred to Sanandaj Women's Prison on 26 Dec to begin serving a five-year prison sentence (Hana Human Rights Organization)</title>
+<link>https://violationswatch.org/#VW-2026-5650</link>
+<guid isPermaLink="false">VW-2026-5650</guid>
+<pubDate>Sat, 26 Dec 2026 14:12:02 GMT</pubDate>
+<category>Iran</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<category>Persecution &amp; repression</category>
+<description>Unverified lead (Medium priority). Sanandaj, Kurdistan Province, Iran. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: Iranian judiciary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5650</description>
+</item>
 <item>
 <title>Tehran Province Court of Appeals upholds 15-year prison sentences for seven people arrested in the January 2026 protests and held in Greater Tehran Prison (HRANA)</title>
 <link>https://violationswatch.org/#VW-2026-5564</link>
@@ -578,16 +588,6 @@
 <category>Arbitrary detention &amp; disappearance</category>
 <category>Persecution &amp; repression</category>
 <description>Unverified lead (Medium priority). Ardabil, Iran. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: IRGC Intelligence Organization. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4242</description>
-</item>
-<item>
-<title>Intelligence agents raid a family home in Bardehrash village, Baneh, and detain a father in place of his son to force the son to surrender; both freed after the son reports to the intelligence office (Kolbarnews)</title>
-<link>https://violationswatch.org/#VW-2026-4246</link>
-<guid isPermaLink="false">VW-2026-4246</guid>
-<pubDate>Tue, 08 Dec 2026 17:08:05 GMT</pubDate>
-<category>Iran</category>
-<category>Arbitrary detention &amp; disappearance</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (Medium priority). Bardehrash, Baneh, Kurdistan, Iran. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: Iranian intelligence agents. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4246</description>
 </item>
 </channel>
 </rss>

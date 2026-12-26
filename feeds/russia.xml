@@ -6,7 +6,17 @@
 <description>New incidents reported in Russia. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/russia.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sat, 26 Dec 2026 00:44:00 GMT</pubDate>
+<pubDate>Sat, 26 Dec 2026 08:58:00 GMT</pubDate>
+<item>
+<title>Russian military court sentences a 34-year-old woman to eight years in prison for &quot;financing terrorism&quot; over 173 roubles (about $2) in paid Telegram reactions to channels linked to the Russian Volunteer Corps (Kyiv Post, 26 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-5651</link>
+<guid isPermaLink="false">VW-2026-5651</guid>
+<pubDate>Sat, 26 Dec 2026 08:58:00 GMT</pubDate>
+<category>Russia</category>
+<category>Persecution &amp; repression</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<description>Unverified lead (Medium priority). Russia. Types: Persecution &amp; repression, Arbitrary detention &amp; disappearance. Alleged perpetrator: Russian military court. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5651</description>
+</item>
 <item>
 <title>Russia's Ministry of Justice adds Krasnodar journalist Alipat Sultanbegova to its register of 'foreign agents' (Caucasian Knot, 25 Dec)</title>
 <link>https://violationswatch.org/#VW-2026-5594</link>
@@ -561,16 +571,6 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (High priority). Taganrog, Rostov Oblast, Russia. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Ukrainian armed forces. Reported casualties: 17 killed, 101 injured. Disputed or caveats: Possible IHL violation, not established. The target was reportedly a military objective (the Atlant Aero drone plant); civilians keep their protection against direct attack, but incidental harm to them is unlawful only if excessive in relation to the expected military advantage, or if the attack was indiscriminate. The reports do not establish either. Figures come from the Rostov governor: first 8 killed and 78 sought medical help (9 Dec), then 14 killed (10 Dec), then 16 killed, at least 101 injured and nine unaccounted for (11 Dec, via Meduza). Meduza lists damage to four apartment buildings, a classroom building of the Taganrog Mechanical College and 'a factory that makes retail equipment', and does not say whether the dead were factory workers or nearby residents. 12 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4366</description>
-</item>
-<item>
-<title>Moscow's Nagatinsky district court sentences journalist and blogger Nikolai Levshits, who runs a Telegram channel about Georgia, in absentia to seven years in a penal colony (OVD-Info, Caucasian Knot)</title>
-<link>https://violationswatch.org/#VW-2026-4378</link>
-<guid isPermaLink="false">VW-2026-4378</guid>
-<pubDate>Wed, 09 Dec 2026 11:29:32 GMT</pubDate>
-<category>Russia</category>
-<category>Persecution &amp; repression</category>
-<category>Attacks on journalists</category>
-<description>Unverified lead (Medium priority). Moscow, Russia. Types: Persecution &amp; repression, Attacks on journalists. Alleged perpetrator: Russian judiciary. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4378</description>
 </item>
 </channel>
 </rss>
