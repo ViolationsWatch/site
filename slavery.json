@@ -358,6 +358,68 @@
    "refuse": "Penalties and compulsory “re-education” sessions are described in official documents",
    "long": "Not stated for individuals. The report counts 660,000 transfers in 2025",
    "says": "A researcher working from Chinese official documents, who describes a high risk of forced labour. There are no first-hand accounts. China denies it"
+  },
+  "VW-2026-5654": {
+   "how": "Offers of work as cleaners, general workers or bunker builders, made by recruiters, with high pay and signing bonuses",
+   "control": "Recruiters first, then Russia's armed forces, according to recruits, relatives and Philippine authorities",
+   "made": "Military training for the war in Ukraine, according to recruits and relatives",
+   "leave": "Not stated clearly. Recruits asked their government to rescue them, and one said the contract was in Russian, which he could not read",
+   "refuse": "One recruit describes being kicked, punched, hit with rifle butts and denied water for small mistakes in training",
+   "says": "Recruits, relatives and Philippine authorities, who call it trafficking. Moscow has said it does not use deceptive schemes to recruit foreigners"
+  },
+  "VW-2026-5655": {
+   "how": "Offers of civilian construction and security jobs. Many reportedly did not know they would join the army",
+   "control": "Recruiters first, then Russia's armed forces, according to Indonesian authorities",
+   "made": "Front-line service after brief military training, according to the reports",
+   "leave": "Two people escaped from their shelter in Russia before joining the army and were helped home by the embassy. The foreign ministry says it cannot simply withdraw others at will",
+   "says": "Indonesia's foreign ministry. Russia's ambassador says its embassies do not recruit foreigners and suggests the reports may be Ukrainian propaganda"
+  },
+  "VW-2026-5656": {
+   "how": "Adverts on Telegram and Facebook offered a $17,000 signing bonus and $1,700 to $3,000 a month for work behind the front line",
+   "control": "Recruitment agencies first, then Russia's armed forces, according to Cambodia's interior minister",
+   "made": "Front-line service after training, according to the minister",
+   "says": "Cambodia's interior minister, who says he cannot say whether the Russian state set up the recruitment. Russia's ambassador has promised to cooperate"
+  },
+  "VW-2026-5657": {
+   "how": "Women were allegedly smuggled from Venezuela to the United States, then told they had to repay the cost",
+   "control": "Five of 12 people charged, whom US prosecutors tie to the gang Tren de Aragua",
+   "made": "Prosecutors allege they were sexually exploited for money to pay off the claimed debts",
+   "leave": "Identity documents were allegedly taken, and people who tried to escape were allegedly kidnapped",
+   "refuse": "Threats to kill them or their families, assaults and shootings are alleged",
+   "says": "US federal prosecutors. No response from the accused is reported"
+  },
+  "VW-2026-5658": {
+   "how": "A domestic work contract. The court found she was then made to work outside it",
+   "control": "Her employer and others linked to the employer's family, according to the court",
+   "made": "Work at several homes and businesses, including a restaurant and a guesthouse, for more than 17 hours a day",
+   "refuse": "She was reportedly threatened with dismissal when she asked for unpaid wages",
+   "long": "From 2012 to 2015",
+   "says": "A Hong Kong court, in a civil ruling. No response from the employer is reported"
+  },
+  "VW-2026-5659": {
+   "how": "An advance of 17,000 rupees was paid in September for work at a grape orchard, according to the complaint",
+   "control": "The orchard owner, as alleged by the workers",
+   "made": "Orchard work without a break, according to the complaint",
+   "leave": "They say they were locked in a room and told they could not leave until the work was finished",
+   "refuse": "Death threats are alleged, and one worker says he was attacked with a blade",
+   "long": "From 16 September to 16 December 2026",
+   "says": "The workers, in a complaint under India's bonded labour law. The employer reportedly disputes the wages owed. No other response is reported"
+  },
+  "VW-2026-5660": {
+   "how": "At least one of the men accepted a job offer in Malaysia, according to his family",
+   "control": "An employer who is not named, according to the families",
+   "made": "Work that the families compare to slavery. The report does not say what it was",
+   "leave": "The employer allegedly kept their passports, and the men struggled to get them back before leaving",
+   "refuse": "After they left, the employer reported them for assault and robbery, and they were arrested",
+   "says": "The families, reported by SBT News. Brazil's foreign ministry confirms it is helping the men. No response from Malaysia on the trafficking claim is reported"
+  },
+  "VW-2026-5661": {
+   "how": "An offer of farm work brought them from Paraguay to Brazil, they say",
+   "control": "A man who confirmed hiring them and paying their rent",
+   "made": "Farm work, for less pay than had been agreed, according to the workers",
+   "leave": "They say they did not have the money to return to Paraguay. No ban on leaving is reported",
+   "age": "No. Both are adults",
+   "says": "The workers, reported by local media. The employer blames the residents for the state of the housing. An inquiry is expected"
   }
  },
  "places": {
@@ -528,6 +590,69 @@
    "lat": 32.76,
    "lon": -97.33,
    "precision": "town"
+  },
+  "philippines": {
+   "name": "Philippines",
+   "country": "Philippines",
+   "lat": 12.9,
+   "lon": 121.8,
+   "precision": "country"
+  },
+  "indonesia": {
+   "name": "Indonesia",
+   "country": "Indonesia",
+   "lat": -2.5,
+   "lon": 118,
+   "precision": "country"
+  },
+  "cambodia": {
+   "name": "Cambodia",
+   "country": "Cambodia",
+   "lat": 12.6,
+   "lon": 105,
+   "precision": "country"
+  },
+  "venezuela": {
+   "name": "Venezuela",
+   "country": "Venezuela",
+   "lat": 7.1,
+   "lon": -66.2,
+   "precision": "country"
+  },
+  "usa": {
+   "name": "United States",
+   "country": "United States",
+   "lat": 39.8,
+   "lon": -98.6,
+   "precision": "country"
+  },
+  "nashik": {
+   "name": "Nashik district",
+   "country": "India",
+   "lat": 20.0,
+   "lon": 73.8,
+   "precision": "district"
+  },
+  "sangli": {
+   "name": "Tasgaon area, Sangli district",
+   "country": "India",
+   "lat": 17.03,
+   "lon": 74.6,
+   "precision": "district"
+  },
+  "paraguay": {
+   "name": "Paraguay",
+   "country": "Paraguay",
+   "lat": -23.4,
+   "lon": -58.4,
+   "precision": "country"
+  },
+  "altoparaiso": {
+   "name": "Alto Paraíso, Paraná",
+   "country": "Brazil",
+   "lat": -23.51,
+   "lon": -53.73,
+   "precision": "town"
   }
  },
  "routes": {
@@ -675,6 +800,84 @@
    ],
    "text": "From San Antonio to Dallas and Fort Worth by bus",
    "source": "US federal prosecutors, reported by Fox 4"
+  },
+  "VW-2026-5654": {
+   "title": "Philippines to Russia, then the front",
+   "legs": [
+    [
+     "philippines",
+     "russia"
+    ],
+    [
+     "russia",
+     "front"
+    ]
+   ],
+   "text": "From the Philippines to Russia, and for some reportedly on to the front. The reports do not name the stops between",
+   "source": "GMA News and The Star"
+  },
+  "VW-2026-5655": {
+   "title": "Indonesia to Russia, then the front",
+   "legs": [
+    [
+     "indonesia",
+     "russia"
+    ],
+    [
+     "russia",
+     "front"
+    ]
+   ],
+   "text": "From Indonesia to Russia, and for some reportedly on to the front. The reports do not name the stops between",
+   "source": "Metro TV and The Jakarta Post"
+  },
+  "VW-2026-5656": {
+   "title": "Cambodia to Russia, then the front",
+   "legs": [
+    [
+     "cambodia",
+     "russia"
+    ],
+    [
+     "russia",
+     "front"
+    ]
+   ],
+   "text": "From Cambodia to Russia, then to the front. The reports do not name the stops between",
+   "source": "Cambodianess and The Star"
+  },
+  "VW-2026-5657": {
+   "title": "Venezuela to the United States",
+   "legs": [
+    [
+     "venezuela",
+     "usa"
+    ]
+   ],
+   "text": "From Venezuela to the United States. One report says the women passed through Peru, Colombia and Mexico, but the order is not clear and the place of arrival is not named",
+   "source": "Fox News and The Rio Times"
+  },
+  "VW-2026-5659": {
+   "title": "Within Maharashtra, India",
+   "legs": [
+    [
+     "nashik",
+     "sangli"
+    ]
+   ],
+   "text": "From Nashik district to an orchard in Sangli district. How they travelled is not stated",
+   "source": "Free Press Journal"
+  },
+  "VW-2026-5661": {
+   "title": "Paraguay to southern Brazil",
+   "legs": [
+    [
+     "paraguay",
+     "altoparaiso"
+    ]
+   ],
+   "text": "From Paraguay to Alto Paraíso, in Paraná state. Their home towns and the way they travelled are not named",
+   "source": "OBemdito and Última Hora"
   }
  },
  "records": {
