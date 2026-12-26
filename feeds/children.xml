@@ -6,7 +6,17 @@
 <description>New incidents tagged with one of the six grave violations against children (UN Security Council resolution 1612). Open-source leads, not UN-verified cases.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/children.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 25 Dec 2026 15:19:22 GMT</pubDate>
+<pubDate>Sat, 26 Dec 2026 01:05:55 GMT</pubDate>
+<item>
+<title>Explosive-drone attacks on 24 Dec in Tibú, El Tarra and Sardinata (Catatumbo) destroy a rural school in San Isidro de Orú, damage homes, injure a 15-year-old and displace families, Ombudsman says</title>
+<link>https://violationswatch.org/#VW-2026-5595</link>
+<guid isPermaLink="false">VW-2026-5595</guid>
+<pubDate>Sat, 26 Dec 2026 01:05:55 GMT</pubDate>
+<category>Colombia</category>
+<category>Attacks on healthcare &amp; aid</category>
+<category>Forced displacement</category>
+<description>Unverified lead (High priority). El Tarra, Norte de Santander, Colombia. Types: Attacks on healthcare &amp; aid, Forced displacement. Reported casualties: 1 injured. Grave violations against children: Killing and maiming, Attacks on schools and hospitals. Disputed or caveats: Defensoría del Pueblo statement (via Infobae, La FM); no perpetrator named (Catatumbo is contested by the ELN and FARC dissident factions). Where and how the teenager was hurt and the total injured are not stated. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5595</description>
+</item>
 <item>
 <title>Five-year-old Palestinian child injured by a stun grenade fired by Israeli forces during a raid on Beit Duqqu, northwest of occupied East Jerusalem, on 25 Dec (Middle East Eye, citing Wafa)</title>
 <link>https://violationswatch.org/#VW-2026-5554</link>
@@ -575,16 +585,6 @@
 <category>Attacks on healthcare &amp; aid</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Medium priority). Kherson, Kherson Oblast, Ukraine. Types: Attacks on healthcare &amp; aid, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: Single source: MOST (Kherson local outlet), citing local authorities; no casualties reported; no other report found. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5193</description>
-</item>
-<item>
-<title>Russian drone attacks and strikes on Zaporizhzhia through 20 Dec kill five people, including a man and a woman in a moving car, injure at least 12, including an 11-year-old girl, and set fire to an educational facility, shops and homes, regional authorities say</title>
-<link>https://violationswatch.org/#VW-2026-5188</link>
-<guid isPermaLink="false">VW-2026-5188</guid>
-<pubDate>Sun, 20 Dec 2026 08:19:59 GMT</pubDate>
-<category>Ukraine</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Zaporizhzhia, Zaporizhzhia Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 5 killed, 12-18 injured. Grave violations against children: Attacks on schools and hospitals, Killing and maiming. Disputed or caveats: Figures from the Zaporizhzhia regional and city authorities; the toll rose during the day from two to five killed, and at least six more injured were reported in the evening in separate updates that may overlap. 11 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5188</description>
 </item>
 </channel>
 </rss>
