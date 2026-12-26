@@ -64,10 +64,12 @@
   .mside .sub { margin: 0 0 6px; } .mlist { display: grid; gap: 4px; }
   .mlist button { font: inherit; font-size: 14px; text-align: left; min-height: 36px; padding: 6px 10px; color: var(--ink); background: var(--tint); border: 1px solid transparent; border-radius: 6px; cursor: pointer; } .mlist button:hover { border-color: var(--line-strong); } .mlist button[aria-pressed="true"] { border-color: #f0c46b; }
   .mapsec text { font-family: var(--sans); font-size: 12px; fill: #dbe7f3; paint-order: stroke; stroke: #0d1f35; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; } .mapsec text.c { fill: #a9bdd3; } .mapsec text.n { fill: #0b1a2c; stroke: none; font-weight: 700; font-size: 12px; text-anchor: middle; }
+  .mapsec .coords { color: #eaf2fb; background: rgba(11, 26, 44, .92); }
+  .tip.pinned { max-height: min(420px, 70vh); overflow-y: auto; }
   .mapsec .hitp { cursor: pointer; } .mapsec .hitp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   @media (max-width: 960px) { .mapgrid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 960px) { .mlist button { min-height: 44px; } } @media (min-width: 600px) and (max-width: 960px) { .mlist { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 600px) { .mapsec .panel { padding: 12px 10px 14px; } .mapsec .zoombtns { position: static; grid-auto-flow: column; border-width: 1px 0 0; border-radius: 0; box-shadow: none; } .mapsec .zoombtns button { width: 100%; height: 44px; border-top: 0; } .mapsec .coords { left: auto; right: 6px; bottom: auto; top: 6px; } }
+  @media (max-width: 600px) { .mapsec .panel { padding: 12px 10px 14px; } .mapsec .zoombtns { position: static; grid-auto-flow: column; border-width: 1px 0 0; border-radius: 0; box-shadow: none; } .mapsec .zoombtns button { width: 100%; height: 44px; border-top: 0; } .mapsec .coords { left: auto; font-family: var(--sans); right: 6px; bottom: auto; top: 6px; } }
 </style>
 </head>
 <body>
@@ -176,6 +178,7 @@
 <div class="wrap">
   <footer><span id="foot">Reports that may indicate slavery, trafficking and forced labour, collected by Violations Watch.</span><span>Violations Watch links to third-party reporting and does not endorse the sources it lists. Method, status labels and corrections: <a href="/#method">see the main page</a>.</span><span class="follow">Follow: <a href="https://bsky.app/profile/violationswatch.bsky.social" target="_blank" rel="noopener me">Bluesky</a> · <a href="https://x.com/Violations_W" target="_blank" rel="noopener me">X</a> · <a href="https://www.linkedin.com/company/violations-watch-osint-for-human-rights/" target="_blank" rel="noopener me">LinkedIn</a> · <a href="/feed.xml">RSS</a></span></footer>
 </div>
+<div class="tip" id="tip" hidden></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script src="/legal.js"></script>
@@ -318,12 +321,46 @@
     return [...m.values()];
   }
   function openLead(id) { let d = document.getElementById(id); if (!d) { F.forEach((i) => { $(i).value = ''; }); update(); d = document.getElementById(id); } if (!d) return; d.open = true; d.scrollIntoView({behavior: calm() ? 'auto' : 'smooth'}); d.querySelector('summary').focus({preventScroll: true}); }
+  // pop-up on every point and line, as on the main log's map: hover to read, click or tap to keep it open and choose a lead
+  const tip = $('tip'); let pinned = false, touchy = false, back = null;
+  addEventListener('pointerdown', (ev) => { touchy = (ev.pointerType || 'mouse') !== 'mouse'; }, true);
+  function placeTip(ev) {
+    const w = tip.offsetWidth, t = tip.offsetHeight, x = pinned ? ev.pageX - w / 2 : ev.pageX + 14, y = ev.pageY + 16;
+    tip.style.left = Math.max(scrollX + 8, Math.min(x, scrollX + document.documentElement.clientWidth - w - 12)) + 'px';
+    tip.style.top = (y + t > scrollY + innerHeight - 8 ? Math.max(scrollY + 8, ev.pageY - t - 12) : y) + 'px';
+  }
+  function fillTip(s) {
+    tip.replaceChildren(el('b', null, s.name)); if (s.note) tip.append(el('div', 'm', s.note));
+    const list = (rows, head) => { if (!rows.length) return; if (head) tip.append(el('div', 'm', head));
+      (pinned ? rows : rows.slice(0, 5)).forEach((r) => { const d = el(pinned ? 'button' : 'div', 'li'); if (pinned) { d.type = 'button'; d.onclick = () => { closeTip(); openLead(r.id); }; }
+        d.append(el('span', 'mono', r.id + ' '), r.title.length > 90 ? r.title.slice(0, 88) + '…' : r.title); tip.append(d); });
+      if (!pinned && rows.length > 5) tip.append(el('div', 'm', '+ ' + (rows.length - 5) + ' more')); };
+    list(s.rows, s.head); list(s.also || [], 'Also on a route through here:');
+  }
+  function showTip(ev, s) { if (pinned) return; tip.classList.remove('pinned'); fillTip(s); if (!touchy) tip.append(el('div', 'm', 'Click to open the lead' + (s.rows.length + (s.also || []).length > 1 ? 's' : ''))); tip.hidden = false; placeTip(ev); }
+  function closeTip() { const k = pinned && tip.contains(document.activeElement) ? back : null; pinned = false; back = null; tip.hidden = true; tip.classList.remove('pinned'); if (k) { focusPoint(k); tip.hidden = true; } }
+  const hideTip = () => { if (!pinned) tip.hidden = true; };
+  const focusPoint = (k) => { const n = [...document.querySelectorAll('#map .hitp')].find((x) => x.dataset.k === k); if (n) n.focus({preventScroll: true}); return n; };
+  function choose(ev, s) {
+    picked = null; pick(s.key, [...s.rows, ...(s.also || [])]);
+    pinned = true; back = s.key; tip.classList.add('pinned'); fillTip(s);
+    const x = el('button', 'tipx', '×'), a = el('div', 'acts'), c = el('button', 'btn ghost', 'Close'); x.type = c.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = c.onclick = closeTip; a.append(c); tip.append(a, x);
+    tip.hidden = false; tip.scrollTop = 0; placeTip(ev); if (ev.stopPropagation) ev.stopPropagation();
+  }
+  document.addEventListener('click', (ev) => { if (pinned && !tip.contains(ev.target)) closeTip(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeTip(); });
+  // the nearest point within reach, or else the line under the pointer
+  function under(ev) {
+    const [mx, my] = d3.pointer(ev, view.svg.node()); const reachPx = touchy ? 22 : 10; let best = null, bd = Infinity;
+    view.pts.forEach((s) => { const d = Math.hypot(s.x - mx, s.y - my); if (d - s.r < reachPx && d < bd) { bd = d; best = s; } });
+    return best || ev.target.__leg || null;
+  }
   function pick(key, rows, zoom) {
     picked = picked && picked.key === key ? null : {key, ids: new Set(rows.map((r) => r.id))}; side(); draw(); if (zoom) fit();
   }
   function side() {
-    const rows = picked ? shown.filter((r) => picked.ids.has(r.id)) : [], box = $('m-sel');
-    if (!rows.length) box.replaceChildren(el('p', 'cap', 'Select a pin, a line or a route in the list to see the lead behind it.'));
+    const rows = picked && picked.key[0] === 'r' ? shown.filter((r) => picked.ids.has(r.id)) : [], box = $('m-sel');   // points and lines use the pop-up instead
+    if (!rows.length) box.replaceChildren(el('p', 'cap', 'Select a point, a line or a route in the list to see the lead behind it.'));
     else box.replaceChildren(...rows.map((r) => { const w = el('div', 'it'), s = spot(r), b = el('button', 'btn', 'Open this lead'); b.type = 'button'; b.onclick = () => openLead(r.id);
       w.append(el('h3', null, r.title)); if (r.route) w.append(el('p', null, dot(r.route.text)), el('p', 'cap', 'Route as described by ' + dot(r.route.source)));
       if (s) w.append(el('p', 'cap', 'Pin: ' + (s.label || where(r)) + '. ' + dot(reach[s.precision] || reach.region))); w.append(b); return w; }));
@@ -337,7 +374,10 @@
     const box = $('map'); if (!world) return;
     const W = box.clientWidth || 800, small = W < 600, H = Math.round(W * (small ? 0.74 : 0.56));
     if (!view || view.W !== W) {
-      const proj = d3.geoNaturalEarth1().rotate([-10, 0]).fitExtent([[4, 4], [W - 4, H - 4]], {type: 'MultiPoint', coordinates: small ? [[-114, -40], [-114, 60], [120, 60], [120, -40]] : [[-112, -38], [-112, 62], [118, 62], [118, -38]]});
+      // the frame grows to hold every lead and every stop, so nothing is drawn outside the map
+      const far = [...all.map(spot).filter(Boolean), ...all.filter((r) => r.route).flatMap((r) => r.route.legs.flatMap((l) => [PL[l[0]], PL[l[1]]]))], we = d3.extent(far, (p) => p.lon), sn = d3.extent(far, (p) => p.lat);
+      const x0 = Math.max(-170, Math.min(-112, we[0] - 9)), x1 = Math.min(188, Math.max(118, we[1] + 6)), y0 = Math.max(-58, Math.min(-39, sn[0] - 6)), y1 = Math.min(80, Math.max(61, sn[1] + 6));
+      const proj = d3.geoNaturalEarth1().rotate([-10, 0]).fitExtent([[4, 4], [W - 4, H - 4]], {type: 'MultiPoint', coordinates: [[x0, y0], [x0, 0], [x0, y1], [x1, y1], [x1, 0], [x1, y0]]});
       view = {W, H, proj, path: d3.geoPath(proj)}; mapT = d3.zoomIdentity;
       const svg = d3.create('svg').attr('viewBox', [0, 0, W, H]).attr('role', 'group').attr('aria-label', 'Map of leads and the routes their sources describe. The same routes are listed as buttons beside it.').style('touch-action', 'pan-y').style('cursor', 'grab');
       const base = svg.append('g'); view.svg = svg; view.base = base;
@@ -345,11 +385,13 @@
       view.land = base.append('g'); view.top = svg.append('g'); land();
       zoomer = d3.zoom().scaleExtent([1, 24]).translateExtent([[-W * 0.2, -H * 0.2], [W * 1.2, H * 1.2]]).extent([[0, 0], [W, H]])
         .filter((ev) => ev.type === 'wheel' ? mapLive || ev.ctrlKey || ev.metaKey : ev.type.startsWith('touch') ? ev.touches.length >= 2 : !ev.button)
-        .on('zoom', (ev) => { mapT = ev.transform; draw(); if (mapT.k > 2.5 && !fineAsked) { fineAsked = true; fetch('/world-50m.json').then((r) => r.json()).then((w) => { fine = w; land(); draw(); }).catch(() => {}); } });
+        .on('zoom', (ev) => { mapT = ev.transform; closeTip(); draw(); if (mapT.k > 2.5 && !fineAsked) { fineAsked = true; fetch('/world-50m.json').then((r) => r.json()).then((w) => { fine = w; land(); draw(); }).catch(() => {}); } });
       svg.call(zoomer).on('dblclick.zoom', null);
       svg.on('wheel.hint', (ev) => { if (!mapLive && !ev.ctrlKey && !ev.metaKey) hint('Click the map first, then scroll to zoom'); });
-      svg.on('touchstart.hint', (ev) => { if (ev.touches.length === 1) hint('Use two fingers to move or zoom the map'); }, {passive: true});
+      svg.on('touchmove.hint', (ev) => { if (ev.touches.length === 1) hint('Use two fingers to move or zoom the map'); }, {passive: true});
       svg.on('pointerdown.live', () => { mapLive = true; });
+      svg.on('pointermove.tip', (ev) => { if (ev.pointerType !== 'mouse' || ev.buttons) return; const s = under(ev); svg.style('cursor', s ? 'pointer' : 'grab'); if (s) showTip(ev, s); else hideTip(); }).on('pointerleave.tip', hideTip)
+        .on('click.tip', (ev) => { const s = under(ev); if (s) choose(ev, s); else if (picked) { picked = null; side(); draw(); } });
       const by = (k) => (calm() ? svg : svg.transition().duration(250)).call(zoomer.scaleBy, k);
       $('z-in').onclick = () => by(2); $('z-out').onclick = () => by(0.5); $('z-reset').onclick = () => { picked = null; side(); draw(); fit(); };
       box.replaceChildren(svg.node());
@@ -358,8 +400,12 @@
     const P = pins(), L = legs(), named = new Set([...P.filter((p) => p.precision === 'country').map((p) => where(p.rows[0])), ...L.flatMap((l) => [l.a, l.b]).filter((p) => p.precision === 'country').map((p) => p.country)].map((c) => NAMES[c] || c));
     base.attr('transform', mapT); view.land.selectAll('path').attr('fill', (f) => named.has(f.properties.name) ? '#2b5078' : '#1b3450');
     top.selectAll('*').remove();
-    const key = (s, k, rows, label) => s.attr('class', 'hitp').attr('data-k', k).attr('tabindex', 0).attr('role', 'button').attr('aria-label', label)
-      .on('click', (ev) => { ev.stopPropagation(); pick(k, rows); }).on('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(k, rows); const n = [...document.querySelectorAll('#map .hitp')].find((x) => x.dataset.k === k); if (n) n.focus(); } });
+    view.pts = [];
+    // a point can be reached with the keyboard too; the mouse and touch are handled for the whole map in under()
+    const point = (g, s, label) => { view.pts.push(s); return g.attr('class', 'hitp').attr('data-k', s.key).attr('tabindex', 0).attr('role', 'button').attr('aria-label', label)
+      .on('focus', (ev) => { if (ev.target.matches(':focus-visible')) showTip(mid(ev.target), s); }).on('blur', hideTip)
+      .on('keydown', (ev) => { if (ev.key !== 'Enter' && ev.key !== ' ') return; ev.preventDefault(); touchy = false; const at0 = mid(ev.target); choose(at0, s); tip.querySelector('button').focus({preventScroll: true}); }); };
+    const mid = (n) => { const b = n.getBoundingClientRect(); return {pageX: b.left + b.width / 2 + scrollX, pageY: b.top + b.height / 2 + scrollY}; };
     // lines: one curve for each leg, thicker when more leads share it, with an arrow at its middle
     L.sort((a, b) => on(a.rows) - on(b.rows)).forEach((l) => {
       const [x1, y1] = at(l.a), [x2, y2] = at(l.b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy); if (len < 3) return;
@@ -368,18 +414,20 @@
       g.append('path').attr('d', d).attr('fill', 'none').attr('stroke', RCOL).attr('stroke-width', 1.5 + Math.min(2.5, (l.rows.length - 1) * 0.7)).attr('stroke-dasharray', l.hoped ? '5 4' : null).attr('stroke-linecap', l.hoped ? 'butt' : 'round');
       if (len > 26) { const t = 0.55, mx = (1 - t) ** 2 * x1 + 2 * t * (1 - t) * cx + t * t * x2, my = (1 - t) ** 2 * y1 + 2 * t * (1 - t) * cy + t * t * y2, a = Math.atan2((1 - t) * (cy - y1) + t * (y2 - cy), (1 - t) * (cx - x1) + t * (x2 - cx)) * 180 / Math.PI;
         g.append('path').attr('d', 'M-5,-5L6,0L-5,5Z').attr('fill', RCOL).attr('transform', 'translate(' + mx + ',' + my + ') rotate(' + a + ')'); }
-      g.append('path').attr('d', d).attr('fill', 'none').attr('stroke', 'transparent').attr('stroke-width', 16).style('cursor', 'pointer').on('click', (ev) => { ev.stopPropagation(); pick('l' + hitL, l.rows); })
-        .append('title').text(l.rows.map((r) => r.route.title).join('\n'));
+      g.append('path').attr('d', d).attr('fill', 'none').attr('stroke', 'transparent').attr('stroke-width', 16).property('__leg', {key: 'l' + hitL + l.id, name: l.a.name + ' to ' + l.b.name, note: l.hoped ? 'Where people were trying to go' : 'Part of a journey the sources describe', rows: l.rows});
     });
     // stops on a route that are not a lead's own pin
-    const stops = [...new Map(L.flatMap((l) => [[l.a, l.rows], [l.b, l.rows]]).map(([p, rows]) => [p.name, {p, rows: L.filter((l) => l.a === p || l.b === p).flatMap((l) => l.rows)}])).values()].filter(({p}) => !P.some((q) => Math.hypot(at(q)[0] - at(p)[0], at(q)[1] - at(p)[1]) < 7));
-    stops.forEach(({p, rows}) => { const [x, y] = at(p); top.append('circle').attr('cx', x).attr('cy', y).attr('r', 3.5).attr('fill', '#0d1f35').attr('stroke', '#cfe3f7').attr('stroke-width', 1.5).attr('stroke-dasharray', p.precision === 'country' || p.precision === 'region' ? '2.2 1.5' : null).attr('opacity', on(rows) ? 1 : 0.25).append('title').text(p.name); });
+    const near = (p) => P.find((q) => Math.hypot(at(q)[0] - at(p)[0], at(q)[1] - at(p)[1]) < 7);
+    const every = [...new Map(L.flatMap((l) => [l.a, l.b]).map((p) => [p.name, {p, rows: [...new Set(L.filter((l) => l.a === p || l.b === p).flatMap((l) => l.rows))]}])).values()], stops = every.filter(({p}) => !near(p));
+    P.forEach((q) => { q.also = [...new Set(every.filter(({p}) => near(p) === q).flatMap((s) => s.rows))].filter((r) => !q.rows.includes(r)); });
+    stops.forEach(({p, rows}) => { const [x, y] = at(p), rough = p.precision === 'country' || p.precision === 'region';
+      point(top.append('g').attr('transform', 'translate(' + x + ',' + y + ')').attr('opacity', on(rows) ? 1 : 0.25), {key: 's' + p.name, x, y, r: 4, name: p.name === p.country ? p.name : p.name + ', ' + p.country, note: (reach[p.precision] || reach.region) + '. A stop on ' + (rows.length === 1 ? 'the route in this lead:' : 'the routes in these leads:'), rows}, p.name + ', a stop on ' + (rows.length === 1 ? 'one route' : rows.length + ' routes'))
+        .append('circle').attr('r', 3.5).attr('fill', '#0d1f35').attr('stroke', '#cfe3f7').attr('stroke-width', 1.5).attr('stroke-dasharray', rough ? '2.2 1.5' : null); });
     P.sort((a, b) => on(a.rows) - on(b.rows)).forEach((p) => {
       const [x, y] = at(p), n = p.rows.length, r = n > 1 ? 10 : 7, firm = p.precision === 'town' || p.precision === 'district';
-      const g = key(top.append('g').attr('transform', 'translate(' + x + ',' + y + ')').attr('opacity', on(p.rows) ? 1 : 0.3), p.key, p.rows, p.label + ', ' + n + (n === 1 ? ' lead. ' : ' leads. ') + (reach[p.precision] || reach.region));
-      g.append('circle').attr('r', small ? 18 : 14).attr('fill', 'transparent');
+      const land0 = short(where(p.rows[0])), g = point(top.append('g').attr('transform', 'translate(' + x + ',' + y + ')').attr('opacity', on(p.rows) || on(p.also) ? 1 : 0.3), {key: p.key, x, y, r, name: p.label === land0 ? land0 : p.label + ', ' + land0, note: n + (n === 1 ? ' lead. ' : ' leads. ') + (reach[p.precision] || reach.region), rows: p.rows, also: p.also}, p.label + ', ' + n + (n === 1 ? ' lead. ' : ' leads. ') + (reach[p.precision] || reach.region));
       g.append('circle').attr('r', r).attr('fill', firm ? PIN : '#0d1f35').attr('stroke', firm ? '#0d1f35' : PIN).attr('stroke-width', 2).attr('stroke-dasharray', firm ? null : '3.4 2.4');
-      if (n > 1) g.append('text').attr('class', 'n').attr('y', 4.2).style('fill', firm ? null : PIN).text(n); g.append('title').text(p.rows.map((q) => q.title).join('\n'));
+      if (n > 1) g.append('text').attr('class', 'n').attr('y', 4.2).style('fill', firm ? null : PIN).text(n);
     });
     labels([...P.map((p) => ({xy: at(p), t: p.label, r: p.rows.length > 1 ? 11 : 8, w: on(p.rows) ? 3 : 0, c: p.precision === 'country'})), ...stops.map(({p, rows}) => ({xy: at(p), t: p.name, r: 5, w: on(rows) ? (picked ? 3 : p.precision === 'country' ? 2 : 1) : 0, c: p.precision === 'country'}))]);
   }
