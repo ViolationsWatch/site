@@ -360,6 +360,323 @@
    "says": "A researcher working from Chinese official documents, who describes a high risk of forced labour. There are no first-hand accounts. China denies it"
   }
  },
+ "places": {
+  "argentina": {
+   "name": "Buenos Aires",
+   "country": "Argentina",
+   "lat": -34.6,
+   "lon": -58.38,
+   "precision": "town"
+  },
+  "madrid": {
+   "name": "Madrid",
+   "country": "Spain",
+   "lat": 40.42,
+   "lon": -3.7,
+   "precision": "town"
+  },
+  "istanbul": {
+   "name": "Istanbul",
+   "country": "Turkey",
+   "lat": 41.01,
+   "lon": 28.98,
+   "precision": "town"
+  },
+  "moscow": {
+   "name": "Moscow",
+   "country": "Russia",
+   "lat": 55.75,
+   "lon": 37.62,
+   "precision": "town"
+  },
+  "russia": {
+   "name": "Russia",
+   "country": "Russia",
+   "lat": 56.5,
+   "lon": 44,
+   "precision": "country"
+  },
+  "front": {
+   "name": "Front line, Russia-Ukraine war",
+   "country": "Ukraine",
+   "lat": 48.2,
+   "lon": 37.8,
+   "precision": "region"
+  },
+  "kenya": {
+   "name": "Kenya",
+   "country": "Kenya",
+   "lat": 0.2,
+   "lon": 37.9,
+   "precision": "country"
+  },
+  "india": {
+   "name": "India",
+   "country": "India",
+   "lat": 22,
+   "lon": 79,
+   "precision": "country"
+  },
+  "thailand": {
+   "name": "Thailand",
+   "country": "Thailand",
+   "lat": 15.87,
+   "lon": 100.99,
+   "precision": "country"
+  },
+  "krabi": {
+   "name": "Krabi",
+   "country": "Thailand",
+   "lat": 8.06,
+   "lon": 98.92,
+   "precision": "region"
+  },
+  "malaysia": {
+   "name": "Malaysia",
+   "country": "Malaysia",
+   "lat": 4.2,
+   "lon": 102,
+   "precision": "country"
+  },
+  "colombia": {
+   "name": "Colombia",
+   "country": "Colombia",
+   "lat": 4.6,
+   "lon": -74.1,
+   "precision": "country"
+  },
+  "france": {
+   "name": "France",
+   "country": "France",
+   "lat": 46.6,
+   "lon": 2.4,
+   "precision": "country"
+  },
+  "egypt": {
+   "name": "Egypt",
+   "country": "Egypt",
+   "lat": 26.8,
+   "lon": 30.8,
+   "precision": "country"
+  },
+  "benghazi": {
+   "name": "Benghazi",
+   "country": "Libya",
+   "lat": 32.12,
+   "lon": 20.07,
+   "precision": "town"
+  },
+  "sirte": {
+   "name": "Near Sirte",
+   "country": "Libya",
+   "lat": 31.2,
+   "lon": 16.6,
+   "precision": "district"
+  },
+  "qatrun": {
+   "name": "Near Qatrun",
+   "country": "Libya",
+   "lat": 24.93,
+   "lon": 14.65,
+   "precision": "district"
+  },
+  "ethiopia": {
+   "name": "Ethiopia",
+   "country": "Ethiopia",
+   "lat": 9.1,
+   "lon": 40.5,
+   "precision": "country"
+  },
+  "djibouti": {
+   "name": "Djibouti",
+   "country": "Djibouti",
+   "lat": 11.8,
+   "lon": 42.6,
+   "precision": "country"
+  },
+  "yemen": {
+   "name": "Yemen",
+   "country": "Yemen",
+   "lat": 15.6,
+   "lon": 48,
+   "precision": "country"
+  },
+  "saudi": {
+   "name": "Saudi Arabia",
+   "country": "Saudi Arabia",
+   "lat": 23.9,
+   "lon": 45.1,
+   "precision": "country"
+  },
+  "sanantonio": {
+   "name": "San Antonio",
+   "country": "United States",
+   "lat": 29.42,
+   "lon": -98.49,
+   "precision": "town"
+  },
+  "dallas": {
+   "name": "Dallas",
+   "country": "United States",
+   "lat": 32.78,
+   "lon": -96.8,
+   "precision": "town"
+  },
+  "fortworth": {
+   "name": "Fort Worth",
+   "country": "United States",
+   "lat": 32.76,
+   "lon": -97.33,
+   "precision": "town"
+  }
+ },
+ "routes": {
+  "VW-2026-5601": {
+   "title": "Argentina to Russia, then the front",
+   "legs": [
+    [
+     "argentina",
+     "madrid"
+    ],
+    [
+     "madrid",
+     "istanbul"
+    ],
+    [
+     "istanbul",
+     "moscow"
+    ],
+    [
+     "moscow",
+     "front"
+    ]
+   ],
+   "text": "By air from Buenos Aires to Moscow through Madrid and Istanbul. Some were then sent to the front",
+   "source": "La Nación and Argentina's prosecutors"
+  },
+  "VW-2026-5602": {
+   "title": "Kenya to Russia, then the front",
+   "legs": [
+    [
+     "kenya",
+     "russia"
+    ],
+    [
+     "russia",
+     "front"
+    ]
+   ],
+   "text": "From Kenya to Russia, then to the front. The reports do not name the stops between",
+   "source": "ZMINA and The Star, Kenya"
+  },
+  "VW-2026-5611": {
+   "title": "India to Russia, then the front",
+   "legs": [
+    [
+     "india",
+     "russia"
+    ],
+    [
+     "russia",
+     "front"
+    ]
+   ],
+   "text": "From India to Russia, and for some on to the fighting. The reports do not name the stops between",
+   "source": "Outlook India and Free Press Journal"
+  },
+  "VW-2026-5612": {
+   "title": "Thailand to Russia, then the front",
+   "legs": [
+    [
+     "thailand",
+     "russia"
+    ],
+    [
+     "russia",
+     "front"
+    ]
+   ],
+   "text": "From Thailand to Russia, and for some on to the front. The reports do not name the stops between",
+   "source": "AP and Asia News Network"
+  },
+  "VW-2026-5610": {
+   "title": "Colombia to France",
+   "legs": [
+    [
+     "colombia",
+     "france"
+    ]
+   ],
+   "text": "From Colombia to Europe, with most of the reported exploitation in France. The stops between are not named",
+   "source": "Colombia's national police and Cambio"
+  },
+  "VW-2026-5608": {
+   "title": "Ethiopia to Yemen, heading for Saudi Arabia",
+   "legs": [
+    [
+     "ethiopia",
+     "djibouti"
+    ],
+    [
+     "djibouti",
+     "yemen"
+    ],
+    [
+     "yemen",
+     "saudi",
+     "hoped"
+    ]
+   ],
+   "text": "From Ethiopia through Djibouti to Yemen, where people were held. They were trying to reach Saudi Arabia",
+   "source": "Human Rights Watch"
+  },
+  "VW-2026-5600": {
+   "title": "Thailand to Malaysia",
+   "legs": [
+    [
+     "krabi",
+     "malaysia",
+     "hoped"
+    ]
+   ],
+   "text": "People promised work in Malaysia were held on islands off Krabi. A police document says those who could pay were moved on to Malaysia. Most were Bangladeshi or Rohingya, but the reports do not say where the journey began",
+   "source": "DVB and The Nation, Thailand"
+  },
+  "VW-2026-5599": {
+   "title": "Egypt to south-west Libya",
+   "legs": [
+    [
+     "egypt",
+     "benghazi"
+    ],
+    [
+     "benghazi",
+     "sirte"
+    ],
+    [
+     "sirte",
+     "qatrun"
+    ]
+   ],
+   "text": "By air from Egypt to Benghazi, by road to a desert house near Sirte, then by bus to a site near Qatrun. The departure city is not named",
+   "source": "The New Arab"
+  },
+  "VW-2026-5607": {
+   "title": "Within Texas, United States",
+   "legs": [
+    [
+     "sanantonio",
+     "dallas"
+    ],
+    [
+     "dallas",
+     "fortworth"
+    ]
+   ],
+   "text": "From San Antonio to Dallas and Fort Worth by bus",
+   "source": "US federal prosecutors, reported by Fox 4"
+  }
+ },
  "records": {
   "VW-2026-5601": [
    {

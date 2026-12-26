@@ -54,6 +54,20 @@
   .recs .gt { margin-right: 6px; } .recs a { overflow-wrap: anywhere; }
   .may { margin: 14px 0 0; font-weight: 600; max-width: 80ch; }
   .sysbar nav a[aria-current="page"] { font-weight: 600; }
+  /* map of incidents and routes */
+  .mapsec { margin: 4px 0 18px; } .mapsec .panel { padding: 14px 16px 16px; }
+  .mapgrid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; }
+  .mapsec .mapwrap { background: #0d1f35; min-height: 200px; } .mapsec svg { display: block; width: 100%; height: auto; }
+  .mapsec .zoombtns button { width: 40px; height: 40px; }
+  .mkey { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); } .mkey li { display: flex; align-items: center; gap: 7px; } .mkey svg { width: 30px; height: 16px; flex: none; }
+  .msel { margin: 10px 0 0; font-size: 14px; max-width: 86ch; } .msel .cap { margin-bottom: 0; } .msel h3 { font-size: 15px; margin: 0; line-height: 1.35; } .msel p { margin: 6px 0 0; } .msel .btn { margin: 8px 8px 0 0; } .msel .it + .it { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .mside .sub { margin: 0 0 6px; } .mlist { display: grid; gap: 4px; }
+  .mlist button { font: inherit; font-size: 14px; text-align: left; min-height: 36px; padding: 6px 10px; color: var(--ink); background: var(--tint); border: 1px solid transparent; border-radius: 6px; cursor: pointer; } .mlist button:hover { border-color: var(--line-strong); } .mlist button[aria-pressed="true"] { border-color: #f0c46b; }
+  .mapsec text { font-family: var(--sans); font-size: 12px; fill: #dbe7f3; paint-order: stroke; stroke: #0d1f35; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; } .mapsec text.c { fill: #a9bdd3; } .mapsec text.n { fill: #0b1a2c; stroke: none; font-weight: 700; font-size: 12px; text-anchor: middle; }
+  .mapsec .hitp { cursor: pointer; } .mapsec .hitp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  @media (max-width: 960px) { .mapgrid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 960px) { .mlist button { min-height: 44px; } } @media (min-width: 600px) and (max-width: 960px) { .mlist { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .mapsec .panel { padding: 12px 10px 14px; } .mapsec .zoombtns { position: static; grid-auto-flow: column; border-width: 1px 0 0; border-radius: 0; box-shadow: none; } .mapsec .zoombtns button { width: 100%; height: 44px; border-top: 0; } .mapsec .coords { left: auto; right: 6px; bottom: auto; top: 6px; } }
 </style>
 </head>
 <body>
@@ -72,6 +86,28 @@
     <p class="tag">Reports that may indicate slavery, trafficking, forced labour and related practices, often grouped together as “modern slavery”, and the types of armed and organised crime group alleged to be behind them.</p>
     <div class="warn" role="note"><b>Leads, not verified findings.</b> Each entry records what was reported and by whom. A link to a group is an allegation by the source named. We leave out names, precise locations and details that could identify a survivor.</div>
   </header>
+  <section class="mapsec" aria-labelledby="h-map"><div class="panel w12">
+    <div class="ph"><h2 id="h-map">Where it was reported, and the routes described</h2></div>
+    <p class="cap">Lines show journeys as the sources describe them, not exact paths. <span id="m-n"></span></p>
+    <div class="mapgrid">
+      <div>
+        <div class="mapwrap"><div id="map"><div class="empty">Loading map…</div></div><div class="zoombtns"><button type="button" id="z-in" aria-label="Zoom in">+</button><button type="button" id="z-out" aria-label="Zoom out">−</button><button type="button" id="z-reset" aria-label="Show the whole map">⟲</button></div><div class="coords" id="maphint" hidden></div></div>
+        <div class="msel" id="m-sel" role="status"></div>
+        <ul class="mkey" aria-label="Key">
+          <li><svg viewBox="0 0 30 16" aria-hidden="true"><circle cx="15" cy="8" r="6" fill="#f0c46b"/></svg>Lead, placed on the town or district</li>
+          <li><svg viewBox="0 0 30 16" aria-hidden="true"><circle cx="15" cy="8" r="6" fill="#0d1f35" stroke="#f0c46b" stroke-width="2" stroke-dasharray="3 2.2"/></svg>Lead, placed on the region or country only</li>
+          <li><svg viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8H29" stroke="#6fb0f0" stroke-width="2"/><path d="M13 3.5L20 8L13 12.5Z" fill="#6fb0f0"/></svg>Journey described</li>
+          <li><svg viewBox="0 0 30 16" aria-hidden="true"><path d="M1 8H29" stroke="#6fb0f0" stroke-width="2" stroke-dasharray="4 3.5"/></svg>Where people were trying to go</li>
+          <li><svg viewBox="0 0 30 16" aria-hidden="true"><rect x="4" y="1" width="22" height="14" rx="2" fill="#2b5078"/></svg>Country named, but not where in it</li>
+        </ul>
+      </div>
+      <div class="mside">
+        <h3 class="sub" id="m-lh">Routes the sources describe</h3>
+        <div class="mlist" id="m-list"></div>
+        <p class="cap" id="m-none" style="margin:10px 0 0"></p>
+      </div>
+    </div>
+  </div></section>
   <section class="kpis" aria-label="Summary figures">
     <div class="kpi"><span class="lab">Leads</span><span class="num" id="k-n">—</span><span class="note" id="k-n-note">reports collected so far</span></div>
     <div class="kpi"><span class="lab">Organised crime</span><span class="num" id="k-oc">—</span><span class="note">allege a trafficking network, scam operator, cartel or gang</span></div>
@@ -140,6 +176,8 @@
 <div class="wrap">
   <footer><span id="foot">Reports that may indicate slavery, trafficking and forced labour, collected by Violations Watch.</span><span>Violations Watch links to third-party reporting and does not endorse the sources it lists. Method, status labels and corrections: <a href="/#method">see the main page</a>.</span><span class="follow">Follow: <a href="https://bsky.app/profile/violationswatch.bsky.social" target="_blank" rel="noopener me">Bluesky</a> · <a href="https://x.com/Violations_W" target="_blank" rel="noopener me">X</a> · <a href="https://www.linkedin.com/company/violations-watch-osint-for-human-rights/" target="_blank" rel="noopener me">LinkedIn</a> · <a href="/feed.xml">RSS</a></span></footer>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script src="/legal.js"></script>
 <script src="/treaty.js"></script>
 <script src="/sources.js"></script>
@@ -169,12 +207,14 @@
   const RK = {court: 'Court case', sanctions: 'Sanctions', un: 'UN', rights: 'Full report'}, RR = {same: 'Same case', related: 'Related case', background: 'Background only'};
   const F = ['q', 'fp', 'fg', 'fl', 'fr', 'fi', 'fd', 'df', 'dt'], QP = {q: 'q', fp: 'practice', fg: 'group', fl: 'country', fr: 'record', fi: 'priority', fd: 'reported', df: 'from', dt: 'to', so: 'sort'};
   const day = (r) => String(r.log ? r.log.first_reported : r.published).slice(0, 10), where = (r) => r.log ? r.log.location : r.country;
+  // every country a lead touches: where it is logged, plus the countries on the route its sources describe
+  const lands = (r) => [...new Set([where(r), ...(r.route ? r.route.legs.flatMap((l) => [PL[l[0]].country, PL[l[1]].country]) : [])])];
   const official = (r) => r.records.filter((x) => x.kind !== 'rights');
   const OC = ['network', 'scam', 'cartel'], AR = ['armed', 'militia', 'state'];
   const name = (L, k) => (L.find((x) => x[0] === k) || [k, k])[1], any = (a, b) => a.some((x) => b.includes(x));
   const joinAnd = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const dot = (s) => /[.!?]$/.test(s) ? s : s + '.';
-  let all = [];
+  let all = [], PL = {};
   function matrix() {
     const n = (p, g) => all.filter((r) => r.practices.includes(p) && r.groups.includes(g)).length;
     const ps = PR.filter((p) => GR.some((g) => n(p[0], g[0]))), gs = GR.filter((g) => PR.some((p) => n(p[0], g[0])));
@@ -248,7 +288,7 @@
     const y = el('div', 'body');
     if (g) y.append(logFacts(g));
     const dl = el('dl', 'lf'), add = (k, v) => { if (!v) return; const x = el('div'); x.append(el('dt', null, k), el('dd', null, dot(v))); dl.append(x); };
-    add('Latest in the log', r.latest); FACTS.forEach(([k, l]) => add(l, r.facts[k])); if (r.group && (!g || r.group !== g.perpetrator)) add('Group alleged', r.group); add('Link to the group alleged by', r.alleged_by); if (!g || r.missing !== g.disputed) add('What is missing or disputed', r.missing);
+    add('Latest in the log', r.latest); FACTS.forEach(([k, l]) => add(l, r.facts[k])); add('Route the sources describe', r.route && r.route.text); if (r.group && (!g || r.group !== g.perpetrator)) add('Group alleged', r.group); add('Link to the group alleged by', r.alleged_by); if (!g || r.missing !== g.disputed) add('What is missing or disputed', r.missing);
     if (dl.children.length) { const w = el('div'); w.append(el('div', 'sub', 'What the definitions turn on'), dl); y.append(w); }
     y.append(el('p', 'may', (r.practices.length ? 'If accurate, this may indicate ' + joinAnd(r.practices.map((k) => (PR.find((p) => p[0] === k) || [])[2])) + '. ' : '') + 'We have not verified it.'));
     if (r.records.length) y.append(recordList(r));
@@ -258,19 +298,132 @@
       const tr = el('div', 'triage'); const ta = el('a', null, 'OSINT Triage Toolkit'); ta.href = '/triage/#' + r.id; ta.target = '_blank'; ta.rel = 'noopener'; tr.append(ta, document.createTextNode(': extract selectors, check which sources are archived and get a ranked follow-up plan for this incident.')); y.append(tr); }
     d.append(y); return d;
   }
+  /* ---------- map: where leads were reported and the routes their sources describe (slavery.json "places" and "routes") ---------- */
+  const NAMES = {'United States': 'United States of America'}, RCOL = '#6fb0f0', PIN = '#f0c46b';
+  const reach = {town: 'Placed on the town', district: 'Placed on the district', region: 'Placed on the region only', country: 'Placed on the country only'};
+  let world = null, fine = null, fineAsked = false, shown = [], picked = null, mapT = null, zoomer = null, mapLive = false, view = null;
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const spot = (r) => { const g = r.log || {}, c = Object.values(PL).find((p) => p.precision === 'country' && p.country === where(r));
+    return g.lat != null ? {lat: g.lat, lon: g.lon, precision: g.precision || 'region', label: g.precision === 'country' ? short(g.location) : (g.precision === 'region' ? g.subregion || g.place : g.place || g.subregion) || short(g.location)} : c ? {...c, label: c.name} : null; };
+  // leads at the same point share one pin, with the number inside
+  function pins() {
+    const m = new Map();
+    shown.forEach((r) => { const s = spot(r); if (!s) return; const k = s.lat.toFixed(1) + ',' + s.lon.toFixed(1); const p = m.get(k) || {key: 'p' + k, ...s, rows: []}; p.rows.push(r);
+      if (s.precision === 'town' || s.precision === 'district') p.precision = s.precision; m.set(k, p); });
+    return [...m.values()].map((p) => ({...p, label: p.rows.length > 1 && p.precision !== 'country' ? (p.rows[0].log || {}).subregion || p.label : p.label}));
+  }
+  function legs() {
+    const m = new Map();
+    shown.filter((r) => r.route).forEach((r) => r.route.legs.forEach(([a, b, k]) => { const id = a + '>' + b; const l = m.get(id) || {id, a: PL[a], b: PL[b], hoped: k === 'hoped', rows: []}; l.rows.push(r); m.set(id, l); }));
+    return [...m.values()];
+  }
+  function openLead(id) { let d = document.getElementById(id); if (!d) { F.forEach((i) => { $(i).value = ''; }); update(); d = document.getElementById(id); } if (!d) return; d.open = true; d.scrollIntoView({behavior: calm() ? 'auto' : 'smooth'}); d.querySelector('summary').focus({preventScroll: true}); }
+  function pick(key, rows, zoom) {
+    picked = picked && picked.key === key ? null : {key, ids: new Set(rows.map((r) => r.id))}; side(); draw(); if (zoom) fit();
+  }
+  function side() {
+    const rows = picked ? shown.filter((r) => picked.ids.has(r.id)) : [], box = $('m-sel');
+    if (!rows.length) box.replaceChildren(el('p', 'cap', 'Select a pin, a line or a route in the list to see the lead behind it.'));
+    else box.replaceChildren(...rows.map((r) => { const w = el('div', 'it'), s = spot(r), b = el('button', 'btn', 'Open this lead'); b.type = 'button'; b.onclick = () => openLead(r.id);
+      w.append(el('h3', null, r.title)); if (r.route) w.append(el('p', null, dot(r.route.text)), el('p', 'cap', 'Route as described by ' + dot(r.route.source)));
+      if (s) w.append(el('p', 'cap', 'Pin: ' + (s.label || where(r)) + '. ' + dot(reach[s.precision] || reach.region))); w.append(b); return w; }));
+    const rt = shown.filter((r) => r.route);
+    $('m-list').replaceChildren(...rt.map((r) => { const b = el('button', null, r.route.title); b.type = 'button'; b.setAttribute('aria-pressed', !!picked && picked.key === 'r' + r.id); b.onclick = () => { pick('r' + r.id, [r], true); if (picked && innerWidth <= 960) $('map').scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block: 'start'}); }; return b; }));
+    $('m-lh').hidden = !rt.length; const no = shown.length - rt.length;
+    $('m-none').textContent = !shown.length ? '' : !no ? '' : rt.length ? (no === 1 ? 'One other lead has' : no + ' other leads have') + ' no route, because the sources do not describe a journey. A person’s nationality alone is not shown as a route.' : 'The sources for ' + (no === 1 ? 'this lead do' : 'these leads do') + ' not describe a journey.';
+    $('m-n').textContent = shown.length === all.length ? 'All ' + all.length + ' leads are shown.' : shown.length + ' of ' + all.length + ' leads match the filters below.';
+  }
+  function draw() {
+    const box = $('map'); if (!world) return;
+    const W = box.clientWidth || 800, small = W < 600, H = Math.round(W * (small ? 0.74 : 0.56));
+    if (!view || view.W !== W) {
+      const proj = d3.geoNaturalEarth1().rotate([-10, 0]).fitExtent([[4, 4], [W - 4, H - 4]], {type: 'MultiPoint', coordinates: small ? [[-114, -40], [-114, 60], [120, 60], [120, -40]] : [[-112, -38], [-112, 62], [118, 62], [118, -38]]});
+      view = {W, H, proj, path: d3.geoPath(proj)}; mapT = d3.zoomIdentity;
+      const svg = d3.create('svg').attr('viewBox', [0, 0, W, H]).attr('role', 'group').attr('aria-label', 'Map of leads and the routes their sources describe. The same routes are listed as buttons beside it.').style('touch-action', 'pan-y').style('cursor', 'grab');
+      const base = svg.append('g'); view.svg = svg; view.base = base;
+      base.append('path').attr('d', view.path(d3.geoGraticule10())).attr('fill', 'none').attr('stroke', '#16304d').attr('stroke-width', 0.6).attr('vector-effect', 'non-scaling-stroke');
+      view.land = base.append('g'); view.top = svg.append('g'); land();
+      zoomer = d3.zoom().scaleExtent([1, 24]).translateExtent([[-W * 0.2, -H * 0.2], [W * 1.2, H * 1.2]]).extent([[0, 0], [W, H]])
+        .filter((ev) => ev.type === 'wheel' ? mapLive || ev.ctrlKey || ev.metaKey : ev.type.startsWith('touch') ? ev.touches.length >= 2 : !ev.button)
+        .on('zoom', (ev) => { mapT = ev.transform; draw(); if (mapT.k > 2.5 && !fineAsked) { fineAsked = true; fetch('/world-50m.json').then((r) => r.json()).then((w) => { fine = w; land(); draw(); }).catch(() => {}); } });
+      svg.call(zoomer).on('dblclick.zoom', null);
+      svg.on('wheel.hint', (ev) => { if (!mapLive && !ev.ctrlKey && !ev.metaKey) hint('Click the map first, then scroll to zoom'); });
+      svg.on('touchstart.hint', (ev) => { if (ev.touches.length === 1) hint('Use two fingers to move or zoom the map'); }, {passive: true});
+      svg.on('pointerdown.live', () => { mapLive = true; });
+      const by = (k) => (calm() ? svg : svg.transition().duration(250)).call(zoomer.scaleBy, k);
+      $('z-in').onclick = () => by(2); $('z-out').onclick = () => by(0.5); $('z-reset').onclick = () => { picked = null; side(); draw(); fit(); };
+      box.replaceChildren(svg.node());
+    }
+    const {top, base, proj} = view, at = (p) => mapT.apply(proj([p.lon, p.lat])), on = (rows) => !picked || rows.some((r) => picked.ids.has(r.id));
+    const P = pins(), L = legs(), named = new Set([...P.filter((p) => p.precision === 'country').map((p) => where(p.rows[0])), ...L.flatMap((l) => [l.a, l.b]).filter((p) => p.precision === 'country').map((p) => p.country)].map((c) => NAMES[c] || c));
+    base.attr('transform', mapT); view.land.selectAll('path').attr('fill', (f) => named.has(f.properties.name) ? '#2b5078' : '#1b3450');
+    top.selectAll('*').remove();
+    const key = (s, k, rows, label) => s.attr('class', 'hitp').attr('data-k', k).attr('tabindex', 0).attr('role', 'button').attr('aria-label', label)
+      .on('click', (ev) => { ev.stopPropagation(); pick(k, rows); }).on('keydown', (ev) => { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(k, rows); const n = [...document.querySelectorAll('#map .hitp')].find((x) => x.dataset.k === k); if (n) n.focus(); } });
+    // lines: one curve for each leg, thicker when more leads share it, with an arrow at its middle
+    L.sort((a, b) => on(a.rows) - on(b.rows)).forEach((l) => {
+      const [x1, y1] = at(l.a), [x2, y2] = at(l.b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy); if (len < 3) return;
+      const s = dx >= 0 ? 1 : -1, bend = Math.min(0.2 * len, 90), cx = (x1 + x2) / 2 + s * dy / len * bend, cy = (y1 + y2) / 2 - s * dx / len * bend, d = 'M' + x1 + ',' + y1 + 'Q' + cx + ',' + cy + ' ' + x2 + ',' + y2;
+      const g = top.append('g').attr('opacity', on(l.rows) ? 1 : 0.18), hitL = l.rows.map((r) => r.id).join();
+      g.append('path').attr('d', d).attr('fill', 'none').attr('stroke', RCOL).attr('stroke-width', 1.5 + Math.min(2.5, (l.rows.length - 1) * 0.7)).attr('stroke-dasharray', l.hoped ? '5 4' : null).attr('stroke-linecap', l.hoped ? 'butt' : 'round');
+      if (len > 26) { const t = 0.55, mx = (1 - t) ** 2 * x1 + 2 * t * (1 - t) * cx + t * t * x2, my = (1 - t) ** 2 * y1 + 2 * t * (1 - t) * cy + t * t * y2, a = Math.atan2((1 - t) * (cy - y1) + t * (y2 - cy), (1 - t) * (cx - x1) + t * (x2 - cx)) * 180 / Math.PI;
+        g.append('path').attr('d', 'M-5,-5L6,0L-5,5Z').attr('fill', RCOL).attr('transform', 'translate(' + mx + ',' + my + ') rotate(' + a + ')'); }
+      g.append('path').attr('d', d).attr('fill', 'none').attr('stroke', 'transparent').attr('stroke-width', 16).style('cursor', 'pointer').on('click', (ev) => { ev.stopPropagation(); pick('l' + hitL, l.rows); })
+        .append('title').text(l.rows.map((r) => r.route.title).join('\n'));
+    });
+    // stops on a route that are not a lead's own pin
+    const stops = [...new Map(L.flatMap((l) => [[l.a, l.rows], [l.b, l.rows]]).map(([p, rows]) => [p.name, {p, rows: L.filter((l) => l.a === p || l.b === p).flatMap((l) => l.rows)}])).values()].filter(({p}) => !P.some((q) => Math.hypot(at(q)[0] - at(p)[0], at(q)[1] - at(p)[1]) < 7));
+    stops.forEach(({p, rows}) => { const [x, y] = at(p); top.append('circle').attr('cx', x).attr('cy', y).attr('r', 3.5).attr('fill', '#0d1f35').attr('stroke', '#cfe3f7').attr('stroke-width', 1.5).attr('stroke-dasharray', p.precision === 'country' || p.precision === 'region' ? '2.2 1.5' : null).attr('opacity', on(rows) ? 1 : 0.25).append('title').text(p.name); });
+    P.sort((a, b) => on(a.rows) - on(b.rows)).forEach((p) => {
+      const [x, y] = at(p), n = p.rows.length, r = n > 1 ? 10 : 7, firm = p.precision === 'town' || p.precision === 'district';
+      const g = key(top.append('g').attr('transform', 'translate(' + x + ',' + y + ')').attr('opacity', on(p.rows) ? 1 : 0.3), p.key, p.rows, p.label + ', ' + n + (n === 1 ? ' lead. ' : ' leads. ') + (reach[p.precision] || reach.region));
+      g.append('circle').attr('r', small ? 18 : 14).attr('fill', 'transparent');
+      g.append('circle').attr('r', r).attr('fill', firm ? PIN : '#0d1f35').attr('stroke', firm ? '#0d1f35' : PIN).attr('stroke-width', 2).attr('stroke-dasharray', firm ? null : '3.4 2.4');
+      if (n > 1) g.append('text').attr('class', 'n').attr('y', 4.2).style('fill', firm ? null : PIN).text(n); g.append('title').text(p.rows.map((q) => q.title).join('\n'));
+    });
+    labels([...P.map((p) => ({xy: at(p), t: p.label, r: p.rows.length > 1 ? 11 : 8, w: on(p.rows) ? 3 : 0, c: p.precision === 'country'})), ...stops.map(({p, rows}) => ({xy: at(p), t: p.name, r: 5, w: on(rows) ? (picked ? 3 : p.precision === 'country' ? 2 : 1) : 0, c: p.precision === 'country'}))]);
+  }
+  // names are placed where they fit; the ones that would collide appear once you zoom in
+  function labels(a) {
+    const {W, H, top} = view, used = a.map((l) => [l.xy[0] - l.r, l.xy[1] - l.r, l.xy[0] + l.r, l.xy[1] + l.r]);
+    a.filter((l) => l.w && l.xy[0] > 0 && l.xy[0] < W && l.xy[1] > 0 && l.xy[1] < H).sort((p, q) => q.w - p.w).forEach((l) => {
+      const n = top.append('text').attr('class', l.c ? 'c' : null).text(l.t), w = n.node().getComputedTextLength() || l.t.length * 6.4, [x, y] = l.xy, o = l.r + 3;
+      const go = [[x + o, y + 4], [x - o - w, y + 4], [x - w / 2, y - o - 2], [x - w / 2, y + o + 10]].find(([p, q]) => { const b = [p - 2, q - 11, p + w + 2, q + 3]; return b[0] > 0 && b[2] < W - (W >= 600 && b[1] < 135 ? 50 : 0) && b[1] > 0 && b[3] < H && !used.some((u) => b[0] < u[2] && b[2] > u[0] && b[1] < u[3] && b[3] > u[1]) && used.push(b); });
+      if (go) n.attr('x', go[0]).attr('y', go[1]); else n.remove();
+    });
+  }
+  function land() { const w = fine || world, f = topojson.feature(w, w.objects.countries).features.filter((x) => x.id !== '010')
+    .flatMap((x) => { if (x.properties.name !== 'France' || x.geometry.type !== 'MultiPolygon') return x;   // overseas parts are drawn on their own, so shading France does not shade them
+      const near = (q) => q[0][0][0] > -10 && q[0][0][0] < 12 && q[0][0][1] > 38, part = (c, n) => ({...x, properties: {name: n}, geometry: {type: 'MultiPolygon', coordinates: c}}), c = x.geometry.coordinates; return [part(c.filter(near), 'France'), part(c.filter((q) => !near(q)), '')]; });
+    view.land.selectAll('path').data(f).join('path').attr('d', view.path).attr('stroke', '#0d1f35').attr('stroke-width', 0.7).attr('vector-effect', 'non-scaling-stroke'); }
+  // move the map to the chosen route, or back to the whole map
+  function fit() {
+    if (!view) return; const {W, H, svg, proj} = view, rows = picked ? shown.filter((r) => picked.ids.has(r.id)) : [];
+    const q = rows.flatMap((r) => [...(r.route ? r.route.legs.flatMap((l) => [PL[l[0]], PL[l[1]]]) : []), spot(r)]).filter(Boolean).map((p) => proj([p.lon, p.lat])); let t = d3.zoomIdentity;
+    if (q.length) { const [x0, x1] = d3.extent(q, (p) => p[0]), [y0, y1] = d3.extent(q, (p) => p[1]), k = Math.max(1, Math.min(14, 0.62 * Math.min(W / Math.max(1, x1 - x0), H / Math.max(1, y1 - y0)))); t = d3.zoomIdentity.translate(W / 2, H / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2); }
+    (calm() ? svg : svg.transition().duration(500)).call(zoomer.transform, t);
+  }
+  let hintT; function hint(s) { const h = $('maphint'); h.textContent = s; h.hidden = false; clearTimeout(hintT); hintT = setTimeout(() => { h.hidden = true; }, 1800); }
+  function routeMap(rows) { shown = rows; if (picked && !rows.some((r) => picked.ids.has(r.id))) { picked = null; side(); draw(); fit(); } else { side(); draw(); } }
+  async function startMap() {
+    try { if (!window.d3 || !window.topojson) throw 0; const r = await fetch('/world.json'); if (!r.ok) throw 0; world = await r.json(); draw(); }
+    catch (e) { $('map').replaceChildren(el('div', 'empty', 'The map could not be drawn. The routes are listed ' + (innerWidth > 960 ? 'beside it.' : 'below.'))); return; }
+    let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(draw, 150); });
+    document.addEventListener('pointerdown', (ev) => { if (!$('map').contains(ev.target)) mapLive = false; });
+  }
   function update() {
     const v = Object.fromEntries(F.map((i) => [i, $(i).value.trim()])), q = v.q.toLowerCase(), so = $('so').value;
     const since = /^\d+$/.test(v.fd) ? new Date(Date.now() - v.fd * 864e5).toISOString().slice(0, 10) : v.df;
-    const L = all.filter((r) => (!v.fp || r.practices.includes(v.fp)) && (!v.fg || r.groups.includes(v.fg)) && (!v.fl || where(r) === v.fl) && (!v.fi || (r.log || {}).priority === v.fi)
+    const L = all.filter((r) => (!v.fp || r.practices.includes(v.fp)) && (!v.fg || r.groups.includes(v.fg)) && (!v.fl || lands(r).includes(v.fl)) && (!v.fi || (r.log || {}).priority === v.fi)
       && (!v.fr || (v.fr === 'any' ? official(r).length : r.records.some((x) => x.kind === v.fr))) && (!since || day(r) >= since) && (!v.dt || day(r) <= v.dt)
-      && (!q || [r.id, r.title, r.country, where(r), r.group, r.source, ...Object.values(r.facts), ...r.records.map((x) => x.title)].join(' ').toLowerCase().includes(q)));
+      && (!q || [r.id, r.title, r.country, ...lands(r), r.route ? r.route.text : '', r.group, r.source, ...Object.values(r.facts), ...r.records.map((x) => x.title)].join(' ').toLowerCase().includes(q)));
     L.sort((a, b) => (so === 'old' ? day(a).localeCompare(day(b)) : so === 'pri' ? (PRI[(a.log || {}).priority] ?? 9) - (PRI[(b.log || {}).priority] ?? 9) : 0) || (so === 'old' ? 0 : day(b).localeCompare(day(a))));
     $('drange').hidden = v.fd !== 'custom';
     // filters live in the page address, so a filtered view can be bookmarked and shared
     const u = new URLSearchParams(); [...F, 'so'].forEach((i) => { const x = $(i).value.trim(); if (x) u.set(QP[i], x); });
     try { history.replaceState(null, '', location.pathname + (String(u) ? '?' + u : '') + location.hash); } catch (e) { /* address stays as it was */ }
     $('count').textContent = L.length + ' of ' + all.length + ' leads'; $('clr').hidden = !F.some((i) => v[i]);
-    $('ledger').replaceChildren(...(L.length ? L.map(item) : [el('div', 'empty', 'No leads match these filters.')])); matrix();
+    $('ledger').replaceChildren(...(L.length ? L.map(item) : [el('div', 'empty', 'No leads match these filters.')])); matrix(); routeMap(L);
   }
   // newer entries come straight from the incident log; practice and group are read from the wording of the entry
   const PW = [['trafficking', /traffick/i], ['labour', /forced labou?r|forced to work/i], ['crime', /scam|forced to (commit|run)|forced crime/i], ['fight', /(forced|deceptive|forcibly) recruit/i], ['sexual', /sexual (slavery|exploitation)|sexually enslaved/i], ['debt', /debt bondage|bonded labou?r/i], ['marriage', /forced marriage/i], ['child', /child exploitation|child labou?r/i], ['slavery', /(^|[^l] )slavery|enslaved/i]];
@@ -303,16 +456,17 @@
     let d = null; try { const r = await fetch('/slavery.json', {cache: 'no-cache'}); d = r.ok ? await r.json() : null; } catch (e) { /* shown below */ }
     if (!d) { $('ledger').replaceChildren(el('div', 'empty', 'The leads could not be loaded. Reload the page to try again.')); $('matrix').replaceChildren(el('div', 'empty', 'The chart could not be loaded.')); return; }
     all = d.leads.concat(await fromLog(d)).sort((a, b) => String(b.published).localeCompare(String(a.published)));
-    all.forEach((r) => { r.records = (d.records || {})[r.id] || []; });
+    PL = d.places || {};
+    all.forEach((r) => { r.records = (d.records || {})[r.id] || []; const t = (d.routes || {})[r.id]; r.route = t && t.legs.every((l) => PL[l[0]] && PL[l[1]]) ? t : null; });
     const oc = all.filter((r) => any(r.groups, OC)), ar = all.filter((r) => any(r.groups, AR));
     $('s-upd').textContent = fd(logUpdated || d.updated).toUpperCase(); $('s-n').textContent = $('k-n').textContent = all.length;
     $('k-oc').textContent = oc.length; $('k-ar').textContent = ar.length; $('k-bo').textContent = oc.filter((r) => ar.includes(r)).length;
     $('fp').append(...PR.filter((x) => all.some((r) => r.practices.includes(x[0]))).map((x) => new Option(x[1], x[0]))); $('fg').append(...GR.filter((x) => all.some((r) => r.groups.includes(x[0]))).map((x) => new Option(x[1], x[0])));
-    $('fl').append(...[...new Set(all.map(where))].sort((a, b) => a.localeCompare(b)).map((c) => new Option(c, c)));
+    $('fl').append(...[...new Set(all.flatMap(lands))].sort((a, b) => a.localeCompare(b)).map((c) => new Option(c, c)));
     const u0 = new URLSearchParams(location.search); [...F, 'so'].forEach((i) => { const x = u0.get(QP[i]); if (x != null) $(i).value = x; if ($(i).selectedIndex < 0) $(i).value = ''; }); if ($('df').value || $('dt').value) $('fd').value = 'custom';
     $('fd').addEventListener('input', () => { if ($('fd').value !== 'custom') $('df').value = $('dt').value = ''; });
     [...F, 'so'].forEach((i) => $(i).addEventListener('input', update)); $('clr').onclick = () => { F.forEach((i) => { $(i).value = ''; }); update(); };
-    bars(); update();
+    bars(); update(); startMap();
     const h = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (h && h.matches('details')) { h.open = true; h.scrollIntoView(); }
   }
   init();
