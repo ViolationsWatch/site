@@ -45,7 +45,10 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       ICERD: 'International Convention on the Elimination of All Forms of Racial Discrimination (ICERD)', OPAC: 'Optional Protocol to the CRC on children in armed conflict',
       'Guiding Principles on Internal Displacement': 'UN Guiding Principles on Internal Displacement (1998)', 'Kampala Convention': 'African Union Kampala Convention on internally displaced persons (2009)',
       'Belém do Pará Convention': 'Inter-American Convention on violence against women (Belém do Pará)', 'Inter-American Convention against Torture': 'Inter-American Convention to Prevent and Punish Torture',
-      'Inter-American Convention on Forced Disappearance': 'Inter-American Convention on Forced Disappearance of Persons'};
+      'Inter-American Convention on Forced Disappearance': 'Inter-American Convention on Forced Disappearance of Persons',
+      'Slavery Convention (1926)': 'Slavery Convention (1926)', 'Supplementary Slavery Convention (1956)': 'Supplementary Convention on the Abolition of Slavery (1956)',
+      'ILO Forced Labour Convention 29': 'ILO Forced Labour Convention, 1930 (No. 29)', 'UN Trafficking Protocol (2000)': 'UN Protocol to Prevent, Suppress and Punish Trafficking in Persons (2000)',
+      'Council of Europe Anti-Trafficking Convention (where ratified)': 'Council of Europe Convention on Action against Trafficking in Human Beings, where ratified'};
     const roman = {i:1,ii:2,iii:3,iv:4,v:5,vi:6,vii:7,viii:8,ix:9,x:10,xi:11,xii:12,xiii:13,xiv:14,xv:15,xvi:16,xvii:17,xviii:18,xix:19,xx:20,xxi:21,xxii:22,xxiii:23,xxiv:24,xxv:25,xxvi:26};
     const key = (a) => a.replace(/\(([ivx]+)\)/g, (m0, r) => '(' + String(roman[r] || 0).padStart(2, '0') + ')');
     // group by instrument ("Arab Charter 5" + "Arab Charter 5, 39" -> one entry); max limits the numbers shown
@@ -155,6 +158,7 @@ window.VWLegalView = (() => {
     property: ['Protection of civilian property', 'Homes and other civilian property must not be attacked or destroyed without military necessity.'],
     atrocity: ['Genocide and crimes against humanity', 'Mass killings aimed at a group, or widespread attacks on civilians, are among the gravest international crimes.'],
     sea: ['Law of the sea', 'On the high seas a vessel is under its flag state\u2019s jurisdiction; other states may stop it only on narrow grounds or with that state\u2019s consent, and any force must be unavoidable, reasonable and necessary.'],
+    slavery: ['Ban on slavery and forced labour', 'No one may be held in slavery or servitude, trafficked, or made to do forced labour; enslavement and sexual slavery can be war crimes or crimes against humanity.'],
     children: ['Special protection of children', 'Children are entitled to special protection, including from recruitment and attacks on schools.']
   };
   // per type: rules for an armed conflict, rules otherwise, and the plain clause for each
@@ -164,6 +168,7 @@ window.VWLegalView = (() => {
     'Attacks on healthcare & aid': [['medical', 'distinction'], ['medical', 'life'], 'hospitals, medical staff and aid workers must be protected', 'health workers and patients must be protected'],
     'Mass atrocity / genocide': [['atrocity', 'distinction'], ['atrocity', 'life'], 'the gravest crimes against civilians are forbidden absolutely', 'the gravest crimes against civilians are forbidden absolutely'],
     'Sexual & gender-based violence': [['sexual'], ['sexual'], 'sexual violence is forbidden in all circumstances', 'sexual violence is forbidden in all circumstances'],
+    'Slavery & trafficking': [['slavery'], ['slavery'], 'no one may be enslaved, trafficked or made to do forced labour', 'no one may be enslaved, trafficked or made to do forced labour'],
     'Torture & ill-treatment': [['torture'], ['torture'], 'no one may be tortured or ill-treated', 'no one may be tortured or ill-treated'],
     'Executions': [['trial', 'life'], ['trial', 'life'], 'no one may be executed without a fair trial', 'no one may be executed without a fair trial'],
     'Abduction & hostage-taking': [['hostages', 'liberty'], ['liberty'], 'taking hostages and abducting civilians are forbidden', 'no one may be abducted or detained arbitrarily'],
@@ -181,7 +186,7 @@ window.VWLegalView = (() => {
     // a civic-space case not linked to the fighting is read as a human rights case, whatever the country's conflict context
     const war = !mode && (ctx === 'iac' || ctx === 'niac' || ctx === 'mixed'), maybe = !mode && (ctx === 'contested' || ctx === 'unknown');
     const keys = [], clauses = [];
-    const ORDER = ['Mass atrocity / genocide', 'Sexual & gender-based violence', 'Executions', 'Torture & ill-treatment', 'Air / drone / artillery strike', 'Killing of civilians', 'Attacks on healthcare & aid', 'Attacks on journalists', 'Abduction & hostage-taking', 'Arbitrary detention & disappearance', 'Starvation & siege', 'Persecution & repression', 'Forced displacement', 'Destruction of property'];
+    const ORDER = ['Mass atrocity / genocide', 'Slavery & trafficking', 'Sexual & gender-based violence', 'Executions', 'Torture & ill-treatment', 'Air / drone / artillery strike', 'Killing of civilians', 'Attacks on healthcare & aid', 'Attacks on journalists', 'Abduction & hostage-taking', 'Arbitrary detention & disappearance', 'Starvation & siege', 'Persecution & repression', 'Forced displacement', 'Destruction of property'];
     const strike = types.includes('Air / drone / artillery strike');
     ORDER.filter((t) => types.includes(t)).forEach((t) => { const [w, p, cw, cp] = TYPE[t]; (war || maybe ? w : p).forEach((k) => { if (!keys.includes(k)) keys.push(k); });
       if (strike && t === 'Killing of civilians') return; // the strike clause already covers it

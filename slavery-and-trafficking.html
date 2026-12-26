@@ -104,7 +104,8 @@
     <button class="btn ghost" type="button" id="clr" hidden>Clear</button>
     <span class="count" id="count" role="status"></span>
   </div></div>
-  <div class="ledger" id="ledger"><div class="empty">Loading leads…</div></div>
+  <div class="ledger-cols" aria-hidden="true"><span>Priority</span><span>Incident</span><span>Place</span><span>Reported</span><span>Sources</span></div>
+  <div class="ledger rows" id="ledger"><div class="empty">Loading leads…</div></div>
 </div></div>
 
 <div class="wrap" style="padding-top:28px">
@@ -129,11 +130,29 @@
 <div class="wrap">
   <footer><span id="foot">Reports that may indicate slavery, trafficking and forced labour, collected by Violations Watch.</span><span>Violations Watch links to third-party reporting and does not endorse the sources it lists. Method, status labels and corrections: <a href="/#method">see the main page</a>.</span><span class="follow">Follow: <a href="https://bsky.app/profile/violationswatch.bsky.social" target="_blank" rel="noopener me">Bluesky</a> · <a href="https://x.com/Violations_W" target="_blank" rel="noopener me">X</a> · <a href="https://www.linkedin.com/company/violations-watch-osint-for-human-rights/" target="_blank" rel="noopener me">LinkedIn</a> · <a href="/feed.xml">RSS</a></span></footer>
 </div>
+<script src="/legal.js"></script>
+<script src="/treaty.js"></script>
+<script src="/sources.js"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
   const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-  const fd = (s) => { const d = new Date(s); return isNaN(d) ? s : d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}); };
+  const fd = (s) => { if (!s) return ''; const d = new Date(s); return isNaN(d) ? s : d.toLocaleDateString('en-GB', {day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC'}); };
+  // the same fields, labels and order as a card in the incident log (index.html)
+  const PRI = {Critical: 0, High: 1, Medium: 2, Low: 3};
+  const PCOL = {Critical: 'var(--p-critical)', High: 'var(--p-high)', Medium: 'var(--p-medium)', Low: 'var(--p-low)'};
+  const STL = {lead: 'Lead', confirmed: 'Confirmed', verified: 'Verified'};
+  const GV = {killing_maiming: 'Killing and maiming', recruitment_use: 'Recruitment and use', sexual_violence: 'Rape and other sexual violence', attacks_schools_hospitals: 'Attacks on schools and hospitals', abduction: 'Abduction', denial_access: 'Denial of humanitarian access'};
+  const rng = (r) => { r = r || []; return r[0] == null && r[1] == null ? '' : r[0] === r[1] || r[1] == null ? String(r[0]) + (r[1] == null && r[0] != null && r[0] > 0 ? '+' : '') : (r[0] ?? '?') + '–' + r[1]; };
+  const clean = (r, updated) => { const num = (v) => typeof v === 'number' && isFinite(v) ? v : null, lat = num(r.lat), lon = num(r.lon), both = lat != null && lon != null, links = Array.isArray(r.links) ? r.links : [];
+    return {...r, headline: r.headline || r.id, location: r.location || 'Unlocated', priority: PRI[r.priority] != null ? r.priority : 'Low', status: STL[r.status] ? r.status : 'lead', types: Array.isArray(r.types) ? r.types : [], links, archives: Array.isArray(r.archives) ? r.archives : [],
+      sources: r.sources ?? links.length, first_reported: r.first_reported || r.last_reported || updated, last_reported: r.last_reported || r.first_reported || updated, lat: both ? lat : null, lon: both ? lon : null}; };
+  const statusOf = (r) => r.verification === 'verified' ? 'verified' : r.status;
+  const txt = (v) => Array.isArray(v) ? v.join(', ') : (v || '');
+  const gvOf = (r) => Array.isArray(r.grave_violations) ? r.grave_violations.filter((g) => GV[g]) : [];
+  const short = (s) => String(s).replace(/^Palestine \((.+)\)$/, 'Palestine: $1');
+  const link = (u, label) => { const a = el('a', null, label || u); a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; return a; };
+  const fact = (dl, k, v) => { if (v == null || v === '') return; const d = el('div'); d.append(el('dt', null, k), el('dd', null, v)); dl.append(d); };
   const PR = [['trafficking', 'Trafficking', 'trafficking in persons'], ['labour', 'Forced labour', 'forced labour'], ['crime', 'Forced crime or scams', 'exploitation through forced crime'], ['fight', 'Forced or deceptive recruitment', 'forced or deceptive recruitment to fight'], ['sexual', 'Sexual slavery or exploitation', 'sexual slavery or sexual exploitation'], ['debt', 'Debt bondage', 'debt bondage'], ['marriage', 'Forced marriage', 'forced marriage'], ['child', 'Child exploitation', 'child exploitation'], ['slavery', 'Slavery', 'slavery']];
   const GR = [['network', 'Trafficking network'], ['scam', 'Scam compound operator'], ['cartel', 'Cartel or gang'], ['armed', 'Armed group'], ['militia', 'State-backed militia'], ['state', 'State forces or officials'], ['company', 'Recruiter or company']];
   const FACTS = [['how', 'How it started'], ['control', 'Who was in control'], ['made', 'What people were made to do'], ['leave', 'Whether they could leave'], ['refuse', 'What happened if they refused'], ['property', 'Treated like property'], ['long', 'How long it lasted'], ['age', 'Under 18'], ['says', 'Who says so']];
@@ -159,15 +178,61 @@
     const c = PR.map((p) => [p[1], all.filter((r) => r.practices.includes(p[0])).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]), max = Math.max(1, ...c.map((x) => x[1]));
     $('bars').replaceChildren(...c.map(([l, n]) => { const d = el('div', 'vb'), v = el('div', 'vl'), t = el('div', 'tr'), f = el('div', 'f'); v.append(el('span', null, l), el('b', null, n)); f.style.width = n / max * 100 + '%'; t.append(f); d.append(v, t); return d; }));
   }
+  // the incident log's own fields for a lead with a VW number (location, dates, perpetrator, victims, casualties, types, legal frameworks, sources, archives)
+  function logFacts(r) {
+    const f = el('div'), dl = el('dl', 'facts');
+    fact(dl, 'Location', [r.place, r.subregion, r.location].filter(Boolean).filter((x, i, a) => !a.slice(0, i).some((y) => y.includes(x))).join(', ') + (r.lat != null ? ' · ' + r.lat.toFixed(2) + ', ' + r.lon.toFixed(2) : '') + (r.precision && r.precision !== 'town' ? ' (' + r.precision + ' level)' : ''));
+    fact(dl, 'Date of incident', r.incident_date ? fd(r.incident_date) : 'Not stated in reports');
+    fact(dl, 'Reported', fd(r.first_reported) + (r.last_reported && r.last_reported !== r.first_reported ? ' to ' + fd(r.last_reported) : ''));
+    fact(dl, 'Alleged perpetrator', r.perpetrator ? r.perpetrator + (r.actor_type ? ' (' + r.actor_type + ' actor)' : '') : 'Not stated');
+    fact(dl, 'Victims', txt(r.victims));
+    const k = rng(r.killed), j = rng(r.injured);
+    fact(dl, 'Reported casualties', [k && k + ' killed', j && j + ' injured'].filter(Boolean).join(', ') || 'Not stated');
+    fact(dl, 'Violation types', r.types.join(', '));
+    if (gvOf(r).length) { fact(dl, 'Grave violations against children', gvOf(r).map((g) => GV[g]).join(', '));
+      const ck = rng(r.children_killed || []), cj = rng(r.children_injured || []); if (ck || cj) fact(dl, 'Children among casualties', [ck && ck + ' killed', cj && cj + ' injured'].filter(Boolean).join(', ')); }
+    { const n = r.links.length, soc = r.links.filter((u) => { const t = window.VWSources && VWSources.typeOf(u); return t && t.social; }).length; fact(dl, 'Sources', n + (n === 1 ? ' report' : ' reports') + ' linked below' + (soc ? ' (' + soc + ' from social media)' : '') + (r.cumulative ? ' · aggregate or period report' : '')); }
+    f.append(dl);
+    if (r.disputed) { const w = el('div'); w.append(el('div', 'sub', 'Disputed or caveats'), el('div', null, r.disputed)); f.append(w); }
+    return f;
+  }
+  function logLegal(r) {
+    const out = []; const L = r.legal || {};
+    if (L.ihl || L.ihrl || L.regional || L.icl) { try { out.push(window.VWLegalView(r, L)); } catch (e) { /* the card still opens without the legal panel */ } }
+    try { const t = window.VWTreaty && VWTreaty.section(r); if (t) out.push(t); } catch (e) { /* the card still opens without treaty status */ }
+    return out;
+  }
+  function logLinks(r) {
+    const ul = el('ul', 'links'); const arch = new Map(r.archives.map((a) => [a.url, a]));
+    const MAXL = 8; r.links.slice(0, MAXL).forEach((u) => { const li = el('li'); li.append(link(u)); const st = window.VWSources && VWSources.tag(u); if (st) li.append(document.createTextNode(' '), st); const a = arch.get(u); if (a) { li.append(document.createTextNode(' · ')); li.append(link(a.archived_url, 'archived ' + fd(a.at))); } ul.append(li); });
+    if (r.links.length > MAXL) { const li = el('li', 'more-links'); li.append(link('/i/' + r.id + '/', (r.links.length - MAXL) + ' more on the incident page')); ul.append(li); }
+    const w = el('div'); w.append(el('div', 'sub', 'Original reports'), ul); return w;
+  }
   function item(r) {
-    const d = el('details', 'inc'), s = el('summary'), b = el('span'), m = el('span', 'meta'), log = /^VW-/.test(r.id); d.id = r.id;
-    b.append(el('span', 'hl', r.title)); m.append(el('span', null, r.country), el('span', null, fd(r.published)), el('span', 'st st-lead', 'Lead'));
-    if (log) { const a = el('a', 'mono permalink', r.id); a.href = '/i/' + r.id + '/'; a.onclick = (e) => e.stopPropagation(); m.prepend(a); }
-    r.practices.forEach((k) => m.append(el('span', 'cv', name(PR, k)))); r.groups.forEach((k) => m.append(el('span', 'gt', name(GR, k)))); b.append(m); s.append(el('span', 'stripe'), b);
-    const y = el('div', 'body'), dl = el('dl', 'lf'), add = (k, v) => { if (!v) return; const x = el('div'); x.append(el('dt', null, k), el('dd', null, dot(v))); dl.append(x); };
-    add('Latest in the log', r.latest); FACTS.forEach(([k, l]) => add(l, r.facts[k])); if (r.group) add('Group alleged', r.group); add('Link to the group alleged by', r.alleged_by); add('What is missing or disputed', r.missing);
-    y.append(dl, el('p', 'may', (r.practices.length ? 'If accurate, this may indicate ' + joinAnd(r.practices.map((k) => (PR.find((p) => p[0] === k) || [])[2])) + '. ' : '') + 'We have not verified it.'));
-    const p = el('p'), a = el('a', null, r.source); if (/^https:\/\//.test(r.url)) a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; p.append('Source: ', a, log ? '. See the VW number above for the full log entry.' : '. Not in the incident log, so it has no VW number.'); y.append(p); d.append(s, y); return d;
+    const g = r.log, d = el('details', 'inc'), s = el('summary'), b = el('span', 'c-main'), m = el('span', 'meta'), vw = /^VW-/.test(r.id); d.id = r.id;
+    // one row, as in the incident log: priority | headline with its id and labels | place | date reported | number of sources
+    const pr = el('span', 'c-pr'); if (g) { const dt = el('i', 'pdot'); dt.style.background = PCOL[g.priority]; pr.append(dt, document.createTextNode(g.priority)); } else pr.append(el('span', 'mono', '—'));
+    const st = g ? statusOf(g) : 'lead';
+    if (vw) { const a = el('a', 'mono', r.id); a.href = '/i/' + r.id + '/'; a.onclick = (e) => e.stopPropagation(); m.append(a); }
+    m.append(el('span', 'st st-' + st, STL[st]));
+    if (g && gvOf(g).length) m.append(el('span', 'cv', 'Children')); if (g && g.archives.length) m.append(el('span', 'arch', 'Archived'));
+    r.practices.forEach((k) => m.append(el('span', 'cv', name(PR, k)))); r.groups.forEach((k) => m.append(el('span', 'gt', name(GR, k))));
+    b.append(el('span', 'hl', r.title), m);
+    const place = g ? [g.place, short(g.location)].filter(Boolean).join(', ') : r.country;
+    const date = el('span', 'c-date', fd(g ? g.first_reported : r.published)); date.title = 'First reported';
+    const n = g ? g.sources : 1, src = el('span', 'c-src', String(n)); src.title = n + (n === 1 ? ' source' : ' sources');
+    s.append(pr, b, el('span', 'c-place', place), date, src); d.append(s);
+    const y = el('div', 'body');
+    if (g) y.append(logFacts(g));
+    const dl = el('dl', 'lf'), add = (k, v) => { if (!v) return; const x = el('div'); x.append(el('dt', null, k), el('dd', null, dot(v))); dl.append(x); };
+    add('Latest in the log', r.latest); FACTS.forEach(([k, l]) => add(l, r.facts[k])); if (r.group && (!g || r.group !== g.perpetrator)) add('Group alleged', r.group); add('Link to the group alleged by', r.alleged_by); if (!g || r.missing !== g.disputed) add('What is missing or disputed', r.missing);
+    if (dl.children.length) { const w = el('div'); w.append(el('div', 'sub', 'What the definitions turn on'), dl); y.append(w); }
+    y.append(el('p', 'may', (r.practices.length ? 'If accurate, this may indicate ' + joinAnd(r.practices.map((k) => (PR.find((p) => p[0] === k) || [])[2])) + '. ' : '') + 'We have not verified it.'));
+    if (g) { y.append(...logLegal(g), logLinks(g)); }
+    else { const p = el('p'), a = el('a', null, r.source); if (/^https:\/\//.test(r.url)) a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer nofollow'; p.append('Source: ', a, vw ? '.' : '. Not in the incident log, so it has no VW number.'); y.append(p); }
+    if (vw) { const pl = el('div', 'permalink'); const pa = el('a', 'btn', 'Permanent page (cite or share)'); pa.href = '/i/' + r.id + '/'; pl.append(pa, el('span', 'note', 'violationswatch.org/i/' + r.id + '/')); y.append(pl);
+      const tr = el('div', 'triage'); const ta = el('a', null, 'OSINT Triage Toolkit'); ta.href = '/triage/#' + r.id; ta.target = '_blank'; ta.rel = 'noopener'; tr.append(ta, document.createTextNode(': extract selectors, check which sources are archived and get a ranked follow-up plan for this incident.')); y.append(tr); }
+    d.append(y); return d;
   }
   function update() {
     const q = $('q').value.trim().toLowerCase(), p = $('fp').value, g = $('fg').value;
@@ -182,14 +247,25 @@
   let logUpdated = '';
   async function fromLog(d) {
     const get = async (u) => { try { const r = await fetch(u, {cache: 'no-cache'}); return r.ok ? await r.json() : null; } catch (e) { return null; } };
-    const [live, old] = await Promise.all([get('/data.json'), get('/archive.json')]);
+    const [live, old, lt, lc] = await Promise.all([get('/data.json'), get('/archive.json'), get('/legal_types.json'), get('/legal_contexts.json'), window.VWTreaty ? VWTreaty.load().catch(() => null) : null, window.VWSources ? VWSources.load().catch(() => null) : null]);
     if (live && live.updated) logUpdated = live.updated;
+    // every lead with a VW number carries its incident-log record, so its card shows the same fields as the log
+    const LOG = new Map();
+    [...((old || {}).incidents || []), ...((live || {}).incidents || [])].forEach((r) => { if (r && r.id) LOG.set(r.id, clean(r, (live || {}).updated)); });
+    if (window.VWLegal && lt && lc) { try {
+      const need = [...LOG.values()].filter((r) => (r.types || []).includes('Slavery & trafficking') || d.leads.some((l) => l.id === r.id)).filter((r) => !r.legal || !r.legal.why);
+      const out = window.VWLegal(need.map((r) => ({...r, types: r.types.join('; '), category: 'violation', killed_min: (r.killed || [])[0], killed_max: (r.killed || [])[1],
+        injured_min: (r.injured || [])[0], injured_max: (r.injured || [])[1], contested: r.disputed, town: r.place})), lt.rows || lt, lc.rows || lc);
+      const m = new Map(out.map((o) => [o.id, o]));
+      need.forEach((r) => { const o = m.get(r.id); if (o) r.legal = {context: o.context_note || null, code: o.context, why: o.why, ihl: o.ihl, icl: o.icl, ihrl: o.ihrl, regional: o.regional, sea: o.sea}; });
+    } catch (e) { /* the legal panel simply stays empty */ } }
+    d.leads.forEach((l) => { if (LOG.has(l.id)) l.log = LOG.get(l.id); });
     // our own notes on the first leads can fall behind the log: show the log's newer headline beside them
     [...((live || {}).incidents || []), ...((old || {}).incidents || [])].forEach((r) => { const l = d.leads.find((x) => x.id === r.id); if (l && String(r.last_reported || '').slice(0, 10) > d.updated) l.latest = r.headline; });
     const seen = new Set(d.leads.map((l) => l.id)), rows = [...((live || {}).incidents || []), ...((old || {}).incidents || [])].filter((r) => (r.types || []).includes('Slavery & trafficking') && !seen.has(r.id) && seen.add(r.id));
     return rows.map((r) => { const url = (r.links || [])[0] || '', by = /\(as alleged by ([^)]+)\)/.exec(r.perpetrator || '');
       let host = ''; try { host = new URL(url).hostname.replace(/^www\./, ''); } catch (e) { /* no link */ }
-      return {id: r.id, title: r.headline, source: host || 'See the log entry', url, published: String(r.first_reported || '').slice(0, 10), country: r.location, practices: hit(PW, r.headline + ' ' + (Array.isArray(r.victims) ? r.victims.join(' ') : r.victims || '')), groups: hit(GW, r.perpetrator), group: r.perpetrator, alleged_by: by ? by[1] : '', facts: {made: '', says: '', age: r.children ? 'Yes, children are among those affected' : ''}, missing: r.disputed}; });
+      return {log: LOG.get(r.id), id: r.id, title: r.headline, source: host || 'See the log entry', url, published: String(r.first_reported || '').slice(0, 10), country: r.location, practices: hit(PW, r.headline + ' ' + (Array.isArray(r.victims) ? r.victims.join(' ') : r.victims || '')), groups: hit(GW, r.perpetrator), group: r.perpetrator, alleged_by: by ? by[1] : '', facts: {made: '', says: '', age: r.children ? 'Yes, children are among those affected' : ''}, missing: r.disputed}; });
   }
   async function init() {
     let d = null; try { const r = await fetch('/slavery.json', {cache: 'no-cache'}); d = r.ok ? await r.json() : null; } catch (e) { /* shown below */ }
