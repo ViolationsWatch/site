@@ -6,7 +6,17 @@
 <description>New incidents reported in Sudan. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/sudan.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 25 Dec 2026 05:56:55 GMT</pubDate>
+<pubDate>Fri, 25 Dec 2026 17:00:00 GMT</pubDate>
+<item>
+<title>Drone strike on the al-Salam (B) camp for displaced people in Bau locality, west of Ed Damazin, Blue Nile State, kills three people and wounds 25 to 50; Sudanese authorities blame the RSF</title>
+<link>https://violationswatch.org/#VW-2026-5580</link>
+<guid isPermaLink="false">VW-2026-5580</guid>
+<pubDate>Fri, 25 Dec 2026 17:00:00 GMT</pubDate>
+<category>Sudan</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (High priority). Bau, Blue Nile, Sudan. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Rapid Support Forces (per Sudanese authorities). Reported casualties: 3 killed, 25-50 injured. Disputed or caveats: Attribution to the RSF comes from Sudanese authorities (a party to the conflict); the RSF has not commented. Injury figures differ (more than 25 on social media, 50 wounded per Sudan Tribune). Exact date not stated in the reports seen (reported 25 Dec). 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5580</description>
+</item>
 <item>
 <title>Rapid Support Forces fighters crossing from Ethiopia attack the Gallabat area of Gedaref State at dawn on 25 Dec, and drones strike Gedaref city and Al-Showak; civilians are displaced and a border crossing is closed (Radio Dabanga, Sudanese Human Rights Observatory via Anadolu)</title>
 <link>https://violationswatch.org/#VW-2026-5540</link>
@@ -15,7 +25,7 @@
 <category>Sudan</category>
 <category>Air / drone / artillery strike</category>
 <category>Forced displacement</category>
-<description>Unverified lead (Medium priority). Gallabat; Gedaref; Al-Showak, Sudan. Types: Air / drone / artillery strike, Forced displacement. Alleged perpetrator: Rapid Support Forces (per the Sudanese army and the Sudanese Human Rights Observatory). Disputed or caveats: No casualty figures given. The Sudanese army says it repelled the ground attack and the state governor says drone attacks were repelled; RSF comment not reported. Ethiopia says it told RSF elements to keep away from its border. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5540</description>
+<description>Unverified lead (Medium priority). Gallabat; Gedaref; Al-Showak, Sudan. Types: Air / drone / artillery strike, Forced displacement. Alleged perpetrator: Rapid Support Forces (per the Sudanese army and the Sudanese Human Rights Observatory). Disputed or caveats: No casualty figures given. The Sudanese army says it repelled the ground attack and the state governor says drone attacks were repelled; RSF comment not reported. Ethiopia says it told RSF elements to keep away from its border. 8 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5540</description>
 </item>
 <item>
 <title>Drone strike on the Sisban area of Kutayla locality, about 130 km south-west of Nyala, South Darfur, on the evening of 23 Dec reportedly kills four civilians (X accounts citing four local sources)</title>
@@ -588,17 +598,6 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (High priority). Bajoun mining site, Gadeer locality, South Kordofan, Sudan. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Unattributed drone strike (an X aggregator attributes it to the RSF). Reported casualties: 10 killed. Disputed or caveats: Attribution not established. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1365</description>
-</item>
-<item>
-<title>Drone strike on the Musab bin Umair school, which sheltered displaced families, in Ghubaish, West Kordofan, around 8 p.m. on 17 Nov kills 16 civilians, including children and elderly people, and injures 10; the Kordofan Observatory blames the army (Radio Tamazuj)</title>
-<link>https://violationswatch.org/#VW-2026-1180</link>
-<guid isPermaLink="false">VW-2026-1180</guid>
-<pubDate>Thu, 19 Nov 2026 04:09:00 GMT</pubDate>
-<category>Sudan</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<category>Attacks on education</category>
-<description>Unverified lead (High priority). Ghubaish, West Kordofan, Sudan. Types: Killing of civilians, Air / drone / artillery strike, Attacks on education. Alleged perpetrator: Sudanese Armed Forces (reported). Reported casualties: 16 killed, 10 injured. Grave violations against children: Attacks on schools and hospitals, Killing and maiming. Disputed or caveats: Attribution to SAF from activists and initial X reports; figures from local sources (Radio Tamazuj). The Rio Times (citing the Kordofan Human Rights Observatory) confirms 16 killed and about 10 injured at the Musab ibn Umair school but says the party behind the drone has not been established. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1180</description>
 </item>
 </channel>
 </rss>

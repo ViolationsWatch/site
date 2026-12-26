@@ -6,7 +6,17 @@
 <description>New incidents reported in Russia. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/russia.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+<pubDate>Sat, 26 Dec 2026 00:44:00 GMT</pubDate>
+<item>
+<title>Russia's Ministry of Justice adds Krasnodar journalist Alipat Sultanbegova to its register of 'foreign agents' (Caucasian Knot, 25 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-5594</link>
+<guid isPermaLink="false">VW-2026-5594</guid>
+<pubDate>Sat, 26 Dec 2026 00:44:00 GMT</pubDate>
+<category>Russia</category>
+<category>Persecution &amp; repression</category>
+<category>Attacks on journalists</category>
+<description>Unverified lead (Medium priority). Krasnodar, Krasnodar Krai, Russia. Types: Persecution &amp; repression, Attacks on journalists. Alleged perpetrator: Russian Ministry of Justice. Disputed or caveats: Single source: Caucasian Knot (independent outlet itself designated a foreign agent in Russia); the ministry's weekly register update is public. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5594</description>
+</item>
 <item>
 <title>Moscow's Gagarinsky court sentences Maria Turchaninova, an employee of the Russian Academy of Sciences' Institute of Bioorganic Chemistry, to 3.5 years in a penal colony on 4 Dec for donations to Navalny's Anti-Corruption Foundation ('financing extremism') (OVD-Info)</title>
 <link>https://violationswatch.org/#VW-2026-5491</link>
@@ -561,15 +571,6 @@
 <category>Persecution &amp; repression</category>
 <category>Attacks on journalists</category>
 <description>Unverified lead (Medium priority). Moscow, Russia. Types: Persecution &amp; repression, Attacks on journalists. Alleged perpetrator: Russian judiciary. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4378</description>
-</item>
-<item>
-<title>St Petersburg city court replaces a 1.3 million rouble fine imposed on a 34-year-old man with two years in a penal colony over a post about people killed in a Russian strike on Sumy (OVD-Info)</title>
-<link>https://violationswatch.org/#VW-2026-4380</link>
-<guid isPermaLink="false">VW-2026-4380</guid>
-<pubDate>Wed, 09 Dec 2026 10:36:44 GMT</pubDate>
-<category>Russia</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (Medium priority). St Petersburg, Russia. Types: Persecution &amp; repression. Alleged perpetrator: Russian judiciary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4380</description>
 </item>
 </channel>
 </rss>

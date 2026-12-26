@@ -6,7 +6,18 @@
 <description>New incidents reported in Myanmar. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/myanmar.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 23 Dec 2026 11:12:51 GMT</pubDate>
+<pubDate>Fri, 25 Dec 2026 06:42:23 GMT</pubDate>
+<item>
+<title>Myanmar military airstrike on Mindat Township, Chin State, on Christmas Eve (24 Dec) kills a 5-year-old child, seriously injures the child's mother and destroys a church and houses (The Irrawaddy, DVB)</title>
+<link>https://violationswatch.org/#VW-2026-5572</link>
+<guid isPermaLink="false">VW-2026-5572</guid>
+<pubDate>Fri, 25 Dec 2026 06:42:23 GMT</pubDate>
+<category>Myanmar</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<category>Destruction of property</category>
+<description>Unverified lead (High priority). Mindat, Chin, Myanmar. Types: Killing of civilians, Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Myanmar military. Reported casualties: 1 killed, 1 injured. Grave violations against children: Killing and maiming. Disputed or caveats: The strike came during the military's announced 24-26 Dec pause in offensives; the military has not commented. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5572</description>
+</item>
 <item>
 <title>Myanmar military aircraft bomb a church in Chin State on 19 Dec, beginning around 1 pm while about 60 young people and children were inside decorating for Christmas, the Burma Research Institute says (BNI, Barnabas Aid)</title>
 <link>https://violationswatch.org/#VW-2026-5446</link>
@@ -65,7 +76,7 @@
 <category>Myanmar</category>
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Demoso Township, Karenni (Kayah) State, Myanmar. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Myanmar military (junta). Reported casualties: 5 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Wounded children up to 10 years old were taken to Khun Yuam Hospital in Thailand (Khaosod); exact number of injured not given. 6 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5410</description>
+<description>Unverified lead (High priority). Demoso Township, Karenni (Kayah) State, Myanmar. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Myanmar military (junta). Reported casualties: 5 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Wounded children up to 10 years old were taken to Khun Yuam Hospital in Thailand (Khaosod); exact number of injured not given. 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5410</description>
 </item>
 <item>
 <title>A civilian is reportedly killed in an ambush blamed on ARSA near the border fence in northern Maungdaw Township, Rakhine, on 20 Dec (Narinjara, Global Arakan Network)</title>
@@ -587,16 +598,6 @@
 <category>Killing of civilians</category>
 <category>Arbitrary detention &amp; disappearance</category>
 <description>Unverified lead (Medium priority). Karenni (Kayah) State, Myanmar. Types: Killing of civilians, Arbitrary detention &amp; disappearance. Alleged perpetrator: Unidentified resistance group (per police sources). Reported casualties: 1 killed. Disputed or caveats: Circumstances under investigation by Karenni State Police; paywalled single report. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2267</description>
-</item>
-<item>
-<title>62-year-old political prisoner dies in a Myanmar prison after being denied adequate medical care</title>
-<link>https://violationswatch.org/#VW-2026-2038</link>
-<guid isPermaLink="false">VW-2026-2038</guid>
-<pubDate>Wed, 25 Nov 2026 02:44:49 GMT</pubDate>
-<category>Myanmar</category>
-<category>Torture &amp; ill-treatment</category>
-<category>Arbitrary detention &amp; disappearance</category>
-<description>Unverified lead (Medium priority). Bago, Myanmar. Types: Torture &amp; ill-treatment, Arbitrary detention &amp; disappearance. Alleged perpetrator: Myanmar military authorities. Reported casualties: 1 killed. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2038</description>
 </item>
 </channel>
 </rss>
