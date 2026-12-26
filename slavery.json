@@ -124,11 +124,12 @@
    "facts": {
     "how": "Egyptian workers answered job adverts placed through a Libyan company and were taken to military-held areas instead",
     "control": "The 87th Rapid Intervention Battalion of the Libyan National Army, at a site in the south-west",
-    "leave": "Their passports were taken and they had to pay about $950 to get them back",
+    "leave": "Workers said the gate was locked, their passports were taken and they had to pay about $950 to get them back",
     "refuse": "Workers said they were beaten and threatened with guns",
     "made": "Building barracks and walls around gold-prospecting land",
     "long": "From about four and a half months to nearly a year",
-    "says": "Workers' accounts, with comment from Amnesty International. The company did not respond"
+    "says": "Workers' accounts, with comment from Amnesty International. The company did not respond",
+    "property": "The company told workers it had paid $1,000 for each of them, and most of what they earned was taken in deductions"
    },
    "missing": "What the forces and the company say, any contract the workers signed, and whether anyone was under 18."
   },
@@ -177,7 +178,7 @@
    "alleged_by": "A Mexican court ruling of June 2024, cited by the UN drugs and crime office",
    "facts": {
     "how": "Children were taken from the streets of a small town",
-    "control": "A criminal group that ran ranches with dormitories",
+    "control": "A criminal group that held them on a ranch",
     "leave": "They were kept from leaving under threat of death",
     "refuse": "Death threats, limited food and drugs to keep them awake",
     "made": "About two months of training, then roles such as lookout, driver or hitman",
@@ -283,10 +284,11 @@
    "alleged_by": "The Colombian army, a party to the conflict",
    "facts": {
     "control": "A FARC dissident group, according to the army",
-    "age": "Yes, adolescents",
-    "says": "The Colombian army and the President"
+    "age": "Yes, aged 14 to 17",
+    "says": "The Colombian army and the President, a party to the conflict. The army says the adolescents told soldiers they were recruited by force",
+    "how": "Reportedly recruited by force while attending school"
    },
-   "missing": "Exact ages, when they were recruited, what they were made to do, and a source outside the conflict."
+   "missing": "When they were recruited, what they were made to do, the group’s response, and a source outside the conflict."
   }
  ]
 }
