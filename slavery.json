@@ -420,6 +420,65 @@
    "leave": "They say they did not have the money to return to Paraguay. No ban on leaving is reported",
    "age": "No. Both are adults",
    "says": "The workers, reported by local media. The employer blames the residents for the state of the housing. An inquiry is expected"
+  },
+  "VW-2026-5689": {
+   "how": "Job adverts on social media, with work in construction or private security reported, and high pay",
+   "control": "Recruiters first, then Russia's armed forces, according to families and Mexican authorities",
+   "made": "Fighting in Ukraine, according to families",
+   "leave": "Passports were taken on arrival, according to a US report cited by Mexico News Daily. Mexico has asked Russia for help finding the recruits",
+   "says": "Families, reported by Mexico's president. According to the president, the Russian embassy says private companies do the recruiting, not the Russian government"
+  },
+  "VW-2026-5690": {
+   "how": "False job offers abroad, according to the EU's ambassador to Honduras",
+   "control": "Recruiters and intermediaries first, then Russia's armed forces, according to the ambassador and Honduran authorities",
+   "made": "Military training, and for some service at the front, according to the Honduran foreign ministry",
+   "leave": "Documents were reportedly kept, and four men are said to have escaped by jumping from a building. Twelve of 44 recorded recruits had returned home by November",
+   "says": "The EU ambassador and the Honduran foreign ministry. Honduran prosecutors are looking into trafficking. No response from Russia about these cases is reported"
+  },
+  "VW-2026-5691": {
+   "how": "Offers of virtual assistant or customer service work, with a promised salary of $800 a month",
+   "control": "Four foreign nationals who allegedly oversaw the site, according to investigators",
+   "made": "Investigators say they had to pose as US federal agents and pressure people in the United States to pay",
+   "leave": "Movement and contact with families were allegedly restricted. The site was found after one worker asked a relative for help",
+   "refuse": "Physical abuse is alleged, and one worker was found tied up and bruised",
+   "property": "Pay reportedly stopped after one month",
+   "says": "Philippine investigators. The four people arrested declined to comment to the media"
+  },
+  "VW-2026-5692": {
+   "how": "Promises of well-paid jobs, a better life and cheap travel abroad, according to the Coast Guard",
+   "control": "A suspected trafficking network, according to the Coast Guard. Two more suspects were detained by the Navy",
+   "age": "Yes. One child under 10 was among those rescued",
+   "says": "The Bangladesh Coast Guard and Navy. No response from those detained is reported"
+  },
+  "VW-2026-5693": {
+   "how": "Not established. Investigators are looking at whether the women were brought in through deception, coercion or exploitation",
+   "control": "Seven men suspected of taking part in the scam operation, according to investigators",
+   "says": "Papua New Guinea police. No response from the men, and no account from the women, is reported"
+  },
+  "VW-2026-5694": {
+   "control": "Five people, four of them foreign nationals, according to investigators",
+   "made": "Sexual exploitation for money, investigators allege",
+   "leave": "She was allegedly held against her will, and her phone and identity document were taken",
+   "refuse": "Threats, insults and the use of drugs to control her are alleged",
+   "says": "Turkish investigators, reported by the news agency IHA. No response from the suspects is reported"
+  },
+  "VW-2026-5695": {
+   "how": "An advance of 7,500 rupees and a spoken promise of 350 rupees a day, according to the complaint",
+   "control": "The kiln owner, as alleged in the complaint",
+   "made": "Loading and unloading goods at a brick kiln, for long hours and less than the minimum wage, according to the complaint",
+   "leave": "They were barred from leaving the premises, according to the complaint",
+   "age": "No. Both are adults",
+   "says": "A rights group's complaint, now a registered case under India's bonded labour law. No response from the owner is reported"
+  },
+  "VW-2026-5696": {
+   "how": "A Facebook advert for social media work paying up to $390 a month, answered after they had lost their jobs",
+   "control": "The people who had claimed to be their employers. NPR says such networks are run largely by Chinese syndicates",
+   "made": "Open bank accounts that received stolen money, they say. They were also asked to stay and scam others, and refused",
+   "leave": "They were kept in a guarded room with about ten other Thai people, they say, and guards slept in the room",
+   "refuse": "They felt threatened with beatings but say they were not assaulted",
+   "long": "Seven days in Cambodia, according to the couple",
+   "age": "No. Both are adults",
+   "says": "The couple, in an interview with NPR. No response from the captors or from Cambodia is reported"
   }
  },
  "places": {
@@ -653,6 +712,27 @@
    "lat": -23.51,
    "lon": -53.73,
    "precision": "town"
+  },
+  "mexico": {
+   "name": "Mexico",
+   "country": "Mexico",
+   "lat": 23.6,
+   "lon": -102.5,
+   "precision": "country"
+  },
+  "honduras": {
+   "name": "Honduras",
+   "country": "Honduras",
+   "lat": 14.8,
+   "lon": -86.6,
+   "precision": "country"
+  },
+  "teknaf": {
+   "name": "Teknaf coast",
+   "country": "Bangladesh",
+   "lat": 20.86,
+   "lon": 92.3,
+   "precision": "district"
   }
  },
  "routes": {
@@ -878,6 +958,59 @@
    ],
    "text": "From Paraguay to Alto Paraíso, in Paraná state. Their home towns and the way they travelled are not named",
    "source": "OBemdito and Última Hora"
+  },
+  "VW-2026-5689": {
+   "title": "Mexico to Russia, then the front",
+   "legs": [
+    [
+     "mexico",
+     "russia"
+    ],
+    [
+     "russia",
+     "front"
+    ]
+   ],
+   "text": "From Mexico to Russia, and for some on to the front. One man reportedly travelled through Istanbul and another through China",
+   "source": "Tribuna and Euromaidan Press"
+  },
+  "VW-2026-5690": {
+   "title": "Honduras to Russia, then the front",
+   "legs": [
+    [
+     "honduras",
+     "russia"
+    ],
+    [
+     "russia",
+     "front"
+    ]
+   ],
+   "text": "From Honduras to Russia, and for some on to the front. The reports do not name the stops between",
+   "source": "Euromaidan Press and La Prensa"
+  },
+  "VW-2026-5692": {
+   "title": "Bangladesh to Malaysia, stopped at sea",
+   "legs": [
+    [
+     "teknaf",
+     "malaysia",
+     "hoped"
+    ]
+   ],
+   "text": "By trawler from the Teknaf coast, heading for Malaysia. The boats were stopped off Teknaf and near Saint Martin's Island",
+   "source": "TBS and Financial Express"
+  },
+  "VW-2026-5696": {
+   "title": "Thailand to Cambodia",
+   "legs": [
+    [
+     "thailand",
+     "cambodia"
+    ]
+   ],
+   "text": "Driven to a forest on the border, then on foot into Cambodia. The crossing and the place they were held are not named",
+   "source": "NPR"
   }
  },
  "records": {
