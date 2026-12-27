@@ -20,7 +20,7 @@ Most entries are **unverified leads, not findings**. Each one records what was r
 | `toolkit/index.html` | The public OSINT Toolkit at `/toolkit/`: 330 open-source investigation tools by region and capability, with quick pivots and workflow guides. Linked from the triage toolkit. The tool list is the JSON block inside the page. |
 | `mechanisms.html` | Where to take evidence: accountability mechanisms |
 | `slavery-and-trafficking.html`, `slavery.json` | Reports that may indicate slavery, trafficking or forced labour, by practice and type of group alleged, with the legal definitions. Newer entries are read from the log (type "Slavery & trafficking"); `slavery.json` holds fuller notes, edited by hand, for the first leads |
-| `legal.js`, `legal_types.json`, `legal_contexts.json`, `treaty.js`, `treaty_status.json` | The "what the law says" and treaty status panels |
+| `legal.js`, `legal_types.json`, `legal_contexts.json`, `treaty.js`, `treaty_status.json` | The "what the law says" and treaty status panels. The type "Statements & incitement" (from 27 Dec 2026) covers statements by state actors that call for, order or justify violence against civilians, worded "may amount to incitement", never as an attack or a finding |
 | `blog/` | The blog (posts in `blog/posts/`) |
 | `world.json`, `world-50m.json` | Country outlines for the map (Natural Earth via world-atlas, public domain) |
 | `scripts/geocode.py` | Places incidents at the centre of the town (or failing that, the region) they name, instead of the country centre. Runs offline on the GeoNames gazetteer (places of 1,000+ people, CC BY 4.0, geonames.org) bundled with the `reverse_geocoder` Python package. Used by the daily refresh for incidents without their own coordinates. |

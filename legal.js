@@ -34,12 +34,12 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       'AP I': 'Additional Protocol I to the Geneva Conventions (international armed conflicts, 1977)', 'AP II': 'Additional Protocol II to the Geneva Conventions (non-international armed conflicts, 1977)',
       'Hague Regs': 'Hague Regulations (1907)', RS: 'Rome Statute of the International Criminal Court (1998)', ICCPR: 'International Covenant on Civil and Political Rights (ICCPR)',
       ICESCR: 'International Covenant on Economic, Social and Cultural Rights (ICESCR)', CAT: 'UN Convention against Torture (CAT)', CRC: 'UN Convention on the Rights of the Child (CRC)',
-      'Refugee Convention': 'Refugee Convention (1951)', ACHPR: "African Charter on Human and Peoples' Rights", ACRWC: 'African Charter on the Rights and Welfare of the Child',
+      'Refugee Convention': 'Refugee Convention (1951)', ICERD: 'International Convention on the Elimination of All Forms of Racial Discrimination (ICERD)', ACHPR: "African Charter on Human and Peoples' Rights", ACRWC: 'African Charter on the Rights and Welfare of the Child',
       'Maputo Protocol': 'Maputo Protocol (rights of women in Africa)', ECHR: 'European Convention on Human Rights (ECHR)', ACHR: 'American Convention on Human Rights',
       'San Salvador Protocol': 'Protocol of San Salvador (economic, social and cultural rights)', 'Arab Charter': 'Arab Charter on Human Rights (2004)'};
     const WHOLE = {CA3: FULL.CA3, 'CEDAW (GR 19, 30)': 'UN Convention on the Elimination of Discrimination against Women (CEDAW), General Recommendations 19 and 30',
       'ICCPR-OP2 (where ratified)': 'Second Optional Protocol to the ICCPR (abolition of the death penalty), where ratified', 'Istanbul Convention (where ratified)': 'Council of Europe Istanbul Convention, where ratified',
-      'UNSC Res 2222 (2015)': 'UN Security Council Resolution 2222 (2015)', 'Genocide Convention II-III': 'Genocide Convention (1948), Arts II-III', 'ECHR P4-2': 'Protocol No. 4 to the European Convention on Human Rights, Art. 2',
+      'UNSC Res 2222 (2015)': 'UN Security Council Resolution 2222 (2015)', 'Genocide Convention II-III': 'Genocide Convention (1948), Arts II-III', 'Genocide Convention III(c)': 'Genocide Convention (1948), Art. III(c) (direct and public incitement to genocide)', 'ECHR P4-2': 'Protocol No. 4 to the European Convention on Human Rights, Art. 2',
       'ECHR P1-1': 'Protocol No. 1 to the European Convention on Human Rights, Art. 1', 'ECHR Protocols 6 and 13': 'Protocols No. 6 and 13 to the European Convention on Human Rights (death penalty)',
       'Hostages Convention': 'International Convention against the Taking of Hostages (1979)', ICPPED: 'International Convention for the Protection of All Persons from Enforced Disappearance',
       ICERD: 'International Convention on the Elimination of All Forms of Racial Discrimination (ICERD)', OPAC: 'Optional Protocol to the CRC on children in armed conflict',
@@ -93,11 +93,16 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       else s.push(r.location + ': ' + (c.note ? c.note.replace(/\.$/, '') + '. ' + cx.replace(/^[^,]*, so /, 'So ') : cx) + (mode === 'hr-first' ? ' ' + HR_FIRST : ''));
       const k = r.killed_min != null ? (r.killed_max != null && r.killed_max !== r.killed_min ? r.killed_min + '-' + r.killed_max : String(r.killed_min)) : null;
       const vic = Array.isArray(r.victims) ? r.victims.join(', ') : r.victims;
-      const fact = [r.perpetrator && 'alleged perpetrator ' + r.perpetrator, vic && 'victims ' + vic, k && k + ' killed'].filter(Boolean);
+      const said = rows.some((x) => x.type === 'Statements & incitement') && String(r.types).split('; ').length === 1;
+      const fact = [r.perpetrator && (said ? 'speaker ' : 'alleged perpetrator ') + r.perpetrator, vic && 'victims ' + vic, k && k + ' killed'].filter(Boolean);
       if (fact.length) s.push('Reported: ' + fact.join('; ') + '.');
-      rows.forEach((x) => { const w = mode === 'hr' && HR_WHY[x.type] ? HR_WHY[x.type] : x.why; if (w) s.push(pick(w, c.context)); });
+      // a statement about children has no child victims of its own: say what it concerns instead
+      const words = rows.some((x) => x.type === 'Statements & incitement');
+      rows.forEach((x) => { let w = mode === 'hr' && HR_WHY[x.type] ? HR_WHY[x.type] : x.why;
+        if (w && words && x.type === 'Children involved') w = w.replace('Children are reported among those affected', 'The statement concerns children');
+        if (w) s.push(pick(w, c.context)); });
       if (c.maritime) s.push(SEA_WHY);
-      const p = r.perpetrator ? 'The alleged perpetrator, ' + String(r.perpetrator).replace(/\.$/, '') + ',' : null;
+      const p = r.perpetrator ? (said ? 'The speaker, ' : 'The alleged perpetrator, ') + String(r.perpetrator).replace(/\.$/, '') + ',' : null;
       if (r.actor_type === 'state') s.push((p || 'The alleged perpetrator') + ' is a state actor, so that state’s human rights treaty obligations apply directly' + (mode === 'hr' ? '.' : ', alongside IHL where there is an armed conflict.'));
       else if (r.actor_type === 'non-state') s.push((p || 'The alleged perpetrator') + ' is a non-state actor. ' + VW_NONSTATE(c.context));
       else if (r.category === 'violation' && 'actor_type' in r) s.push('The perpetrator is not identified, which matters for attribution and for whether IHL governs the act.');
@@ -111,7 +116,9 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
     return incidents.filter((r) => r.category === 'violation').map((r) => {
       const ts = String(r.types || '').split('; ').filter(Boolean);
       if (CHILD.test(r.headline)) ts.push('Children involved');
-      const rows = ts.map((t) => T.get(t)).filter(Boolean);
+      const rows = ts.map((t) => T.get(t)).filter(Boolean)
+        // the child-specific war crimes cover acts such as recruitment, not words
+        .map((x) => x.type === 'Children involved' && ts.includes('Statements & incitement') ? {...x, icl: ''} : x);
       const c = C.get(r.location) || {context: 'unknown', system: 'none', note: 'Location not in the lookup: check context'};
       const mode = window.VWCivicMode(ts.filter((t) => t !== 'Children involved'), r.killed_min > 0 || r.killed_max > 0, r.actor_type, c.context);
       const cihl = group(uniq(rows.map((x) => x.cihl))), iac = uniq(rows.map((x) => x.iac)), niac = uniq(rows.map((x) => x.niac));
@@ -159,6 +166,7 @@ window.VWLegalView = (() => {
     atrocity: ['Genocide and crimes against humanity', 'Mass killings aimed at a group, or widespread attacks on civilians, are among the gravest international crimes.'],
     sea: ['Law of the sea', 'On the high seas a vessel is under its flag state\u2019s jurisdiction; other states may stop it only on narrow grounds or with that state\u2019s consent, and any force must be unavoidable, reasonable and necessary.'],
     slavery: ['Ban on slavery and forced labour', 'No one may be held in slavery or servitude, trafficked, or made to do forced labour; enslavement and sexual slavery can be war crimes or crimes against humanity.'],
+    incitement: ['Ban on incitement to violence', 'States must prohibit advocacy of hatred that incites violence. Whether a statement crosses that line depends on its context, speaker, intent, content, reach and the likelihood of harm.'],
     children: ['Special protection of children', 'Children are entitled to special protection, including from recruitment and attacks on schools.']
   };
   // per type: rules for an armed conflict, rules otherwise, and the plain clause for each
@@ -177,7 +185,8 @@ window.VWLegalView = (() => {
     'Arbitrary detention & disappearance': [['liberty'], ['liberty'], 'people must not be detained arbitrarily or made to disappear', 'people must not be detained arbitrarily or made to disappear'],
     'Forced displacement': [['displacement'], ['displacement'], 'civilians must not be forced from their homes', 'people must not be forced from their homes'],
     'Destruction of property': [['property'], ['property'], 'civilian homes and property must be protected', 'homes and property must not be destroyed arbitrarily'],
-    'Persecution & repression': [['expression'], ['expression'], 'people may not be persecuted for who they are or what they say', 'people have the right to speak, protest and organise peacefully']
+    'Persecution & repression': [['expression'], ['expression'], 'people may not be persecuted for who they are or what they say', 'people have the right to speak, protest and organise peacefully'],
+    'Statements & incitement': [['incitement', 'distinction'], ['incitement', 'life'], 'calling for or justifying violence against civilians may amount to incitement', 'calling for or justifying violence against people may amount to incitement']
   };
   const node = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   return (r, L) => {
@@ -186,7 +195,7 @@ window.VWLegalView = (() => {
     // a civic-space case not linked to the fighting is read as a human rights case, whatever the country's conflict context
     const war = !mode && (ctx === 'iac' || ctx === 'niac' || ctx === 'mixed'), maybe = !mode && (ctx === 'contested' || ctx === 'unknown');
     const keys = [], clauses = [];
-    const ORDER = ['Mass atrocity / genocide', 'Slavery & trafficking', 'Sexual & gender-based violence', 'Executions', 'Torture & ill-treatment', 'Air / drone / artillery strike', 'Killing of civilians', 'Attacks on healthcare & aid', 'Attacks on journalists', 'Abduction & hostage-taking', 'Arbitrary detention & disappearance', 'Starvation & siege', 'Persecution & repression', 'Forced displacement', 'Destruction of property'];
+    const ORDER = ['Mass atrocity / genocide', 'Slavery & trafficking', 'Sexual & gender-based violence', 'Executions', 'Torture & ill-treatment', 'Air / drone / artillery strike', 'Killing of civilians', 'Attacks on healthcare & aid', 'Attacks on journalists', 'Abduction & hostage-taking', 'Arbitrary detention & disappearance', 'Starvation & siege', 'Persecution & repression', 'Forced displacement', 'Destruction of property', 'Statements & incitement'];
     const strike = types.includes('Air / drone / artillery strike');
     ORDER.filter((t) => types.includes(t)).forEach((t) => { const [w, p, cw, cp] = TYPE[t]; (war || maybe ? w : p).forEach((k) => { if (!keys.includes(k)) keys.push(k); });
       if (strike && t === 'Killing of civilians') return; // the strike clause already covers it

@@ -261,7 +261,7 @@ function incidentPage(found, sources, ogIndex) {
     ['Location', place ? place + (typeof r.lat === 'number' && typeof r.lon === 'number' ? ` · ${r.lat.toFixed(2)}, ${r.lon.toFixed(2)}` : '') + (r.precision && r.precision !== 'town' ? ` (${r.precision} level)` : '') : 'Not stated'],
     ['Date of incident', r.incident_date ? fd(r.incident_date) : 'Not stated in reports'],
     ['Reported', fd(r.first_reported) + (r.last_reported && r.last_reported !== r.first_reported ? ' to ' + fd(r.last_reported) : '')],
-    ['Alleged perpetrator', r.perpetrator ? r.perpetrator + (r.actor_type ? ` (${r.actor_type} actor)` : '') : 'Not stated'],
+    [(r.types || []).join() === 'Statements & incitement' ? 'Speaker' : 'Alleged perpetrator', r.perpetrator ? r.perpetrator + (r.actor_type ? ` (${r.actor_type} actor)` : '') : 'Not stated'],
     ['Victims', txt(r.victims)],
     ['Reported casualties', [k && k + ' killed', j && j + ' injured'].filter(Boolean).join(', ') || 'Not stated'],
     ['Violation types', (r.types || []).join(', ')],

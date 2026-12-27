@@ -161,7 +161,7 @@
     fact(dl, 'Location', [r.place, r.subregion, r.location].filter(Boolean).filter((x, i, a) => !a.slice(0, i).some((y) => y.includes(x))).join(', ') + (r.lat != null ? ' · ' + r.lat.toFixed(2) + ', ' + r.lon.toFixed(2) : '') + (r.precision && r.precision !== 'town' ? ' (' + r.precision + ' level)' : ''));
     fact(dl, 'Date of incident', r.incident_date ? fd(r.incident_date) : 'Not stated in reports');
     fact(dl, 'Reported', fd(r.first_reported) + (r.last_reported && r.last_reported !== r.first_reported ? ' to ' + fd(r.last_reported) : ''));
-    fact(dl, 'Alleged perpetrator', r.perpetrator ? r.perpetrator + (r.actor_type ? ' (' + r.actor_type + ' actor)' : '') : 'Not stated');
+    fact(dl, r.types.length === 1 && r.types[0] === 'Statements & incitement' ? 'Speaker' : 'Alleged perpetrator', r.perpetrator ? r.perpetrator + (r.actor_type ? ' (' + r.actor_type + ' actor)' : '') : 'Not stated');
     fact(dl, 'Victims', txt(r.victims));
     const k = rng(r.killed), j = rng(r.injured);
     fact(dl, 'Reported casualties', [k && k + ' killed', j && j + ' injured'].filter(Boolean).join(', ') || 'Not stated');

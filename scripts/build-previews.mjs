@@ -31,7 +31,8 @@ const GRAVE = [['recruitment_use', 'Recruitment of children'], ['sexual_violence
 const TYPES = [['Mass atrocity / genocide', 'Mass atrocity'], ['Sexual & gender-based violence', 'Sexual violence'], ['Executions', 'Execution'], ['Torture & ill-treatment', 'Torture or ill-treatment'],
   ['Killing of civilians', 'Killing of civilians'], ['Attacks on healthcare & aid', 'Attack on healthcare or aid'], ['Attacks on journalists', 'Attack on journalists'],
   ['Abduction & hostage-taking', 'Abduction or hostage-taking'], ['Starvation & siege', 'Starvation or siege'], ['Air / drone / artillery strike', 'Attack affecting civilians'],
-  ['Arbitrary detention & disappearance', 'Arbitrary detention'], ['Forced displacement', 'Forced displacement'], ['Destruction of property', 'Destruction of civilian property'], ['Persecution & repression', 'Persecution or repression']];
+  ['Arbitrary detention & disappearance', 'Arbitrary detention'], ['Forced displacement', 'Forced displacement'], ['Destruction of property', 'Destruction of civilian property'], ['Persecution & repression', 'Persecution or repression'],
+  ['Statements & incitement', 'Statement by a state actor']];
 function violation(r) {
   const g = Array.isArray(r.grave_violations) ? r.grave_violations : [], t = Array.isArray(r.types) ? r.types : [];
   for (const [k, label] of GRAVE) if (g.includes(k)) return {label, grave: true};

@@ -33,7 +33,8 @@ const GROUPS = [
   ['Torture and sexual violence', '#f39bc6', ['Torture & ill-treatment', 'Sexual & gender-based violence']],
   ['Abductions and detention', '#ffc266', ['Abduction & hostage-taking', 'Arbitrary detention & disappearance']],
   ['Journalists and civic space', '#b9a1f5', ['Attacks on journalists', 'Persecution & repression']],
-  ['Displacement, siege and property', '#7cc4f2', ['Forced displacement', 'Starvation & siege', 'Destruction of property']]];
+  ['Displacement, siege and property', '#7cc4f2', ['Forced displacement', 'Starvation & siege', 'Destruction of property']],
+  ['Statements by state actors', '#c9ced6', ['Statements & incitement']]];
 const groupOf = (r) => { const t = r.types || []; if ((r.grave_violations || []).includes('attacks_schools_hospitals')) return 1;
   const i = GROUPS.findIndex(([, , ts]) => ts.some((x) => t.includes(x))); return i < 0 ? 0 : i; };
 
