@@ -510,7 +510,7 @@
    "made": "Building work, and factory work that includes supplies for the Russian military",
    "property": "Workers must hand over a monthly quota to the state. Shortfalls carry over as debt, and some are left with about $10 a month",
    "refuse": "Workers report beatings, threats to relatives at home and being sent back",
-   "says": "Global Rights Compliance, from 21 workers and its own investigation. The recruitment platform denies it. No government response is reported"
+   "says": "Global Rights Compliance, from 21 workers and its own investigation, and a sanctions monitoring team. The recruitment platform denies it. Of 12 companies asked to comment, one replied and denied employing North Koreans. No government response is reported"
   },
   "VW-2026-5701": {
    "age": "Whole families often take part, including children, according to the Cotton Campaign",
@@ -560,6 +560,15 @@
    "control": "A gang. The convicted man translated for those held and called their families, according to prosecutors",
    "leave": "Families were asked for $8,000 to $10,000 for each person. They were freed when security forces reached the site",
    "says": "A court in Kassala and prosecutors. No defence response is reported"
+  },
+  "VW-2026-5707": {
+   "age": "No. She is an adult",
+   "control": "A broker, and people she could not identify who carried out the operations, according to the survivor",
+   "how": "A broker approached her in Cairo and offered money for egg cells, and later for part of her liver, she says",
+   "leave": "She says she felt she had no alternative, and feared she would be killed for her organs",
+   "made": "Egg cells and part of her liver were removed, in flats rather than a hospital, she says",
+   "property": "The broker had a price list for body parts, she says. The money covered medical care and a few months of rent",
+   "says": "The survivor, in an interview with a researcher published by The Guardian. No response from the broker or the Egyptian authorities is reported"
   }
  },
  "places": {
@@ -897,6 +906,34 @@
    "country": "India",
    "lat": 30.32,
    "lon": 78.03,
+   "precision": "town"
+  },
+  "sudan": {
+   "name": "Sudan",
+   "country": "Sudan",
+   "lat": 15.6,
+   "lon": 30.2,
+   "precision": "country"
+  },
+  "wadihalfa": {
+   "name": "Wadi Halfa",
+   "country": "Sudan",
+   "lat": 21.8,
+   "lon": 31.35,
+   "precision": "town"
+  },
+  "cairo": {
+   "name": "Cairo",
+   "country": "Egypt",
+   "lat": 30.04,
+   "lon": 31.24,
+   "precision": "town"
+  },
+  "aswan": {
+   "name": "Aswan",
+   "country": "Egypt",
+   "lat": 24.09,
+   "lon": 32.9,
    "precision": "town"
   }
  },
@@ -1252,6 +1289,25 @@
    "source": "ThePrint and Kathmandu Post",
    "text": "From Nepal over the Sunauli border crossing to Kushinagar. Thirteen men were moved on and later found in Dehradun",
    "title": "Nepal to India"
+  },
+  "VW-2026-5707": {
+   "legs": [
+    [
+     "sudan",
+     "wadihalfa"
+    ],
+    [
+     "wadihalfa",
+     "cairo"
+    ],
+    [
+     "cairo",
+     "aswan"
+    ]
+   ],
+   "source": "The Guardian",
+   "text": "From Sudan through Wadi Halfa to Cairo with a smuggler. She was later taken to Aswan for the liver operation and back to Cairo the next day",
+   "title": "Sudan to Egypt"
   }
  },
  "records": {
