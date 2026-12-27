@@ -497,6 +497,69 @@
    "made": "All the housework for a family of seven, and care of the children, she says",
    "refuse": "When she complained about her employer's behaviour, her relatives scolded her, she says",
    "says": "The woman, her family and an Indian member of parliament who helped her return. No response from the relatives or the employer is reported"
+  },
+  "VW-2026-5699": {
+   "control": "A criminal group that kidnapped migrants, according to Libya's attorney general",
+   "leave": "Families were made to pay a ransom for the migrants' release, the attorney general says",
+   "says": "A Tripoli criminal court, reported by the attorney general's office. No defence response is reported"
+  },
+  "VW-2026-5700": {
+   "control": "North Korean security officials, who hold the passports, according to the report",
+   "how": "Sent by the North Korean state. Many enter Russia on student visas, and a Russian platform offers them to employers for a fee, according to Global Rights Compliance",
+   "leave": "Passports are taken on arrival, and phones and movement are watched, workers say",
+   "made": "Building work, and factory work that includes supplies for the Russian military",
+   "property": "Workers must hand over a monthly quota to the state. Shortfalls carry over as debt, and some are left with about $10 a month",
+   "refuse": "Workers report beatings, threats to relatives at home and being sent back",
+   "says": "Global Rights Compliance, from 21 workers and its own investigation. The recruitment platform denies it. No government response is reported"
+  },
+  "VW-2026-5701": {
+   "age": "Whole families often take part, including children, according to the Cotton Campaign",
+   "control": "Local officials, acting on quotas set by the state, according to the report",
+   "how": "Local officials press farmers to sign contracts with silk companies, often with no price filled in, according to the report",
+   "made": "Raising silkworms at home to meet a cocoon quota, about a month of intense work",
+   "property": "Some who met the quota were paid late, very little or not at all, the report says",
+   "refuse": "Harassment, threats to end land leases or limit water, and in some cases violence, the report says",
+   "says": "Uzbek Forum for Human Rights, from 85 interviews. No response from the government or companies is reported"
+  },
+  "VW-2026-5702": {
+   "control": "Recruiters first, then Russia's armed forces, according to Zimbabwean authorities",
+   "how": "Offers of civilian jobs, high pay and safe conditions, made on social media and by fake agencies, according to the government and families",
+   "leave": "Many had travel documents taken, the government says. It is asking for 66 survivors to be sent home",
+   "made": "Fighting in Ukraine, with little or no training, the government says",
+   "property": "Promised pay was often never paid, the government says",
+   "says": "Zimbabwe's government and families. One man in Zimbabwe has been charged with trafficking. No Russian response is reported"
+  },
+  "VW-2026-5703": {
+   "control": "Falcão Engenharia, a contractor on BYD's site, according to the union",
+   "how": "A promise of up to 20,000 yuan a month, according to the union",
+   "leave": "Labour inspectors are looking into reports that documents were kept. The contractor says it will respect the wish of anyone who wants to return to China",
+   "made": "Building BYD's factory, in weeks of up to 80 hours, according to the union",
+   "property": "Late wages, and 80% of pay had to be handed back, according to the union",
+   "refuse": "Threats are being investigated. Three men who had joined a protest were found more than 200 km away and reported threats",
+   "says": "A construction workers' union, with labour inspectors and federal investigators looking into it. The contractor denies coercion"
+  },
+  "VW-2026-5704": {
+   "age": "Yes. Children are among those in the other cases reported",
+   "control": "Suspected trafficking networks, according to investigators",
+   "how": "Promises of well-paid jobs, some made on social media, according to rescue groups",
+   "leave": "People in Kushinagar were confined. In Dehradun identity papers were taken and movement was restricted, rescue groups say",
+   "made": "In Kushinagar, recruiting others into a paid membership scheme. In Dehradun, long hours of forced labour, according to rescue groups",
+   "property": "Fees of 7,000 to 100,000 rupees were taken in Kushinagar, and pay in Dehradun was too low, according to the reports",
+   "refuse": "Threats, and pressure on families to pay more. Physical abuse is reported in Dehradun",
+   "says": "Rescue groups, and investigators in Nepal and India. No response from those accused is reported"
+  },
+  "VW-2026-5705": {
+   "control": "The households they worked for, according to the rescue team",
+   "how": "One man was placed with the household by a villager after he became lost, according to the report",
+   "long": "Four to five years for one man",
+   "made": "Unpaid work for a household, according to the report",
+   "property": "One man received two meals a day and no pay, according to the report",
+   "says": "A team sent by the state disability commissioner, reported by one newspaper. No response from the households is reported"
+  },
+  "VW-2026-5706": {
+   "control": "A gang. The convicted man translated for those held and called their families, according to prosecutors",
+   "leave": "Families were asked for $8,000 to $10,000 for each person. They were freed when security forces reached the site",
+   "says": "A court in Kassala and prosecutors. No defence response is reported"
   }
  },
  "places": {
@@ -786,6 +849,55 @@
    "lat": 33.2,
    "lon": 43.7,
    "precision": "country"
+  },
+  "northkorea": {
+   "name": "North Korea",
+   "country": "North Korea",
+   "lat": 39.6,
+   "lon": 126.4,
+   "precision": "country"
+  },
+  "zimbabwe": {
+   "name": "Zimbabwe",
+   "country": "Zimbabwe",
+   "lat": -19.0,
+   "lon": 29.9,
+   "precision": "country"
+  },
+  "southafrica": {
+   "name": "South Africa",
+   "country": "South Africa",
+   "lat": -29.0,
+   "lon": 24.7,
+   "precision": "country"
+  },
+  "nepal": {
+   "name": "Nepal",
+   "country": "Nepal",
+   "lat": 28.2,
+   "lon": 84.0,
+   "precision": "country"
+  },
+  "sunauli": {
+   "name": "Sunauli border crossing",
+   "country": "India",
+   "lat": 27.47,
+   "lon": 83.47,
+   "precision": "town"
+  },
+  "kushinagar": {
+   "name": "Kushinagar",
+   "country": "India",
+   "lat": 26.74,
+   "lon": 83.89,
+   "precision": "town"
+  },
+  "dehradun": {
+   "name": "Dehradun",
+   "country": "India",
+   "lat": 30.32,
+   "lon": 78.03,
+   "precision": "town"
   }
  },
  "routes": {
@@ -1091,6 +1203,55 @@
    "source": "Shafaq News and Punjab News Express",
    "text": "From Hyderabad to Dubai, then on to Iraq. The place in Iraq is not named",
    "title": "India to Iraq through Dubai"
+  },
+  "VW-2026-5700": {
+   "legs": [
+    [
+     "northkorea",
+     "russia"
+    ]
+   ],
+   "source": "Al Jazeera and Kyiv Post",
+   "text": "From North Korea to Russia, many on student visas. The reports do not name the stops between",
+   "title": "North Korea to Russia"
+  },
+  "VW-2026-5702": {
+   "legs": [
+    [
+     "zimbabwe",
+     "russia"
+    ],
+    [
+     "southafrica",
+     "russia"
+    ],
+    [
+     "russia",
+     "front"
+    ]
+   ],
+   "source": "CITE, via Zimbabwe Situation",
+   "text": "From Zimbabwe, and for some from South Africa, to Russia and then to the fighting in Ukraine",
+   "title": "Zimbabwe to Russia, then the front"
+  },
+  "VW-2026-5704": {
+   "legs": [
+    [
+     "nepal",
+     "sunauli"
+    ],
+    [
+     "sunauli",
+     "kushinagar"
+    ],
+    [
+     "kushinagar",
+     "dehradun"
+    ]
+   ],
+   "source": "ThePrint and Kathmandu Post",
+   "text": "From Nepal over the Sunauli border crossing to Kushinagar. Thirteen men were moved on and later found in Dehradun",
+   "title": "Nepal to India"
   }
  },
  "records": {
