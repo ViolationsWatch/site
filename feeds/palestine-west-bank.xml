@@ -6,7 +6,16 @@
 <description>New incidents reported in Palestine (West Bank). Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/palestine-west-bank.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sat, 26 Dec 2026 19:58:28 GMT</pubDate>
+<pubDate>Sun, 27 Dec 2026 12:50:00 GMT</pubDate>
+<item>
+<title>An Israeli settler blocks an ambulance carrying a patient in critical condition near Aqraba, south of Nablus, in the occupied West Bank, the Palestinian government's communication centre says (27 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-5735</link>
+<guid isPermaLink="false">VW-2026-5735</guid>
+<pubDate>Sun, 27 Dec 2026 12:50:00 GMT</pubDate>
+<category>Palestine (West Bank)</category>
+<category>Attacks on healthcare &amp; aid</category>
+<description>Unverified lead (Medium priority). Aqraba, Nablus, Palestine (West Bank). Types: Attacks on healthcare &amp; aid. Alleged perpetrator: Israeli settler. Disputed or caveats: Reported by one side only: the Palestinian government's communication centre, relayed by Drop Site News on X; no independent confirmation; date not stated. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5735</description>
+</item>
 <item>
 <title>A group of young Haredi Israelis beats Palestinian bus driver Awni Misk in the Modi'in Illit settlement in the occupied West Bank on the evening of 26 Dec; police arrest one suspect and a drivers' union suspends service on the line (Times of Israel, Walla via Drop Site, Anadolu)</title>
 <link>https://violationswatch.org/#VW-2026-5678</link>
@@ -567,15 +576,6 @@
 <category>Palestine (West Bank)</category>
 <category>Attacks on education</category>
 <description>Unverified lead (Medium priority). Burqa, Nablus governorate, Palestine (West Bank). Types: Attacks on education. Alleged perpetrator: Israeli forces (per Burqa local council member, via Anadolu). Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: Single wire source (Anadolu via TRT World); Israeli forces reportedly said they were targeted with stones; no injuries reported. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2704</description>
-</item>
-<item>
-<title>Israeli forces shoot dead a Palestinian man, Hikmat Mohammed Faraj, in the West Bank on 28 Nov; the military says he tried to snatch an officer's weapon (Times of Israel); WAFA reports a man killed and another injured in a village near Nablus</title>
-<link>https://violationswatch.org/#VW-2026-2776</link>
-<guid isPermaLink="false">VW-2026-2776</guid>
-<pubDate>Sat, 28 Nov 2026 02:36:33 GMT</pubDate>
-<category>Palestine (West Bank)</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Madama, Nablus governorate, Palestine (West Bank). Types: Killing of civilians. Alleged perpetrator: Israeli forces. Reported casualties: 1 killed, 1-2 injured. Disputed or caveats: Israeli military says he attacked a soldier; the WAFA report may describe the same killing (Palestinian Authority news agency) Sources differ on the victim's name and age (PA health ministry via Times of Israel: Hikmat Mohammed Faraj, 57; WAFA: Hikmat al-Qutt, 60). The officer was hit by a comrade's deflected bullet (IDF); WAFA and the PRCS report a second Palestinian wounded. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2776</description>
 </item>
 </channel>
 </rss>

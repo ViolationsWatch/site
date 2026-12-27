@@ -6,7 +6,17 @@
 <description>New incidents reported in Sudan. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/sudan.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sun, 27 Dec 2026 03:26:00 GMT</pubDate>
+<pubDate>Sun, 27 Dec 2026 10:02:13 GMT</pubDate>
+<item>
+<title>Drone strike on Zalingei, Central Darfur, on 24 Dec kills civilians including women and children, an RSF media official tells Radio Tamazuj, blaming the Sudanese army</title>
+<link>https://violationswatch.org/#VW-2026-5733</link>
+<guid isPermaLink="false">VW-2026-5733</guid>
+<pubDate>Sun, 27 Dec 2026 10:02:13 GMT</pubDate>
+<category>Sudan</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Zalingei, Central Darfur, Sudan. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Sudanese Armed Forces (per the RSF). Grave violations against children: Killing and maiming. Disputed or caveats: Reported by one side only: an official of the RSF media section (a party to the conflict), via Radio Tamazuj; no independent confirmation; no casualty figures in the summary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5733</description>
+</item>
 <item>
 <title>Drone strike on a crowded market in Kas, South Darfur, on 26 Dec kills at least five people, including a woman and an infant, and wounds more than 20, Darfur24 reports; witnesses blame the Sudanese army</title>
 <link>https://violationswatch.org/#VW-2026-5663</link>
@@ -588,16 +598,6 @@
 <category>Killing of civilians</category>
 <category>Persecution &amp; repression</category>
 <description>Unverified lead (Medium priority). Abu Qalb; Al-Damira, West Kordofan, Sudan. Types: Killing of civilians, Persecution &amp; repression. Alleged perpetrator: Rapid Support Forces. Reported casualties: 3 killed. Disputed or caveats: Single rights-monitor statement. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1697</description>
-</item>
-<item>
-<title>Drone strike on Kaja and Katcha villages, Buram locality, South Kordofan, around midday on 19 Nov kills seven civilians, including three children, and injures 14; the South Kordofan Observatory blames an army drone launched from Kadugli (Radio Tamazuj)</title>
-<link>https://violationswatch.org/#VW-2026-1416</link>
-<guid isPermaLink="false">VW-2026-1416</guid>
-<pubDate>Fri, 20 Nov 2026 13:38:12 GMT</pubDate>
-<category>Sudan</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Buram, South Kordofan, Sudan. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Sudanese Armed Forces (alleged). Reported casualties: 7 killed, 14 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Attribution to the SAF by local activists. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1416</description>
 </item>
 </channel>
 </rss>
