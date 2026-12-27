@@ -73,6 +73,7 @@
 
 <div class="lightband">
 <div class="wrap">
+  <div class="gbar" role="group" aria-label="What the graphics show"><span role="status"></span><button type="button" class="btn" hidden>✕ Show all</button></div>
 
   <div class="row2 row-map">
     <section class="panel map-panel" aria-labelledby="h-map">
@@ -279,6 +280,17 @@
   let feeds = null;
   function rssLink() { const a = $('rss'), l = $('fl').value, g = $('fg').value; const c = feeds && feeds.countries && feeds.countries[l];
     if (l && c) { a.href = c; a.textContent = 'RSS feed: ' + short(l); } else if (g) { a.href = '/feeds/children.xml'; a.textContent = 'RSS feed: children'; } else { a.href = '/feed.xml'; a.textContent = 'RSS feed'; } }
+  // the bar above the graphics names the filters in use and clears them, so nobody has to go down to the log to get back
+  let zoomOut = () => {};
+  function graphicsBar(n) {
+    const b = document.querySelector('.gbar'), used = F.filter((id) => $(id).value.trim() && !(id === 'fd' && $(id).value === 'custom')), near = mapT.k > 1.01;
+    const name = (id) => { const v = $(id).value.trim(); return id === 'q' ? '“' + v + '”' : id === 'df' ? 'from ' + fd(v) : id === 'dt' ? 'to ' + fd(v) : id === 'fd' ? DR[v] || v : id === 'fl' ? short(v) : $(id).selectedOptions[0].text; };
+    const day = $('df').value && $('df').value === $('dt').value, list = used.filter((id) => !(day && id === 'dt')).map((id) => day && id === 'df' ? fd($(id).value) : name(id));
+    b.classList.toggle('on', !!(used.length || near)); b.lastElementChild.hidden = !used.length && !near;
+    const t = used.length ? n + ' of ' + rows.length + ' incidents: ' + list.join(', ') : near ? 'The map is zoomed in.' : 'Showing all ' + rows.length + ' incidents. Select a circle or a bar to filter.';
+    if (b.firstElementChild.textContent !== t) b.firstElementChild.textContent = t;
+    b.lastElementChild.onclick = () => { F.forEach((id) => { $(id).value = ''; }); shown = 50; closeTip(); update(); zoomOut(); };
+  }
   function chips() {
     const c = $('chips'); c.replaceChildren();
     F.forEach((id) => { const v = $(id).value.trim(); if (!v || (id === 'fd' && v === 'custom')) return; const label = id === 'fd' ? DR[v] : id === 'df' || id === 'dt' ? fd(v) : id === 'fa' ? ACT[v] : id === 'fs' ? STL[v] : id === 'fg' ? (v === 'any' ? 'Any grave violation' : GV[v]) : v;
@@ -441,7 +453,7 @@
         return !ev.button;
       })
       .on('start', () => svg.style('cursor', 'grabbing'))
-      .on('zoom', (ev) => { mapT = ev.transform; place(); hideTip();
+      .on('zoom', (ev) => { mapT = ev.transform; place(); hideTip(); graphicsBar(fr.length);
         if (mapT.k > 2 && !world50 && !world50Loading) { world50Loading = true; fetch('world-50m.json').then((r) => r.json()).then((w) => { world50 = w; landPath.attr('d', path(feat(w))); }).catch(() => {}); } })
       .on('end', () => svg.style('cursor', 'grab'));
     svg.call(zoom).on('dblclick.zoom', null).call(zoom.transform, mapT);
@@ -451,7 +463,8 @@
     const zb = (k) => svg.transition().duration(250).call(zoom.scaleBy, k);
     $('z-in').onclick = () => { mapActive = true; zb(2); };
     $('z-out').onclick = () => zb(0.5);
-    $('z-reset').onclick = () => svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity);
+    zoomOut = () => svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity);
+    $('z-reset').onclick = zoomOut;
     box.replaceChildren(svg.node()); place();
   }
   let hintT;
@@ -532,7 +545,7 @@
   function onFv() { const v = $('fv').value; $('ft').value = v.startsWith('t:') ? v.slice(2) : ''; $('fg').value = v.startsWith('g:') ? v.slice(2) : ''; shown = 50; update(); }
   function update() {
     syncFv(); $('drange').hidden = $('fd').value !== 'custom'; syncUrl(); rssLink();
-    const fr = filtered(); chips();
+    const fr = filtered(); chips(); graphicsBar(fr.length);
     const lab = fr.length + (fr.length === 1 ? ' incident' : ' incidents') + (fr.length !== rows.length ? ' of ' + rows.length : '');
     $('count').textContent = lab; $('count2').textContent = lab.toUpperCase();
     const named = fr.filter((r) => actorOf(r) !== 'unknown');

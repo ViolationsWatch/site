@@ -56,7 +56,7 @@
   .sysbar nav a[aria-current="page"] { font-weight: 600; }
   /* map of incidents and routes */
   .mapsec { margin: 4px 0 18px; } .mapsec .panel { padding: 14px 16px 16px; }
-  .mapgrid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; }
+  .mapgrid { scroll-margin-top: 80px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 14px; }
   .mapsec .mapwrap { background: #0d1f35; min-height: 200px; } .mapsec svg { display: block; width: 100%; height: auto; }
   .mapsec .zoombtns button { width: 40px; height: 40px; }
   .mkey { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); } .mkey li { display: flex; align-items: center; gap: 7px; } .mkey svg { width: 30px; height: 16px; flex: none; }
@@ -90,7 +90,8 @@
   </header>
   <section class="mapsec" aria-labelledby="h-map"><div class="panel w12">
     <div class="ph"><h2 id="h-map">Where it was reported, and the routes described</h2></div>
-    <p class="cap">Lines show journeys as the sources describe them, not exact paths. <span id="m-n"></span></p>
+    <p class="cap">Lines show journeys as the sources describe them, not exact paths.</p>
+    <div class="gbar" role="group" aria-label="What the graphics show"><span role="status"></span><button type="button" class="btn" hidden>✕ Show all</button></div>
     <div class="mapgrid">
       <div>
         <div class="mapwrap"><div id="map"><div class="empty">Loading map…</div></div><div class="zoombtns"><button type="button" id="z-in" aria-label="Zoom in">+</button><button type="button" id="z-out" aria-label="Zoom out">−</button><button type="button" id="z-reset" aria-label="Show the whole map">⟲</button></div><div class="coords" id="maphint" hidden></div></div>
@@ -120,6 +121,7 @@
 </div>
 
 <div class="lightband"><div class="wrap">
+  <div class="gbar" role="group" aria-label="What the graphics show"><span></span><button type="button" class="btn" hidden>✕ Show all</button></div>
   <div class="grid">
     <section class="panel w8" aria-labelledby="h-mx">
       <div class="ph"><h2 id="h-mx">Who is alleged to be involved</h2></div>
@@ -342,7 +344,7 @@
   const hideTip = () => { if (!pinned) tip.hidden = true; };
   const focusPoint = (k) => { const n = [...document.querySelectorAll('#map .hitp')].find((x) => x.dataset.k === k); if (n) n.focus({preventScroll: true}); return n; };
   function choose(ev, s) {
-    picked = null; pick(s.key, [...s.rows, ...(s.also || [])]);
+    picked = null; pick(s.key, [...s.rows, ...(s.also || [])], false, s.name);
     pinned = true; back = s.key; tip.classList.add('pinned'); fillTip(s);
     const x = el('button', 'tipx', '×'), a = el('div', 'acts'), c = el('button', 'btn ghost', 'Close'); x.type = c.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = c.onclick = closeTip; a.append(c); tip.append(a, x);
     tip.hidden = false; tip.scrollTop = 0; placeTip(ev); if (ev.stopPropagation) ev.stopPropagation();
@@ -355,8 +357,17 @@
     view.pts.forEach((s) => { const d = Math.hypot(s.x - mx, s.y - my); if (d - s.r < reachPx && d < bd) { bd = d; best = s; } });
     return best || ev.target.__leg || null;
   }
-  function pick(key, rows, zoom) {
-    picked = picked && picked.key === key ? null : {key, ids: new Set(rows.map((r) => r.id))}; side(); draw(); if (zoom) fit();
+  // the bars above the graphics say what is shown and lead back to everything, without going down to the leads
+  function bar() {
+    const used = F.filter((id) => $(id).value.trim() && !(id === 'fd' && $(id).value === 'custom')), near = mapT && mapT.k > 1.01;
+    const name = (id) => { const v = $(id).value.trim(); return id === 'q' ? '“' + v + '”' : id === 'df' ? 'from ' + fd(v) : id === 'dt' ? 'to ' + fd(v) : $(id).selectedOptions[0].text; };
+    const part = [used.length ? shown.length + ' of ' + all.length + ' leads: ' + used.map(name).join(', ') + '.' : '', picked ? 'On the map: ' + picked.name + '.' : near ? 'The map is zoomed in.' : ''].filter(Boolean);
+    document.querySelectorAll('.gbar').forEach((b, i) => { const say = i ? (used.length ? part.slice(0, 1) : []) : part, t = say.join(' ') || 'Showing all ' + all.length + ' leads. ' + (i ? 'Select a number to filter.' : 'Select a point, a line or a route.');
+      b.classList.toggle('on', !!say.length); b.lastElementChild.hidden = !say.length; if (b.firstElementChild.textContent !== t) b.firstElementChild.textContent = t; b.lastElementChild.onclick = everything; });
+  }
+  function everything() { F.forEach((i) => { $(i).value = ''; }); picked = null; closeTip(); update(); fit(); }
+  function pick(key, rows, zoom, name) {
+    picked = picked && picked.key === key ? null : {key, name, ids: new Set(rows.map((r) => r.id))}; side(); draw(); if (zoom) fit();
   }
   function side() {
     const rows = picked && picked.key[0] === 'r' ? shown.filter((r) => picked.ids.has(r.id)) : [], box = $('m-sel');   // points and lines use the pop-up instead
@@ -365,10 +376,10 @@
       w.append(el('h3', null, r.title)); if (r.route) w.append(el('p', null, dot(r.route.text)), el('p', 'cap', 'Route as described by ' + dot(r.route.source)));
       if (s) w.append(el('p', 'cap', 'Pin: ' + (s.label || where(r)) + '. ' + dot(reach[s.precision] || reach.region))); w.append(b); return w; }));
     const rt = shown.filter((r) => r.route);
-    $('m-list').replaceChildren(...rt.map((r) => { const b = el('button', null, r.route.title); b.type = 'button'; b.setAttribute('aria-pressed', !!picked && picked.key === 'r' + r.id); b.onclick = () => { pick('r' + r.id, [r], true); if (picked && innerWidth <= 960) $('map').scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block: 'start'}); }; return b; }));
+    $('m-list').replaceChildren(...rt.map((r) => { const b = el('button', null, r.route.title); b.type = 'button'; b.setAttribute('aria-pressed', !!picked && picked.key === 'r' + r.id); b.onclick = () => { pick('r' + r.id, [r], true, r.route.title); if (picked && innerWidth <= 960) document.querySelector('.mapgrid').scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block: 'start'}); }; return b; }));
     $('m-lh').hidden = !rt.length; const no = shown.length - rt.length;
     $('m-none').textContent = !shown.length ? '' : !no ? '' : rt.length ? (no === 1 ? 'One other lead has' : no + ' other leads have') + ' no route, because the sources do not describe a journey. A person’s nationality alone is not shown as a route.' : 'The sources for ' + (no === 1 ? 'this lead do' : 'these leads do') + ' not describe a journey.';
-    $('m-n').textContent = shown.length === all.length ? 'All ' + all.length + ' leads are shown.' : shown.length + ' of ' + all.length + ' leads match the filters below.';
+    bar();
   }
   function draw() {
     const box = $('map'); if (!world) return;
@@ -385,7 +396,7 @@
       view.land = base.append('g'); view.top = svg.append('g'); land();
       zoomer = d3.zoom().scaleExtent([1, 24]).translateExtent([[-W * 0.2, -H * 0.2], [W * 1.2, H * 1.2]]).extent([[0, 0], [W, H]])
         .filter((ev) => ev.type === 'wheel' ? mapLive || ev.ctrlKey || ev.metaKey : ev.type.startsWith('touch') ? ev.touches.length >= 2 : !ev.button)
-        .on('zoom', (ev) => { mapT = ev.transform; closeTip(); draw(); if (mapT.k > 2.5 && !fineAsked) { fineAsked = true; fetch('/world-50m.json').then((r) => r.json()).then((w) => { fine = w; land(); draw(); }).catch(() => {}); } });
+        .on('zoom', (ev) => { mapT = ev.transform; closeTip(); draw(); bar(); if (mapT.k > 2.5 && !fineAsked) { fineAsked = true; fetch('/world-50m.json').then((r) => r.json()).then((w) => { fine = w; land(); draw(); }).catch(() => {}); } });
       svg.call(zoomer).on('dblclick.zoom', null);
       svg.on('wheel.hint', (ev) => { if (!mapLive && !ev.ctrlKey && !ev.metaKey) hint('Click the map first, then scroll to zoom'); });
       svg.on('touchmove.hint', (ev) => { if (ev.touches.length === 1) hint('Use two fingers to move or zoom the map'); }, {passive: true});
@@ -513,7 +524,7 @@
     $('fl').append(...[...new Set(all.flatMap(lands))].sort((a, b) => a.localeCompare(b)).map((c) => new Option(c, c)));
     const u0 = new URLSearchParams(location.search); [...F, 'so'].forEach((i) => { const x = u0.get(QP[i]); if (x != null) $(i).value = x; if ($(i).selectedIndex < 0) $(i).value = ''; }); if ($('df').value || $('dt').value) $('fd').value = 'custom';
     $('fd').addEventListener('input', () => { if ($('fd').value !== 'custom') $('df').value = $('dt').value = ''; });
-    [...F, 'so'].forEach((i) => $(i).addEventListener('input', update)); $('clr').onclick = () => { F.forEach((i) => { $(i).value = ''; }); update(); };
+    [...F, 'so'].forEach((i) => $(i).addEventListener('input', update)); $('clr').onclick = everything;
     bars(); update(); startMap();
     const h = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (h && h.matches('details')) { h.open = true; h.scrollIntoView(); }
   }
