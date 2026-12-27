@@ -6,7 +6,17 @@
 <description>New incidents reported in Palestine (Gaza). Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/palestine-gaza.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sat, 26 Dec 2026 14:33:02 GMT</pubDate>
+<pubDate>Sun, 27 Dec 2026 03:03:00 GMT</pubDate>
+<item>
+<title>Israeli drone strike on a group of civilians near al-Shamaa Mosque in Gaza City's al-Zaytoun neighbourhood shortly after midnight on 27 Dec kills one person and wounds several others, including the victim's father (Shehab, Al Jazeera via Middle East Eye)</title>
+<link>https://violationswatch.org/#VW-2026-5665</link>
+<guid isPermaLink="false">VW-2026-5665</guid>
+<pubDate>Sun, 27 Dec 2026 03:03:00 GMT</pubDate>
+<category>Palestine (Gaza)</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). al-Zaytoun, Gaza City, Palestine (Gaza). Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Israel Defense Forces. Reported casualties: 1 killed. Disputed or caveats: Reports differ on the victim's age: Al Jazeera, citing a source at Al Ahli Hospital, says a child was killed; Shehab News Agency and Healthcare Workers Watch (via Drop Site News) name him as Subhi al-Zaza, 19. No casualty figure for the wounded. Strike during the October 2025 ceasefire. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5665</description>
+</item>
 <item>
 <title>Israeli gunfire in Khan Younis, southern Gaza, on 26 Dec kills a Palestinian man (WAFA); a woman is also reported wounded by Israeli gunfire near the Abu Hamid roundabout (pro-Axis channel)</title>
 <link>https://violationswatch.org/#VW-2026-5628</link>
@@ -20,7 +30,7 @@
 <title>Israeli forces shoot dead a 12-year-old boy in Jabalia, northern Gaza, on the afternoon of 26 Dec as he walked home from school carrying his books, Palestinian media report</title>
 <link>https://violationswatch.org/#VW-2026-5627</link>
 <guid isPermaLink="false">VW-2026-5627</guid>
-<pubDate>Sat, 26 Dec 2026 14:14:24 GMT</pubDate>
+<pubDate>Sat, 26 Dec 2026 13:33:14 GMT</pubDate>
 <category>Palestine (Gaza)</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (High priority). Jabalia, North Gaza, Palestine (Gaza). Types: Killing of civilians. Alleged perpetrator: Israeli forces. Reported casualties: 1 killed. Grave violations against children: Killing and maiming, Attacks on schools and hospitals. Disputed or caveats: Reported by Shehab news agency and a local journalist, cited by Middle East Eye and Drop Site; no Israeli comment in these reports. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5627</description>
@@ -63,7 +73,7 @@
 <category>Palestine (Gaza)</category>
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Beit Lahia, North Gaza, Palestine (Gaza). Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Israeli forces. Reported casualties: 2 killed, 2+ injured. Grave violations against children: Killing and maiming. Disputed or caveats: Medical sources at al-Shifa Hospital cited by Anadolu and WAFA. The IDF said it killed two &quot;terror operatives&quot; who crossed the Yellow Line in Gaza that day, without naming the place (Times of Israel). 8 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5625</description>
+<description>Unverified lead (High priority). Beit Lahia, North Gaza, Palestine (Gaza). Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Israeli forces. Reported casualties: 2 killed, 2+ injured. Grave violations against children: Killing and maiming. Disputed or caveats: Medical sources at al-Shifa Hospital cited by Anadolu and WAFA. The IDF said it killed two &quot;terror operatives&quot; who crossed the Yellow Line in Gaza that day, without naming the place (Times of Israel). 20 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5625</description>
 </item>
 <item>
 <title>Israeli bombardment of the Al-Nazla Club shelter centre for displaced people in northern Gaza on Christmas Eve (24 Dec) destroys a newlywed couple's home and a farmer's crops, Drop Site News reports</title>
@@ -577,16 +587,6 @@
 <category>Palestine (Gaza)</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Medium priority). Tel al-Hawa, Gaza City, Palestine (Gaza). Types: Air / drone / artillery strike. Alleged perpetrator: Israeli forces. Grave violations against children: Attacks on schools and hospitals. Disputed or caveats: Reported by one side only: Drop Site News on X and a partisan Telegram channel; no casualties stated; no independent confirmation. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4797</description>
-</item>
-<item>
-<title>Israeli drone strikes in Gaza on the evening of 14 Dec kill a Palestinian near Firas market in central Gaza City and wound two people in a tent sheltering displaced people in Khan Younis, Anadolu and WAFA report</title>
-<link>https://violationswatch.org/#VW-2026-4793</link>
-<guid isPermaLink="false">VW-2026-4793</guid>
-<pubDate>Mon, 14 Dec 2026 20:35:08 GMT</pubDate>
-<category>Palestine (Gaza)</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Gaza City, Gaza City / Khan Younis, Palestine (Gaza). Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Israeli forces. Reported casualties: 1 killed, 2-4 injured. Disputed or caveats: Casualty details from Gaza hospital sources and WAFA (Palestinian Authority news agency); an Axis-aligned channel also reports them. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4793</description>
 </item>
 </channel>
 </rss>

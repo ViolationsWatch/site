@@ -6,15 +6,35 @@
 <description>New incidents reported in Ukraine. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/ukraine.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sat, 26 Dec 2026 14:01:00 GMT</pubDate>
+<pubDate>Sat, 26 Dec 2026 21:19:31 GMT</pubDate>
 <item>
-<title>Russian drone attack on Cherkasy on 26 Dec injures a man and causes damage at two locations (LB.ua)</title>
+<title>Ukrainian drone attack in the Russian-occupied part of Zaporizhzhia region on 26 Dec kills three people and wounds two, Russian-installed authorities say (Xinhua)</title>
+<link>https://violationswatch.org/#VW-2026-5666</link>
+<guid isPermaLink="false">VW-2026-5666</guid>
+<pubDate>Sat, 26 Dec 2026 21:19:31 GMT</pubDate>
+<category>Ukraine</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Zaporizhzhia Oblast (occupied), Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Ukrainian armed forces (per Russian-installed authorities). Reported casualties: 3 killed, 2 injured. Disputed or caveats: Reported by one side only: Russian-installed authorities in occupied Zaporizhzhia region, via Xinhua; no independent confirmation; place and civilian status of the victims not stated in the summary. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5666</description>
+</item>
+<item>
+<title>Russian-controlled court sentences a woman who worked at the occupied Zaporizhzhia nuclear power plant to 13 years in prison over alleged donations to the Ukrainian army; rights defenders say she was last held in Detention Centre No. 2 in occupied Mariupol (LB.ua, 26 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-5677</link>
+<guid isPermaLink="false">VW-2026-5677</guid>
+<pubDate>Sat, 26 Dec 2026 17:27:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Persecution &amp; repression</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<description>Unverified lead (Medium priority). Enerhodar, Zaporizhzhia Oblast (occupied), Ukraine. Types: Persecution &amp; repression, Arbitrary detention &amp; disappearance. Alleged perpetrator: Russian occupation authorities (Russian court). Disputed or caveats: Single source: LB.ua (Ukrainian outlet), citing human rights defenders; an Andriushchenko Time digest reports a woman in Enerhodar sentenced to 13 years over 20 transfers totalling 9,930 hryvnias, likely the same case. Prosecution of civilians in occupied territory by the occupying power's courts raises fair-trial and occupation-law concerns. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5677</description>
+</item>
+<item>
+<title>Russian drone attack on Cherkasy on 26 Dec injures two people and sets a warehouse on fire, local authorities say (LB.ua, Ukrainska Pravda, Radio Svoboda)</title>
 <link>https://violationswatch.org/#VW-2026-5622</link>
 <guid isPermaLink="false">VW-2026-5622</guid>
 <pubDate>Sat, 26 Dec 2026 14:01:00 GMT</pubDate>
 <category>Ukraine</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Cherkasy, Cherkasy Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1 injured. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5622</description>
+<description>Unverified lead (Medium priority). Cherkasy, Cherkasy Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 2 injured. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5622</description>
 </item>
 <item>
 <title>Russian drone strikes near a petrol station in Kharkiv's Kyivskyi district at midday on 26 Dec, setting a car on fire and killing its driver, police say</title>
@@ -574,25 +594,6 @@
 <category>Air / drone / artillery strike</category>
 <category>Destruction of property</category>
 <description>Unverified lead (Medium priority). Nizhyn and Pryluky districts, Chernihiv Oblast, Ukraine. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian armed forces. Disputed or caveats: Figures from the regional power company Chernihivoblenergo. No casualties are reported in this attack. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5266</description>
-</item>
-<item>
-<title>Massive Russian attack on southern Odesa Oblast on 20 Dec damages a children's sanatorium and a shop; no casualties reported, regional governor Oleh Kiper says</title>
-<link>https://violationswatch.org/#VW-2026-5196</link>
-<guid isPermaLink="false">VW-2026-5196</guid>
-<pubDate>Sun, 20 Dec 2026 12:45:00 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Destruction of property</category>
-<description>Unverified lead (Medium priority). Bilhorod-Dnistrovskyi district, Odesa Oblast, Ukraine. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian armed forces. Reported casualties: 0 killed, 0 injured. Disputed or caveats: Account of the Odesa regional governor; weapons not specified; no casualties. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5196</description>
-</item>
-<item>
-<title>One civilian killed and four injured in a Ukrainian attack in Russian-occupied Luhansk Oblast, the Russian-installed regional head says (NAMPA)</title>
-<link>https://violationswatch.org/#VW-2026-5194</link>
-<guid isPermaLink="false">VW-2026-5194</guid>
-<pubDate>Sun, 20 Dec 2026 12:25:47 GMT</pubDate>
-<category>Ukraine</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Troitske district, Luhansk Oblast, Ukraine. Types: Killing of civilians. Alleged perpetrator: Ukrainian armed forces (alleged). Reported casualties: 1 killed, 4 injured. Disputed or caveats: Reported by one side only: the Russian-installed head of the occupied 'LPR', relayed by NAMPA from Russian state media; no independent confirmation. The death is attributed to a drone attack on a car in Troitske district; where and when the four were injured is not stated. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5194</description>
 </item>
 </channel>
 </rss>

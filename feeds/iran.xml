@@ -6,7 +6,16 @@
 <description>New incidents reported in Iran. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/iran.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sat, 26 Dec 2026 14:12:02 GMT</pubDate>
+<pubDate>Sat, 26 Dec 2026 18:11:13 GMT</pubDate>
+<item>
+<title>Hasan Rashidi, a man from Saqqez and father of four, is killed by direct fire from Iranian military forces at a checkpoint in Zanjan province, Kolbarnews reports (26 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-5668</link>
+<guid isPermaLink="false">VW-2026-5668</guid>
+<pubDate>Sat, 26 Dec 2026 18:11:13 GMT</pubDate>
+<category>Iran</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (Medium priority). Zanjan, Iran. Types: Killing of civilians. Alleged perpetrator: Iranian military forces. Reported casualties: 1 killed. Disputed or caveats: Single source: Kolbarnews (Kurdish rights news site); no other report found; circumstances of the shooting and its date not stated. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5668</description>
+</item>
 <item>
 <title>Civil and women's rights activist and former political prisoner Baran Saedi is transferred to Sanandaj Women's Prison on 26 Dec to begin serving a five-year prison sentence (Hana Human Rights Organization)</title>
 <link>https://violationswatch.org/#VW-2026-5650</link>
@@ -578,16 +587,6 @@
 <category>Killing of civilians</category>
 <category>Torture &amp; ill-treatment</category>
 <description>Unverified lead (Medium priority). Sanandaj, Kurdistan, Iran. Types: Killing of civilians, Torture &amp; ill-treatment. Alleged perpetrator: Iranian police. Reported casualties: 1 killed. Disputed or caveats: Iranian authorities gave conflicting accounts of the death. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4251</description>
-</item>
-<item>
-<title>Security forces arrest Azerbaijani-Turk activist Hojjat Fekri in Ardabil on 6 Dec and transfer him to an IRGC Intelligence Organization detention facility (HRANA)</title>
-<link>https://violationswatch.org/#VW-2026-4242</link>
-<guid isPermaLink="false">VW-2026-4242</guid>
-<pubDate>Tue, 08 Dec 2026 19:11:12 GMT</pubDate>
-<category>Iran</category>
-<category>Arbitrary detention &amp; disappearance</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (Medium priority). Ardabil, Iran. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: IRGC Intelligence Organization. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4242</description>
 </item>
 </channel>
 </rss>

@@ -6,16 +6,26 @@
 <description>New incidents reported in Sudan. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/sudan.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 25 Dec 2026 17:00:00 GMT</pubDate>
+<pubDate>Sun, 27 Dec 2026 03:26:00 GMT</pubDate>
 <item>
-<title>Drone strike on the al-Salam (B) camp for displaced people in Baw locality, about 70 km south-west of Ed Damazin, Blue Nile State, on the evening of 25 Dec kills three displaced people and wounds about 50, seven critically; the Blue Nile governor blames the RSF (Sudan Tribune)</title>
+<title>Drone strike on a crowded market in Kas, South Darfur, on 26 Dec kills at least five people, including a woman and an infant, and wounds more than 20, Darfur24 reports; witnesses blame the Sudanese army</title>
+<link>https://violationswatch.org/#VW-2026-5663</link>
+<guid isPermaLink="false">VW-2026-5663</guid>
+<pubDate>Sun, 27 Dec 2026 03:26:00 GMT</pubDate>
+<category>Sudan</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (High priority). Kas, South Darfur, Sudan. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Sudanese Armed Forces (suspected by witnesses). Reported casualties: 5+ killed, 20+ injured. Grave violations against children: Killing and maiming. Disputed or caveats: Single source: Darfur24 (local Darfur outlet), relayed by Drop Site News and other X accounts; witnesses believe the drone belonged to Sudan's army, which has not commented; Kas is held by the RSF. No independent confirmation yet. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5663</description>
+</item>
+<item>
+<title>Drone strike on the al-Salam (B) camp for displaced people in Bau locality, west of Ed Damazin, Blue Nile State, kills three people and wounds 25 to 50; Sudanese authorities blame the RSF</title>
 <link>https://violationswatch.org/#VW-2026-5580</link>
 <guid isPermaLink="false">VW-2026-5580</guid>
 <pubDate>Fri, 25 Dec 2026 17:00:00 GMT</pubDate>
 <category>Sudan</category>
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Baw (al-Salam B camp), Blue Nile, Sudan. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Rapid Support Forces (per the Blue Nile governor). Reported casualties: 3 killed, 50 injured. Disputed or caveats: Attribution to the RSF comes from Sudanese authorities (a party to the conflict); the RSF has not commented. Injury figures differ (more than 25 on social media, 50 wounded per Sudan Tribune). Exact date not stated in the reports seen (reported 25 Dec). 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5580</description>
+<description>Unverified lead (High priority). Bau, Blue Nile, Sudan. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Rapid Support Forces (per Sudanese authorities). Reported casualties: 3 killed, 25-50 injured. Disputed or caveats: Attribution to the RSF comes from Sudanese authorities (a party to the conflict); the RSF has not commented. Injury figures differ (more than 25 on social media, 50 wounded per Sudan Tribune). Exact date not stated in the reports seen (reported 25 Dec). 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5580</description>
 </item>
 <item>
 <title>Drones hit eight cargo and passenger vehicles on the Zalingei road, Darfur, overnight on 23-24 Dec (Radio Dabanga)</title>
@@ -588,15 +598,6 @@
 <category>Killing of civilians</category>
 <category>Forced displacement</category>
 <description>Unverified lead (Medium priority). Kernoi, North Darfur, Sudan. Types: Killing of civilians, Forced displacement. Alleged perpetrator: Rapid Support Forces and Joint Forces of Armed Struggle Movements. Reported casualties: 3 killed, 15 injured. Disputed or caveats: Date uncertain: Radio Tamazuj gives Thursday 19 Nov; Sudan Tribune dates the RSF assault on Kornoi to the morning of 18 Nov and reports no civilian casualties. No party blamed for the civilian deaths. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1417</description>
-</item>
-<item>
-<title>Landmine blast near Umm Arda kills 18 members of one family, including six women and an infant, travelling to El Obeid on 19 Nov (Radio Tamazuj); Darfur24 reports 22 killed in a passenger tuk-tuk</title>
-<link>https://violationswatch.org/#VW-2026-1418</link>
-<guid isPermaLink="false">VW-2026-1418</guid>
-<pubDate>Fri, 20 Nov 2026 09:08:47 GMT</pubDate>
-<category>Sudan</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Um Arda, West Kordofan, Sudan. Types: Killing of civilians. Alleged perpetrator: Unknown (landmine). Reported casualties: 18-22 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Tolls differ: 18 of one family (Radio Tamazuj) vs at least 22 incl. five women and two children (Darfur24, which places Umm Arda in North Kordofan and describes a tuk-tuk); no perpetrator named. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1418</description>
 </item>
 </channel>
 </rss>
