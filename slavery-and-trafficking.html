@@ -39,7 +39,7 @@
   .mob { display: none; } .mob h3 { font-size: 14px; margin: 14px 0 4px; }
   .mb { display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: 44px; padding: 8px 12px; margin-bottom: 3px; text-align: left; font-size: 14px; } .mb b { font-family: var(--mono); }
   @media (max-width: 700px) { .mx { display: none; } .mob { display: block; } }
-  .vb { margin: 0 0 10px; } .vb .vl { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; } .vb .vl b { font-family: var(--mono); font-weight: 500; }
+  .vb { display: block; width: calc(100% + 16px); margin: 0 -8px 2px; padding: 5px 8px 7px; font: inherit; text-align: left; color: var(--ink); background: none; border: 0; border-radius: 6px; cursor: pointer; } .vb:hover { background: var(--tint); } .vb[aria-pressed="true"] { outline: 3px solid #e8a33a; outline-offset: -3px; } .vb span { display: block; } .vb .vl { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; } .vb .vl b { font-family: var(--mono); font-weight: 500; }
   .vb .tr { height: 10px; background: var(--accent-soft); border-radius: 3px; margin-top: 4px; } .vb .f { height: 10px; background: var(--accent); border-radius: 3px; }
   .defs { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 12px; margin-top: 12px; }
   .def { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
@@ -65,7 +65,8 @@
   .mlist button { font: inherit; font-size: 14px; text-align: left; min-height: 36px; padding: 6px 10px; color: var(--ink); background: var(--tint); border: 1px solid transparent; border-radius: 6px; cursor: pointer; } .mlist button:hover { border-color: var(--line-strong); } .mlist button[aria-pressed="true"] { border-color: #f0c46b; }
   .mapsec text { font-family: var(--sans); font-size: 12px; fill: #dbe7f3; paint-order: stroke; stroke: #0d1f35; stroke-width: 3px; stroke-linejoin: round; pointer-events: none; } .mapsec text.c { fill: #a9bdd3; } .mapsec text.n { fill: #0b1a2c; stroke: none; font-weight: 700; font-size: 12px; text-anchor: middle; }
   .mapsec .coords { color: #eaf2fb; background: rgba(11, 26, 44, .92); }
-  .tip.pinned { max-height: min(420px, 70vh); overflow-y: auto; }
+  .tip.pinned { max-height: min(420px, 70vh); overflow-y: auto; } .tip.pinned .acts { position: sticky; bottom: -12px; margin: 0 -14px -12px; padding: 10px 14px 12px; background: var(--panel); border-top: 1px solid var(--line); }
+  .mx button:hover, .mb:hover { box-shadow: 0 0 0 2px var(--accent); }
   .mapsec .hitp { cursor: pointer; } .mapsec .hitp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   @media (max-width: 960px) { .mapgrid { grid-template-columns: minmax(0, 1fr); } }
   @media (max-width: 960px) { .mlist button { min-height: 44px; } } @media (min-width: 961px) { .mlist { max-height: 520px; overflow-y: auto; padding-right: 4px; } } @media (min-width: 600px) and (max-width: 960px) { .mlist { grid-template-columns: 1fr 1fr; } }
@@ -125,12 +126,12 @@
   <div class="grid">
     <section class="panel w8" aria-labelledby="h-mx">
       <div class="ph"><h2 id="h-mx">Who is alleged to be involved</h2></div>
-      <p class="cap">Leads by practice and type of group. Select a number to list them. One lead can count in several squares.</p>
+      <p class="cap">Leads by practice and type of group. Hover over or tap a number to see its leads. One lead can count in several squares.</p>
       <div id="matrix"><div class="empty">Loading…</div></div>
     </section>
     <section class="panel w4" aria-labelledby="h-pr">
       <div class="ph"><h2 id="h-pr">What the reports describe</h2></div>
-      <p class="cap">Leads per practice. One lead can carry more than one.</p>
+      <p class="cap">Leads per practice. Hover over or tap a bar to see them. One lead can carry more than one.</p>
       <div id="bars"></div>
       <p class="cap" style="margin-top:14px">This is an early collection. The numbers show what we have gathered, not how common each practice is.</p>
     </section>
@@ -220,12 +221,22 @@
   const joinAnd = (a) => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
   const dot = (s) => /[.!?]$/.test(s) ? s : s + '.';
   let all = [], PL = {};
+  // a number or a bar opens the same pop-up as the map: hover to read, click or tap to keep it open, choose a lead or list them all
+  function chartTip(b, name, rows, fp, fg) {
+    const n = rows.length, on = b.getAttribute('aria-pressed') === 'true', s = {key: 'c' + fp + '|' + fg, name, note: n + (n === 1 ? ' lead' : ' leads'), more: 'Click for more', rows: [...rows].sort((x, y) => day(y).localeCompare(day(x)))};
+    const act = {label: on ? 'Clear this filter' : n === 1 ? 'List only this lead' : 'List only these ' + n + ' leads', fn: () => { if (on) return everything(); F.forEach((i) => { $(i).value = ''; }); $('fp').value = fp; $('fg').value = fg; update(); $('log').scrollIntoView({behavior: calm() ? 'auto' : 'smooth'}); }};
+    b.dataset.k = s.key;
+    b.addEventListener('pointermove', (ev) => { if (ev.pointerType === 'mouse' && !ev.buttons) showTip(ev, s); }); b.addEventListener('pointerleave', hideTip);
+    b.addEventListener('focus', () => { if (b.matches(':focus-visible')) showTip(mid(b), s); }); b.addEventListener('blur', hideTip);
+    b.addEventListener('click', (ev) => { ev.stopPropagation(); const key = !ev.detail; pinTip(key ? mid(b) : ev, s, act); if (key) tip.querySelector('button').focus({preventScroll: true}); });
+    return b;
+  }
   function matrix() {
     const n = (p, g) => all.filter((r) => r.practices.includes(p) && r.groups.includes(g)).length;
     const ps = PR.filter((p) => GR.some((g) => n(p[0], g[0]))), gs = GR.filter((g) => PR.some((p) => n(p[0], g[0])));
     const btn = (p, g, cls) => { const c = n(p[0], g[0]), b = el('button', cls + (c > 2 ? ' n3' : c === 2 ? ' n2' : '')); b.type = 'button'; b.setAttribute('aria-pressed', $('fp').value === p[0] && $('fg').value === g[0]);
       b.setAttribute('aria-label', c + (c === 1 ? ' lead: ' : ' leads: ') + p[1] + ', ' + g[1]); if (cls) b.append(el('span', null, p[1]), el('b', null, c)); else b.textContent = c;
-      b.onclick = () => { F.forEach((i) => { $(i).value = ''; }); $('fp').value = p[0]; $('fg').value = g[0]; update(); $('log').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); }; return b; };
+      return chartTip(b, p[1] + ', ' + g[1], all.filter((r) => r.practices.includes(p[0]) && r.groups.includes(g[0])), p[0], g[0]); };
     const w = el('div', 'mx'), t = el('table'), hr = el('tr'), th = el('thead'), tb = el('tbody'); const x0 = el('td'); x0.style.background = 'none'; hr.append(x0);
     gs.forEach((g) => { const h = el('th', null, g[1]); h.scope = 'col'; hr.append(h); }); th.append(hr);
     ps.forEach((p) => { const r = el('tr'), h = el('th', null, p[1]); h.scope = 'row'; r.append(h); gs.forEach((g) => { const d = el('td'); if (n(p[0], g[0])) d.append(btn(p, g, '')); r.append(d); }); tb.append(r); });
@@ -234,8 +245,9 @@
     $('matrix').replaceChildren(w, m);
   }
   function bars() {
-    const c = PR.map((p) => [p[1], all.filter((r) => r.practices.includes(p[0])).length]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]), max = Math.max(1, ...c.map((x) => x[1]));
-    $('bars').replaceChildren(...c.map(([l, n]) => { const d = el('div', 'vb'), v = el('div', 'vl'), t = el('div', 'tr'), f = el('div', 'f'); v.append(el('span', null, l), el('b', null, n)); f.style.width = n / max * 100 + '%'; t.append(f); d.append(v, t); return d; }));
+    const c = PR.map((p) => [p, all.filter((r) => r.practices.includes(p[0]))]).filter((x) => x[1].length).sort((a, b) => b[1].length - a[1].length), max = Math.max(1, ...c.map((x) => x[1].length));
+    $('bars').replaceChildren(...c.map(([p, rows]) => { const n = rows.length, d = el('button', 'vb'), v = el('span', 'vl'), t = el('span', 'tr'), f = el('span', 'f'); d.type = 'button'; d.setAttribute('aria-pressed', $('fp').value === p[0] && !$('fg').value);
+      d.setAttribute('aria-label', n + (n === 1 ? ' lead: ' : ' leads: ') + p[1]); v.append(el('span', null, p[1]), el('b', null, n)); f.style.width = n / max * 100 + '%'; t.append(f); d.append(v, t); return chartTip(d, p[1], rows, p[0], ''); }));
   }
   // the incident log's own fields for a lead with a VW number (location, dates, perpetrator, victims, casualties, types, legal frameworks, sources, archives)
   function logFacts(r) {
@@ -339,15 +351,19 @@
       if (!pinned && rows.length > 5) tip.append(el('div', 'm', '+ ' + (rows.length - 5) + ' more')); };
     list(s.rows, s.head); list(s.also || [], 'Also on a route through here:');
   }
-  function showTip(ev, s) { if (pinned) return; tip.classList.remove('pinned'); fillTip(s); if (!touchy) tip.append(el('div', 'm', 'Click to open the lead' + (s.rows.length + (s.also || []).length > 1 ? 's' : ''))); tip.hidden = false; placeTip(ev); }
+  function showTip(ev, s) { if (pinned) return; tip.classList.remove('pinned'); fillTip(s); if (!touchy) tip.append(el('div', 'm', s.more || 'Click to open the lead' + (s.rows.length + (s.also || []).length > 1 ? 's' : ''))); tip.hidden = false; placeTip(ev); }
   function closeTip() { const k = pinned && tip.contains(document.activeElement) ? back : null; pinned = false; back = null; tip.hidden = true; tip.classList.remove('pinned'); if (k) { focusPoint(k); tip.hidden = true; } }
   const hideTip = () => { if (!pinned) tip.hidden = true; };
-  const focusPoint = (k) => { const n = [...document.querySelectorAll('#map .hitp')].find((x) => x.dataset.k === k); if (n) n.focus({preventScroll: true}); return n; };
+  const mid = (n) => { const b = n.getBoundingClientRect(); return {pageX: b.left + b.width / 2 + scrollX, pageY: b.top + b.height / 2 + scrollY}; };
+  const focusPoint = (k) => { const n = [...document.querySelectorAll('[data-k]')].find((x) => x.dataset.k === k && x.offsetParent !== null); if (n) n.focus({preventScroll: true}); return n; };
   function choose(ev, s) {
     picked = null; pick(s.key, [...s.rows, ...(s.also || [])], false, s.name);
+    pinTip(ev, s); if (ev.stopPropagation) ev.stopPropagation();
+  }
+  function pinTip(ev, s, act) {
     pinned = true; back = s.key; tip.classList.add('pinned'); fillTip(s);
-    const x = el('button', 'tipx', '×'), a = el('div', 'acts'), c = el('button', 'btn ghost', 'Close'); x.type = c.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = c.onclick = closeTip; a.append(c); tip.append(a, x);
-    tip.hidden = false; tip.scrollTop = 0; placeTip(ev); if (ev.stopPropagation) ev.stopPropagation();
+    const x = el('button', 'tipx', '×'), a = el('div', 'acts'), c = el('button', 'btn ghost', 'Close'); x.type = c.type = 'button'; x.setAttribute('aria-label', 'Close'); x.onclick = c.onclick = closeTip; if (act) { const b = el('button', 'btn', act.label); b.type = 'button'; b.onclick = () => { closeTip(); act.fn(); }; a.append(b); } a.append(c); tip.append(a, x);
+    tip.hidden = false; tip.scrollTop = 0; placeTip(ev);
   }
   document.addEventListener('click', (ev) => { if (pinned && !tip.contains(ev.target)) closeTip(); });
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeTip(); });
@@ -362,7 +378,7 @@
     const used = F.filter((id) => $(id).value.trim() && !(id === 'fd' && $(id).value === 'custom')), near = mapT && mapT.k > 1.01;
     const name = (id) => { const v = $(id).value.trim(); return id === 'q' ? '“' + v + '”' : id === 'df' ? 'from ' + fd(v) : id === 'dt' ? 'to ' + fd(v) : $(id).selectedOptions[0].text; };
     const part = [used.length ? shown.length + ' of ' + all.length + ' leads: ' + used.map(name).join(', ') + '.' : '', picked ? 'On the map: ' + picked.name + '.' : near ? 'The map is zoomed in.' : ''].filter(Boolean);
-    document.querySelectorAll('.gbar').forEach((b, i) => { const say = i ? (used.length ? part.slice(0, 1) : []) : part, t = say.join(' ') || 'Showing all ' + all.length + ' leads. ' + (i ? 'Select a number to filter.' : 'Select a point, a line or a route.');
+    document.querySelectorAll('.gbar').forEach((b, i) => { const say = i ? (used.length ? part.slice(0, 1) : []) : part, t = say.join(' ') || 'Showing all ' + all.length + ' leads. ' + (i ? 'Select a number or a bar to see its leads.' : 'Select a point, a line or a route.');
       b.classList.toggle('on', !!say.length); b.lastElementChild.hidden = !say.length; if (b.firstElementChild.textContent !== t) b.firstElementChild.textContent = t; b.lastElementChild.onclick = everything; });
   }
   function everything() { F.forEach((i) => { $(i).value = ''; }); picked = null; closeTip(); update(); fit(); }
@@ -416,7 +432,6 @@
     const point = (g, s, label) => { view.pts.push(s); return g.attr('class', 'hitp').attr('data-k', s.key).attr('tabindex', 0).attr('role', 'button').attr('aria-label', label)
       .on('focus', (ev) => { if (ev.target.matches(':focus-visible')) showTip(mid(ev.target), s); }).on('blur', hideTip)
       .on('keydown', (ev) => { if (ev.key !== 'Enter' && ev.key !== ' ') return; ev.preventDefault(); touchy = false; const at0 = mid(ev.target); choose(at0, s); tip.querySelector('button').focus({preventScroll: true}); }); };
-    const mid = (n) => { const b = n.getBoundingClientRect(); return {pageX: b.left + b.width / 2 + scrollX, pageY: b.top + b.height / 2 + scrollY}; };
     // lines: one curve for each leg, thicker when more leads share it, with an arrow at its middle
     L.sort((a, b) => on(a.rows) - on(b.rows)).forEach((l) => {
       const [x1, y1] = at(l.a), [x2, y2] = at(l.b), dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy); if (len < 3) return;
@@ -482,7 +497,7 @@
     const u = new URLSearchParams(); [...F, 'so'].forEach((i) => { const x = $(i).value.trim(); if (x) u.set(QP[i], x); });
     try { history.replaceState(null, '', location.pathname + (String(u) ? '?' + u : '') + location.hash); } catch (e) { /* address stays as it was */ }
     $('count').textContent = L.length + ' of ' + all.length + ' leads'; $('clr').hidden = !F.some((i) => v[i]);
-    $('ledger').replaceChildren(...(L.length ? L.map(item) : [el('div', 'empty', 'No leads match these filters.')])); matrix(); routeMap(L);
+    $('ledger').replaceChildren(...(L.length ? L.map(item) : [el('div', 'empty', 'No leads match these filters.')])); matrix(); bars(); routeMap(L);
   }
   // newer entries come straight from the incident log; practice and group are read from the wording of the entry
   const PW = [['trafficking', /traffick/i], ['labour', /forced labou?r|forced to work/i], ['crime', /scam|forced to (commit|run)|forced crime/i], ['fight', /(forced|deceptive|forcibly) recruit/i], ['sexual', /sexual (slavery|exploitation)|sexually enslaved/i], ['debt', /debt bondage|bonded labou?r/i], ['marriage', /forced marriage/i], ['child', /child exploitation|child labou?r/i], ['slavery', /(^|[^l] )slavery|enslaved/i]];
@@ -525,7 +540,7 @@
     const u0 = new URLSearchParams(location.search); [...F, 'so'].forEach((i) => { const x = u0.get(QP[i]); if (x != null) $(i).value = x; if ($(i).selectedIndex < 0) $(i).value = ''; }); if ($('df').value || $('dt').value) $('fd').value = 'custom';
     $('fd').addEventListener('input', () => { if ($('fd').value !== 'custom') $('df').value = $('dt').value = ''; });
     [...F, 'so'].forEach((i) => $(i).addEventListener('input', update)); $('clr').onclick = everything;
-    bars(); update(); startMap();
+    update(); startMap();
     const h = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (h && h.matches('details')) { h.open = true; h.scrollIntoView(); }
   }
   init();
