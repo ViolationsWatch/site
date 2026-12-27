@@ -479,6 +479,24 @@
    "long": "Seven days in Cambodia, according to the couple",
    "age": "No. Both are adults",
    "says": "The couple, in an interview with NPR. No response from the captors or from Cambodia is reported"
+  },
+  "VW-2026-5697": {
+   "age": "No. She was an adult",
+   "control": "The accused man, according to prosecutors. Relatives who helped arrange the marriage are said to have believed he wanted to help her",
+   "how": "An offer to bring her to Spain and pay her costs, with the real aim hidden, prosecutors allege",
+   "long": "From 2022 to December 2023, when a witness's statement stopped the marriage",
+   "made": "Nothing is reported to have happened. Prosecutors allege he planned to exploit her sexually",
+   "says": "Spanish prosecutors, in an indictment seen by the news agency EFE. No response from the defence is reported"
+  },
+  "VW-2026-5698": {
+   "age": "No. She is an adult",
+   "control": "The relatives who arranged the job and her household employer, according to the woman",
+   "how": "Relatives arranged the job and promised a monthly salary of 45,000 to 50,000 rupees, she says. They had taken 60,000 rupees to send her",
+   "leave": "She says she was told to pay 500,000 rupees, about $5,400, before she could go home",
+   "long": "About two months, from September to 2 November",
+   "made": "All the housework for a family of seven, and care of the children, she says",
+   "refuse": "When she complained about her employer's behaviour, her relatives scolded her, she says",
+   "says": "The woman, her family and an Indian member of parliament who helped her return. No response from the relatives or the employer is reported"
   }
  },
  "places": {
@@ -733,6 +751,41 @@
    "lat": 20.86,
    "lon": 92.3,
    "precision": "district"
+  },
+  "spain": {
+   "name": "Spain",
+   "country": "Spain",
+   "lat": 40.2,
+   "lon": -3.6,
+   "precision": "country"
+  },
+  "morocco": {
+   "name": "Morocco",
+   "country": "Morocco",
+   "lat": 31.9,
+   "lon": -6.3,
+   "precision": "country"
+  },
+  "hyderabad": {
+   "name": "Hyderabad",
+   "country": "India",
+   "lat": 17.39,
+   "lon": 78.49,
+   "precision": "town"
+  },
+  "dubai": {
+   "name": "Dubai",
+   "country": "United Arab Emirates",
+   "lat": 25.2,
+   "lon": 55.27,
+   "precision": "town"
+  },
+  "iraq": {
+   "name": "Iraq",
+   "country": "Iraq",
+   "lat": 33.2,
+   "lon": 43.7,
+   "precision": "country"
   }
  },
  "routes": {
@@ -1011,6 +1064,33 @@
    ],
    "text": "Driven to a forest on the border, then on foot into Cambodia. The crossing and the place they were held are not named",
    "source": "NPR"
+  },
+  "VW-2026-5697": {
+   "legs": [
+    [
+     "morocco",
+     "spain",
+     "hoped"
+    ]
+   ],
+   "source": "EFE, in Público and Infobae",
+   "text": "Prosecutors say the man planned to bring her from Morocco to Spain. The reports do not say that she travelled",
+   "title": "Morocco to Spain, not completed"
+  },
+  "VW-2026-5698": {
+   "legs": [
+    [
+     "hyderabad",
+     "dubai"
+    ],
+    [
+     "dubai",
+     "iraq"
+    ]
+   ],
+   "source": "Shafaq News and Punjab News Express",
+   "text": "From Hyderabad to Dubai, then on to Iraq. The place in Iraq is not named",
+   "title": "India to Iraq through Dubai"
   }
  },
  "records": {
