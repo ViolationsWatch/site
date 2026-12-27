@@ -68,7 +68,7 @@
   .tip.pinned { max-height: min(420px, 70vh); overflow-y: auto; }
   .mapsec .hitp { cursor: pointer; } .mapsec .hitp:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
   @media (max-width: 960px) { .mapgrid { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 960px) { .mlist button { min-height: 44px; } } @media (min-width: 600px) and (max-width: 960px) { .mlist { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 960px) { .mlist button { min-height: 44px; } } @media (min-width: 961px) { .mlist { max-height: 520px; overflow-y: auto; padding-right: 4px; } } @media (min-width: 600px) and (max-width: 960px) { .mlist { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .mapsec .panel { padding: 12px 10px 14px; } .mapsec .zoombtns { position: static; grid-auto-flow: column; border-width: 1px 0 0; border-radius: 0; box-shadow: none; } .mapsec .zoombtns button { width: 100%; height: 44px; border-top: 0; } .mapsec .coords { left: auto; font-family: var(--sans); right: 6px; bottom: auto; top: 6px; } }
 </style>
 </head>
@@ -302,7 +302,7 @@
     d.append(y); return d;
   }
   /* ---------- map: where leads were reported and the routes their sources describe (slavery.json "places" and "routes") ---------- */
-  const NAMES = {'United States': 'United States of America'}, RCOL = '#6fb0f0', PIN = '#f0c46b';
+  const NAMES = {'United States': 'United States of America', 'Türkiye': 'Turkey'}, RCOL = '#6fb0f0', PIN = '#f0c46b';
   const reach = {town: 'Placed on the town', district: 'Placed on the district', region: 'Placed on the region only', country: 'Placed on the country only'};
   let world = null, fine = null, fineAsked = false, shown = [], picked = null, mapT = null, zoomer = null, mapLive = false, view = null;
   const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
