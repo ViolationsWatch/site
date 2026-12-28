@@ -6,7 +6,16 @@
 <description>New incidents tagged with one of the six grave violations against children (UN Security Council resolution 1612). Open-source leads, not UN-verified cases.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/children.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sun, 27 Dec 2026 16:21:36 GMT</pubDate>
+<pubDate>Sun, 27 Dec 2026 19:16:55 GMT</pubDate>
+<item>
+<title>A 16-year-old student is reported forcibly disappeared in Quetta, Balochistan (The Balochistan Post, 27 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-5760</link>
+<guid isPermaLink="false">VW-2026-5760</guid>
+<pubDate>Sun, 27 Dec 2026 19:16:55 GMT</pubDate>
+<category>Pakistan</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<description>Unverified lead (Medium priority). Quetta, Balochistan, Pakistan. Types: Arbitrary detention &amp; disappearance. Alleged perpetrator: Not stated (reported as an enforced disappearance). Grave violations against children: Abduction. Disputed or caveats: Single source: The Balochistan Post (outlet in the South Asia unverified list, relaying local and partisan sources); armed-group-linked or partisan source, not verified; no independent confirmation found. Who took him and when is not stated in the report seen. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5760</description>
+</item>
 <item>
 <title>Landmine explosion in the 4-Mile area of Maungdaw Township, Rakhine State, Myanmar, at about 1 pm on 27 Dec injures eight Rohingya, including five children aged 6 to 15 (Rohingya Khobor)</title>
 <link>https://violationswatch.org/#VW-2026-5736</link>
@@ -24,6 +33,16 @@
 <category>Palestine (Gaza)</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (High priority). Deir al-Balah (east), Palestine (Gaza). Types: Killing of civilians. Alleged perpetrator: Israel Defense Forces. Reported casualties: 1 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Reported by WAFA (Palestinian Authority news agency), relayed by Middle East Eye and Drop Site News; no Israeli comment seen. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5715</description>
+</item>
+<item>
+<title>A 10-year-old girl is killed by shelling in the Russian-occupied part of Zaporizhzhia region, the Russian-installed governor says, blaming Ukrainian forces (RIA Novosti, 27 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-5756</link>
+<guid isPermaLink="false">VW-2026-5756</guid>
+<pubDate>Sun, 27 Dec 2026 14:00:15 GMT</pubDate>
+<category>Ukraine</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Zaporizhzhia Oblast (Russian-occupied), Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Ukrainian forces (per Russian-installed authorities). Reported casualties: 1 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Reported by one side only: the Russian-installed governor of occupied Zaporizhzhia region via the Russian state agency RIA Novosti; no independent confirmation. Exact place and date not stated in the report seen. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5756</description>
 </item>
 <item>
 <title>Drone strike on Zalingei, Central Darfur, on 24 Dec kills civilians including women and children, an RSF media official tells Radio Tamazuj, blaming the Sudanese army</title>
@@ -565,25 +584,6 @@
 <category>Ukraine</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (High priority). Chuhuiv, Kharkiv Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 5-11 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Injury toll rose from five to 11 (Kharkiv prosecutors via Radio Svoboda). Ukrainian officials' accounts (regional administrations, prosecutors); Russia generally denies targeting civilians. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5343</description>
-</item>
-<item>
-<title>Israeli air strike on an apartment in a residential building in Gaza City and gunfire on 22 Dec kill one Palestinian and wound 13, including a woman and a child, al-Shifa Hospital says (Anadolu)</title>
-<link>https://violationswatch.org/#VW-2026-5340</link>
-<guid isPermaLink="false">VW-2026-5340</guid>
-<pubDate>Tue, 22 Dec 2026 07:33:21 GMT</pubDate>
-<category>Palestine (Gaza)</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Gaza City, Palestine (Gaza). Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Israeli forces. Reported casualties: 1 killed, 13 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Figures from a medical source at al-Shifa Hospital (Anadolu) and SANA; no Israeli comment reported. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5340</description>
-</item>
-<item>
-<title>Israeli settlers block roads near Sinjil, north of Ramallah, and stone Palestinian cars on 22 Dec in protest at the removal of an outpost, seriously injuring a 14-year-old boy whose skull and nose are fractured</title>
-<link>https://violationswatch.org/#VW-2026-5366</link>
-<guid isPermaLink="false">VW-2026-5366</guid>
-<pubDate>Tue, 22 Dec 2026 06:06:39 GMT</pubDate>
-<category>Palestine (West Bank)</category>
-<category>Torture &amp; ill-treatment</category>
-<description>Unverified lead (High priority). Sinjil, Ramallah, Palestine (West Bank). Types: Torture &amp; ill-treatment. Alleged perpetrator: Israeli settlers. Reported casualties: 1 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Al-Quds and Anadolu report one Palestinian injured; activists quoted by The Cradle and Drop Site say the injured was a 14-year-old boy. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5366</description>
 </item>
 </channel>
 </rss>
