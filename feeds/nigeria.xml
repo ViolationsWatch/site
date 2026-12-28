@@ -6,7 +6,16 @@
 <description>New incidents reported in Nigeria. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/nigeria.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sun, 27 Dec 2026 15:32:19 GMT</pubDate>
+<pubDate>Mon, 28 Dec 2026 05:54:05 GMT</pubDate>
+<item>
+<title>Suspected bandits behead a herder in Janjala community, Kagarko LGA, Kaduna State, on Thursday 24 Dec, a resident says (Daily Trust, Leadership)</title>
+<link>https://violationswatch.org/#VW-2026-5830</link>
+<guid isPermaLink="false">VW-2026-5830</guid>
+<pubDate>Mon, 28 Dec 2026 05:54:05 GMT</pubDate>
+<category>Nigeria</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (Medium priority). Janjala (Kagarko LGA), Kaduna, Nigeria. Types: Killing of civilians. Alleged perpetrator: Suspected bandits. Reported casualties: 1 killed. Disputed or caveats: Resident's account; no police statement reported. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5830</description>
+</item>
 <item>
 <title>Suspected armed herders kill at least eight residents of Ipom village, Ugboju district, Otukpo LGA, Benue State, in a late-night attack on 26 Dec and injure several others (Vanguard, Punch, Leadership)</title>
 <link>https://violationswatch.org/#VW-2026-5714</link>
@@ -562,16 +571,6 @@
 <category>Nigeria</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (High priority). Gida Kaji (Maiduguri–Damboa road), Borno, Nigeria. Types: Killing of civilians. Alleged perpetrator: suspected ISWAP or Boko Haram. Reported casualties: 6-7 killed, 4 injured. Disputed or caveats: Toll differs: police give 6 killed and 4 injured (including the driver); security sources and vigilantes told The Sun 7 died, five women and a child (not confirmed by police); AFP reports six women killed. Attribution to IS-aligned jihadists/Boko Haram comes from militia commanders and unnamed sources and is not established. 6 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4225</description>
-</item>
-<item>
-<title>Suspected bandits attack Yantabau and Gidan Bango villages, Wurno LGA, Sokoto State, early on 8 Dec, killing two residents, injuring two and abducting villagers; a local vigilante puts the number taken at 22 (police, Daily Trust, Legit.ng)</title>
-<link>https://violationswatch.org/#VW-2026-4224</link>
-<guid isPermaLink="false">VW-2026-4224</guid>
-<pubDate>Tue, 08 Dec 2026 11:29:57 GMT</pubDate>
-<category>Nigeria</category>
-<category>Killing of civilians</category>
-<category>Abduction &amp; hostage-taking</category>
-<description>Unverified lead (High priority). Gidan Bango and Yantabau (Wurno LGA), Sokoto, Nigeria. Types: Killing of civilians, Abduction &amp; hostage-taking. Alleged perpetrator: armed bandits. Reported casualties: 2 killed, 2 injured. Disputed or caveats: Number abducted unconfirmed: a vigilante told Daily Trust and Legit.ng that 22 were taken and five returned by morning; police gave no figure. Police later rescued nine abductees and arrested a suspect after a gun battle in Tumbulla Forest (Legit.ng); it is not certain that those rescued came from this attack. 13 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4224</description>
 </item>
 </channel>
 </rss>
