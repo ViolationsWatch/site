@@ -21,6 +21,24 @@ window.VWCivicMode = (types, killed, actorType, ctx) => {
     return null;
 };
 
+// Countries where the conflict context belongs only to certain entries, not to everything reported there. Cuba (28 Dec 2026):
+// the US strikes began an international armed conflict, but arrests or press cases in Cuba are not part of it.
+// Kept here, not in legal_contexts.json, because that file is replaced by the refresh. Sources checked 28 Dec 2026.
+const VW_SCOPED = {
+  Cuba: {
+    types: ['Use of force between states', 'Air / drone / artillery strike'],
+    conflict: {location: 'Cuba', context: 'iac', system: 'americas-decl',
+      note: 'International armed conflict with the United States since the US strikes on Havana on 28 Dec 2026: the laws of war apply to any armed force between states, even a single strike that is not answered (common Article 2 of the Geneva Conventions, as read by the ICRC). '
+        + 'The United States has signed but not ratified Additional Protocol I, so its rules bind the US here only where they are also customary law. '
+        + 'The UN definition of aggression lists bombardment of another state\u2019s territory (Resolution 3314, Art. 3(b)) and treats the first use of force in breach of the Charter as initial evidence of aggression, which the Security Council can set aside (Art. 2). '
+        + 'Neither state is a party to the Rome Statute, so the International Criminal Court could take up the crime of aggression here only if the Security Council referred it (Arts 15 bis(5) and 15 ter), and war crimes only after such a referral or if Cuba accepted its jurisdiction (Arts 12(3) and 13(b)). '
+        + 'Any Cuban response would have to meet the same tests of necessity and proportionality. '
+        + 'Cuba\u2019s government takes no part in the inter-American human rights system, but the Inter-American Commission says the Cuban state remains answerable to it.',
+      actor: 'so human rights law binds that state. Whether its treaty obligations reach a strike abroad is disputed: the UN Human Rights Committee says the ICCPR covers people directly and foreseeably affected by a state\u2019s military action outside its territory (General Comment 36, para. 63), while the United States says the ICCPR does not apply outside its territory. Cuba has signed but not ratified the ICCPR.'},
+    otherwise: {location: 'Cuba', context: 'none', system: 'none', note: 'No armed conflict is linked to this incident; human rights law applies (ICCPR signed, not ratified); Cuba does not take part in the inter-American human rights system'}
+  }
+};
+
 // Indicative legal frameworks: the same lookup the project's private dashboard uses (week_legal).
 // Input: incidents (types '; '-joined, category 'violation'), legal_types rows, legal_contexts rows.
 window.VWLegal = (incidents, legalTypes, legalContexts) => {
@@ -103,7 +121,7 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
         if (w) s.push(pick(w, c.context)); });
       if (c.maritime) s.push(SEA_WHY);
       const p = r.perpetrator ? (said ? 'The speaker, ' : 'The alleged perpetrator, ') + String(r.perpetrator).replace(/\.$/, '') + ',' : null;
-      if (r.actor_type === 'state') s.push((p || 'The alleged perpetrator') + ' is a state actor, so that state’s human rights treaty obligations apply directly' + (mode === 'hr' ? '.' : ', alongside IHL where there is an armed conflict.'));
+      if (r.actor_type === 'state') s.push((p || 'The alleged perpetrator') + ' is a state actor, ' + (c.actor || 'so that state’s human rights treaty obligations apply directly') + (c.actor ? '' : mode === 'hr' ? '.' : ', alongside IHL where there is an armed conflict.'));
       else if (r.actor_type === 'non-state') s.push((p || 'The alleged perpetrator') + ' is a non-state actor. ' + VW_NONSTATE(c.context));
       else if (r.category === 'violation' && 'actor_type' in r) s.push('The perpetrator is not identified, which matters for attribution and for whether IHL governs the act.');
       if (c.context !== 'none' && mode !== 'hr') s.push('The Rome Statute provisions indicate which international crimes the facts could amount to; ICC jurisdiction depends on the state concerned.');
@@ -119,7 +137,7 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       const rows = ts.map((t) => T.get(t)).filter(Boolean)
         // the child-specific war crimes cover acts such as recruitment, not words
         .map((x) => x.type === 'Children involved' && ts.includes('Statements & incitement') ? {...x, icl: ''} : x);
-      const c = C.get(r.location) || {context: 'unknown', system: 'none', note: 'Location not in the lookup: check context'};
+      const sc = VW_SCOPED[r.location], c = (sc && (ts.some((t) => sc.types.includes(t)) ? sc.conflict : sc.otherwise)) || C.get(r.location) || {context: 'unknown', system: 'none', note: 'Location not in the lookup: check context'};
       const mode = window.VWCivicMode(ts.filter((t) => t !== 'Children involved'), r.killed_min > 0 || r.killed_max > 0, r.actor_type, c.context);
       const cihl = group(uniq(rows.map((x) => x.cihl))), iac = uniq(rows.map((x) => x.iac)), niac = uniq(rows.map((x) => x.niac));
       const tRefs = c.context === 'iac' ? iac : (c.context === 'niac' || c.context === 'contested') ? niac : c.context === 'none' ? [] : [...iac, ...niac]; // contested = whether a NIAC exists
@@ -127,7 +145,9 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       const ihlOn = c.context !== 'none' && mode !== 'hr';
       const cond = mode === 'hr-first' ? ' (only if the act is linked to an armed conflict)' : c.context === 'contested' || c.context === 'unknown' ? ' (if armed conflict)' : '';
       const ihrl = group(uniq(rows.map((x) => x.ihrl)));
-      const icl = group(uniq(rows.map((x) => x.icl)).filter((x) => ihlOn || !/^RS 8/.test(x))); // no war crimes without an armed conflict
+      // Rome Statute Art. 8(2)(c) and (e) cover only non-international conflicts, so they do not belong on a use of force between states
+      const between = c.context === 'iac' && ts.includes('Use of force between states');
+      const icl = group(uniq(rows.map((x) => x.icl)).filter((x) => (ihlOn || !/^RS 8/.test(x)) && !(between && /^RS 8\(2\)\([ce]\)/.test(x)))); // no war crimes without an armed conflict
       let regional = SYS[c.system] ? group(uniq(rows.map((x) => x[SYS[c.system]]))) : [];
       if (c.system === 'americas-decl') regional = ['American Declaration of the Rights and Duties of Man (via IACHR)'];
       if (c.system === 'asean') regional = ['ASEAN Human Rights Declaration (non-binding)'];
@@ -149,7 +169,7 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
 window.VWLegalView = (() => {
   const RULES = {
     force: ['Ban on the use of force', 'States must not threaten or use force against another state\u2019s territorial integrity or political independence, or in any other way inconsistent with the UN\u2019s purposes (UN Charter, Art. 2(4)).'],
-    selfdefence: ['Limits of self-defence', 'A state may defend itself if an armed attack occurs. The force must be necessary and proportionate, and reported to the Security Council immediately (UN Charter, Art. 51). Some states accept self-defence against an imminent attack, which is contested; force against a more distant threat is not generally accepted as lawful.'],
+    selfdefence: ['Limits of self-defence', 'A state may defend itself if an armed attack occurs, and must report it to the Security Council immediately (UN Charter, Art. 51). The force must also be necessary and proportionate (customary law; International Court of Justice, Nicaragua v. United States, 1986). Some states accept self-defence against an imminent attack, which is contested; force against a more distant threat is not generally accepted as lawful.'],
     council: ['Security Council authorisation', 'The Security Council can authorise force to maintain or restore international peace and security (UN Charter, Art. 42).'],
     distinction: ['Distinction', 'Forces must tell civilians apart from fighters, and may only attack fighters and military targets.'],
     proportionality: ['Proportionality', 'An attack is unlawful if the expected harm to civilians is excessive compared with the military advantage expected.'],
