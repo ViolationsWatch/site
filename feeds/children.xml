@@ -6,7 +6,16 @@
 <description>New incidents tagged with one of the six grave violations against children (UN Security Council resolution 1612). Open-source leads, not UN-verified cases.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/children.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sun, 27 Dec 2026 19:16:55 GMT</pubDate>
+<pubDate>Mon, 28 Dec 2026 08:35:00 GMT</pubDate>
+<item>
+<title>Russian drone hits a residential building near Vinnytsia on the morning of 28 Dec, injuring three people, including a 15-year-old girl, the head of the Vinnytsia regional administration says (Ukrinform, LB.ua, NV)</title>
+<link>https://violationswatch.org/#VW-2026-5791</link>
+<guid isPermaLink="false">VW-2026-5791</guid>
+<pubDate>Mon, 28 Dec 2026 08:35:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (High priority). near Vinnytsia, Vinnytsia Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 3 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Account of the Vinnytsia regional administration; no independent confirmation reported. 6 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5791</description>
+</item>
 <item>
 <title>A 16-year-old student is reported forcibly disappeared in Quetta, Balochistan (The Balochistan Post, 27 Dec)</title>
 <link>https://violationswatch.org/#VW-2026-5760</link>
@@ -578,15 +587,6 @@
 <category>Mozambique</category>
 <category>Abduction &amp; hostage-taking</category>
 <description>Unverified lead (High priority). Macomia, Cabo Delgado, Mozambique. Types: Abduction &amp; hostage-taking. Alleged perpetrator: Islamic State-linked insurgents (ISM). Grave violations against children: Abduction. Disputed or caveats: Known only from headlines of Portuguese outlets relaying the Lusa news agency; place and exact date not in the summaries. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5354</description>
-</item>
-<item>
-<title>Gunmen attack Ilu-Abo community, Akure North LGA, Ondo State, on the evening of 21 Dec and abduct three people, a widow and two members of her family reported to be children</title>
-<link>https://violationswatch.org/#VW-2026-5351</link>
-<guid isPermaLink="false">VW-2026-5351</guid>
-<pubDate>Tue, 22 Dec 2026 12:55:59 GMT</pubDate>
-<category>Nigeria</category>
-<category>Abduction &amp; hostage-taking</category>
-<description>Unverified lead (Medium priority). Ilu-Abo (Akure North), Ondo, Nigeria. Types: Abduction &amp; hostage-taking. Alleged perpetrator: Unidentified gunmen (kidnappers). Grave violations against children: Abduction. Disputed or caveats: Punch says the widow and two children were abducted; Daily Trust says two family members. Kidnapping for ransom by armed gangs; whether it is linked to an armed conflict is unclear. 5 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5351</description>
 </item>
 </channel>
 </rss>
