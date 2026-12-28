@@ -130,6 +130,14 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       if (r.cumulative) s.push('This is an aggregate or period report, so the frameworks describe the pattern rather than a single act.');
       return s.join(' ');
     };
+    // Which war crimes list fits: 'iac', 'niac', or null (keep both) where the country's context does not settle it: another state's forces
+    // acting in a country whose own conflict is non-international, or an armed group acting in an international one.
+    const FOREIGN = {Afghanistan: /Pakistan/, Pakistan: /India|Afghan/, Iraq: /\bUS\b|United States|American|Israel|Turk|Iranian/, Ethiopia: /\bSudan|Eritrea/};
+    const warKind = (r, ts, ctx) => {
+      if (ctx === 'iac') return /^non.state$/.test(r.actor_type || '') && !/settle|Israeli/i.test(r.perpetrator || '') ? null : 'iac';
+      if (ctx !== 'niac' && ctx !== 'contested') return null;
+      return ts.includes('Use of force between states') || (r.actor_type === 'state' && FOREIGN[r.location] && FOREIGN[r.location].test(r.perpetrator || '')) ? null : 'niac';
+    };
     const SYS = {africa: 'africa', europe: 'europe', americas: 'americas', arab: 'arab'};
     return incidents.filter((r) => r.category === 'violation').map((r) => {
       const ts = String(r.types || '').split('; ').filter(Boolean);
@@ -145,9 +153,9 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       const ihlOn = c.context !== 'none' && mode !== 'hr';
       const cond = mode === 'hr-first' ? ' (only if the act is linked to an armed conflict)' : c.context === 'contested' || c.context === 'unknown' ? ' (if armed conflict)' : '';
       const ihrl = group(uniq(rows.map((x) => x.ihrl)));
-      // Rome Statute Art. 8(2)(c) and (e) cover only non-international conflicts, so they do not belong on a use of force between states
-      const between = c.context === 'iac' && ts.includes('Use of force between states');
-      const icl = group(uniq(rows.map((x) => x.icl)).filter((x) => (ihlOn || !/^RS 8/.test(x)) && !(between && /^RS 8\(2\)\([ce]\)/.test(x)))); // no war crimes without an armed conflict
+      // Rome Statute Art. 8(2)(a)-(b) cover international conflicts, (c) and (e) non-international ones: list only those for this conflict
+      const kind = warKind(r, ts, c.context), other = kind === 'iac' ? /^RS 8\(2\)\([ce]\)/ : kind === 'niac' ? /^RS 8\(2\)\([ab]\)/ : null;
+      const icl = group(uniq(rows.map((x) => x.icl)).filter((x) => (ihlOn || !/^RS 8/.test(x)) && !(other && other.test(x)))); // no war crimes without an armed conflict
       let regional = SYS[c.system] ? group(uniq(rows.map((x) => x[SYS[c.system]]))) : [];
       if (c.system === 'americas-decl') regional = ['American Declaration of the Rights and Duties of Man (via IACHR)'];
       if (c.system === 'asean') regional = ['ASEAN Human Rights Declaration (non-binding)'];
