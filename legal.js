@@ -148,6 +148,9 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
 // with the full analysis folded away. Built only from the incident's types and its conflict context.
 window.VWLegalView = (() => {
   const RULES = {
+    force: ['Ban on the use of force', 'States must not threaten or use force against another state\u2019s territorial integrity or political independence, or in any other way inconsistent with the UN\u2019s purposes (UN Charter, Art. 2(4)).'],
+    selfdefence: ['Limits of self-defence', 'A state may defend itself if an armed attack occurs. The force must be necessary and proportionate, and reported to the Security Council immediately (UN Charter, Art. 51). Some states accept self-defence against an imminent attack, which is contested; force against a more distant threat is not generally accepted as lawful.'],
+    council: ['Security Council authorisation', 'The Security Council can authorise force to maintain or restore international peace and security (UN Charter, Art. 42).'],
     distinction: ['Distinction', 'Forces must tell civilians apart from fighters, and may only attack fighters and military targets.'],
     proportionality: ['Proportionality', 'An attack is unlawful if the expected harm to civilians is excessive compared with the military advantage expected.'],
     precautions: ['Precautions in attack', 'Forces must take all feasible steps to avoid or minimise harm to civilians, such as checking targets and giving warnings.'],
@@ -188,8 +191,18 @@ window.VWLegalView = (() => {
     'Persecution & repression': [['expression'], ['expression'], 'people may not be persecuted for who they are or what they say', 'people have the right to speak, protest and organise peacefully'],
     'Statements & incitement': [['incitement', 'distinction'], ['incitement', 'life'], 'calling for or justifying violence against civilians may amount to incitement', 'calling for or justifying violence against people may amount to incitement']
   };
+  // The law on when a state may use force at all. It comes before the laws of war, which govern how force is used.
+  const FORCE = 'Use of force between states';
+  const FORCE_LAW = ['UN Charter, Art. 2(4) (ban on the threat or use of force against another state)', 'UN Charter, Art. 51 (self-defence if an armed attack occurs, reported immediately to the Security Council)',
+    'UN Charter, Arts 39 and 42 (force authorised by the Security Council)', 'International Court of Justice, Nicaragua v. United States (1986) (self-defence must be necessary and proportionate)',
+    'International Court of Justice, Oil Platforms (Iran v. United States) (2003) (a state relying on self-defence must show that it was the victim of an armed attack)',
+    'UN General Assembly Resolution 2625 (1970) (principles of friendly relations between states)', 'UN General Assembly Resolution 3314 (1974) (definition of aggression)'];
+  // What the entry itself records about the legal basis given: the clause of its caveat that mentions one, so it follows every update.
+  const basis = (t) => { const c = String(t || '').split(/;\s+|:\s+|\.\s+(?=[A-Z])/).find((x) => /legal (basis|justification)/i.test(x));
+    return c ? c.trim().replace(/\.$/, '') : ''; };
   const node = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   return (r, L) => {
+    const force = (r.types || []).includes(FORCE);
     const types = (r.types || []).filter((t) => TYPE[t]), ctx = L.code || 'unknown';
     const k0 = r.killed || [], mode = window.VWCivicMode ? window.VWCivicMode(types, k0[0] > 0 || k0[1] > 0, r.actor_type, ctx) : null;
     // a civic-space case not linked to the fighting is read as a human rights case, whatever the country's conflict context
@@ -200,6 +213,7 @@ window.VWLegalView = (() => {
     ORDER.filter((t) => types.includes(t)).forEach((t) => { const [w, p, cw, cp] = TYPE[t]; (war || maybe ? w : p).forEach((k) => { if (!keys.includes(k)) keys.push(k); });
       if (strike && t === 'Killing of civilians') return; // the strike clause already covers it
       const c = war ? cw : cp; if (!clauses.includes(c)) clauses.push(c); });
+    if (force) keys.unshift('force', 'selfdefence', 'council');
     if (L.sea) keys.splice(Math.min(keys.length, 2), 0, 'sea');
     if ((r.grave_violations || []).length || r.children) keys.push('children');
     if (war && !keys.includes('life') && keys.length < 4) keys.push('life');
@@ -207,16 +221,21 @@ window.VWLegalView = (() => {
     const law = mode === 'hr-first' ? 'human rights law and, only if the act is linked to an armed conflict, the laws of war' : civic && !war ? 'human rights law' : war ? 'the laws of war and human rights law' : maybe ? 'human rights law and, if there is an armed conflict, the laws of war' : 'human rights law';
     const g = node('div', 'legal');
     g.append(node('div', 'sub', 'What the law says (not a legal finding)'));
-    g.append(node('p', 'plain', 'If the reports are accurate, this could breach ' + (L.sea ? (law.startsWith('human rights law') ? law.replace('human rights law', 'human rights law, the law of the sea') : law + ' and the law of the sea') : law) + (clauses.length ? ': ' + clauses.slice(0, 2).join('; ') + '.' : '.')));
+    if (force) {
+      g.append(node('p', 'plain', 'The UN Charter bans a state from using force against another state, with two exceptions: self-defence if an armed attack occurs, or authorisation by the Security Council. If the reports are accurate, this could breach that ban unless one of them applies.'));
+      const b = basis(r.disputed);
+      if (b) g.append(node('p', 'plain', 'Recorded so far: ' + b + '.'));
+      g.append(node('p', 'plain', 'Separately, ' + law + (law.includes(' and ') ? ' govern' : ' governs') + ' how force is used' + (clauses.length ? ': ' + clauses.slice(0, 2).join('; ') + '.' : '.')));
+    } else g.append(node('p', 'plain', 'If the reports are accurate, this could breach ' + (L.sea ? (law.startsWith('human rights law') ? law.replace('human rights law', 'human rights law, the law of the sea') : law + ' and the law of the sea') : law) + (clauses.length ? ': ' + clauses.slice(0, 2).join('; ') + '.' : '.')));
     if (keys.length) {
       const row = node('div', 'rules'), tip = node('p', 'rule-tip'); tip.hidden = true; let on = null;
-      keys.slice(0, 5).forEach((k) => { const [name, text] = RULES[k]; const b = node('button', 'rule', name); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+      keys.slice(0, force ? 7 : 5).forEach((k) => { const [name, text] = RULES[k]; const b = node('button', 'rule', name); b.type = 'button'; b.setAttribute('aria-expanded', 'false');
         b.onclick = () => { const open = on !== b; if (on) on.setAttribute('aria-expanded', 'false'); on = open ? b : null; tip.hidden = !open; tip.textContent = open ? name + ': ' + text : ''; b.setAttribute('aria-expanded', String(open)); };
         row.append(b); });
       g.append(row, tip);
     }
     const d = node('details', 'legal-more'); d.append(node('summary', null, 'Full legal analysis'));
-    [['International humanitarian law (IHL)', L.ihl || (mode === 'hr' ? 'Not engaged: nothing in the reports links this to the hostilities, so human rights law governs' : 'Not applicable (no armed conflict known)')], ['International criminal law', L.icl], ['International human rights law', L.ihrl], ['Law of the sea', L.sea], ['Regional human rights law', L.regional]].forEach(([a, v]) => {
+    [['Use of force between states', force ? FORCE_LAW.join('; ') : ''], ['International humanitarian law (IHL)', L.ihl || (mode === 'hr' ? 'Not engaged: nothing in the reports links this to the hostilities, so human rights law governs' : 'Not applicable (no armed conflict known)')], ['International criminal law', L.icl], ['International human rights law', L.ihrl], ['Law of the sea', L.sea], ['Regional human rights law', L.regional]].forEach(([a, v]) => {
       if (!v) return; const x = node('div'); x.append(node('b', null, a)); const u = node('ul', 'refs'); String(v).split('; ').forEach((s) => u.append(node('li', null, s))); x.append(u); d.append(x); });
     if (L.why) { const x = node('div', 'why'); x.append(node('b', null, 'Why these frameworks')); x.append(node('p', null, L.why)); d.append(x); } else if (L.context) d.append(node('div', 'sub', L.context));
     g.append(d);
