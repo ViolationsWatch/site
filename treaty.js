@@ -9,11 +9,16 @@ window.VWTreaty = (() => {
   const NOTES = {coalition: 'Named as lead of the coalition. The status of other coalition members is not shown.', claimed: 'This attribution comes from a claim, as noted in the perpetrator field.',
     defacto: 'Status shown is that of the state of Afghanistan.', inferred: 'State taken from the incident report.', mixed: 'Applies to the state forces named.'};
   // The adjective that opens the wording, and what may follow it: only bodies that act for the state.
-  const BODY = '(?:(?:[A-Z][A-Za-z/-]*|armed|air|security|defen[cs]e|military|police|prison|penitentiary|student|border|or|and) ){0,4}?(?:[Aa]rmed [Ff]orces|[Ff]orces?|[Aa]rmy|[Nn]avy|military|troops|[Pp]olice|law enforcement|authorities|[Gg]overnment|judiciary|[Cc]ourts?|[Ii]ntelligence|[Mm]inistry|[Pp]rison [Ss]ervice|[Pp]rosecution|security services?)(?![\\w-])';
+  const BODY = '(?:(?:[A-Z][A-Za-z/-]*|armed|state|air|security|defen[cs]e|military|police|prison|penitentiary|student|border|or|and) ){0,4}?(?:[Aa]rmed [Ff]orces|[Ff]orces?|[Aa]rmy|[Nn]avy|military|troops|[Pp]olice|law enforcement|Customs Enforcement|military justice|authorities|[Gg]overnment|judiciary|[Cc]ourts?|[Ii]ntelligence|[Mm]inistry|[Pp]rison [Ss]ervice|[Pp]rosecution|security services?)(?![\\w-])';
   const WORDINGS = [['United States', 'US|U\\.S\\.|United States'], ['Israel', 'Israeli?'], ['Russia', 'Russian'], ['Ukraine', 'Ukrainian'], ['Iran', 'Iranian'], ['Myanmar', 'Myanmar'],
     ['Sudan', 'Sudanese'], ['Saudi Arabia', 'Saudi'], ['Nigeria', 'Nigerian?'], ['Niger', 'Nigerien'], ['Ethiopia', 'Ethiopian'], ['Azerbaijan', 'Azerbaijani'], ['India', 'Indian'],
     ['DR Congo', 'Congolese'], ['Iraq', 'Iraqi'], ['Haiti', 'Haitian'], ['Chad', 'Chadian'], ['France', 'French'], ['Thailand', 'Thai'], ['T\u00fcrkiye', 'Turkish'], ['Uganda', 'Ugandan?'],
-    ['Burundi', 'Burundian'], ['Albania', 'Albanian'], ['China', 'Chinese'], ['Mali', 'Malian'], ['Mozambique', 'Mozambican']]
+    ['Burundi', 'Burundian'], ['Albania', 'Albanian'], ['China', 'Chinese'], ['Mali', 'Malian'], ['Mozambique', 'Mozambican'], ['Rwanda', 'Rwandan'], ['Indonesia', 'Indonesian'], ['Zambia', 'Zambian'],
+    ['Maldives', 'Maldivian|Maldives'], ['Georgia', 'Georgian'], ['Chile', 'Chilean'], ['Jordan', 'Jordanian'], ['Gambia', 'Gambian'], ['Tanzania', 'Tanzanian?'], ['El Salvador', 'Salvadoran'], ['Armenia', 'Armenian'],
+    ['Mauritania', 'Mauritanian'], ['Central African Republic', 'Central African'], ['Egypt', 'Egyptian'], ['Malaysia', 'Malaysian'], ['Kazakhstan', 'Kazakh'], ['Tunisia', 'Tunisian'], ['Vietnam', 'Vietnamese'], ['Lesotho', 'Lesotho'],
+    ['Kenya', 'Kenyan'], ['Cambodia', 'Cambodian'], ['Libya', 'Libyan'], ['Oman', 'Omani'], ['Kuwait', 'Kuwaiti'], ['Honduras', 'Honduran'], ['Turkmenistan', 'Turkmen'], ['Uzbekistan', 'Uzbek'], ['Venezuela', 'Venezuelan'],
+    ['Cameroon', 'Cameroonian'], ['Spain', 'Spanish'], ['Argentina', 'Argentine'], ['Romania', 'Romanian'], ['Djibouti', 'Djiboutian'], ['Austria', 'Austrian'], ['Costa Rica', 'Costa Rican'], ['Australia', 'Australian'],
+    ['Brazil', 'Brazilian'], ['Zimbabwe', 'Zimbabwean'], ['Papua New Guinea', 'Papua New Guinea(?:n)?']]
     .map(([state, adj]) => [state, new RegExp('^(?:the )?(?:' + adj + ') ' + BODY)])
     .concat([['Iran', /^(Islamic Revolutionary Guard Corps|IRGC|Basij)\b/], ['Russia', /^FSB\b/], ['Israel', /^Israeli settlers(;| and) Israeli forces/], ['Afghanistan', /^Taliban\b/], ['Saudi Arabia', /^Saudi-led coalition\b/]]);
   const NO_STATE = /\bden(y|ies|ied)\b|disputed|not verified|not identified|crossfire|government coalition|had not commented|Wagner|reserve officer/i;
@@ -28,6 +33,10 @@ window.VWTreaty = (() => {
   const FORCE = 'Use of force between states';
   const forceKeys = (r) => { const t = r.types || [], has = (x) => t.includes(x);
     return ['un', 'gc', 'ap1', 'rome', 'iccpr'].concat(has('Arbitrary detention & disappearance') || has('Abduction & hostage-taking') ? ['cat', 'ced'] : [], r.children || (r.grave_violations || []).length ? ['crc', 'opac'] : []); };
+  // States added after the last full check carry their own date until a later full check covers them.
+  const checked = (states) => { const own = D.state_checked || {}, by = {};
+    states.forEach((s) => { const d = own[s] && Date.parse(own[s]) > Date.parse(D.checked) ? own[s] : D.checked; (by[d] = by[d] || []).push(s); });
+    const e = Object.entries(by); return e.length > 1 ? e.map(([d, s]) => d + ' (' + s.join(', ') + ')').join(' and ') : e[0][0]; };
   const NOT_UN_MEMBER = ['State of Palestine']; // every other state in the records is a UN member, so a party to the Charter
   const status = (state, k) => k === 'un' ? (NOT_UN_MEMBER.includes(state) ? 'none' : 'party') : D.states[state][k];
   const node = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
@@ -55,7 +64,7 @@ window.VWTreaty = (() => {
     if (force && place && place !== alleged) { g.append(node('b', null, 'Location: ' + place)); list(place); }
     else if (place && place !== alleged) { const p = node('div'); p.append(node('b', null, 'Location: ' + place + '. '), 'Rome Statute: ' + romeText(place) + '.'); g.append(p); }
     if (hit.m === 'nonstate') g.append(node('div', null, 'Armed groups do not join these treaties. In an armed conflict, Common Article 3 of the Geneva Conventions and customary law can still bind them.'));
-    g.append(node('div', 'sub treaty-note', 'From UN and ICRC treaty records, checked ' + D.checked + '. Reservations are not shown. Treaty status does not by itself establish jurisdiction or responsibility: ICC jurisdiction can also depend on nationality, a Security Council referral or a declaration, and customary law can apply regardless.'));
+    g.append(node('div', 'sub treaty-note', 'From UN and ICRC treaty records, checked ' + checked([...new Set([alleged, place].filter(Boolean))]) + '. Reservations are not shown. Treaty status does not by itself establish jurisdiction or responsibility: ICC jurisdiction can also depend on nationality, a Security Council referral or a declaration, and customary law can apply regardless.'));
     return g;
   };
   return {load, section};
