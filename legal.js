@@ -225,7 +225,7 @@ window.VWLegalView = (() => {
       g.append(node('p', 'plain', 'The UN Charter bans a state from using force against another state, with two exceptions: self-defence if an armed attack occurs, or authorisation by the Security Council. If the reports are accurate, this could breach that ban unless one of them applies.'));
       const b = basis(r.disputed);
       if (b) g.append(node('p', 'plain', 'Recorded so far: ' + b + '.'));
-      g.append(node('p', 'plain', 'Separately, ' + law + (law.includes(' and ') ? ' govern' : ' governs') + ' how force is used' + (clauses.length ? ': ' + clauses.slice(0, 2).join('; ') + '.' : '.')));
+      g.append(node('p', 'plain', 'Separately, ' + law + (law.includes(' and') ? ' govern' : ' governs') + ' how force is used' + (clauses.length ? ': ' + clauses.slice(0, 2).join('; ') + '.' : '.')));
     } else g.append(node('p', 'plain', 'If the reports are accurate, this could breach ' + (L.sea ? (law.startsWith('human rights law') ? law.replace('human rights law', 'human rights law, the law of the sea') : law + ' and the law of the sea') : law) + (clauses.length ? ': ' + clauses.slice(0, 2).join('; ') + '.' : '.')));
     if (keys.length) {
       const row = node('div', 'rules'), tip = node('p', 'rule-tip'); tip.hidden = true; let on = null;
