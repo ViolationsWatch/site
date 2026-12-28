@@ -638,6 +638,25 @@
    "property": "Some were told they had been sold to the compound for $1,500 to $3,000",
    "long": "From about two months to almost four years in the cases reported",
    "says": "People who returned, their families and the BRAC Migration Programme. No reply from the brokers or operators is reported"
+  },
+  "VW-2026-5786": {
+   "how": "The charcoal workers were given advances of 5,000 to 100,000 rupees, according to The New Indian Express",
+   "control": "Employers at charcoal units in 10 places in Anantapur district. Other cases involved brick kilns, stone quarries, farms, fisheries and shrimp processing",
+   "made": "Making charcoal in poor conditions. In other cases children were made to rear sheep and graze ducks, according to the rights alliance",
+   "leave": "The charcoal workers' movement was restricted, according to The New Indian Express",
+   "refuse": "Threats, withheld wages and inflated debts are described across the cases",
+   "long": "Two to five years for the charcoal workers, according to The New Indian Express",
+   "age": "38 of the 98 people freed from the charcoal units were children, according to The New Indian Express",
+   "says": "The rights alliance Vetti Vimochana, whose figures the newspaper used, and district authorities. No reply from the employers is reported"
+  },
+  "VW-2026-5787": {
+   "how": "False offers of well-paid office work. One man says a relative offered him the job",
+   "control": "The operators of a compound disguised as an online casino. A former mayor and seven others were convicted of trafficking",
+   "made": "Running online scams for up to 16 hours a day, one man says",
+   "leave": "Hundreds of people were held captive in the compound, according to DW. After the raids many foreign workers were held in a detention centre in Pasay for weeks, months or sometimes years while they waited to be sent home",
+   "refuse": "Beatings for missing targets or not wanting to scam, two men told AP. DW describes a baton and handcuffs in a room called a torture chamber at the Pasay site",
+   "property": "One man says he was sold at least six times, for up to 2.1 million pesos (about $34,000)",
+   "says": "Survivors speaking to DW and AP, and a Philippine court. The former mayor denied the charges"
   }
  },
  "places": {
@@ -1046,6 +1065,34 @@
    "lat": 11.56,
    "lon": 104.92,
    "precision": "town"
+  },
+  "china": {
+   "name": "China",
+   "country": "China",
+   "lat": 35.9,
+   "lon": 104.2,
+   "precision": "country"
+  },
+  "bamban": {
+   "name": "Bamban",
+   "country": "Philippines",
+   "lat": 15.27,
+   "lon": 120.57,
+   "precision": "town"
+  },
+  "raigad": {
+   "name": "Raigad district",
+   "country": "India",
+   "lat": 18.52,
+   "lon": 73.18,
+   "precision": "district"
+  },
+  "anantapur": {
+   "name": "Anantapur district",
+   "country": "India",
+   "lat": 14.68,
+   "lon": 77.6,
+   "precision": "district"
   }
  },
  "routes": {
@@ -1471,6 +1518,28 @@
    ],
    "text": "By air from Dhaka to Phnom Penh, then by road to a guarded compound that is not named. One man travelled through China",
    "source": "The Daily Star in The Kathmandu Post"
+  },
+  "VW-2026-5786": {
+   "title": "Maharashtra to Andhra Pradesh, India",
+   "legs": [
+    [
+     "raigad",
+     "anantapur"
+    ]
+   ],
+   "text": "From Raigad district in Maharashtra to charcoal units in Anantapur district. How they travelled is not stated",
+   "source": "The New Indian Express"
+  },
+  "VW-2026-5787": {
+   "title": "China to the Philippines",
+   "legs": [
+    [
+     "china",
+     "bamban"
+    ]
+   ],
+   "text": "From China to the Philippines, where one man was held in the compound at Bamban. The stops between are not described",
+   "source": "DW and AP"
   }
  },
  "records": {
