@@ -43,6 +43,16 @@ const VW_SCOPED = {
     linked: (r, ts) => ['Use of force between states', 'Air / drone / artillery strike', 'Destruction of property'].some((t) => ts.includes(t))
       || r.actor_type !== 'state' || !/^(Iran|IRGC|Basij|Tehran)/.test(r.perpetrator || ''),
     otherwise: {location: 'Iran', context: 'none', system: 'none', note: 'Iran has been in an international armed conflict with the United States and Israel since 28 Feb 2026, but nothing in the reports links this incident to it; human rights law applies (Iran is a party to the ICCPR)', unlinked: true}
+  },
+  // Russia's courts, police and ministries acting against people in Russia, including for criticising the war. Attacks, acts by Ukraine or by
+  // someone unidentified, and anything about Ukrainian prisoners, civilians or deported children keep the country's context.
+  Russia: {
+    linked: (r, ts) => ['Use of force between states', 'Air / drone / artillery strike', 'Destruction of property'].some((t) => ts.includes(t))
+      || r.actor_type !== 'state' || /Ukrain/.test(r.perpetrator || '')
+      || /prisoners? of war|\bPOWs?\b|deport|occupied|Crimea|Ukrainian (\w+ )?(civilian|child|prisoner|detainee|captive|soldier|servicem|national|citizen|hostage|teen|women|woman|men|man)/i.test([r.headline, r.victims].join(' ')),
+    otherwise: {location: 'Russia', context: 'none', system: 'europe-lapsed', unlinked: true,
+      note: 'Russia is in an international armed conflict with Ukraine, but this incident is about how people are treated in or by Russia, not about how that war is fought; human rights law applies (Russia is a party to the ICCPR; the European Convention no longer covers acts after 16 Sep 2022)',
+      civic: 'This is a case about speech, protest, association or the press, so human rights law governs and the laws of war are not engaged.'}
   }
 };
 
@@ -116,12 +126,13 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       'Executions': 'An execution, a death sentence or an unlawful killing was reported. A death sentence may be imposed only for the most serious crimes, which means intentional killing and never drug offences, and only after a fair trial (ICCPR, Arts 6 and 14; UN Human Rights Committee, General Comment 36, para. 35).',
       'Torture & ill-treatment': 'Torture or ill-treatment was reported. It is prohibited in all circumstances (ICCPR, Art. 7), and people in custody must be treated humanely (ICCPR, Art. 10).',
       'Abduction & hostage-taking': 'People were reported taken or held against their will, engaging the right to liberty and security (ICCPR, Art. 9).',
+      'Slavery & trafficking': 'Slavery, forced labour or trafficking was reported, which human rights law prohibits (ICCPR, Art. 8; UN Trafficking Protocol). Enslavement can be a crime against humanity where it is part of a widespread or systematic attack on civilians (Rome Statute, Art. 7(1)(c)).',
       'Children involved': 'Children are reported among those affected, so their special protection is added (ICCPR, Art. 24; Convention on the Rights of the Child).'};
     const pick = (t, ctx) => String(t || '').replace(/\[iac: ([^|\]]*)\|niac: ([^\]]*)\]/g, (m0, a, b) => ctx === 'iac' ? a : (ctx === 'niac' || ctx === 'contested') ? b : a + '; or in a non-international conflict ' + b.replace(/^; /, ''));
     const why = (r, rows, c, mode) => {
       const s = [];
       const cx = CTX[c.context] || CTX.unknown;
-      if (mode === 'hr') s.push(r.location + ': ' + (c.note ? c.note.replace(/\.$/, '') + '. ' : '') + HR);
+      if (mode === 'hr') s.push(r.location + ': ' + (c.note ? c.note.replace(/\.$/, '') + '. ' : '') + (c.civic || HR));
       else s.push(r.location + ': ' + (c.note ? c.note.replace(/\.$/, '') + '. ' + cx.replace(/^[^,]*, so /, 'So ') : cx) + (mode === 'hr-first' ? ' ' + HR_FIRST : ''));
       const k = r.killed_min != null ? (r.killed_max != null && r.killed_max !== r.killed_min ? r.killed_min + '-' + r.killed_max : String(r.killed_min)) : null;
       const vic = Array.isArray(r.victims) ? r.victims.join(', ') : r.victims;
@@ -277,7 +288,7 @@ window.VWLegalView = (() => {
       g.append(row, tip);
     }
     const d = node('details', 'legal-more'); d.append(node('summary', null, 'Full legal analysis'));
-    [['Use of force between states', force ? FORCE_LAW.join('; ') : ''], ['International humanitarian law (IHL)', L.ihl || (mode === 'hr' ? 'Not engaged: nothing in the reports links this to the hostilities, so human rights law governs' : /nothing in the reports links this incident/.test(L.context || '') ? 'Not applicable: nothing in the reports links this to the armed conflict, so human rights law governs' : 'Not applicable (no armed conflict known)')], ['International criminal law', L.icl], ['International human rights law', L.ihrl], ['Law of the sea', L.sea], ['Regional human rights law', L.regional]].forEach(([a, v]) => {
+    [['Use of force between states', force ? FORCE_LAW.join('; ') : ''], ['International humanitarian law (IHL)', L.ihl || (mode === 'hr' ? 'Not engaged: nothing in the reports links this to the hostilities, so human rights law governs' : /nothing in the reports links this incident/.test(L.context || '') ? 'Not applicable: nothing in the reports links this to the armed conflict, so human rights law governs' : /not about how that war is fought/.test(L.context || '') ? 'Not applicable: this is not about how the war is fought, so human rights law governs' : 'Not applicable (no armed conflict known)')], ['International criminal law', L.icl], ['International human rights law', L.ihrl], ['Law of the sea', L.sea], ['Regional human rights law', L.regional]].forEach(([a, v]) => {
       if (!v) return; const x = node('div'); x.append(node('b', null, a)); const u = node('ul', 'refs'); String(v).split('; ').forEach((s) => u.append(node('li', null, s))); x.append(u); d.append(x); });
     if (L.why) { const x = node('div', 'why'); x.append(node('b', null, 'Why these frameworks')); x.append(node('p', null, L.why)); d.append(x); } else if (L.context) d.append(node('div', 'sub', L.context));
     g.append(d);
