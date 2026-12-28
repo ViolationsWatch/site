@@ -69,7 +69,7 @@
    "alleged_by": "Thai police",
    "facts": {
     "how": "People from Bangladesh and Rohingya refugees were promised jobs in Malaysia",
-    "control": "A suspected trafficking network. Three people are in custody, including a landowner and his son, and others are being sought",
+    "control": "A suspected trafficking network. Five people are in custody, including a landowner and his son, and nine others are wanted",
     "leave": "They were held in camps on islands, and some escaped",
     "refuse": "People were reportedly given one meal a day, beaten if they tried to escape and held for ransom of about $2,400. A police document says the bodies of some who died were dumped at sea",
     "long": "More than two months in some cases",
@@ -571,6 +571,73 @@
    "made": "Egg cells and part of her liver were removed, in flats rather than a hospital, she says",
    "property": "The broker had a price list for body parts, she says. The money covered medical care and a few months of rent",
    "says": "The survivor, in an interview with a researcher published by The Guardian. No response from the broker or the Egyptian authorities is reported"
+  },
+  "VW-2026-5777": {
+   "how": "State targets for the harvest are passed down through regional and district officials to schools, other public bodies and army units, according to Turkmen.news",
+   "control": "State officials, heads of schools and public bodies, and military commanders, according to Turkmen.news",
+   "made": "Picking cotton, or paying for someone else to do it. Conscripts were set a quota of 40 to 50 kg a day, a serviceman says",
+   "leave": "School staff who refuse have to pay for replacement pickers, and public workers in Balkan region were threatened with dismissal, sources say",
+   "refuse": "Conscripts who miss the quota can be punched in the face, told to pay 50 manat or sent to haul loads at a concrete plant, a serviceman says",
+   "property": "Conscripts never receive the 1 manat owed for each kilogram, because their commander takes it, a serviceman says",
+   "long": "From about September into December 2026. Collections of money at one school began in mid-August",
+   "age": "The latest report does not describe children picking. In May 2026 The Times of Central Asia said monitors still reported child labour in the harvest",
+   "says": "Turkmen.news, from a serviceman, school staff and farmers. The government has denied forced mobilisation"
+  },
+  "VW-2026-5778": {
+   "how": "One of the men arranged her flight, a visa based on false documents and work in brothels, according to federal investigators and AAP",
+   "control": "A man who ran the network controlled her movements, hours and money, according to federal investigators",
+   "made": "Sex work in brothels in Sydney and Gosford, for 10 to 12 hours a day under the contract, AAP reports",
+   "property": "Thousands of dollars of her pay were withheld. She was given food and hygiene products in place of a salary, AAP reports",
+   "long": "About two months, until a raid in March 2024",
+   "age": "Yes. She was under 18",
+   "says": "The court, federal investigators and AAP. Both men pleaded guilty. One was jailed for 6 years and 5 months, the other for 2 years and 8 months"
+  },
+  "VW-2026-5779": {
+   "control": "Two men and a woman, according to investigators",
+   "leave": "She was held in a house and sent a call for help, investigators say",
+   "property": "She was offered for sale for money, investigators say. They also say the suspects admitted using underage girls as stakes in gambling",
+   "age": "Investigators say the suspects exploited underage girls. The age of the girl who was freed is not given",
+   "says": "The interior ministry's investigations agency. No response from the suspects is reported"
+  },
+  "VW-2026-5780": {
+   "control": "A former state governor and employer, as alleged by federal prosecutors",
+   "made": "Domestic work from 9 in the morning to 11 at night, with no fixed days off, according to one worker",
+   "property": "Pay below the minimum wage and no legal benefits, prosecutors say. The defence says the pay was 11,000 pesos a month plus benefits",
+   "long": "From 2023, according to prosecutors",
+   "says": "Federal prosecutors and one worker. The former governor denies any abuse, and his lawyer says he will appeal"
+  },
+  "VW-2026-5781": {
+   "how": "Local brokers and agencies, friends and relatives offered jobs and arranged visas and travel for a fee, according to the researcher",
+   "control": "Brokers first, then Russia's armed forces, according to the researcher",
+   "made": "Fighting in Ukraine. Some were sent to the front with very little training, the researcher says",
+   "leave": "Some signed contracts without fully understanding them, the researcher says. Whether they could leave is not described",
+   "property": "Brokers later offered families help with death compensation in return for a share, the researcher says",
+   "says": "A Ukrainian human rights researcher who interviewed Nepali prisoners of war, and Nepal's foreign ministry. No Russian response is reported"
+  },
+  "VW-2026-5782": {
+   "property": "More than 35 babies were bought and sold in Norte de Santander, according to a women's organisation, which links this to possible exploitation of pregnant women",
+   "age": "Yes. The ombudsman counts 57 girls and adolescents among the 218",
+   "says": "Colombia's ombudsman and a women's organisation in Norte de Santander. Nobody accused is named"
+  },
+  "VW-2026-5783": {
+   "how": "The families moved from Nellore district years ago in search of better wages, the report says",
+   "control": "The owner of the brick unit, according to district authorities",
+   "made": "Making cement bricks",
+   "leave": "They were held captive, district authorities say. Officials brought them out and gave them release certificates",
+   "property": "They were paid too little, district authorities say. The labour department was told to make sure they receive the wages they are owed",
+   "long": "Several years, according to the report",
+   "age": "Children were living there with their parents. The report does not say whether they worked",
+   "says": "District authorities, reported by the Press Trust of India. No response from the owner is reported"
+  },
+  "VW-2026-5784": {
+   "how": "Brokers offered computer operator or data entry jobs for fees of about 500,000 to 700,000 taka, people who returned say",
+   "control": "Brokers first, then the operators of the compounds, described by some as Chinese-run, according to people who returned",
+   "made": "Running online scams, some while posing as women, in shifts of up to 16 hours, according to people who returned",
+   "leave": "Compounds were guarded and passports were taken. Some had to pay to get out, they say",
+   "refuse": "Beatings, electric shocks and little food, according to people who returned",
+   "property": "Some were told they had been sold to the compound for $1,500 to $3,000",
+   "long": "From about two months to almost four years in the cases reported",
+   "says": "People who returned, their families and the BRAC Migration Programme. No reply from the brokers or operators is reported"
   }
  },
  "places": {
@@ -936,6 +1003,48 @@
    "country": "Egypt",
    "lat": 24.09,
    "lon": 32.9,
+   "precision": "town"
+  },
+  "sydney": {
+   "name": "Sydney",
+   "country": "Australia",
+   "lat": -33.87,
+   "lon": 151.21,
+   "precision": "town"
+  },
+  "gosford": {
+   "name": "Gosford",
+   "country": "Australia",
+   "lat": -33.43,
+   "lon": 151.34,
+   "precision": "town"
+  },
+  "nellore": {
+   "name": "Nellore district",
+   "country": "India",
+   "lat": 14.44,
+   "lon": 79.99,
+   "precision": "district"
+  },
+  "kamalapur": {
+   "name": "Kamalapur, Telangana",
+   "country": "India",
+   "lat": 18.16,
+   "lon": 79.53,
+   "precision": "district"
+  },
+  "dhaka": {
+   "name": "Dhaka",
+   "country": "Bangladesh",
+   "lat": 23.81,
+   "lon": 90.41,
+   "precision": "town"
+  },
+  "phnompenh": {
+   "name": "Phnom Penh",
+   "country": "Cambodia",
+   "lat": 11.56,
+   "lon": 104.92,
    "precision": "town"
   }
  },
@@ -1310,6 +1419,58 @@
    "source": "The Guardian",
    "text": "From Sudan through Wadi Halfa to Cairo with a smuggler. She was later taken to Aswan for the liver operation and back to Cairo the next day",
    "title": "Sudan to Egypt"
+  },
+  "VW-2026-5778": {
+   "title": "Indonesia to Sydney and Gosford",
+   "legs": [
+    [
+     "indonesia",
+     "sydney"
+    ],
+    [
+     "sydney",
+     "gosford"
+    ]
+   ],
+   "text": "By air from Indonesia to Sydney, then to brothels in Sydney and Gosford. The city of departure is not named",
+   "source": "Australian Federal Police and AAP"
+  },
+  "VW-2026-5781": {
+   "title": "Nepal to Russia, then the front",
+   "legs": [
+    [
+     "nepal",
+     "russia"
+    ],
+    [
+     "russia",
+     "front"
+    ]
+   ],
+   "text": "From Nepal to Russia, and for some on to the front. The reports do not name the stops between",
+   "source": "The Himalayan Times and KathmanduPati"
+  },
+  "VW-2026-5783": {
+   "title": "Andhra Pradesh to Telangana, India",
+   "legs": [
+    [
+     "nellore",
+     "kamalapur"
+    ]
+   ],
+   "text": "From Nellore district to Kamalapur, near Hanumakonda. How they travelled is not stated",
+   "source": "The Siasat Daily, citing PTI"
+  },
+  "VW-2026-5784": {
+   "title": "Bangladesh to Cambodia",
+   "legs": [
+    [
+     "dhaka",
+     "phnompenh"
+    ]
+   ],
+   "text": "By air from Dhaka to Phnom Penh, then by road to a guarded compound that is not named. One man travelled through China",
+   "source": "The Daily Star in The Kathmandu Post"
   }
  },
  "records": {
