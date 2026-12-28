@@ -26,7 +26,7 @@ window.VWCivicMode = (types, killed, actorType, ctx) => {
 // Kept here, not in legal_contexts.json, because that file is replaced by the refresh. Sources checked 28 Dec 2026.
 const VW_SCOPED = {
   Cuba: {
-    types: ['Use of force between states', 'Air / drone / artillery strike'],
+    linked: (r, ts) => ts.includes('Use of force between states') || ts.includes('Air / drone / artillery strike'),
     conflict: {location: 'Cuba', context: 'iac', system: 'americas-decl',
       note: 'International armed conflict with the United States since the US strikes on Havana on 28 Dec 2026: the laws of war apply to any armed force between states, even a single strike that is not answered (common Article 2 of the Geneva Conventions, as read by the ICRC). '
         + 'The United States has signed but not ratified Additional Protocol I, so its rules bind the US here only where they are also customary law. '
@@ -35,7 +35,14 @@ const VW_SCOPED = {
         + 'Any Cuban response would have to meet the same tests of necessity and proportionality. '
         + 'Cuba\u2019s government takes no part in the inter-American human rights system, but the Inter-American Commission says the Cuban state remains answerable to it.',
       actor: 'so human rights law binds that state. Whether its treaty obligations reach a strike abroad is disputed: the UN Human Rights Committee says the ICCPR covers people directly and foreseeably affected by a state\u2019s military action outside its territory (General Comment 36, para. 63), while the United States says the ICCPR does not apply outside its territory. Cuba has signed but not ratified the ICCPR.'},
-    otherwise: {location: 'Cuba', context: 'none', system: 'none', note: 'No armed conflict is linked to this incident; human rights law applies (ICCPR signed, not ratified); Cuba does not take part in the inter-American human rights system'}
+    otherwise: {location: 'Cuba', context: 'none', system: 'none', unlinked: true, note: 'No armed conflict is linked to this incident; human rights law applies (ICCPR signed, not ratified); Cuba does not take part in the inter-American human rights system'}
+  },
+  // The war with the United States and Israel does not cover what Iran's own courts, police and security forces do to people in Iran.
+  // Attacks, attacks on ships and other property, and cases with another or no identified perpetrator keep the country's context.
+  Iran: {
+    linked: (r, ts) => ['Use of force between states', 'Air / drone / artillery strike', 'Destruction of property'].some((t) => ts.includes(t))
+      || r.actor_type !== 'state' || !/^(Iran|IRGC|Basij|Tehran)/.test(r.perpetrator || ''),
+    otherwise: {location: 'Iran', context: 'none', system: 'none', note: 'Iran has been in an international armed conflict with the United States and Israel since 28 Feb 2026, but nothing in the reports links this incident to it; human rights law applies (Iran is a party to the ICCPR)', unlinked: true}
   }
 };
 
@@ -103,6 +110,13 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
     const HR_WHY = {'Persecution & repression': 'Repression of speech, protest, association or a group was reported. This engages freedom of expression, assembly and association and non-discrimination (ICCPR, Arts 2, 19, 21, 22 and 26) and, where widespread or systematic, the crime against humanity of persecution (Rome Statute, Art. 7(1)(h)).',
       'Attacks on journalists': 'A journalist was reportedly targeted for their work. Human rights law protects freedom of expression and of the press (ICCPR, Art. 19) and, where a journalist is harmed, the right to life and security; the state must protect journalists and investigate (UN Security Council Resolution 2222 (2015)).',
       'Arbitrary detention & disappearance': 'Detention without due process or an enforced disappearance was reported, engaging the right to liberty and to a fair trial (ICCPR, Arts 9 and 14) and the Convention on Enforced Disappearance.'};
+    // the same for the other types, for incidents in a country at war that nothing links to that war (rows marked unlinked)
+    const UNLINKED_WHY = {...HR_WHY,
+      'Killing of civilians': 'People were reported killed or seriously hurt. Human rights law protects the right to life (ICCPR, Art. 6): state forces may use potentially lethal force only when strictly necessary to protect life, a death sentence is allowed only for the most serious crimes and after a fair trial, and the state must investigate killings.',
+      'Executions': 'An execution, a death sentence or an unlawful killing was reported. A death sentence may be imposed only for the most serious crimes, which means intentional killing and never drug offences, and only after a fair trial (ICCPR, Arts 6 and 14; UN Human Rights Committee, General Comment 36, para. 35).',
+      'Torture & ill-treatment': 'Torture or ill-treatment was reported. It is prohibited in all circumstances (ICCPR, Art. 7), and people in custody must be treated humanely (ICCPR, Art. 10).',
+      'Abduction & hostage-taking': 'People were reported taken or held against their will, engaging the right to liberty and security (ICCPR, Art. 9).',
+      'Children involved': 'Children are reported among those affected, so their special protection is added (ICCPR, Art. 24; Convention on the Rights of the Child).'};
     const pick = (t, ctx) => String(t || '').replace(/\[iac: ([^|\]]*)\|niac: ([^\]]*)\]/g, (m0, a, b) => ctx === 'iac' ? a : (ctx === 'niac' || ctx === 'contested') ? b : a + '; or in a non-international conflict ' + b.replace(/^; /, ''));
     const why = (r, rows, c, mode) => {
       const s = [];
@@ -116,12 +130,12 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       if (fact.length) s.push('Reported: ' + fact.join('; ') + '.');
       // a statement about children has no child victims of its own: say what it concerns instead
       const words = rows.some((x) => x.type === 'Statements & incitement');
-      rows.forEach((x) => { let w = mode === 'hr' && HR_WHY[x.type] ? HR_WHY[x.type] : x.why;
+      rows.forEach((x) => { let w = c.unlinked && UNLINKED_WHY[x.type] ? UNLINKED_WHY[x.type] : mode === 'hr' && HR_WHY[x.type] ? HR_WHY[x.type] : x.why;
         if (w && words && x.type === 'Children involved') w = w.replace('Children are reported among those affected', 'The statement concerns children');
         if (w) s.push(pick(w, c.context)); });
       if (c.maritime) s.push(SEA_WHY);
       const p = r.perpetrator ? (said ? 'The speaker, ' : 'The alleged perpetrator, ') + String(r.perpetrator).replace(/\.$/, '') + ',' : null;
-      if (r.actor_type === 'state') s.push((p || 'The alleged perpetrator') + ' is a state actor, ' + (c.actor || 'so that state’s human rights treaty obligations apply directly') + (c.actor ? '' : mode === 'hr' ? '.' : ', alongside IHL where there is an armed conflict.'));
+      if (r.actor_type === 'state') s.push((p || 'The alleged perpetrator') + ' is a state actor, ' + (c.actor || 'so that state’s human rights treaty obligations apply directly') + (c.actor ? '' : mode === 'hr' || c.unlinked ? '.' : ', alongside IHL where there is an armed conflict.'));
       else if (r.actor_type === 'non-state') s.push((p || 'The alleged perpetrator') + ' is a non-state actor. ' + VW_NONSTATE(c.context));
       else if (r.category === 'violation' && 'actor_type' in r) s.push('The perpetrator is not identified, which matters for attribution and for whether IHL governs the act.');
       if (c.context !== 'none' && mode !== 'hr') s.push('The Rome Statute provisions indicate which international crimes the facts could amount to; ICC jurisdiction depends on the state concerned.');
@@ -145,7 +159,7 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       const rows = ts.map((t) => T.get(t)).filter(Boolean)
         // the child-specific war crimes cover acts such as recruitment, not words
         .map((x) => x.type === 'Children involved' && ts.includes('Statements & incitement') ? {...x, icl: ''} : x);
-      const sc = VW_SCOPED[r.location], c = (sc && (ts.some((t) => sc.types.includes(t)) ? sc.conflict : sc.otherwise)) || C.get(r.location) || {context: 'unknown', system: 'none', note: 'Location not in the lookup: check context'};
+      const sc = VW_SCOPED[r.location], c = (sc && (sc.linked(r, ts) ? sc.conflict : sc.otherwise)) || C.get(r.location) || {context: 'unknown', system: 'none', note: 'Location not in the lookup: check context'};
       const mode = window.VWCivicMode(ts.filter((t) => t !== 'Children involved'), r.killed_min > 0 || r.killed_max > 0, r.actor_type, c.context);
       const cihl = group(uniq(rows.map((x) => x.cihl))), iac = uniq(rows.map((x) => x.iac)), niac = uniq(rows.map((x) => x.niac));
       const tRefs = c.context === 'iac' ? iac : (c.context === 'niac' || c.context === 'contested') ? niac : c.context === 'none' ? [] : [...iac, ...niac]; // contested = whether a NIAC exists
@@ -163,7 +177,7 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       const short = (a, n) => a.slice(0, n).join('; ') + (a.length > n ? ' …' : '');
       return {
         id: r.id, context: c.context, context_note: c.note || '', why: why(r, rows, c, mode), civic_mode: mode,
-        ihl_short: ihlOn ? [group(uniq(rows.map((x) => x.cihl)), 4)[0], group(tRefs, 4)[0]].filter(Boolean).join('; ') + cond : mode === 'hr' ? 'Not engaged (not linked to the hostilities)' : 'Not applicable (no armed conflict known)',
+        ihl_short: ihlOn ? [group(uniq(rows.map((x) => x.cihl)), 4)[0], group(tRefs, 4)[0]].filter(Boolean).join('; ') + cond : mode === 'hr' ? 'Not engaged (not linked to the hostilities)' : c.unlinked ? 'Not applicable (not linked to the armed conflict)' : 'Not applicable (no armed conflict known)',
         ihrl_short: short(ihrl, 2) || '—',
         regional_short: regional.length ? short(regional, 2) : 'No binding regional treaty',
         sea: c.maritime ? SEA.join('; ') : '',
@@ -263,7 +277,7 @@ window.VWLegalView = (() => {
       g.append(row, tip);
     }
     const d = node('details', 'legal-more'); d.append(node('summary', null, 'Full legal analysis'));
-    [['Use of force between states', force ? FORCE_LAW.join('; ') : ''], ['International humanitarian law (IHL)', L.ihl || (mode === 'hr' ? 'Not engaged: nothing in the reports links this to the hostilities, so human rights law governs' : 'Not applicable (no armed conflict known)')], ['International criminal law', L.icl], ['International human rights law', L.ihrl], ['Law of the sea', L.sea], ['Regional human rights law', L.regional]].forEach(([a, v]) => {
+    [['Use of force between states', force ? FORCE_LAW.join('; ') : ''], ['International humanitarian law (IHL)', L.ihl || (mode === 'hr' ? 'Not engaged: nothing in the reports links this to the hostilities, so human rights law governs' : /nothing in the reports links this incident/.test(L.context || '') ? 'Not applicable: nothing in the reports links this to the armed conflict, so human rights law governs' : 'Not applicable (no armed conflict known)')], ['International criminal law', L.icl], ['International human rights law', L.ihrl], ['Law of the sea', L.sea], ['Regional human rights law', L.regional]].forEach(([a, v]) => {
       if (!v) return; const x = node('div'); x.append(node('b', null, a)); const u = node('ul', 'refs'); String(v).split('; ').forEach((s) => u.append(node('li', null, s))); x.append(u); d.append(x); });
     if (L.why) { const x = node('div', 'why'); x.append(node('b', null, 'Why these frameworks')); x.append(node('p', null, L.why)); d.append(x); } else if (L.context) d.append(node('div', 'sub', L.context));
     g.append(d);
