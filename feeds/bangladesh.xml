@@ -6,7 +6,16 @@
 <description>New incidents reported in Bangladesh. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/bangladesh.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Mon, 28 Dec 2026 12:45:00 GMT</pubDate>
+<pubDate>Mon, 28 Dec 2026 20:30:16 GMT</pubDate>
+<item>
+<title>A Dhaka Post reporter says an expelled Chhatra Dal leader and associates beat him near Dhaka Medical College on the evening of 28 Dec and again inside Shahbagh Police Station, where he was handcuffed and police did not intervene; he links the attack to his reporting (Daily Star, Dhaka Tribune)</title>
+<link>https://violationswatch.org/#VW-2026-5851</link>
+<guid isPermaLink="false">VW-2026-5851</guid>
+<pubDate>Mon, 28 Dec 2026 20:30:16 GMT</pubDate>
+<category>Bangladesh</category>
+<category>Attacks on journalists</category>
+<description>Unverified lead (Medium priority). Dhaka (Shahbagh), Bangladesh. Types: Attacks on journalists. Alleged perpetrator: Expelled Jatiyatabadi Chhatra Dal leader and associates (accused); police allegedly failed to intervene. Reported casualties: 0 killed, 1 injured. Disputed or caveats: The accused says the reporter has Awami League ties and that he handed him over to police; police gave no immediate comment. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5851</description>
+</item>
 <item>
 <title>Two inmates are killed and guards injured as authorities put down unrest at Kushtia district jail on 28 Dec, where inmates, including detained Awami League activists, held seven guards hostage, set fire to parts of the prison and tried to escape (TBS)</title>
 <link>https://violationswatch.org/#VW-2026-5817</link>
@@ -574,16 +583,6 @@
 <category>Arbitrary detention &amp; disappearance</category>
 <category>Persecution &amp; repression</category>
 <description>Unverified lead (Medium priority). Gazipur, Dhaka Division, Bangladesh. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: Bangladesh police. Disputed or caveats: The Awami League and its student wing are banned under anti-terrorism law. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2546</description>
-</item>
-<item>
-<title>Police arrest two Awami League leaders in Mohammadpur, Dhaka, alleging they mobilised people for processions, funded rallies and kept contact with the party's central leaders (The Business Standard)</title>
-<link>https://violationswatch.org/#VW-2026-4196</link>
-<guid isPermaLink="false">VW-2026-4196</guid>
-<pubDate>Thu, 26 Nov 2026 16:05:00 GMT</pubDate>
-<category>Bangladesh</category>
-<category>Arbitrary detention &amp; disappearance</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (Medium priority). Dhaka, Dhaka Division, Bangladesh. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: Bangladesh police. Disputed or caveats: The Awami League and its affiliates are banned under anti-terrorism law; the allegations described concern political organising; charges not reported. Single source. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4196</description>
 </item>
 </channel>
 </rss>
