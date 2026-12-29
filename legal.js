@@ -274,6 +274,12 @@ window.VWLegalView = (() => {
     const law = mode === 'hr-first' ? 'human rights law and, only if the act is linked to an armed conflict, the laws of war' : civic && !war ? 'human rights law' : war ? 'the laws of war and human rights law' : maybe ? 'human rights law and, if there is an armed conflict, the laws of war' : 'human rights law';
     const g = node('div', 'legal');
     g.append(node('div', 'sub', 'What the law says (not a legal finding)'));
+    // A statement that only defends a war or an army's conduct: the entry's own note decides. Unless that note says the
+    // words "may amount to incitement", the panel does not suggest it either, and lists no crimes or treaty articles.
+    if (types.length === 1 && types[0] === 'Statements & incitement' && !/may amount to incitement/i.test(r.disputed || '')) {
+      g.append(node('p', 'plain', 'This entry records a public statement, not an attack. It does not suggest that the statement itself broke the law.'));
+      return g;
+    }
     if (force) {
       g.append(node('p', 'plain', 'The UN Charter bans a state from using force against another state, with two exceptions: self-defence if an armed attack occurs, or authorisation by the Security Council. If the reports are accurate, this could breach that ban unless one of them applies.'));
       const b = basis(r.disputed);
