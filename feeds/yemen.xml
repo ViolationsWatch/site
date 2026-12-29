@@ -6,7 +6,18 @@
 <description>New incidents reported in Yemen. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/yemen.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Mon, 28 Dec 2026 16:09:01 GMT</pubDate>
+<pubDate>Mon, 28 Dec 2026 18:05:49 GMT</pubDate>
+<item>
+<title>Houthi-run media say a Saudi air strike in al-Hawban, Taiz, killed Abdulqawi Mohammed al-Junaid, deputy director of the (Houthi-run) Taiz media office, while he was documenting what they call enemy crimes (28 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-5857</link>
+<guid isPermaLink="false">VW-2026-5857</guid>
+<pubDate>Mon, 28 Dec 2026 18:05:49 GMT</pubDate>
+<category>Yemen</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<category>Attacks on journalists</category>
+<description>Unverified lead (Medium priority). al-Hawban, Taiz, Yemen. Types: Killing of civilians, Air / drone / artillery strike, Attacks on journalists. Alleged perpetrator: Saudi-led coalition (per Houthi-run media). Reported casualties: 1 killed. Disputed or caveats: Reported by one side only: Houthi-run media (relayed by a pro-Houthi Telegram channel); no independent confirmation. He worked for a Houthi-run government media office; his civilian status is not independently established. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5857</description>
+</item>
 <item>
 <title>Houthi-aligned channels and the Houthi-run Saba agency say a Saudi air strike on workers in the coastal city of al-Mokha, western Taiz, on 28 Dec kills three and wounds 11, and that aircraft then targeted rescuers</title>
 <link>https://violationswatch.org/#VW-2026-5809</link>
@@ -583,15 +594,6 @@
 <category>Air / drone / artillery strike</category>
 <category>Indiscriminate attacks</category>
 <description>Unverified lead (Medium priority). Saber and al-Misrakh districts, Taiz, Yemen. Types: Air / drone / artillery strike, Indiscriminate attacks. Alleged perpetrator: Houthis (Ansar Allah). Disputed or caveats: Single source: Yemen Monitor (outlet close to Yemen's internationally recognised government, a party to the war); no casualty figures given. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4877</description>
-</item>
-<item>
-<title>Six civilians from one family, including children, one in critical condition, are injured when a Houthi projectile hits a house in Taiz on 15 Dec; government Saba calls it a drone attack, Yemen Monitor a malfunctioning ballistic missile</title>
-<link>https://violationswatch.org/#VW-2026-4878</link>
-<guid isPermaLink="false">VW-2026-4878</guid>
-<pubDate>Tue, 15 Dec 2026 19:30:23 GMT</pubDate>
-<category>Yemen</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Taiz, Yemen. Types: Air / drone / artillery strike. Alleged perpetrator: Houthis (Ansar Allah). Reported casualties: 6 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Reported by one side only: government Saba agency and Yemen Monitor (close to the internationally recognised government); accounts differ on the weapon (drone vs malfunctioning ballistic missile). 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4878</description>
 </item>
 </channel>
 </rss>

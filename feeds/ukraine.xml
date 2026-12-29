@@ -6,7 +6,27 @@
 <description>New incidents reported in Ukraine. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/ukraine.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Mon, 28 Dec 2026 17:25:00 GMT</pubDate>
+<pubDate>Mon, 28 Dec 2026 19:53:00 GMT</pubDate>
+<item>
+<title>Russian Geran drone strike on Izium, Kharkiv Oblast, on the evening of 28 Dec kills a 46-year-old woman and injures two women aged 40 and 74, Ukrainian officials say (Censor.NET)</title>
+<link>https://violationswatch.org/#VW-2026-5841</link>
+<guid isPermaLink="false">VW-2026-5841</guid>
+<pubDate>Mon, 28 Dec 2026 19:53:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Izium, Kharkiv Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 2 injured. Disputed or caveats: Account of Ukrainian officials; Russia has not commented. The earlier attacks on Izium on 27 Dec are VW-2026-5719. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5841</description>
+</item>
+<item>
+<title>Russian drone strikes on Shostka, Sumy Oblast, on 28 Dec kill three civilians, a woman aged 52 and two men; one drone hit directly in front of a shelter entrance at a civilian infrastructure site and four people were rescued from rubble, the regional governor and State Emergency Service say</title>
+<link>https://violationswatch.org/#VW-2026-5837</link>
+<guid isPermaLink="false">VW-2026-5837</guid>
+<pubDate>Mon, 28 Dec 2026 18:00:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (High priority). Shostka, Sumy Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 3 killed. Disputed or caveats: Account of Ukrainian officials (Sumy regional governor Oleh Hryhorov, State Emergency Service); Russia has not commented. The number of injured is not given. 10 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5837</description>
+</item>
 <item>
 <title>Russian forces remove about 33 residents from the occupied Kinburn Spit, Mykolaiv Oblast, on the night of 27 Dec and take them to the occupied Skadovsk area, where they are reportedly held by the FSB, after Ukraine delivered aid to them by drone (NV)</title>
 <link>https://violationswatch.org/#VW-2026-5798</link>
@@ -575,26 +595,6 @@
 <category>Air / drone / artillery strike</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (Medium priority). Donetsk Oblast, Ukraine. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Russian armed forces. Reported casualties: 2 killed, 8 injured. Disputed or caveats: Regional authorities' round-up; towns not given in the summary; may overlap VW-2026-5346 (Sloviansk). Russia generally denies targeting civilians. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5381</description>
-</item>
-<item>
-<title>Nearly three hours of Russian strikes on Zaporizhzhia on the evening of 22 Dec kill six people and injure nine, including a child, the State Emergency Service says; strikes hit the Voznesenivskyi district, an FPV drone kills a 55-year-old woman in her flat, and a Red Cross building, homes and cars are damaged</title>
-<link>https://violationswatch.org/#VW-2026-5377</link>
-<guid isPermaLink="false">VW-2026-5377</guid>
-<pubDate>Tue, 22 Dec 2026 19:24:25 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Zaporizhzhia, Zaporizhzhia Oblast, Ukraine. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Russian armed forces. Reported casualties: 6-7 killed, 9 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Ukrainian State Emergency Service and regional administration accounts; about 60,000 customers lost power. Separate from the daytime strikes of 22 Dec (VW-2026-5342). Russia generally denies targeting civilians. 13 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5377</description>
-</item>
-<item>
-<title>Russian guided aerial bombs strike a residential area of Izium, Kharkiv Oblast, on 22 Dec, killing one person and destroying houses, the State Emergency Service says</title>
-<link>https://violationswatch.org/#VW-2026-5379</link>
-<guid isPermaLink="false">VW-2026-5379</guid>
-<pubDate>Tue, 22 Dec 2026 19:14:00 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Izium, Kharkiv Oblast, Ukraine. Types: Air / drone / artillery strike, Killing of civilians. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed. Disputed or caveats: Ukrainian State Emergency Service account; Russia generally denies targeting civilians. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5379</description>
 </item>
 </channel>
 </rss>

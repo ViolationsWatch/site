@@ -6,7 +6,17 @@
 <description>New incidents reported in Myanmar. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/myanmar.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sun, 27 Dec 2026 16:21:36 GMT</pubDate>
+<pubDate>Tue, 29 Dec 2026 03:24:17 GMT</pubDate>
+<item>
+<title>The Arakan Army is reportedly demolishing homes of Rohingya families who fled to Bangladesh in 2017 in Padein village tract, southern Maungdaw Township, Rakhine State, and taking away the salvaged materials, residents say (Rohingya Khobor, 28 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-5850</link>
+<guid isPermaLink="false">VW-2026-5850</guid>
+<pubDate>Tue, 29 Dec 2026 03:24:17 GMT</pubDate>
+<category>Myanmar</category>
+<category>Destruction of property</category>
+<category>Forced displacement</category>
+<description>Unverified lead (Medium priority). Padein village tract (Maungdaw), Rakhine State, Myanmar. Types: Destruction of property, Forced displacement. Alleged perpetrator: Arakan Army. Disputed or caveats: Single source: Rohingya Khobor (Rohingya community outlet), citing residents; no Arakan Army comment and no other report found. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5850</description>
+</item>
 <item>
 <title>Landmine explosion in the 4-Mile area of Maungdaw Township, Rakhine State, Myanmar, at about 1 pm on 27 Dec injures eight Rohingya, including five children aged 6 to 15 (Rohingya Khobor)</title>
 <link>https://violationswatch.org/#VW-2026-5736</link>
@@ -589,16 +599,6 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Critical priority). In Yone (Inyone) village, Sinbaungwe Township, Magway Region, Myanmar. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Myanmar military. Reported casualties: 30-45 killed, 21+ injured. Grave violations against children: Killing and maiming, Attacks on schools and hospitals. Disputed or caveats: Death toll differs: at least 18 (Myanmar Now) vs over 40 (Narinjara); number of children killed unclear. Reuters, DVB and UCA News, citing the NUG: about 20 civilians and nine PDF fighters were among the dead. The military said it targeted a PDF graduation ceremony and denied civilian casualties (The Irrawaddy, UCA News). The Irrawaddy reports 21 seriously injured, per the NUG. 65 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2527</description>
-</item>
-<item>
-<title>Myanmar military airstrikes in Hpapun and Palaw kill two and injure six, including a one-year-old child (Mizzima)</title>
-<link>https://violationswatch.org/#VW-2026-2532</link>
-<guid isPermaLink="false">VW-2026-2532</guid>
-<pubDate>Fri, 27 Nov 2026 05:27:17 GMT</pubDate>
-<category>Myanmar</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Lu Thaw Township (Hpapun), Myanmar. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Myanmar military. Reported casualties: 2 killed, 6 injured. Grave violations against children: Killing and maiming, Attacks on schools and hospitals. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2532</description>
 </item>
 </channel>
 </rss>
