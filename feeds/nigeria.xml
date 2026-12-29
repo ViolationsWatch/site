@@ -6,7 +6,16 @@
 <description>New incidents reported in Nigeria. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/nigeria.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Mon, 28 Dec 2026 21:06:45 GMT</pubDate>
+<pubDate>Tue, 29 Dec 2026 11:38:42 GMT</pubDate>
+<item>
+<title>Gunmen kill a COCIN assistant pastor as he returns from his farm in Wang village, Mbar, Bokkos LGA, Plateau State, Nigeria (Vanguard, 29 Dec); a local post blames Fulani militants</title>
+<link>https://violationswatch.org/#VW-2026-5886</link>
+<guid isPermaLink="false">VW-2026-5886</guid>
+<pubDate>Tue, 29 Dec 2026 11:38:42 GMT</pubDate>
+<category>Nigeria</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (Medium priority). Wang (Bokkos), Plateau, Nigeria. Types: Killing of civilians. Alleged perpetrator: unidentified gunmen (a local post blames armed Fulani herders). Reported casualties: 1 killed. Disputed or caveats: Attribution to Fulani militants comes from a single Facebook post; Vanguard says only 'armed men'. Date from the post ('yesterday'). 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5886</description>
+</item>
 <item>
 <title>Suspected bandits kill two people and abduct seven, including a bride and two of her friends, in an attack on Mai Iyali community, Goronyo LGA, Sokoto State, a resident tells Daily Trust</title>
 <link>https://violationswatch.org/#VW-2026-5844</link>
@@ -560,16 +569,6 @@
 <category>Nigeria</category>
 <category>Abduction &amp; hostage-taking</category>
 <description>Unverified lead (High priority). Andami Ward (Karim-Lamido), Taraba, Nigeria. Types: Abduction &amp; hostage-taking. Alleged perpetrator: Armed bandits. Reported casualties: 1+ killed. Grave violations against children: Abduction. Disputed or caveats: Attacks between 3 and 9 Dec on Ndela, Ligiri, Pah and other communities of Andami Ward; police (ASP Victor Msheizah) confirmed the corporal's killing. Residents mention other deaths without figures and blame illegal miners displaced from Plateau and Bauchi states. Split from VW-2026-4584 (the same reports cover a separate Zamfara abduction). 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4911</description>
-</item>
-<item>
-<title>Nigerian authorities pursue a cybercrime case against two radio journalists, with revised bail conditions requiring senior civil servants as sureties (Premium Times)</title>
-<link>https://violationswatch.org/#VW-2026-4462</link>
-<guid isPermaLink="false">VW-2026-4462</guid>
-<pubDate>Thu, 10 Dec 2026 10:17:12 GMT</pubDate>
-<category>Nigeria</category>
-<category>Attacks on journalists</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (Medium priority). Nigeria. Types: Attacks on journalists, Persecution &amp; repression. Alleged perpetrator: Nigerian authorities. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4462</description>
 </item>
 </channel>
 </rss>
