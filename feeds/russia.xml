@@ -6,7 +6,17 @@
 <description>New incidents reported in Russia. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/russia.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Tue, 29 Dec 2026 11:07:36 GMT</pubDate>
+<pubDate>Wed, 30 Dec 2026 10:57:54 GMT</pubDate>
+<item>
+<title>Ukrainian strike on the town of Lgov, Kursk Oblast, Russia, kills 10 people and injures 27, the Kursk governor says; Anadolu reports eight of the dead were civilians and two police officers (Ukrainska Pravda, Anadolu, 30 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-5948</link>
+<guid isPermaLink="false">VW-2026-5948</guid>
+<pubDate>Wed, 30 Dec 2026 10:57:54 GMT</pubDate>
+<category>Russia</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Lgov, Kursk Oblast, Russia. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Ukrainian armed forces (per the Kursk governor). Reported casualties: 10 killed, 20-29 injured. Disputed or caveats: Reported by one side only: the Russian-appointed Kursk governor, relayed by Ukrainska Pravda and Anadolu; no independent confirmation. Ukrainian forces had not commented. Figures differ (more than 20 to 27 injured; a Russian health ministry aide says 29 injured were taken to hospital). Exact date and weapon not stated. 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5948</description>
+</item>
 <item>
 <title>Moscow magistrate fines satirical blogger Dmitry Purkin ('Ded Arkhimed') 5,000 roubles over posts about Ukrainian drone attacks on Moscow and St Petersburg, the Moscow courts say (Meduza, OVD-Info)</title>
 <link>https://violationswatch.org/#VW-2026-5895</link>
@@ -562,15 +572,6 @@
 <category>Attacks on journalists</category>
 <category>Arbitrary detention &amp; disappearance</category>
 <description>Unverified lead (Medium priority). Sakhalin, Russia. Types: Attacks on journalists, Arbitrary detention &amp; disappearance. Alleged perpetrator: Russian judiciary. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4466</description>
-</item>
-<item>
-<title>Police in Vladimir Oblast question residents who recorded video appeals to Putin before his 'Direct Line'; officers planned a protocol against a village head for organising an unauthorised rally, then dropped it (Novaya Gazeta Europe, The Moscow Times)</title>
-<link>https://violationswatch.org/#VW-2026-4458</link>
-<guid isPermaLink="false">VW-2026-4458</guid>
-<pubDate>Thu, 10 Dec 2026 10:26:58 GMT</pubDate>
-<category>Russia</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (Low priority). Vladimir Oblast, Russia. Types: Persecution &amp; repression. Alleged perpetrator: Russian police. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4458</description>
 </item>
 </channel>
 </rss>
