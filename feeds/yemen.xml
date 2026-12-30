@@ -6,7 +6,16 @@
 <description>New incidents reported in Yemen. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/yemen.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Tue, 29 Dec 2026 20:56:40 GMT</pubDate>
+<pubDate>Tue, 29 Dec 2026 21:48:24 GMT</pubDate>
+<item>
+<title>Houthi members storm a family home in al-Dharafa village, Ibb governorate, Yemen, killing the wife of one of their fighters and injuring his sister hours after his burial (Yemen TV)</title>
+<link>https://violationswatch.org/#VW-2026-5939</link>
+<guid isPermaLink="false">VW-2026-5939</guid>
+<pubDate>Tue, 29 Dec 2026 21:48:24 GMT</pubDate>
+<category>Yemen</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (Medium priority). al-Dharafa (al-Sayani district), Ibb, Yemen. Types: Killing of civilians. Alleged perpetrator: Houthi (Ansar Allah) gunmen. Reported casualties: 1 killed, 1 injured. Disputed or caveats: Reported by one side only: anti-Houthi outlets (Yemen TV, Yemen Window) citing unnamed local sources; no independent confirmation. The shooting reportedly followed a dispute at a Houthi fighter's funeral; no Houthi response. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5939</description>
+</item>
 <item>
 <title>Houthi sniper fire and shelling on residential neighbourhoods of Taiz city and its countryside kill two civilians and injure seven, the governorate's local authority says (Anadolu, 29 Dec)</title>
 <link>https://violationswatch.org/#VW-2026-5913</link>
@@ -15,7 +24,7 @@
 <category>Yemen</category>
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Taiz, Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Houthi forces (Ansar Allah). Reported casualties: 2 killed, 7 injured. Disputed or caveats: Reported by one side only: the Taiz local authority (part of the internationally recognised government, a party to the war), relayed by Anadolu; no independent confirmation. Exact date and places not given in the reports. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5913</description>
+<description>Unverified lead (High priority). Taiz, Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Houthi forces (Ansar Allah). Reported casualties: 2 killed, 7 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Reported by one side only: the Taiz local authority (part of the internationally recognised government, a party to the war), relayed by Anadolu; no independent confirmation. Exact date and places not given in the reports. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5913</description>
 </item>
 <item>
 <title>Two children abducted from outside their home in Sanaa and forcibly taken to front lines in Marib have returned, revealing that Houthi supervisors lure children from residential neighbourhoods to the fronts, NewsYemen reports</title>
@@ -584,15 +593,6 @@
 <category>Yemen</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Medium priority). al-Dhaher, Saada, Yemen. Types: Air / drone / artillery strike. Alleged perpetrator: Saudi armed forces (per Saba). Reported casualties: 1 injured. Disputed or caveats: Reported by one side only: Houthi-run Saba news agency; no independent confirmation. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4923</description>
-</item>
-<item>
-<title>Houthi drone strike on a football pitch in Taiz injures 10 people, reported as children; the Yemeni government says 52 children have been killed and 188 injured in Taiz since August (Al Jazeera)</title>
-<link>https://violationswatch.org/#VW-2026-4919</link>
-<guid isPermaLink="false">VW-2026-4919</guid>
-<pubDate>Wed, 16 Dec 2026 11:46:45 GMT</pubDate>
-<category>Yemen</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Bir Basha (al-Andalus), Taiz, Yemen. Types: Air / drone / artillery strike. Alleged perpetrator: Houthi forces (Ansar Allah). Reported casualties: 10 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Casualty figures come from local Taiz authorities (government side) and the Taiz Office of Siege Affairs; Al-Monitor, citing pro-government Taiz Time, gave an early count of six injured. The 52 children killed and 188 injured since August are a period total from the government information minister, not this incident's toll. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4919</description>
 </item>
 </channel>
 </rss>
