@@ -340,7 +340,7 @@
    "made": "Front-line duties such as shooting down drones, after one or two weeks of training",
    "leave": "Not stated clearly. Contracts were reportedly in Russian",
    "refuse": "Some say they were threatened with being shot if they retreated",
-   "says": "Relatives, the Pavena Foundation and Thailand's foreign minister. Russia says recruiting Thais is not its policy, and some reportedly went willingly"
+   "says": "Relatives, the Pavena Foundation and Thailand's foreign minister, who says some were misled but many went willingly. Russia says recruiting Thais is not its policy"
   },
   "VW-2026-5613": {
    "how": "Workers were allegedly drawn in by fake job offers, and their documents were taken",
@@ -781,13 +781,13 @@
    "says": "Survivors, two rights activists and the group Anat, in a Guardian investigation reported by Ynet and YDH. Syria's government denies the abductions and says most of the women left by choice"
   },
   "VW-2026-5942": {
-   "how": "Offers of factory or building work at $2,000 to $5,000 a month, a Burundian rights group says. Many paid for their own travel",
+   "how": "Offers of factory or building work at $2,000 to $5,000 a month, a Burundian rights group says. The foreign minister describes offers of driver and mechanic jobs. Many paid for their own travel",
    "control": "Recruiters first, then Russia's armed forces, according to the rights group. Ukrainian intelligence names a recruitment service called Iron Group",
    "made": "Service in Russia's army, the rights group says, after signing papers written only in Russian",
    "leave": "Passports were taken on arrival in Russia, the rights group says",
    "property": "Ukrainian intelligence says one man's pay went to the account of a person described as his trusted representative",
    "age": "No. The rights group gives ages of 18 to 32",
-   "says": "The Burundian group ONLCT, reported by RFI, and Ukrainian intelligence, which speaks for one side in the war. No response from the accused is reported"
+   "says": "Burundi's foreign minister, the Burundian group ONLCT, reported by RFI, and Ukrainian intelligence, which speaks for one side in the war. No response from the accused is reported"
   },
   "VW-2026-5943": {
    "control": "VK Garment ran the factory. The workers say Tesco's buying and audit policies helped cause the conditions or failed to prevent them",
@@ -822,6 +822,14 @@
    "long": "About two months, according to the report",
    "age": "Yes. Two were 16 and out of school",
    "says": "A local news report of an inspection on 29 December 2026. No response from the shops is reported"
+  },
+  "VW-2026-5947": {
+   "how": "Agents and agencies posing as legitimate businesses approved by the government, the UN Commission says. They arranged visas and tickets and sometimes travelled with groups",
+   "control": "Recruiting agents first, then Russia's armed forces, according to the Commission",
+   "made": "Dangerous tasks on the front line in Ukraine, the Commission says, after being forced to sign army contracts written in Russian",
+   "leave": "One account describes a passport being taken before the contract was signed. The Commission calls for everyone trafficked to be discharged",
+   "age": "No. The victims were men aged 18 to 60, according to Prothom Alo's account of the report",
+   "says": "The UN Commission of Inquiry on Ukraine. Russia does not recognise the Commission and says its findings rest on fabricated data"
   }
  },
  "places": {
@@ -2240,6 +2248,17 @@
     "date": "2026-03-04",
     "note": "A hearing before a judge in Cúcuta about violence in January to April 2025, so not about these four adolescents. The accused rejected the charges.",
     "archived": "https://web.archive.org/web/20261226215509/https://www.infobae.com/colombia/2026/03/04/fiscalia-imputo-cargos-a-cabecillas-de-las-disidencias-por-violencia-en-el-catatumbo-ordenes-de-captura-estaban-suspendidas/"
+   }
+  ],
+  "VW-2026-5947": [
+   {
+    "kind": "un",
+    "relation": "same",
+    "title": "UN Commission of Inquiry on Ukraine: the findings on trafficking",
+    "url": "https://www.ohchr.org/en/press-releases/2026/10/russian-authorities-committed-crimes-against-humanity-through-attacks",
+    "date": "2026-10-26",
+    "note": "The Commission concluded that Russian authorities trafficked men from 29 countries into their armed forces. It is a UN investigation, not a court. Russia rejects it.",
+    "archived": "https://web.archive.org/web/20261230072602/https://www.ohchr.org/en/press-releases/2026/10/russian-authorities-committed-crimes-against-humanity-through-attacks"
    }
   ]
  }
