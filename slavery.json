@@ -770,6 +770,58 @@
    "control": "Not established. One of the two men arrested is charged with pimping and pandering, according to the district attorney",
    "made": "Commercial sex, advertised online, according to the district attorney",
    "says": "The San Diego County District Attorney. No response from the two men is reported"
+  },
+  "VW-2026-5941": {
+   "how": "One survivor says a man she knew as a customer forced her into a car at gunpoint",
+   "control": "Armed men. Activists say most are militia members or people linked to them, and one survivor says her captor told her that he worked for the new government",
+   "made": "Rape in captivity, according to survivors. Rights groups say many of the women who came back described sexual slavery",
+   "leave": "One survivor says she was locked in a dark room and fed once a day until rights groups pressed for her release",
+   "property": "One survivor says her captor told her that she was now his property",
+   "long": "About two months in one case, followed by almost a month held by the authorities, according to the survivor",
+   "says": "Survivors, two rights activists and the group Anat, in a Guardian investigation reported by Ynet and YDH. Syria's government denies the abductions and says most of the women left by choice"
+  },
+  "VW-2026-5942": {
+   "how": "Offers of factory or building work at $2,000 to $5,000 a month, a Burundian rights group says. Many paid for their own travel",
+   "control": "Recruiters first, then Russia's armed forces, according to the rights group. Ukrainian intelligence names a recruitment service called Iron Group",
+   "made": "Service in Russia's army, the rights group says, after signing papers written only in Russian",
+   "leave": "Passports were taken on arrival in Russia, the rights group says",
+   "property": "Ukrainian intelligence says one man's pay went to the account of a person described as his trusted representative",
+   "age": "No. The rights group gives ages of 18 to 32",
+   "says": "The Burundian group ONLCT, reported by RFI, and Ukrainian intelligence, which speaks for one side in the war. No response from the accused is reported"
+  },
+  "VW-2026-5943": {
+   "control": "VK Garment ran the factory. The workers say Tesco's buying and audit policies helped cause the conditions or failed to prevent them",
+   "made": "Sewing clothes for Tesco's F&F range for up to 99 hours a week, sometimes through the night, for no more than £4 a day, the workers say",
+   "leave": "The workers say managers controlled their work permits. No lock-in is reported",
+   "property": "Rent, social security and work permit fees were taken from their pay, the workers say",
+   "long": "Between 2017 and 2020",
+   "says": "The workers and their lawyers. Tesco denies liability and points out that the ruling makes no finding on the claims. No response from VK Garment is reported"
+  },
+  "VW-2026-5944": {
+   "how": "Prosecutors allege that the group used people's religious beliefs to recruit them",
+   "control": "Alleged members of the religious group Lev Tahor, according to Mexican federal prosecutors",
+   "made": "Forced labour, forced marriage and practices similar to slavery, prosecutors allege",
+   "leave": "Prosecutors allege that people were held and housed by the group. Whether they could leave is not described",
+   "long": "Prosecutors say the group has been active since at least 1996",
+   "age": "Yes. Children in the group's custody were removed by the authorities in Tapachula in 2022",
+   "says": "Mexico's federal prosecutors. The man is presumed innocent, and no response from him or the group is reported"
+  },
+  "VW-2026-5945": {
+   "how": "False job adverts on social media, according to the TT news agency",
+   "control": "Four people now charged with trafficking, and a fifth still sought, according to investigators",
+   "made": "Online scams, according to a source who spoke to AFP. Investigators say the targets were in Indonesia",
+   "leave": "They were held against their will in a house in very cramped conditions, investigators say",
+   "long": "Not stated. Investigators say the group arrived in June and was raided in September 2026",
+   "age": "No. All 39 are reported to be adults",
+   "says": "Papua New Guinea police and a source who spoke to AFP. No response from the accused is reported"
+  },
+  "VW-2026-5946": {
+   "how": "They were hired to restock shelves in three shops, the report says",
+   "control": "The shops' operators, who are not named",
+   "made": "Restocking goods. They were housed in unhealthy lodgings with food infested by insects, the report says",
+   "long": "About two months, according to the report",
+   "age": "Yes. Two were 16 and out of school",
+   "says": "A local news report of an inspection on 29 December 2026. No response from the shops is reported"
   }
  },
  "places": {
@@ -1339,6 +1391,13 @@
    "lat": 36.27,
    "lon": -95.85,
    "precision": "town"
+  },
+  "burundi": {
+   "name": "Burundi",
+   "country": "Burundi",
+   "lat": -3.37,
+   "lon": 29.92,
+   "precision": "country"
   }
  },
  "routes": {
@@ -1918,6 +1977,21 @@
    ],
    "text": "From China through Mexico, New York City, Oklahoma City and Tulsa to Owasso, according to investigators",
    "source": "KFOR and News 9"
+  },
+  "VW-2026-5942": {
+   "title": "Burundi to Russia, then the front",
+   "legs": [
+    [
+     "burundi",
+     "russia"
+    ],
+    [
+     "russia",
+     "front"
+    ]
+   ],
+   "text": "From Burundi to Russia, and for some on to the fighting in Ukraine. The reports do not name the stops between",
+   "source": "RFI, via AllAfrica, and Censor.NET"
   }
  },
  "records": {
