@@ -6,7 +6,25 @@
 <description>New incidents reported in Ukraine. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/ukraine.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 30 Dec 2026 15:55:49 GMT</pubDate>
+<pubDate>Wed, 30 Dec 2026 19:09:44 GMT</pubDate>
+<item>
+<title>Russian drone strikes an apartment in central Kherson at about 8:20 pm on 30 Dec, critically injuring a 12-day-old baby girl and injuring three adults, including her mother and an emergency responder, the regional military administration says (Kyiv Independent, Ukrinform, Ukrayinska Pravda)</title>
+<link>https://violationswatch.org/#VW-2026-5990</link>
+<guid isPermaLink="false">VW-2026-5990</guid>
+<pubDate>Wed, 30 Dec 2026 19:09:44 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (High priority). Kherson, Kherson Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 0 killed, 4 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Reported by Ukrainian officials (Kherson regional military administration head Oleksandr Prokudin), relayed by Ukrainian and international outlets; no independent confirmation of the casualty figures. The baby suffered a blast injury and an open traumatic brain injury, the governor says. 6 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5990</description>
+</item>
+<item>
+<title>Russian FPV drone strikes a civilian minibus in Sloviansk, Donetsk Oblast, on 30 Dec, injuring five people, a 65-year-old man and four women aged 43 to 73, the prosecutor's office says (Ukrinform, LB.ua, Radio Svoboda)</title>
+<link>https://violationswatch.org/#VW-2026-5994</link>
+<guid isPermaLink="false">VW-2026-5994</guid>
+<pubDate>Wed, 30 Dec 2026 17:40:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Sloviansk, Donetsk Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 0 killed, 5 injured. Disputed or caveats: Reported by Ukrainian officials (prosecutor's office), relayed by Ukrainian outlets; no independent confirmation. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5994</description>
+</item>
 <item>
 <title>Russian drone strike on the village of Dudchany, Beryslav district, Kherson Oblast, at about 16:55 on 30 Dec kills a 67-year-old man who was outside, the regional prosecutor's office says (MOST, LB.ua)</title>
 <link>https://violationswatch.org/#VW-2026-5962</link>
@@ -15,7 +33,7 @@
 <category>Ukraine</category>
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Dudchany, Kherson Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 0 injured. Disputed or caveats: Reported by Ukrainian officials, relayed by Ukrainian outlets; no independent confirmation of the casualty figures. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5962</description>
+<description>Unverified lead (Medium priority). Dudchany, Kherson Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 1 injured. Disputed or caveats: Reported by Ukrainian officials, relayed by Ukrainian outlets; no independent confirmation of the casualty figures. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5962</description>
 </item>
 <item>
 <title>Russian artillery and drone attacks on Kherson, Komyshany, Bilozerka and Novovorontsovka on 30 Dec injure seven civilians, including a municipal worker in Kherson, and damage a medical facility near a market and several vehicles, the Kherson regional prosecutor's office says (MOST, Ukrainska Pravda)</title>
@@ -206,7 +224,7 @@
 <category>Ukraine</category>
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (High priority). Zaporizhzhia (Dniprovskyi district), Zaporizhzhia Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 2 killed, 7 injured. Disputed or caveats: Reported by Ukrainian officials (regional administration), relayed by Ukrainian outlets; no independent confirmation. Some city-wide reports (Ukrayinska Pravda, Al Jazeera) give three killed for the morning strikes on both districts; the later dormitory strike is a separate incident. 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5876</description>
+<description>Unverified lead (High priority). Zaporizhzhia (Dniprovskyi district), Zaporizhzhia Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 2 killed, 7 injured. Disputed or caveats: Reported by Ukrainian officials (regional administration), relayed by Ukrainian outlets; no independent confirmation. Some city-wide reports (Ukrayinska Pravda, Al Jazeera) give three killed for the morning strikes on both districts; the later dormitory strike is a separate incident. 8 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5876</description>
 </item>
 <item>
 <title>Russian drone attack on Kirovohrad Oblast on the night of 29 Dec injures one person and damages an infrastructure facility and houses, the State Emergency Service and regional authorities say (Censor.NET, LB.ua, Radio Svoboda)</title>
@@ -569,26 +587,6 @@
 <category>Air / drone / artillery strike</category>
 <category>Destruction of property</category>
 <description>Unverified lead (Medium priority). Ternopil, Ternopil Oblast, Ukraine. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian armed forces. Reported casualties: 1 injured. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5621</description>
-</item>
-<item>
-<title>Russian forces carry out 631 strikes on 41 settlements in Zaporizhzhia Oblast over the day to 26 Dec, during the Christmas truce, killing an elderly woman and injuring two men, regional authorities say</title>
-<link>https://violationswatch.org/#VW-2026-5619</link>
-<guid isPermaLink="false">VW-2026-5619</guid>
-<pubDate>Sat, 26 Dec 2026 05:13:00 GMT</pubDate>
-<category>Ukraine</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Zaporizhzhia Oblast, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 2 injured. Disputed or caveats: Daily figures from Ukraine's regional administration. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5619</description>
-</item>
-<item>
-<title>Russian ballistic missile attacks on Kyiv shortly after the Christmas truce ended late on 25 Dec kill one person and injure 13, hit an infrastructure facility, cutting water to part of the city, and damage a five-storey residential building</title>
-<link>https://violationswatch.org/#VW-2026-5590</link>
-<guid isPermaLink="false">VW-2026-5590</guid>
-<pubDate>Fri, 25 Dec 2026 22:08:00 GMT</pubDate>
-<category>Ukraine</category>
-<category>Air / drone / artillery strike</category>
-<category>Destruction of property</category>
-<description>Unverified lead (Critical priority). Kyiv, Ukraine. Types: Air / drone / artillery strike, Destruction of property. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 13 injured. Disputed or caveats: Figures from the Kyiv City Military Administration and the mayor; Russia's Ministry of Defence said its forces hit a combined heat and power plant in the city that it claimed supplied the Ukrainian military (per Al Jazeera). The strikes came early on 26 Dec local time, about an hour after the truce expired at 23:01 Kyiv time on 25 Dec. 38 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5590</description>
 </item>
 </channel>
 </rss>

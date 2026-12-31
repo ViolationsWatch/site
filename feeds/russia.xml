@@ -6,16 +6,35 @@
 <description>New incidents reported in Russia. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/russia.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Wed, 30 Dec 2026 10:57:54 GMT</pubDate>
+<pubDate>Wed, 30 Dec 2026 23:20:00 GMT</pubDate>
 <item>
-<title>Ukrainian strike on the town of Lgov, Kursk Oblast, Russia, kills 10 people and injures 27, the Kursk governor says; Anadolu reports eight of the dead were civilians and two police officers (Ukrainska Pravda, Anadolu, 30 Dec)</title>
+<title>Debris from a drone attack falls in Seversky district, Krasnodar Krai, Russia, damaging private homes and injuring a local resident (Caucasian Knot, 30 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-5998</link>
+<guid isPermaLink="false">VW-2026-5998</guid>
+<pubDate>Wed, 30 Dec 2026 23:20:00 GMT</pubDate>
+<category>Russia</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Seversky district, Krasnodar Krai, Russia. Types: Air / drone / artillery strike. Alleged perpetrator: Ukrainian armed forces (implied). Reported casualties: 1 injured. Disputed or caveats: Single source: Caucasian Knot, relaying regional authorities; the attacker is not named in the summary (Ukrainian drone attacks implied). Whether the drone was shot down over the district is not stated. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5998</description>
+</item>
+<item>
+<title>Moscow's Meshchansky District Court fines journalist Leonid Parfenov 15,000 rubles for 'participating in an undesirable organisation' over his appearance on a Meduza podcast (Meduza, 30 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-6002</link>
+<guid isPermaLink="false">VW-2026-6002</guid>
+<pubDate>Wed, 30 Dec 2026 19:46:39 GMT</pubDate>
+<category>Russia</category>
+<category>Persecution &amp; repression</category>
+<category>Attacks on journalists</category>
+<description>Unverified lead (Medium priority). Moscow, Russia. Types: Persecution &amp; repression, Attacks on journalists. Alleged perpetrator: Meshchansky District Court, Moscow. Disputed or caveats: Reported by Meduza, the outlet whose podcast is the subject of the case (designated 'undesirable' in Russia since January 2023). 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-6002</description>
+</item>
+<item>
+<title>Ukrainian drone strikes on the town of Lgov, Kursk Oblast, Russia, on 30 Dec kill 15 to 18 people and injure 40, the Kursk governor says; the strikes hit a disused school, a police station and apartment buildings (Reuters, Anadolu, Kyiv Independent, Xinhua)</title>
 <link>https://violationswatch.org/#VW-2026-5948</link>
 <guid isPermaLink="false">VW-2026-5948</guid>
 <pubDate>Wed, 30 Dec 2026 10:57:54 GMT</pubDate>
 <category>Russia</category>
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Lgov, Kursk Oblast, Russia. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Ukrainian armed forces (per the Kursk governor). Reported casualties: 10 killed, 20-29 injured. Disputed or caveats: Reported by one side only: the Russian-appointed Kursk governor, relayed by Ukrainska Pravda and Anadolu; no independent confirmation. Ukrainian forces had not commented. Figures differ (more than 20 to 27 injured; a Russian health ministry aide says 29 injured were taken to hospital). Exact date and weapon not stated. 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5948</description>
+<description>Unverified lead (Medium priority). Lgov, Kursk Oblast, Russia. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Ukrainian armed forces (per the Kursk governor). Reported casualties: 15-18 killed, 40 injured. Disputed or caveats: Reported by one side only: the Russian-appointed Kursk governor Alexander Khinshtein, relayed by Reuters, Anadolu, Xinhua and the Kyiv Independent; no independent confirmation. Toll rose from 10 to 15 and then 18 during the day; Anadolu earlier reported two of the dead were police officers. Ukraine had not commented. 13 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5948</description>
 </item>
 <item>
 <title>Moscow magistrate fines satirical blogger Dmitry Purkin ('Ded Arkhimed') 5,000 roubles over posts about Ukrainian drone attacks on Moscow and St Petersburg, the Moscow courts say (Meduza, OVD-Info)</title>
@@ -553,25 +572,6 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Medium priority). Bolkhov, Oryol Oblast, Russia. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Ukrainian armed forces. Reported casualties: 2 killed, 2 injured. Disputed or caveats: Possible IHL violation, not established. The target was a military objective (a plant supplying the defence industry); civilians keep their protection against direct attack, but incidental harm to them is unlawful only if excessive in relation to the expected military advantage, or if the attack was indiscriminate. The reports do not establish either, nor whether the dead were civilian workers. 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4418</description>
-</item>
-<item>
-<title>Law enforcement pressure forces the Ingush Council of Teips, which works on rehabilitation of repressed people and land issues, to suspend its work for three months (Caucasian Knot)</title>
-<link>https://violationswatch.org/#VW-2026-4457</link>
-<guid isPermaLink="false">VW-2026-4457</guid>
-<pubDate>Thu, 10 Dec 2026 12:20:00 GMT</pubDate>
-<category>Russia</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (Medium priority). Ingushetia, Russia. Types: Persecution &amp; repression. Alleged perpetrator: Russian law enforcement. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4457</description>
-</item>
-<item>
-<title>Russian court extends the detention of a Japanese reporter held on Sakhalin; Japanese media report Moscow sought the withdrawal of Japan Tobacco from Ukraine in exchange for his release (NHK)</title>
-<link>https://violationswatch.org/#VW-2026-4466</link>
-<guid isPermaLink="false">VW-2026-4466</guid>
-<pubDate>Thu, 10 Dec 2026 11:44:00 GMT</pubDate>
-<category>Russia</category>
-<category>Attacks on journalists</category>
-<category>Arbitrary detention &amp; disappearance</category>
-<description>Unverified lead (Medium priority). Sakhalin, Russia. Types: Attacks on journalists, Arbitrary detention &amp; disappearance. Alleged perpetrator: Russian judiciary. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4466</description>
 </item>
 </channel>
 </rss>
