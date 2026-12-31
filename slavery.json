@@ -295,7 +295,7 @@
  "facts": {
   "VW-2026-5607": {
    "how": "Girls were allegedly recruited in San Antonio with false promises of work",
-   "control": "Eleven people charged in an indictment. Prosecutors tie them to the gang Tren de Aragua. Three were reported to be still at large",
+   "control": "Twelve people charged in an indictment, one of them described as the leader. Prosecutors tie the group to the gang Tren de Aragua. Two are still at large",
    "made": "Prosecutors allege they were sexually exploited for money in motels in the Dallas and Fort Worth area",
    "leave": "They were allegedly told they could not leave until they had paid a claimed debt of $2,000, and their phones were controlled",
    "long": "Prosecutors allege it ran from 1 May to 31 October",
@@ -830,6 +830,110 @@
    "leave": "One account describes a passport being taken before the contract was signed. The Commission calls for everyone trafficked to be discharged",
    "age": "No. The victims were men aged 18 to 60, according to Prothom Alo's account of the report",
    "says": "The UN Commission of Inquiry on Ukraine. Russia does not recognise the Commission and says its findings rest on fabricated data"
+  },
+  "VW-2026-6006": {
+   "how": "Workers say they applied online for customer service or virtual assistant jobs. One says he was promised $1,200 a month for call centre work",
+   "control": "Six people who were arrested, according to Philippine investigators",
+   "made": "Posing as US law enforcement with the help of artificial intelligence to take money from people, mostly in the United States, investigators say",
+   "leave": "Passports and identity papers were taken and the building was secured to stop people leaving, according to the reports. One man says he was asked for $10,000 to leave",
+   "refuse": "Workers who missed targets or tried to escape were beaten, according to workers and investigators",
+   "says": "Philippine investigators and workers. No response from the accused is reported"
+  },
+  "VW-2026-6007": {
+   "how": "Online offers of data entry or sales work in Thailand at up to 150,000 rupees a month, with a false offer letter, one man says",
+   "control": "An unnamed scam group in a guarded compound, according to the people held",
+   "made": "Online scams aimed at people in the United States for about 15 hours a day, they say",
+   "leave": "Phones and passports were taken and they were locked in, they say. Payment of 1 million to 1.5 million rupees each was demanded for release",
+   "refuse": "Beatings with electrical cables, confinement and death threats, they say. One man says he was kept without food for three days",
+   "long": "Since about 19 November 2026, when one of them left India",
+   "says": "The people held, in a video appeal. No response from the accused or from the Indian government is reported"
+  },
+  "VW-2026-6008": {
+   "how": "Some of the children were recruited from their own schools, the report says",
+   "control": "Leaders of FARC dissident groups, according to the court",
+   "made": "Prosecutors said they formed the security ring around one of the group's commanders",
+   "age": "Yes. All ten were under 18, and one was 16 according to her mother",
+   "says": "A court in Caquetá, prosecutors and a victim's mother. No response from the accused is reported"
+  },
+  "VW-2026-6009": {
+   "how": "Brokers offered civilian or non-combat jobs such as electrician, recruits say. Many paid fees of thousands of dollars",
+   "control": "Brokers first, then Russia's armed forces, according to recruits and the rights groups",
+   "made": "Carrying supplies and fighting at the front after little or no training, recruits say. Many had signed contracts in Russian that they could not read",
+   "leave": "Passports were taken and they were stopped from leaving, survivors told the rights groups",
+   "refuse": "Beatings by commanders, and death threats for trying to escape, according to survivors",
+   "property": "Survivors say an interpreter told them they had been bought to fight",
+   "says": "Recruits, relatives, Fortify Rights and Truth Hounds. No response from the accused is reported"
+  },
+  "VW-2026-6010": {
+   "how": "Some answered adverts for guard, driver or cafe work. Others were detained in Russia over papers or a traffic accident and then pressed to sign, relatives and a member of parliament say",
+   "control": "Recruiters or Russian police first, then Russia's armed forces, according to relatives and lawyers",
+   "made": "Military training and service in the war in Ukraine, relatives say",
+   "leave": "One man's passport was taken in a hotel in Moscow, relatives say. Attempts to cancel another man's contract in court failed",
+   "refuse": "Relatives describe beatings, threats, hunger and lack of sleep until papers were signed",
+   "long": "Contracts of one year. One man has been missing since late November 2026",
+   "says": "Relatives, lawyers and Kyrgyz authorities. A Russian custody report says one man volunteered. No other Russian response is reported"
+  },
+  "VW-2026-6011": {
+   "control": "252 criminal networks, according to the interior ministry",
+   "made": "Sexual exploitation, begging and work by foreign nationals are among the types of case the ministry lists",
+   "property": "The ministry lists the sale of children and trafficking in organs",
+   "age": "Yes. The cases include the sale of children, but no ages or numbers are given",
+   "long": "The figures cover 2026",
+   "says": "Iraq's interior ministry. No response from the accused is reported"
+  },
+  "VW-2026-6012": {
+   "how": "Workers were brought from India on visas for religious work and then did building work, according to their claim",
+   "control": "BAPS and people acting for it, according to the workers",
+   "made": "Cutting and hauling stone for more than 12 hours a day, seven days a week, the workers' lawyers say",
+   "leave": "Passports were taken and they were confined to a guarded site, the workers say",
+   "refuse": "They were threatened with fines for breaking rules, according to the claim",
+   "property": "Pay was about $450 a month, or about $1.20 an hour, the claim says",
+   "says": "The workers, in a civil case filed in May 2021. BAPS denies the claims and says they were volunteers"
+  },
+  "VW-2026-6013": {
+   "how": "The girls were made dependent on drugs, according to investigators",
+   "control": "A gang, according to investigators, who arrested four men and are looking for three more",
+   "made": "Sexual exploitation, according to investigators and what one girl is said to have told them",
+   "age": "Yes. Both are under 18; ages are not given",
+   "says": "Investigators in Nalanda district. No response from the accused is reported"
+  },
+  "VW-2026-6014": {
+   "control": "A network that buys and sells girls, according to investigators, who arrested four people",
+   "property": "She was sold for 270,000 rupees, investigators say",
+   "age": "Yes. One report says she was under 18; no age is given",
+   "says": "Investigators in Jacobabad. No response from the accused is reported"
+  },
+  "VW-2026-6015": {
+   "how": "Offers of virtual assistant work, according to investigators",
+   "control": "Three people who were arrested, according to investigators",
+   "made": "Online scams, using a room dressed as a US law enforcement office, investigators say",
+   "leave": "Not described, but one woman had not returned home since starting on 7 November, according to one report",
+   "long": "About a week in one woman's case",
+   "says": "Philippine investigators. No response from the accused is reported"
+  },
+  "VW-2026-6016": {
+   "how": "He was hired to teach in Libya in 2009 and moved to his present university in 2017 or 2018, he says",
+   "control": "The university, according to the teacher",
+   "made": "Working as a guard at all hours, he says",
+   "leave": "He says he has no valid visa or contract papers and is not being given what he needs to go home",
+   "property": "He says he has not been paid since 2017",
+   "long": "Since 2017, according to the teacher",
+   "age": "No. He is an adult",
+   "says": "The teacher. The Indian embassy says it is working for his return. The university did not reply to The Indian Express"
+  },
+  "VW-2026-6017": {
+   "how": "Adverts on Facebook, TikTok and WhatsApp offer up to 50,000 pesos a month with no experience needed. In one case a travel ticket was bought for the person, an investigator says",
+   "control": "Organised crime groups that are not named, according to Jalisco authorities",
+   "age": "Not stated. Authorities say most of those targeted are young people",
+   "long": "The count covers 2026",
+   "says": "Jalisco's online crime unit and an investigator in Tlaquepaque. The groups accused are not named"
+  },
+  "VW-2026-6018": {
+   "how": "Two armed people came to a village meeting to take several young people into the group, prosecutors say",
+   "control": "A front of a FARC dissident group, according to prosecutors",
+   "refuse": "The community leader who stepped in was threatened and then shot dead days later, prosecutors say",
+   "age": "Unclear. One report calls them minors and the other calls them young people",
+   "says": "Colombian prosecutors. No response from the accused is reported"
   }
  },
  "places": {
@@ -1406,6 +1510,83 @@
    "lat": -3.37,
    "lon": 29.92,
    "precision": "country"
+  },
+  "bengaluru": {
+   "name": "Bengaluru",
+   "country": "India",
+   "lat": 12.97,
+   "lon": 77.59,
+   "precision": "town"
+  },
+  "myawaddy": {
+   "name": "Myawaddy",
+   "country": "Myanmar",
+   "lat": 16.69,
+   "lon": 98.51,
+   "precision": "district"
+  },
+  "kyrgyzstan": {
+   "name": "Kyrgyzstan",
+   "country": "Kyrgyzstan",
+   "lat": 41.4,
+   "lon": 74.6,
+   "precision": "country"
+  },
+  "voronezh": {
+   "name": "Voronezh region",
+   "country": "Russia",
+   "lat": 51.0,
+   "lon": 40.2,
+   "precision": "region"
+  },
+  "syktyvkar": {
+   "name": "Syktyvkar",
+   "country": "Russia",
+   "lat": 61.67,
+   "lon": 50.84,
+   "precision": "town"
+  },
+  "robbinsville": {
+   "name": "Robbinsville",
+   "country": "United States",
+   "lat": 40.22,
+   "lon": -74.62,
+   "precision": "town"
+  },
+  "hyderabadpk": {
+   "name": "Hyderabad",
+   "country": "Pakistan",
+   "lat": 25.4,
+   "lon": 68.36,
+   "precision": "town"
+  },
+  "jamshoro": {
+   "name": "Jamshoro",
+   "country": "Pakistan",
+   "lat": 25.43,
+   "lon": 68.28,
+   "precision": "town"
+  },
+  "shahdadkot": {
+   "name": "Shahdadkot",
+   "country": "Pakistan",
+   "lat": 27.85,
+   "lon": 67.91,
+   "precision": "town"
+  },
+  "garhikhairo": {
+   "name": "Garhi Khairo",
+   "country": "Pakistan",
+   "lat": 28.06,
+   "lon": 67.98,
+   "precision": "town"
+  },
+  "balochistan": {
+   "name": "Balochistan",
+   "country": "Pakistan",
+   "lat": 28.5,
+   "lon": 65.5,
+   "precision": "region"
   }
  },
  "routes": {
@@ -2000,6 +2181,98 @@
    ],
    "text": "From Burundi to Russia, and for some on to the fighting in Ukraine. The reports do not name the stops between",
    "source": "RFI, via AllAfrica, and Censor.NET"
+  },
+  "VW-2026-6007": {
+   "title": "India to Thailand, then Myanmar",
+   "legs": [
+    [
+     "bengaluru",
+     "thailand"
+    ],
+    [
+     "thailand",
+     "myawaddy"
+    ]
+   ],
+   "text": "One man travelled from Bengaluru to Thailand and says the group was then driven for nine hours and taken across a river to Myawaddy. Where the others set out from is not stated",
+   "source": "NDTV"
+  },
+  "VW-2026-6009": {
+   "title": "Bangladesh to Russia, then the front",
+   "legs": [
+    [
+     "dhaka",
+     "dubai"
+    ],
+    [
+     "dubai",
+     "moscow"
+    ],
+    [
+     "moscow",
+     "front"
+    ]
+   ],
+   "text": "One man describes going from Dhaka through Dubai to Moscow and then to the war. Other recruits may have taken other routes",
+   "source": "Fortify Rights and Truth Hounds"
+  },
+  "VW-2026-6010": {
+   "title": "Kyrgyzstan to Russia, then the front",
+   "legs": [
+    [
+     "kyrgyzstan",
+     "moscow"
+    ],
+    [
+     "moscow",
+     "voronezh"
+    ],
+    [
+     "kyrgyzstan",
+     "syktyvkar"
+    ],
+    [
+     "syktyvkar",
+     "front"
+    ]
+   ],
+   "text": "One man flew to Moscow and was later in the Voronezh region for military training. Another was working in Syktyvkar when he was detained and later sent to Ukraine",
+   "source": "RFE/RL"
+  },
+  "VW-2026-6012": {
+   "title": "India to New Jersey",
+   "legs": [
+    [
+     "india",
+     "robbinsville"
+    ]
+   ],
+   "text": "Workers were brought from India to the temple site in Robbinsville on visas for religious work, according to their claim. The stops between are not described",
+   "source": "NBC News"
+  },
+  "VW-2026-6014": {
+   "title": "Hyderabad, Pakistan, towards Balochistan",
+   "legs": [
+    [
+     "hyderabadpk",
+     "jamshoro"
+    ],
+    [
+     "jamshoro",
+     "shahdadkot"
+    ],
+    [
+     "shahdadkot",
+     "garhikhairo"
+    ],
+    [
+     "garhikhairo",
+     "balochistan",
+     "hoped"
+    ]
+   ],
+   "text": "Investigators say she was moved from Hyderabad through Jamshoro and Shahdadkot to Garhi Khairo, where she was freed. The dashed line shows where they say she was being taken",
+   "source": "24NewsHD"
   }
  },
  "records": {
