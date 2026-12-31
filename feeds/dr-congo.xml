@@ -6,7 +6,17 @@
 <description>New incidents reported in DR Congo. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/dr-congo.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Sun, 27 Dec 2026 17:31:17 GMT</pubDate>
+<pubDate>Thu, 31 Dec 2026 14:47:31 GMT</pubDate>
+<item>
+<title>Two human rights organisations say 19 detainees died in a container cell attributed to the security services (ANR) in Fungurume, Lualaba, DR Congo (Actualite.cd, 31 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-6037</link>
+<guid isPermaLink="false">VW-2026-6037</guid>
+<pubDate>Thu, 31 Dec 2026 14:47:31 GMT</pubDate>
+<category>DR Congo</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<category>Torture &amp; ill-treatment</category>
+<description>Unverified lead (Medium priority). Fungurume, Lualaba, DR Congo. Types: Arbitrary detention &amp; disappearance, Torture &amp; ill-treatment. Alleged perpetrator: National Intelligence Agency (ANR), per rights groups. Reported casualties: 19 killed. Disputed or caveats: Single source: Actualite.cd, citing two human rights organisations; the dates and cause of the deaths are not stated in the summary; no official response found. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-6037</description>
+</item>
 <item>
 <title>Men in Republican Guard uniform kill a young moto-taxi driver and take his motorcycle in Limete, Kinshasa, overnight on 26-27 Dec (Nouveaumedia.cd)</title>
 <link>https://violationswatch.org/#VW-2026-5740</link>
@@ -558,16 +568,6 @@
 <category>DR Congo</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (High priority). DR Congo. Types: Killing of civilians. Disputed or caveats: Aggregate figure; overlaps individual incidents. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1891</description>
-</item>
-<item>
-<title>Chinese national abducted and two people killed in an ambush on the Kalemie-Bendera road, Tanganyika, DR Congo (Radio Okapi)</title>
-<link>https://violationswatch.org/#VW-2026-1036</link>
-<guid isPermaLink="false">VW-2026-1036</guid>
-<pubDate>Tue, 17 Nov 2026 06:03:03 GMT</pubDate>
-<category>DR Congo</category>
-<category>Abduction &amp; hostage-taking</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (High priority). Kalemie territory (about 42 km from Kalemie on the Kalemie-Bendera road), Tanganyika, DR Congo. Types: Abduction &amp; hostage-taking, Killing of civilians. Alleged perpetrator: Unidentified armed men. Reported casualties: 2 killed. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1036</description>
 </item>
 </channel>
 </rss>

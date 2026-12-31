@@ -6,7 +6,16 @@
 <description>New incidents reported in Pakistan. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/pakistan.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Thu, 31 Dec 2026 05:14:00 GMT</pubDate>
+<pubDate>Thu, 31 Dec 2026 11:52:22 GMT</pubDate>
+<item>
+<title>Internet services, including PTCL fibre-optic connections, are suspended across most of Balochistan's Makran Division over security concerns, local sources tell The Balochistan Post (31 Dec)</title>
+<link>https://violationswatch.org/#VW-2026-6041</link>
+<guid isPermaLink="false">VW-2026-6041</guid>
+<pubDate>Thu, 31 Dec 2026 11:52:22 GMT</pubDate>
+<category>Pakistan</category>
+<category>Persecution &amp; repression</category>
+<description>Unverified lead (Medium priority). Balochistan (Makran), Pakistan. Types: Persecution &amp; repression. Alleged perpetrator: Pakistani authorities. Disputed or caveats: Reported by one side only: The Balochistan Post (outlet relaying Baloch armed groups), not verified; no independent confirmation. Armed-group-linked or partisan source, not verified. The order and its duration are not documented in the report. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-6041</description>
+</item>
 <item>
 <title>Investigators in Jacobabad, Pakistan, say a girl who had been sold for 270,000 rupees was freed while being moved towards Balochistan, and that four people in a suspected trafficking network are arrested (24NewsHD, ThePenPK)</title>
 <link>https://violationswatch.org/#VW-2026-6014</link>
@@ -566,16 +575,6 @@
 <category>Arbitrary detention &amp; disappearance</category>
 <category>Persecution &amp; repression</category>
 <description>Unverified lead (Medium priority). Peshawar, Khyber Pakhtunkhwa, Pakistan. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: Peshawar district administration and police. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1288</description>
-</item>
-<item>
-<title>Pakistan-administered Kashmir: three young men killed in clashes with army and Rangers in Rawalakot; activist accuses army of repression</title>
-<link>https://violationswatch.org/#VW-2026-0003</link>
-<guid isPermaLink="false">VW-2026-0003</guid>
-<pubDate>Fri, 06 Nov 2026 15:12:00 GMT</pubDate>
-<category>Pakistan</category>
-<category>Killing of civilians</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (High priority). Rawalakot, Pakistan-administered Kashmir, AJK. Types: Killing of civilians, Persecution &amp; repression. Alleged perpetrator: Pakistan Army and Rangers (alleged). Reported casualties: 3-7 killed, 23 injured. Disputed or caveats: Activist claims far higher tolls (119 killed); partisan sources on both sides. 7 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-0003</description>
 </item>
 </channel>
 </rss>
