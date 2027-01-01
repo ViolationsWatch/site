@@ -6,7 +6,16 @@
 <description>New incidents reported in DR Congo. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/dr-congo.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Thu, 31 Dec 2026 14:47:31 GMT</pubDate>
+<pubDate>Thu, 31 Dec 2026 18:55:00 GMT</pubDate>
+<item>
+<title>Suspected ADF fighters kill 10 civilians in an incursion into the villages of Tepe and 47 km, Bakaeku grouping, Mambasa territory, Ituri, DR Congo, on the night of 30-31 Dec (Radio Moto)</title>
+<link>https://violationswatch.org/#VW-2027-0044</link>
+<guid isPermaLink="false">VW-2027-0044</guid>
+<pubDate>Thu, 31 Dec 2026 18:55:00 GMT</pubDate>
+<category>DR Congo</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (High priority). Tepe, Mambasa, Ituri, DR Congo. Types: Killing of civilians. Alleged perpetrator: Allied Democratic Forces (ADF), suspected. Reported casualties: 10 killed. Disputed or caveats: Single source: Radio Moto Butembo-Beni; weapons not stated; attribution to the ADF is 'presumed'. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2027-0044</description>
+</item>
 <item>
 <title>Two human rights organisations say 19 detainees died in a container cell attributed to the security services (ANR) in Fungurume, Lualaba, DR Congo (Actualite.cd, 31 Dec)</title>
 <link>https://violationswatch.org/#VW-2026-6037</link>
@@ -560,15 +569,6 @@
 <category>DR Congo</category>
 <category>Forced displacement</category>
 <description>Unverified lead (Medium priority). Lwindi chiefdom (Mwenga), South Kivu, DR Congo. Types: Forced displacement. Alleged perpetrator: RFN armed group and FARDC/Wazalendo (clashes). 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-2774</description>
-</item>
-<item>
-<title>Police disperse a Catholic Church march in Lubumbashi, DR Congo, on 23 Nov (Radio Okapi)</title>
-<link>https://violationswatch.org/#VW-2026-1896</link>
-<guid isPermaLink="false">VW-2026-1896</guid>
-<pubDate>Mon, 23 Nov 2026 18:44:24 GMT</pubDate>
-<category>DR Congo</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (Medium priority). Lubumbashi, Haut-Katanga, DR Congo. Types: Persecution &amp; repression. Alleged perpetrator: Congolese police. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1896</description>
 </item>
 </channel>
 </rss>

@@ -6,7 +6,16 @@
 <description>New incidents reported in Pakistan. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/pakistan.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Thu, 31 Dec 2026 11:52:22 GMT</pubDate>
+<pubDate>Fri, 01 Jan 2027 15:39:59 GMT</pubDate>
+<item>
+<title>Two young men are reportedly forcibly disappeared by Pakistani forces in Kech and Nushki districts, Balochistan, family sources and the Baloch Yakjehti Committee say; a man missing for over seven months returns home in Quetta (The Balochistan Post)</title>
+<link>https://violationswatch.org/#VW-2027-0061</link>
+<guid isPermaLink="false">VW-2027-0061</guid>
+<pubDate>Fri, 01 Jan 2027 15:39:59 GMT</pubDate>
+<category>Pakistan</category>
+<category>Arbitrary detention &amp; disappearance</category>
+<description>Unverified lead (Medium priority). Kech, Balochistan, Pakistan. Types: Arbitrary detention &amp; disappearance. Alleged perpetrator: Pakistani security forces (alleged). Disputed or caveats: Reported by one side only: The Balochistan Post (armed-group-linked or partisan source, not verified), citing family sources and the Baloch Yakjehti Committee; no independent confirmation and no official comment. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2027-0061</description>
+</item>
 <item>
 <title>Internet services, including PTCL fibre-optic connections, are suspended across most of Balochistan's Makran Division over security concerns, local sources tell The Balochistan Post (31 Dec)</title>
 <link>https://violationswatch.org/#VW-2026-6041</link>
@@ -565,16 +574,6 @@
 <category>Attacks on journalists</category>
 <category>Arbitrary detention &amp; disappearance</category>
 <description>Unverified lead (Medium priority). Islamabad, Islamabad Capital Territory, Pakistan. Types: Attacks on journalists, Arbitrary detention &amp; disappearance. Alleged perpetrator: National Cyber Crime Investigation Agency (on a complaint by Anwaar-ul-Haq Kakar). Disputed or caveats: Exact arrest date not stated; the journalists' union says unidentified persons seized him. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1289</description>
-</item>
-<item>
-<title>Police detain former KP ministers Taimur Jhagra and Kamran Bangash and PTI Peshawar president Irfan Saleem under public-order detention powers at the Peshawar High Court, minutes after the court granted them interim bail (Dawn, Express Tribune)</title>
-<link>https://violationswatch.org/#VW-2026-1288</link>
-<guid isPermaLink="false">VW-2026-1288</guid>
-<pubDate>Thu, 19 Nov 2026 08:30:00 GMT</pubDate>
-<category>Pakistan</category>
-<category>Arbitrary detention &amp; disappearance</category>
-<category>Persecution &amp; repression</category>
-<description>Unverified lead (Medium priority). Peshawar, Khyber Pakhtunkhwa, Pakistan. Types: Arbitrary detention &amp; disappearance, Persecution &amp; repression. Alleged perpetrator: Peshawar district administration and police. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-1288</description>
 </item>
 </channel>
 </rss>

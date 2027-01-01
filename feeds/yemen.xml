@@ -6,7 +6,18 @@
 <description>New incidents reported in Yemen. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/yemen.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 01 Jan 2027 04:10:06 GMT</pubDate>
+<pubDate>Fri, 01 Jan 2027 11:14:41 GMT</pubDate>
+<item>
+<title>Houthi shelling hits the Uqba bin Nafi mosque in Taiz, Yemen, during Friday prayers on 1 Jan, causing dozens of casualties among worshippers, Al Jazeera, Anadolu and TRT World report citing local authorities</title>
+<link>https://violationswatch.org/#VW-2027-0031</link>
+<guid isPermaLink="false">VW-2027-0031</guid>
+<pubDate>Fri, 01 Jan 2027 11:14:41 GMT</pubDate>
+<category>Yemen</category>
+<category>Killing of civilians</category>
+<category>Air / drone / artillery strike</category>
+<category>Indiscriminate attacks</category>
+<description>Unverified lead (High priority). Taiz, Yemen. Types: Killing of civilians, Air / drone / artillery strike, Indiscriminate attacks. Alleged perpetrator: Houthi forces (Ansar Allah). Disputed or caveats: Casualty figures not yet given: Al Jazeera, Anadolu and TRT World report 'dozens' killed and injured, citing the Taiz local authority's siege affairs office and the Yemeni army (both party to the conflict). NewsYemen (close to the government) says three mosques in and around Taiz were hit. No immediate Houthi comment. 4 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2027-0031</description>
+</item>
 <item>
 <title>Saudi air strike on housing for cement factory workers and their families in Amran governorate kills 10 people and injures 15, Houthi-run Saba says (reported 1 Jan)</title>
 <link>https://violationswatch.org/#VW-2027-0009</link>
@@ -589,16 +600,6 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (Medium priority). Al-Aqroud, Al-Misrakh, Taiz, Yemen. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Saudi-led coalition (as claimed by Houthi-run Saba). Reported casualties: 3 killed. Grave violations against children: Killing and maiming. Disputed or caveats: Reported by one side only: Houthi-run Saba news agency (party to the conflict); no independent confirmation. 12 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5025</description>
-</item>
-<item>
-<title>Houthi shelling, sniper fire and an attack on an ambulance in Taiz on 17 Dec kill two civilians and injure several, including two children; the ambulance driver is wounded on the Jabal Saber road, the tenth attack on ambulances there (Yemen Monitor, Saba, X)</title>
-<link>https://violationswatch.org/#VW-2026-5033</link>
-<guid isPermaLink="false">VW-2026-5033</guid>
-<pubDate>Thu, 17 Dec 2026 19:03:59 GMT</pubDate>
-<category>Yemen</category>
-<category>Killing of civilians</category>
-<category>Attacks on healthcare &amp; aid</category>
-<description>Unverified lead (Medium priority). Jabal Saber, Taiz, Yemen. Types: Killing of civilians, Attacks on healthcare &amp; aid. Alleged perpetrator: Houthis (Ansar Allah). Reported casualties: 2 killed, 4-7 injured. Grave violations against children: Killing and maiming, Attacks on schools and hospitals. Disputed or caveats: Sources are government-aligned (Yemen Monitor, government Saba) and an X account; figures differ between reports. 3 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5033</description>
 </item>
 </channel>
 </rss>
