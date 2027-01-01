@@ -360,10 +360,10 @@
    "says": "A researcher working from Chinese official documents, who describes a high risk of forced labour. There are no first-hand accounts. China denies it"
   },
   "VW-2026-5654": {
-   "how": "Offers of work as cleaners, general workers or bunker builders, made by recruiters, with high pay and signing bonuses",
    "control": "Recruiters first, then Russia's armed forces, according to recruits, relatives and Philippine authorities",
-   "made": "Military training for the war in Ukraine, according to recruits and relatives",
+   "how": "Offers of work as cleaners, general workers or bunker builders, made by recruiters, with high pay and signing bonuses",
    "leave": "Not stated clearly. Recruits asked their government to rescue them, and one said the contract was in Russian, which he could not read",
+   "made": "Military training for the war in Ukraine, according to recruits and relatives. The wife of one recruit says nine men were sent to the war about five days before Christmas 2026",
    "refuse": "One recruit describes being kicked, punched, hit with rifle butts and denied water for small mistakes in training",
    "says": "Recruits, relatives and Philippine authorities, who call it trafficking. Moscow has said it does not use deceptive schemes to recruit foreigners"
   },
@@ -620,14 +620,15 @@
    "says": "Colombia's ombudsman and a women's organisation in Norte de Santander. Nobody accused is named"
   },
   "VW-2026-5783": {
-   "how": "The families moved from Nellore district years ago in search of better wages, the report says",
-   "control": "The owner of the brick unit, according to district authorities",
-   "made": "Making cement bricks",
-   "leave": "They were held captive, district authorities say. Officials brought them out and gave them release certificates",
-   "property": "They were paid too little, district authorities say. The labour department was told to make sure they receive the wages they are owed",
-   "long": "Several years, according to the report",
-   "age": "Children were living there with their parents. The report does not say whether they worked",
-   "says": "District authorities, reported by the Press Trust of India. No response from the owner is reported"
+   "age": "Yes. Nine children were there, six of them born at the site. A 14-year-old worked at the unit and a nine-year-old looked after younger children",
+   "control": "The couple who ran the units, according to the workers and district authorities",
+   "how": "The families came from Nellore district in Andhra Pradesh. In one case the employer claimed 60,000 rupees was still owed on an advance of 80,000 and a loan of 25,000 after 13 years of work, The Hindu reports",
+   "leave": "They were prevented from leaving. SIM cards were taken and calls were listened to, The Hindu reports. Officials brought them out and gave out 16 release certificates",
+   "long": "10 to 14 years for several families",
+   "made": "Making cement rings and bricks. People who were ill were still made to work, The Hindu reports",
+   "property": "They were underpaid, and debts were carried on for years. Their thumb prints were used to get ration cards, and most of the food was kept from them, The Hindu reports",
+   "says": "The workers and district authorities, in The Hindu and a Press Trust of India report. No response from the accused is reported",
+   "refuse": "Beatings with wires and machine belts, the workers say. One family that tried to flee was caught and assaulted, and a woman was left alone in a forest for a month"
   },
   "VW-2026-5784": {
    "how": "Brokers offered computer operator or data entry jobs for fees of about 500,000 to 700,000 taka, people who returned say",
@@ -934,6 +935,60 @@
    "refuse": "The community leader who stepped in was threatened and then shot dead days later, prosecutors say",
    "age": "Unclear. One report calls them minors and the other calls them young people",
    "says": "Colombian prosecutors. No response from the accused is reported"
+  },
+  "VW-2027-6073": {
+   "how": "Posts on WeChat about people making fast money in South-East Asia, when he was out of work, AP reports",
+   "control": "Unnamed bosses and managers of the compound, according to his account",
+   "made": "Finding targets for romance and cryptocurrency scams, in shifts of more than 12 hours",
+   "leave": "The compound had walls about 3 metres high. He was told to pay $25,000 or bring two other people from China. He left when the company broke up before a raid",
+   "refuse": "He says he was beaten twice, once with a plastic pipe. A message from a manager proposed hanging workers up for three hours or locking them in a dark room",
+   "property": "He was advertised for sale at $15,000 on a Telegram channel, AP reports, and told he had already been sold twice on the way from China",
+   "long": "At least a month, until mid-January 2026. The exact length is not stated",
+   "says": "The man, in an AP and Frontline investigation that used his chat logs and work files. No response from the compound's bosses is reported"
+  },
+  "VW-2027-6074": {
+   "how": "One network is accused of recruiting foreign women with false job offers",
+   "control": "Several networks, according to national investigators. None is named",
+   "made": "Sexual exploitation and forced labour, investigators allege",
+   "leave": "The women were held in debt bondage, investigators say. Nothing more is stated",
+   "age": "Yes. 13 children were found in San Cristóbal province in alleged forced labour. Their ages are not given",
+   "says": "National investigators, as part of Operation Deepfield, in which 14 Latin American countries together report 255 people freed and 155 detained. No response from those detained is reported"
+  },
+  "VW-2027-6075": {
+   "how": "False offers of well-paid work, such as casino or call centre jobs, with travel costs paid",
+   "control": "Recruiters in Brazil and the people running the sites, according to investigators. Three Brazilians and a Chinese national were charged in May 2026, and one more suspect was arrested in the later operation",
+   "made": "Online fraud, in some cases tied to betting platforms",
+   "leave": "Passports were kept and people were not free to leave, the Federal Police say",
+   "refuse": "Threats and physical assault, the Federal Police say. One newspaper reports torture",
+   "says": "Brazil's Federal Police and prosecutors. No response from the accused is reported"
+  },
+  "VW-2027-6076": {
+   "how": "A WhatsApp offer of a security job said to be with the state electricity company, at 8,000 pesos a week, with the bus fare paid",
+   "control": "Not known. His mother believes a criminal group recruited him by force",
+   "leave": "Not known. He lost contact with his family on 25 November, hours after reaching the bus station, and was found when he was arrested on 30 December",
+   "long": "About five weeks out of contact",
+   "age": "No. He is a young adult",
+   "says": "His mother. The authorities in Zacatecas treat him as a suspect in the attack. A UN committee had asked Mexico on 4 December to search for him"
+  },
+  "VW-2027-6077": {
+   "how": "They went to Russia for construction and other work on 17 October 2026, on money their families borrowed. After leaving an unpaid factory job, they say, local men won their trust and handed them to the army",
+   "control": "First a factory that did not pay them, then Russia's armed forces, according to the men and their families",
+   "made": "Factory work without pay, then army training",
+   "leave": "They have asked India to get them out. Their families fear one will soon be sent to the front",
+   "property": "They were not paid for about 48 days of factory work, one report says",
+   "long": "About a month in the army by the end of December, one family says",
+   "age": "No. Both are described as young men",
+   "says": "The two men and their families. No response from Russia or India is reported"
+  },
+  "VW-2027-6078": {
+   "how": "A businessman offered her work as a cook and him work at a sawmill, for about 8,500 reais a month together. The couple say the jobs did not exist",
+   "control": "The people running a rural property in Paraguay, who are not named",
+   "made": "Heavy manual work, including carrying loads on their backs",
+   "leave": "He says he escaped on foot through the forest. She says she and others were freed in an operation about 12 days later",
+   "property": "They say the promised jobs and pay were not real. What they were paid, if anything, is not stated",
+   "long": "About eight months, she says",
+   "age": "No. Both are adults",
+   "says": "The couple, in a newspaper interview. Brazil's Federal Police had not confirmed the operation, and no response from the accused is reported"
   }
  },
  "places": {
@@ -1587,6 +1642,62 @@
    "lat": 28.5,
    "lon": 65.5,
    "precision": "region"
+  },
+  "brazil": {
+   "name": "Brazil",
+   "country": "Brazil",
+   "lat": -10.8,
+   "lon": -52.9,
+   "precision": "country"
+  },
+  "hermosillo": {
+   "name": "Hermosillo",
+   "country": "Mexico",
+   "lat": 29.07,
+   "lon": -110.96,
+   "precision": "town"
+  },
+  "tlaquepaque": {
+   "name": "San Pedro Tlaquepaque",
+   "country": "Mexico",
+   "lat": 20.64,
+   "lon": -103.31,
+   "precision": "town"
+  },
+  "plateado": {
+   "name": "El Plateado de Joaquín Amaro area",
+   "country": "Mexico",
+   "lat": 21.94,
+   "lon": -103.07,
+   "precision": "district"
+  },
+  "roraima": {
+   "name": "Roraima",
+   "country": "Brazil",
+   "lat": 2.0,
+   "lon": -61.4,
+   "precision": "region"
+  },
+  "pedrojuan": {
+   "name": "Pedro Juan Caballero",
+   "country": "Paraguay",
+   "lat": -22.55,
+   "lon": -55.73,
+   "precision": "town"
+  },
+  "asuncion": {
+   "name": "Asunción area",
+   "country": "Paraguay",
+   "lat": -25.28,
+   "lon": -57.6,
+   "precision": "region"
+  },
+  "dourados": {
+   "name": "Dourados",
+   "country": "Brazil",
+   "lat": -22.22,
+   "lon": -54.81,
+   "precision": "town"
   }
  },
  "routes": {
@@ -2273,6 +2384,81 @@
    ],
    "text": "Investigators say she was moved from Hyderabad through Jamshoro and Shahdadkot to Garhi Khairo, where she was freed. The dashed line shows where they say she was being taken",
    "source": "24NewsHD"
+  },
+  "VW-2027-6073": {
+   "title": "China to Cambodia",
+   "legs": [
+    [
+     "china",
+     "cambodia"
+    ]
+   ],
+   "text": "He flew from China and says a colleague told him he was sold twice on the way. The stops and the town in Cambodia are not named",
+   "source": "Associated Press"
+  },
+  "VW-2027-6075": {
+   "title": "Brazil to scam sites in South-East Asia",
+   "legs": [
+    [
+     "brazil",
+     "philippines"
+    ],
+    [
+     "brazil",
+     "thailand"
+    ],
+    [
+     "thailand",
+     "cambodia"
+    ]
+   ],
+   "text": "Brazilians were sent mainly to the Philippines and Cambodia, the Federal Police say. One newspaper reports flights to Bangkok and then a car to a remote site near the border. The sites are not named",
+   "source": "Brazil's Federal Police and Gazeta do Povo"
+  },
+  "VW-2027-6076": {
+   "title": "Sonora to Jalisco, then Zacatecas",
+   "legs": [
+    [
+     "hermosillo",
+     "tlaquepaque"
+    ],
+    [
+     "tlaquepaque",
+     "plateado"
+    ]
+   ],
+   "text": "He took a bus from Hermosillo to the bus station in Tlaquepaque, where contact was lost. He was arrested in Zacatecas five weeks later, and no source says how he got there",
+   "source": "Infobae and El Imparcial"
+  },
+  "VW-2027-6077": {
+   "title": "India to Russia, then the army",
+   "legs": [
+    [
+     "india",
+     "russia"
+    ]
+   ],
+   "text": "The men left Hoshiarpur district for Russia on 17 October. The factory and the training site are not named, and their families fear they will be sent to the front",
+   "source": "Punjabi Jagran"
+  },
+  "VW-2027-6078": {
+   "title": "Brazil to Paraguay and back",
+   "legs": [
+    [
+     "roraima",
+     "pedrojuan"
+    ],
+    [
+     "pedrojuan",
+     "asuncion"
+    ],
+    [
+     "asuncion",
+     "dourados"
+    ]
+   ],
+   "text": "They say they travelled from Roraima to Pedro Juan Caballero and then the Asunción area before reaching a rural property, which is not named. He is reported to have got back to Brazil at Dourados, and she joined him there",
+   "source": "A Gazeta do Acre"
   }
  },
  "records": {
