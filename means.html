@@ -86,6 +86,34 @@
   .tip button.li .d { display: block; font-family: var(--mono); font-size: 11px; color: var(--muted); }
   .pick { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; background: #12304d; color: #8cc4f2; border-radius: 999px; padding: 2px 4px 2px 10px; }
   .pick button { font: inherit; background: none; border: 0; color: #fff; cursor: pointer; padding: 0 6px; font-size: 15px; }
+  /* map, footprints and the weapon-by-target grid */
+  .wm { grid-column: 1 / -1; }
+  .wmbar { display: flex; gap: 6px; align-items: center; overflow-x: auto; padding: 2px 2px 8px; }
+  .wmbar .lab { flex: none; width: 66px; font-size: 13px; color: var(--muted); }
+  .wmbar button { flex: none; font: inherit; font-size: 13.5px; color: var(--ink); background: var(--tint); border: 1px solid var(--line-strong); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+  .wmbar button span { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-left: 5px; }
+  .wmbar button:hover { border-color: var(--accent); } .wmbar button[aria-pressed=true] { background: #12304d; border-color: #12304d; color: #fff; } .wmbar button[aria-pressed=true] span { color: #f0c46b; }
+  .wmgrid { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 18px; margin-top: 6px; }
+  .wm .mapwrap { background: #0d1f35; } .wm .mapwrap svg { display: block; width: 100%; height: auto; }
+  .wm .mapwrap text { font-family: var(--sans); font-size: 12px; font-weight: 600; fill: #eaf2fb; paint-order: stroke; stroke: #0d1f35; stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+  .wm .pt { cursor: pointer; } .wm .pt:hover { stroke: #fff; }
+  .wm .maphint { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-size: 13px; color: #eaf2fb; background: rgba(11, 26, 44, .92); border-radius: 6px; padding: 4px 10px; pointer-events: none; }
+  .wmkey { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 13px; color: var(--muted); } .wmkey li { display: flex; align-items: center; gap: 7px; } .wmkey svg { width: 18px; height: 18px; flex: none; }
+  .wmside h3 { font-family: var(--display); font-size: 19px; line-height: 1.25; margin: 0 0 10px; }
+  .wmrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1px 8px; padding: 5px 4px; font-size: 13.5px; border-radius: 4px; } .wmrow b { font-family: var(--mono); font-weight: 500; font-size: 13px; }
+  .wmrow i { grid-column: 1 / -1; height: 7px; border-radius: 0 4px 4px 0; background: #1b5c96; min-width: 3px; }
+  .wmweeks { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px; align-items: end; margin-top: 14px; } .wmweeks .btn { min-height: 40px; white-space: nowrap; }
+  .wkbars { display: flex; gap: 4px; } .wkbars button { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; height: 84px; background: none; border: 0; padding: 0; cursor: pointer; font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: center; white-space: nowrap; }
+  .wkbars i { display: block; background: #9dbcd9; border-radius: 4px 4px 0 0; min-height: 2px; margin: 2px 0 4px; } .wkbars button:hover i { background: #1b5c96; } .wkbars button[aria-pressed=true] i { background: #1b5c96; } .wkbars button[aria-pressed=true] { color: var(--ink); font-weight: 600; }
+  .feet { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+  .foot { display: grid; gap: 5px; align-content: start; border-radius: 6px; padding: 0 0 6px; } .foot svg { display: block; width: 100%; height: auto; background: #0d1f35; border-radius: 6px; }
+  .foot h3 { margin: 4px 0 0; font-size: 15px; display: flex; justify-content: space-between; } .foot h3 b { font-family: var(--mono); font-weight: 500; } .foot p { margin: 0; font-size: 13px; color: var(--muted); }
+  .foot .btn { justify-self: start; font-size: 13px; padding: 4px 10px; }
+  .hits td { text-align: center !important; } .hits td:first-child { text-align: left !important; } .hits th { text-align: center !important; white-space: normal !important; } .hits th:first-child { text-align: left !important; } .hits td.v { border: 2px solid var(--panel); border-radius: 6px; font-family: var(--mono); }
+  @media (max-width: 960px) { .wmgrid { grid-template-columns: minmax(0, 1fr); } .feet { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 961px) { .wmbar { flex-wrap: wrap; } }
+  @media (max-width: 600px) { .wkbars button { white-space: normal; height: 100px; } .wkbars button span:last-child { min-height: 2.8em; line-height: 1.4; } .wmbar button { min-height: 40px; } .wmweeks { grid-template-columns: minmax(0, 1fr); } .wkbars button { font-size: 10px; } .feet { gap: 12px 10px; } .foot h3 { font-size: 14px; } .foot .btn { min-height: 40px; }
+    .wm .zoombtns { position: static; grid-auto-flow: column; border-width: 1px 0 0; border-radius: 0; box-shadow: none; } .wm .zoombtns button { width: 100%; height: 44px; border-top: 0; } }
   .cap.small { font-size: 12.5px; margin-top: 10px; }
   .srcs { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; padding-left: 18px; }
 </style>
@@ -132,6 +160,42 @@
 
 <div class="lightband">
 <div class="wrap">
+  <div class="row2">
+    <section class="panel wm" id="wm" aria-labelledby="h-wm">
+      <div class="ph"><h2 id="h-wm">Where each weapon and method is reported</h2></div>
+      <p class="cap">Pick a weapon or method, a region or a week. Larger circles mean more incidents. Select a circle to open its incidents. More reporting can look like more attacks.</p>
+      <div class="gbar" role="group" aria-label="What the map shows"><span role="status" id="wm-say"></span><button type="button" class="btn" id="wm-all" hidden>✕ Show all</button></div>
+      <div class="wmbar" id="wm-means" role="group" aria-label="Weapon"></div>
+      <div class="wmbar" id="wm-methods" role="group" aria-label="Method"></div>
+      <div class="wmbar" id="wm-zoom" role="group" aria-label="Go to region"></div>
+      <div class="wmgrid">
+        <div>
+          <div class="mapwrap"><div id="wm-map"><div class="empty">Loading map…</div></div><div class="zoombtns"><button type="button" id="wz-in" aria-label="Zoom in">+</button><button type="button" id="wz-out" aria-label="Zoom out">−</button><button type="button" id="wz-reset" aria-label="Show the whole map">⟲</button></div><div class="maphint" id="wm-hint" hidden></div></div>
+          <ul class="wmkey" aria-label="Key">
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6" fill="#f0c46b" stroke="#0d1f35"/></svg>Placed on the town or district</li>
+            <li><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.5" fill="#0d1f35" stroke="#f0c46b" stroke-width="2" stroke-dasharray="3 2.2"/></svg>Only the region or country is known</li>
+          </ul>
+        </div>
+        <div class="wmside"><h3 id="wm-find"></h3><div id="wm-top"></div></div>
+      </div>
+      <div class="wmweeks"><button type="button" class="btn" id="wm-play">▶ Step through the weeks</button><div class="wkbars" id="wm-weeks" role="group" aria-label="Week"></div></div>
+      <p class="cap small" id="wm-note"></p>
+    </section>
+  </div>
+  <div class="row2">
+    <section class="panel wm" aria-labelledby="h-feet">
+      <div class="ph"><h2 id="h-feet">The same world, weapon by weapon</h2></div>
+      <p class="cap">One weapon or method at a time. Circles are sized the same way in every map, so they can be compared.</p>
+      <div class="feet" id="feet"></div>
+    </section>
+  </div>
+  <div class="row2">
+    <section class="panel wm" aria-labelledby="h-hits">
+      <div class="ph"><h2 id="h-hits">What is reported hit, by weapon</h2></div>
+      <p class="cap">Incidents where a weapon and a kind of harm are reported together. Darker means a larger share of that weapon's incidents. One incident can count in several boxes. Select a box to open its incidents.</p>
+      <div class="mxwrap"><table class="mx hits" id="t-hits"></table></div>
+    </section>
+  </div>
   <div class="row2">
     <section class="panel" aria-labelledby="h-means">
       <div class="ph"><h2 id="h-means">Weapons reported</h2></div>
@@ -228,6 +292,8 @@
   <footer><span id="foot">Means and methods in the Violations Watch log.</span><span>Violations Watch links to third-party reporting and does not endorse the sources it lists. Method, status labels and corrections: <a href="/#method">see the main page</a>.</span><span class="follow">Follow: <a href="https://bsky.app/profile/violationswatch.bsky.social" target="_blank" rel="noopener me">Bluesky</a> · <a href="https://x.com/Violations_W" target="_blank" rel="noopener me">X</a> · <a href="https://www.linkedin.com/company/violations-watch-osint-for-human-rights/" target="_blank" rel="noopener me">LinkedIn</a> · <a href="/feeds/children.xml">RSS</a></span></footer>
 </div>
 <div class="tip" id="tip" hidden></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
 <script>
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -438,6 +504,113 @@
     $('trt-src').replaceChildren(...(TR.sources || []).map((x) => { const li = el('li'); const a = el('a', null, x.title); a.href = x.url; a.rel = 'noopener'; li.append(a); return li; }));
   }
 
+  // ---- maps. All of them follow the whole-page filters; the big map adds its own weapon or method, week and zoom
+  const M = {f: '', k: '', wk: '', t: null, world: null, fine: null, timer: 0, active: false, hintT: 0};
+  const CHIP = {explosive_unspecified: 'Explosive, type not stated', bladed: 'Knives', cluster: 'Cluster bombs', ewipa: 'Explosives in populated areas', civilian_transit: 'Civilians travelling', hostage_taking: 'Abductions', medical_targeted: 'Healthcare', indispensable_objects: 'Water, power, food', forced_displacement: 'Displacement', journalists_targeted: 'Journalists', aid_targeted: 'Aid', siege_starvation: 'Siege', scorched_earth: 'Villages burned', double_tap: 'Rescuers hit', human_shields: 'Human shields'};
+  const COARSE = (r) => !/^(town|district|city|place)$/.test(r.precision || '');
+  const VIEW = {type: 'MultiPoint', coordinates: [[-112, 8], [150, 8], [20, 62], [20, -36]]};
+  const REGIONS = [['World', null], ['Ukraine', [22, 44, 41, 53]], ['Gaza and Lebanon', [33.6, 31, 36.6, 34.2]], ['Yemen', [36, 11.5, 55, 24]], ['Sudans', [21, 3, 39, 20]], ['Nigeria and Sahel', [-10, 3, 16, 18]], ['DR Congo', [24, -8, 34, 5]], ['Pakistan to Myanmar', [60, 9, 103, 37]]];
+  const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rad = (n, s) => (s || 1) * (2.2 + 2.3 * Math.sqrt(n));
+  const spots = (items) => { const g = new Map(); items.forEach((r) => { if (typeof r.lat !== 'number' || typeof r.lon !== 'number') return; const c = COARSE(r), k = r.lat.toFixed(2) + ',' + r.lon.toFixed(2) + c; if (!g.has(k)) g.set(k, {k, c, lat: r.lat, lon: r.lon, items: []}); g.get(k).items.push(r); }); return [...g.values()].sort((a, b) => b.items.length - a.items.length); };
+  const spotName = (o) => { const r = o.items[0], many = new Set(o.items.map((x) => x.place)).size > 1; return [r.precision === 'country' ? '' : o.c || many ? r.subregion : r.place, short(r.location)].filter(Boolean).join(', ') + (r.precision === 'country' ? ' (place not given)' : ''); };
+  const tally = (items) => [...items.reduce((m, r) => m.set(r.location, (m.get(r.location) || 0) + 1), new Map())].sort((a, b) => b[1] - a[1]);
+  const weekOf = (r) => { const d = evDay(r); if (d.length !== 10) return ''; const x = new Date(dnum(d)); x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7)); return x.toISOString().slice(0, 10); };
+  const dm = (d) => fd(d).replace(/ \d{4}$/, '');
+  const feat = (w) => topojson.feature(w, w.objects.countries);
+  const inSel = (r) => !M.k || has(r, M.k, M.f);
+  function peek(node, title, fn) { // hover only, for controls whose click does something else
+    node.addEventListener('pointermove', (ev) => { if (ev.pointerType !== 'mouse' || pinned) return; tip.classList.remove('pinned'); tip.replaceChildren(); tipBody(tip, title, fn(), true); [...tip.querySelectorAll('button')].forEach((b) => b.remove()); tip.hidden = false; place(ev, node); });
+    node.addEventListener('pointerleave', hideTip); return node; }
+  function chooseTag(k, f) { M.k = k; M.f = f; bigMap(); }
+  function chips() {
+    const mk = (box, label, list, f) => { const rows = list.map((x) => [x, all.filter((r) => has(r, x.code, f)).length]).filter(([x, n]) => n || M.k === x.code).sort((a, b) => b[1] - a[1]);
+      box.replaceChildren(el('span', 'lab', label), ...rows.map(([x, n]) => { const b = el('button', null, CHIP[x.code] || SHORT[x.code] || x.label); b.type = 'button'; b.title = x.label; b.append(el('span', null, n)); b.setAttribute('aria-pressed', M.k === x.code); b.onclick = () => (M.k === x.code ? chooseTag('', '') : chooseTag(x.code, f)); return b; })); };
+    mk($('wm-means'), 'Weapon', REF.means, 'means'); mk($('wm-methods'), 'Method', REF.methods, 'methods');
+  }
+  let svg = null, zoom = null, proj = null, size = [0, 0], drawPts = null;
+  function setupMap() {
+    const box = $('wm-map'); if (!M.world || !window.d3 || !window.topojson) { box.replaceChildren(el('div', 'empty', 'The map could not be drawn.')); return false; }
+    const W = Math.max(280, box.clientWidth), H = Math.round(W * (W < 600 ? .72 : .54)); if (svg && size[0] === W) return true; size = [W, H];
+    proj = d3.geoNaturalEarth1().fitExtent([[6, 6], [W - 6, H - 6]], VIEW); const path = d3.geoPath(proj);
+    svg = d3.create('svg').attr('viewBox', [0, 0, W, H]).attr('role', 'group').attr('aria-label', 'Map of incidents by place. The same incidents are in the list below.').style('cursor', 'grab');
+    const g = svg.append('g'); const land = g.append('path').attr('d', path(feat(M.fine || M.world))).attr('fill', '#24415f').attr('stroke', '#4a6a8b').attr('stroke-width', .7).attr('vector-effect', 'non-scaling-stroke');
+    const pts = svg.append('g'), labs = svg.append('g');
+    drawPts = () => { const t = M.t || d3.zoomIdentity, items = M.now || []; g.attr('transform', t); const grow = Math.min(2, Math.pow(t.k, .28)), sc = (W < 600 ? .75 : 1) * grow;
+      const on = spots(items).map((o) => { const p = t.apply(proj([o.lon, o.lat])); return {...o, x: p[0], y: p[1], r: rad(o.items.length, sc)}; }).filter((o) => o.x > -30 && o.x < W + 30 && o.y > -30 && o.y < H + 30);
+      M.inView = on.filter((o) => o.x >= 0 && o.x <= W && o.y >= 0 && o.y <= H).reduce((n, o) => n + o.items.length, 0);
+      pts.selectAll('circle').data(on, (o) => o.k).join((e) => e.append('circle').attr('class', 'pt').each(function (o) { hook(this, spotName(o), () => (M.now || []).filter((r) => r.lat != null && r.lat.toFixed(2) + ',' + r.lon.toFixed(2) + COARSE(r) === o.k)); this.removeAttribute('role'); this.setAttribute('tabindex', -1); }))
+        .order().attr('cx', (o) => o.x).attr('cy', (o) => o.y).attr('r', (o) => o.r).attr('fill', (o) => o.c ? 'rgba(240,196,107,.12)' : '#f0c46b').attr('fill-opacity', (o) => o.c ? 1 : .82).attr('stroke', (o) => o.c ? '#f0c46b' : '#0d1f35').attr('stroke-width', (o) => o.c ? 1.4 : 1).attr('stroke-dasharray', (o) => o.c ? '3 2.2' : null);
+      // labels: countries when far out, places when close in; the busiest first, never on top of each other
+      const near = t.k >= 4, seen = new Set(), boxes = [], out = [], cap = W < 600 ? 5 : 11;
+      const cand = near ? on.filter((o) => !o.c) : tally(items).map(([loc]) => { const a = on.filter((o) => o.items[0].location === loc); return a.length ? {...a[0], loc} : null; }).filter(Boolean);
+      for (const o of cand) { if (out.length >= cap) break; const s = near ? o.items[0].place : short(o.loc); if (!s || s.length > 26 || seen.has(s)) continue; const w = s.length * 7, right = o.x + o.r + 5 + w < W - (W < 600 ? 4 : 50), x = right ? o.x + o.r + 5 : o.x - o.r - 5 - w, b = [x, o.y - 9, x + w, o.y + 7];
+        if (x < 4 || o.y < 12 || o.y > H - 8 || boxes.some((c) => b[0] < c[2] && b[2] > c[0] && b[1] < c[3] && b[3] > c[1])) continue; boxes.push(b); seen.add(s); out.push({s, x, y: o.y + 4}); }
+      labs.selectAll('text').data(out).join('text').attr('x', (o) => o.x).attr('y', (o) => o.y).text((o) => o.s); };
+    const hint = (s) => { const h = $('wm-hint'); h.textContent = s; h.hidden = false; clearTimeout(M.hintT); M.hintT = setTimeout(() => { h.hidden = true; }, 1800); };
+    zoom = d3.zoom().scaleExtent([1, 60]).translateExtent([[0, 0], [W, H]]).extent([[0, 0], [W, H]])
+      .filter((ev) => ev.type === 'wheel' ? M.active || ev.ctrlKey || ev.metaKey : ev.type.startsWith('touch') ? ev.touches.length >= 2 : !ev.button)
+      .on('zoom', (ev) => { M.t = ev.transform; if (ev.sourceEvent) { M.region = ''; regions(); } drawPts(); say(); if (!pinned) tip.hidden = true;
+        if (M.t.k > 2 && !M.fine && !M.asked) { M.asked = true; fetchJson('/world-50m.json').then((w) => { if (w) { M.fine = w; land.attr('d', path(feat(w))); } }); } });
+    svg.call(zoom).on('dblclick.zoom', null); svg.on('pointerdown.a', () => { M.active = true; });
+    svg.on('wheel.h', (ev) => { if (!M.active && !ev.ctrlKey && !ev.metaKey) hint('Click the map first, then scroll to zoom'); });
+    svg.on('touchstart.h', (ev) => { if (ev.touches.length === 1) hint('Use two fingers to move or zoom the map'); }, {passive: true});
+    box.replaceChildren(svg.node()); if (M.region) goTo(M.region, true); else svg.call(zoom.transform, d3.zoomIdentity); return true;
+  }
+  const go = (t, now) => (now || calm() ? svg : svg.transition().duration(650)).call(zoom.transform, t);
+  function goTo(name, now) { const b = (REGIONS.find((x) => x[0] === name) || [])[1]; M.region = b ? name : ''; regions(); if (!svg) return; if (!b) return go(d3.zoomIdentity, now);
+    const p = [[b[0], b[1]], [b[2], b[1]], [b[0], b[3]], [b[2], b[3]]].map((c) => proj(c)), xs = p.map((c) => c[0]), ys = p.map((c) => c[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), [W, H] = size;
+    const k = Math.min(60, .94 * Math.min(W / (x1 - x0), H / (y1 - y0))); go(d3.zoomIdentity.translate(W / 2 - k * (x0 + x1) / 2, H / 2 - k * (y0 + y1) / 2).scale(k), now); }
+  function regions() { $('wm-zoom').replaceChildren(el('span', 'lab', 'Go to'), ...REGIONS.map(([n, b]) => { const x = el('button', null, n); x.type = 'button'; x.setAttribute('aria-pressed', b ? M.region === n : !M.region && (!M.t || M.t.k < 1.01)); x.onclick = () => { M.active = true; goTo(n); }; return x; })); }
+  const zoomed = () => M.t && M.t.k > 1.01;
+  function say() { const bits = [M.k ? LAB[M.k] : 'All weapons and methods', M.wk ? 'week of ' + fd(M.wk) : 'all weeks']; if (zoomed()) bits.push(M.region || 'zoomed in');
+    $('wm-say').textContent = bits.join(', ') + ': ' + (zoomed() ? (M.inView || 0) + ' of ' : '') + (M.now || []).length + ' incidents' + (zoomed() ? ' are in this part of the map' : ''); const on = !!(M.k || M.wk || zoomed()); $('wm-all').hidden = !on; $('wm-all').parentNode.classList.toggle('on', on); }
+  function stop() { clearInterval(M.timer); M.timer = 0; $('wm-play').textContent = '▶ Step through the weeks'; }
+  function bigMap() {
+    const sel = all.filter(inSel), start = fd(M.w0 = weekOf({incident_date: '2026-11-06'})); // the log starts on 6 November 2026
+    const ws = []; for (let t = dnum(M.w0); t <= dnum(LATEST); t += 7 * DAY) ws.push(new Date(t).toISOString().slice(0, 10)); M.ws = ws; if (M.wk && !ws.includes(M.wk)) M.wk = '';
+    M.now = sel.filter((r) => !M.wk || weekOf(r) === M.wk);
+    chips(); regions();
+    const by = ws.map((w) => sel.filter((r) => weekOf(r) === w)), max = Math.max(1, ...by.map((v) => v.length));
+    $('wm-weeks').replaceChildren(...ws.map((w, i) => { const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', M.wk === w); b.setAttribute('aria-label', 'Week of ' + fd(w) + ', ' + by[i].length + ' incidents'); const bar = el('i'); bar.style.height = Math.round(by[i].length / max * 48) + 'px'; b.append(el('span', null, by[i].length), bar, el('span', null, dm(w))); peek(b, 'Week of ' + fd(w), () => by[i]); b.onclick = () => { stop(); M.wk = M.wk === w ? '' : w; hideTip(); bigMap(); }; return b; }));
+    const early = sel.filter((r) => { const w = weekOf(r); return !w || w < ws[0]; }).length, last = ws[ws.length - 1];
+    $('wm-note').textContent = 'Weeks start on Monday and use the incident date. ' + (dnum(LATEST) < dnum(last) + 6 * DAY ? 'The latest week is not finished. ' : '') + (early ? early + (early === 1 ? ' incident dated before ' : ' incidents dated before ') + start + ', or without an exact day,' + (early === 1 ? ' is' : ' are') + ' on the map but not in the weekly bars. ' : '') + 'Country borders: Natural Earth; they are not a position on any territory.';
+    const top = tally(M.now), n = M.now.length, what = M.k ? LAB[M.k] : 'Weapons and methods', pct = top.length ? Math.round(100 * top[0][1] / n) : 0;
+    $('wm-find').textContent = !n ? 'No incidents match this view.' : top.length === 1 ? what + ': all ' + n + ' reported in ' + short(top[0][0]) + '.' : what + ': reported in ' + top.length + ' countries and territories, ' + (top[1][1] === top[0][1] ? 'most often in ' + short(top[0][0]) + ' and ' + short(top[1][0]) + '.' : pct + '% of incidents in ' + short(top[0][0]) + '.');
+    $('wm-top').replaceChildren(...top.slice(0, 8).map(([loc, c]) => { const d = el('div', 'wmrow'), i = el('i'); i.style.width = c / top[0][1] * 100 + '%'; d.append(el('span', null, short(loc)), el('b', null, c), i); return hook(d, (M.k ? LAB[M.k] + ' · ' : '') + short(loc), () => M.now.filter((r) => r.location === loc)); }));
+    if (top.length > 8) $('wm-top').append(el('p', 'cap small', 'and ' + (top.length - 8) + ' more on the map'));
+    if (setupMap()) drawPts(); say();
+  }
+  function footprints() {
+    const box = $('feet'); if (!M.world || !window.d3 || !window.topojson) { box.replaceChildren(el('p', 'cap', 'The maps could not be drawn.')); return; }
+    const W = 280, H = 158, p = d3.geoNaturalEarth1().fitExtent([[3, 3], [W - 3, H - 3]], VIEW), land = d3.geoPath(p)(topojson.feature(M.world, M.world.objects.land));
+    const picks = [['drone', 'means'], ['aircraft_bomb', 'means'], ['small_arms', 'means'], ['artillery', 'means'], ['missile', 'means'], ['arson', 'means'], ['hostage_taking', 'methods'], ['medical_targeted', 'methods']];
+    box.replaceChildren(...picks.map(([k, f]) => { const items = all.filter((r) => has(r, k, f)), top = tally(items); const d = el('div', 'foot');
+      const s = d3.create('svg').attr('viewBox', [0, 0, W, H]).attr('aria-hidden', 'true'); s.append('path').attr('d', land).attr('fill', '#24415f');
+      s.selectAll('circle').data(spots(items)).join('circle').attr('transform', (o) => 'translate(' + p([o.lon, o.lat]) + ')').attr('r', (o) => rad(o.items.length, .55)).attr('fill', '#f0c46b').attr('fill-opacity', .75).attr('stroke', '#0d1f35').attr('stroke-width', .5);
+      const h = el('h3'); h.append(el('span', null, LAB[k]), el('b', null, items.length));
+      const area = el('div'); area.append(s.node(), h, el('p', null, top.length ? 'Most in ' + top.slice(0, 3).map(([l, n]) => short(l) + ' ' + n).join(', ') : 'None in this view')); if (items.length) hook(area, LAB[k], () => items);
+      const b = el('button', 'btn ghost', 'Show on the big map'); b.type = 'button'; b.setAttribute('aria-label', LAB[k] + ': show on the big map'); b.onclick = () => { stop(); M.wk = ''; chooseTag(k, f); $('wm').scrollIntoView({behavior: calm() ? 'auto' : 'smooth', block: 'start'}); };
+      d.append(area, b); return d; }));
+  }
+  function hits() {
+    const cols = [['Populated areas', (r) => has(r, 'ewipa', 'methods')], ['Healthcare', (r) => has(r, 'medical_targeted', 'methods')], ['Water, power, food', (r) => has(r, 'indispensable_objects', 'methods')], ['Civilians travelling', (r) => has(r, 'civilian_transit', 'methods')], ['Aid', (r) => has(r, 'aid_targeted', 'methods')], ['Journalists', (r) => has(r, 'journalists_targeted', 'methods')], ['Children killed or injured', (r) => has(r, 'killing_maiming', 'grave_violations')]];
+    const rows = REF.means.filter((x) => x.code !== 'explosive_unspecified').map((x) => [x, all.filter((r) => has(r, x.code, 'means'))]).filter(([, v]) => v.length >= 10).sort((a, b) => b[1].length - a[1].length); const tbl = $('t-hits');
+    if (!rows.length) { tbl.replaceChildren(el('caption', 'cap', 'Too few incidents in this view (each weapon needs at least 10).')); return; }
+    const th = el('thead'), tr = el('tr'); tr.append(el('th', null, 'Weapon'), ...cols.map(([l]) => el('th', null, l))); th.append(tr); const tb = el('tbody');
+    const shade = ['#e4eef8', '#c3daf0', '#8fb8df', '#4f8cc4', '#1b5c96', '#12406b'], step = (q) => q < .05 ? 0 : q < .1 ? 1 : q < .2 ? 2 : q < .4 ? 3 : q < .7 ? 4 : 5;
+    rows.forEach(([x, v]) => { const r = el('tr'), c0 = el('td', null, x.label + ' '); c0.append(el('span', 'mono', '(' + v.length + ')')); r.append(hook(c0, x.label, () => v));
+      cols.forEach(([l, fn]) => { const it = v.filter(fn), td = el('td', it.length ? 'v' : 'z', it.length || '·'); if (it.length) { const k = step(it.length / v.length); td.style.cssText = 'background:' + shade[k] + ';color:' + (k > 3 ? '#fff' : '#13233a'); hook(td, x.label + ' · ' + l + ' (' + Math.round(100 * it.length / v.length) + '%)', () => it); } r.append(td); }); tb.append(r); });
+    tbl.replaceChildren(th, tb);
+  }
+  function wireMaps() {
+    $('wm-all').onclick = () => { stop(); M.k = M.f = M.wk = ''; bigMap(); goTo('World'); };
+    $('wz-in').onclick = () => { if (svg) { M.active = true; M.region = ''; svg.transition().duration(250).call(zoom.scaleBy, 2); } }; $('wz-out').onclick = () => { if (svg) { M.region = ''; svg.transition().duration(250).call(zoom.scaleBy, .5); } }; $('wz-reset').onclick = () => goTo('World');
+    $('wm-play').onclick = () => { if (M.timer) { stop(); return; } let i = M.wk ? M.ws.indexOf(M.wk) : -1; if (i >= M.ws.length - 1) i = -1; const next = () => { i++; if (i >= M.ws.length) { stop(); M.wk = ''; bigMap(); return; } M.wk = M.ws[i]; bigMap(); }; $('wm-play').textContent = '❚❚ Pause'; next(); M.timer = setInterval(next, 1600); };
+    let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if ($('wm-map').clientWidth !== size[0]) bigMap(); }, 150); });
+    fetchJson('/world.json').then((w) => { M.world = w; bigMap(); footprints(); });
+  }
+
   function laws(box, list, f) {
     box.replaceChildren(...list.map((x) => { const n = all.filter((r) => has(r, x.code, f)).length; const d = el('div', 'law'); const h = el('h3'); h.append(el('span', null, x.label));
       if (n) { const b = el('button', null, n + (n === 1 ? ' incident' : ' incidents')); b.type = 'button'; hook(b, x.label, () => all.filter((r) => has(r, x.code, f))); h.append(b); }
@@ -481,7 +654,7 @@
     if (!render.kp) { render.kp = 1; const K = [['k-ewipa', 'Explosive weapons in populated areas', (r) => has(r, 'ewipa', 'methods')], ['k-drone', 'Drone attacks', (r) => has(r, 'drone', 'means')], ['k-air', 'Air strikes', (r) => AIR.some((a) => has(r, a, 'means'))],
       ['k-mine', 'Landmines, remnants and cluster munitions', (r) => has(r, 'landmine_erw', 'means') || has(r, 'cluster', 'means')], ['k-surv', 'Water, power, food and siege', (r) => has(r, 'indispensable_objects', 'methods') || has(r, 'siege_starvation', 'methods')],
       ['k-med', 'Healthcare and aid hit', (r) => has(r, 'medical_targeted', 'methods') || has(r, 'aid_targeted', 'methods')]]; K.forEach(([id, l, fn]) => hook($(id).parentNode, l, () => all.filter(fn))); }
-    bars($('b-means'), REF.means, 'means'); bars($('b-methods'), REF.methods, 'methods'); trend(); harm(); spikes(); repeats();
+    stop(); bigMap(); footprints(); hits(); bars($('b-means'), REF.means, 'means'); bars($('b-methods'), REF.methods, 'methods'); trend(); harm(); spikes(); repeats();
     matrix($('t-where'), (r) => short(r.location), 'Country or territory', 10);
     matrix($('t-who'), party, 'Alleged perpetrator', 10); treaties();
     laws($('l-means'), REF.means, 'means'); laws($('l-methods'), REF.methods, 'methods');
@@ -506,7 +679,7 @@
     ['q', 'fm', 'fh', 'fl'].forEach((id) => $(id).addEventListener('input', () => { PICK = null; shown = 50; update(); }));
     $('p-reset').onclick = () => { PF.forEach((id) => { $(id).value = ''; }); render(); };
     $('p-link').onclick = async () => { writeUrl(); const b = $('p-link'); try { await navigator.clipboard.writeText(location.href); b.textContent = 'Link copied'; } catch (e) { b.textContent = 'Copy the address bar'; } setTimeout(() => { b.textContent = 'Copy link to this view'; }, 2000); };
-    $('dl-csv').onclick = csv; render();
+    $('dl-csv').onclick = csv; render(); wireMaps();
   }
   init();
 })();
