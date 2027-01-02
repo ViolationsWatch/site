@@ -6,16 +6,7 @@
 <description>New incidents reported in Nigeria. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/nigeria.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 01 Jan 2027 21:44:46 GMT</pubDate>
-<item>
-<title>Gunmen kill a chief imam and a commercial motorcycle (okada) rider in a fresh attack in Bokkos LGA, Plateau State, Nigeria (Galaxy Television)</title>
-<link>https://violationswatch.org/#VW-2027-0091</link>
-<guid isPermaLink="false">VW-2027-0091</guid>
-<pubDate>Fri, 01 Jan 2027 21:44:46 GMT</pubDate>
-<category>Nigeria</category>
-<category>Killing of civilians</category>
-<description>Unverified lead (Medium priority). Bokkos, Plateau, Nigeria. Types: Killing of civilians. Alleged perpetrator: Unidentified gunmen. Reported casualties: 2 killed. Disputed or caveats: Single source: Galaxy Television (Nigerian broadcaster) in a Google Alert snippet; date not given. The same report mentions the killing on Wednesday of Garba Abdullahi, chairman of the Gan Allah Fulani association. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2027-0091</description>
-</item>
+<pubDate>Fri, 01 Jan 2027 16:21:08 GMT</pubDate>
 <item>
 <title>Gunmen open fire on Fulani herders in Kassa, Barkin Ladi LGA, Plateau State, Nigeria, on 31 Dec, killing 15 to 29 cattle and injuring four herders; MACBAN blames Berom militia (Daily Trust)</title>
 <link>https://violationswatch.org/#VW-2027-0092</link>
@@ -566,6 +557,15 @@
 <category>Nigeria</category>
 <category>Killing of civilians</category>
 <description>Unverified lead (Medium priority). Ovwian (Udu LGA), Delta, Nigeria. Types: Killing of civilians. Alleged perpetrator: Nigeria Police Force (Anti-Cultism Unit), allegedly. Reported casualties: 1 killed. Disputed or caveats: Allegation by protesting residents. Delta police (SP Bright Edafe) describe an alleged encounter during a vehicle chase, say the commissioner ordered an investigation, the officers were summoned to headquarters and the case was transferred to the State CID. 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4807</description>
+</item>
+<item>
+<title>Suspected bandits kill five residents of Gigani village, Rabah LGA, Sokoto State, and rustle camels and sheep</title>
+<link>https://violationswatch.org/#VW-2026-4767</link>
+<guid isPermaLink="false">VW-2026-4767</guid>
+<pubDate>Mon, 14 Dec 2026 18:58:39 GMT</pubDate>
+<category>Nigeria</category>
+<category>Killing of civilians</category>
+<description>Unverified lead (High priority). Gigani (Arakba), Rabah, Sokoto, Nigeria. Types: Killing of civilians. Alleged perpetrator: Suspected bandits. Reported casualties: 5 killed, ?-7 injured. Disputed or caveats: Police (DSP Ahmed Rufai) confirm five killed (four at the scene, one later in hospital) on Sunday 13 Dec and the theft of camels, sheep and other animals. Local sources allege seven wounded, abductions and more than 60 attackers; police have not confirmed these. 9 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-4767</description>
 </item>
 </channel>
 </rss>
