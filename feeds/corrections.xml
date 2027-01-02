@@ -7,7 +7,15 @@
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/corrections.xml" rel="self" type="application/rss+xml"/>
 <image><url>https://violationswatch.org/apple-touch-icon.png</url><title>Violations Watch: corrections and changes</title><link>https://violationswatch.org/methodology#corrections</link></image>
-<pubDate>Sat, 02 Jan 2027 11:29:19 GMT</pubDate>
+<pubDate>Sat, 02 Jan 2027 13:12:19 GMT</pubDate>
+<item>
+<title>UAE: number injured, caveats and headline changed, VW-2027-0080</title>
+<link>https://violationswatch.org/i/VW-2027-0080/</link>
+<guid isPermaLink="false">VW-2027-0080:2027-01-02T13:12:19.561Z</guid>
+<pubDate>Sat, 02 Jan 2027 13:12:19 GMT</pubDate>
+<category>United Arab Emirates</category>
+<description>UAE (unverified): Debris from an air-defence interception falls on a building in the Nad Al Sheba area of Dubai, UAE, early on 2 Jan during Iranian missile and drone attacks, killing an Indian national and injuring 12 others, the Dubai Media Office says (Reuters). Reported injured: 12 (was 2). Caveats now: Dubai Media Office (UAE government) via Reuters and Middle East Eye. It first gave two injured and later raised this to 12. The death was caused by debris from an interception; which Iranian target was aimed at is not stated. Iran says it struck US bases, including al-Minhad in the UAE. Headline reworded. Current entry: https://violationswatch.org/i/VW-2027-0080/</description>
+</item>
 <item>
 <title>Bulgaria: location changed, VW-2026-1033</title>
 <link>https://violationswatch.org/i/VW-2026-1033/</link>
@@ -799,14 +807,6 @@
 <pubDate>Thu, 31 Dec 2026 09:27:46 GMT</pubDate>
 <category>Sudan</category>
 <description>Sudan (unverified): Drone strike on the Al-Rabwa hotel in Gedaref, eastern Sudan, kills Al Jazeera cameraman Eltayib (Al-Tayeb) Hassan and injures others early on 31 Dec; a Sudanese army source says the Al Jazeera team appeared to be deliberately targeted (Al Jazeera, BBC, RFI). Reported killed: 3 (was 1). Reported injured: 18 (was not stated). Current entry: https://violationswatch.org/i/VW-2026-5991/</description>
-</item>
-<item>
-<title>Russia: number killed changed, VW-2026-5948</title>
-<link>https://violationswatch.org/i/VW-2026-5948/</link>
-<guid isPermaLink="false">VW-2026-5948:2026-12-31T08:49:26.000Z</guid>
-<pubDate>Thu, 31 Dec 2026 08:49:26 GMT</pubDate>
-<category>Russia</category>
-<description>Russia (unverified): Ukrainian drone strikes on the town of Lgov, Kursk Oblast, Russia, on 30 Dec kill 15 to 18 people and injure 40, the Kursk governor says; the strikes hit a disused school, a police station and apartment buildings (Reuters, Anadolu, Kyiv Independent, Xinhua). Children reported killed: 1 (was not stated). Current entry: https://violationswatch.org/i/VW-2026-5948/</description>
 </item>
 </channel>
 </rss>

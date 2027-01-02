@@ -1,6 +1,17 @@
 {
  "changes": [
   {
+   "id": "VW-2027-0080",
+   "at": "2027-01-02T13:12:19.561Z",
+   "kind": "changed",
+   "location": "United Arab Emirates",
+   "changes": [
+    "Reported injured: 12 (was 2)",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
    "id": "VW-2026-1033",
    "at": "2027-01-02T11:29:19.000Z",
    "kind": "changed",
