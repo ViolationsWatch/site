@@ -25,6 +25,16 @@ window.VWCivicMode = (types, killed, actorType, ctx) => {
 // the US strikes began an international armed conflict, but arrests or press cases in Cuba are not part of it.
 // Kept here, not in legal_contexts.json, because that file is replaced by the refresh. Sources checked 28 Dec 2026.
 const VW_SCOPED = {
+  // Iran's missiles and drones on the UAE are part of the war, although the UAE's own row says it has no armed conflict on its territory.
+  'United Arab Emirates': {
+    linked: (r, ts) => ts.includes('Air / drone / artillery strike') && /\b(Iran|IRGC)/.test(r.perpetrator || ''),
+    conflict: {location: 'United Arab Emirates', context: 'iac', system: 'arab', note: 'Missile and drone attacks by Iran during its international armed conflict with the United States and Israel; the laws of war apply to armed force between states, even a single attack (common Article 2 of the Geneva Conventions). The UAE is a party to the Arab Charter on Human Rights'}
+  },
+  // Strikes in Iraq that reports tie to the Iran war. Who attacked is often not established, so the conflict stays open.
+  Iraq: {
+    linked: (r, ts) => ts.includes('Air / drone / artillery strike') && /US and Israeli|\b(Iranian (armed )?forces|IRGC)/.test(r.perpetrator || ''),
+    conflict: {location: 'Iraq', context: 'contested', system: 'arab', note: 'Struck during the war between the United States, Israel and Iran. If one of those states carried out the attack, the laws of war for international armed conflicts apply; the attacker is not established here. Iraq is a party to Additional Protocol I and to the Arab Charter on Human Rights'}
+  },
   Cuba: {
     linked: (r, ts) => ts.includes('Use of force between states') || ts.includes('Air / drone / artillery strike'),
     conflict: {location: 'Cuba', context: 'iac', system: 'americas-decl',
