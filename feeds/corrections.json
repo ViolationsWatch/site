@@ -1,6 +1,151 @@
 {
  "changes": [
   {
+   "id": "VW-2027-0006",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "location",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5992",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5715",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5839",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5627",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5662",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Lebanon",
+   "changes": [
+    "Reported killed: 3-4 (was 4)",
+    "Reported injured: 2-15 (was 15)",
+    "Children reported killed: 0-1 (was 1)",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5625",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5626",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5407",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5338",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5339",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5366",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (West Bank)",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5274",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5210",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "Children reported killed: 1+ (was not stated)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5089",
+   "at": "2027-01-02T13:34:06.327Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "Reported killed: 3 (was 2-3)",
+    "Reported injured: 4 (was 1-4)",
+    "Children reported injured: 1 (was 0-1)",
+    "caveats"
+   ]
+  },
+  {
    "id": "VW-2027-0080",
    "at": "2027-01-02T13:12:19.561Z",
    "kind": "changed",
