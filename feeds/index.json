@@ -1,6 +1,16 @@
 {
  "all": "/feed.xml",
+ "high_critical": "/feeds/high-critical.xml",
  "children": "/feeds/children.xml",
+ "corrections": "/feeds/corrections.xml",
+ "regions": {
+  "Eastern Africa and the Great Lakes": "/feeds/region-eastern-africa.xml",
+  "West, Central and Southern Africa": "/feeds/region-west-central-southern-africa.xml",
+  "Middle East and North Africa": "/feeds/region-middle-east-north-africa.xml",
+  "Europe and Central Asia": "/feeds/region-europe-central-asia.xml",
+  "Asia and the Pacific": "/feeds/region-asia-pacific.xml",
+  "Americas": "/feeds/region-americas.xml"
+ },
  "countries": {
   "Afghanistan": "/feeds/afghanistan.xml",
   "Albania": "/feeds/albania.xml",
@@ -72,7 +82,6 @@
   "Papua New Guinea": "/feeds/papua-new-guinea.xml",
   "Paraguay": "/feeds/paraguay.xml",
   "Philippines": "/feeds/philippines.xml",
-  "Road from Ghubeish to Balila, near Umm Hajlija, West Kordofan, Sudan": "/feeds/road-from-ghubeish-to-balila-near-umm-hajlija-west-kordofan-sudan.xml",
   "Romania": "/feeds/romania.xml",
   "Russia": "/feeds/russia.xml",
   "Saudi Arabia": "/feeds/saudi-arabia.xml",
@@ -85,7 +94,6 @@
   "Tanzania": "/feeds/tanzania.xml",
   "Thailand": "/feeds/thailand.xml",
   "Tunisia": "/feeds/tunisia.xml",
-  "Turkey": "/feeds/turkey.xml",
   "Turkmenistan": "/feeds/turkmenistan.xml",
   "Türkiye": "/feeds/turkiye.xml",
   "Uganda": "/feeds/uganda.xml",

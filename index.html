@@ -11,6 +11,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="Violations Watch: new incidents" href="/feed.xml">
 <link rel="alternate" type="application/rss+xml" title="Violations Watch: grave violations against children" href="/feeds/children.xml">
+<link rel="alternate" type="application/rss+xml" title="Violations Watch: High and Critical priority" href="/feeds/high-critical.xml">
+<link rel="alternate" type="application/rss+xml" title="Violations Watch: corrections and changes" href="/feeds/corrections.xml">
 <meta property="og:title" content="Violations Watch: OSINT for Human Rights">
 <meta property="og:description" content="An open log of reported violations of international humanitarian and human rights law, shared as leads for investigators.">
 <meta property="og:url" content="https://violationswatch.org/">
@@ -180,7 +182,7 @@
       <h2>How this is compiled</h2>
       <ul>
         <li>News and social media feeds are monitored daily across several conflicts. Reports in Arabic, Persian, French and Spanish are translated before screening.</li>
-        <li>To follow the log, subscribe to an RSS feed: <a href="/feed.xml">all new incidents</a>, <a href="/feeds/children.xml">grave violations against children</a>, or one country (choose a country in the filter, then use the RSS button above the incident log). Any filtered view can be shared with the "Copy link to this view" button.</li>
+        <li>To follow the log, subscribe to an RSS feed: <a href="/feed.xml">all new incidents</a>, <a href="/feeds/high-critical.xml">High and Critical priority only</a>, <a href="/feeds/children.xml">grave violations against children</a>, or one country (choose a country in the filter, then use the RSS button above the incident log). By region: <a href="/feeds/region-eastern-africa.xml">Eastern Africa &amp; Great Lakes</a>, <a href="/feeds/region-west-central-southern-africa.xml">West, Central &amp; Southern Africa</a>, <a href="/feeds/region-middle-east-north-africa.xml">Middle East &amp; North Africa</a>, <a href="/feeds/region-europe-central-asia.xml">Europe &amp; Central Asia</a>, <a href="/feeds/region-asia-pacific.xml">Asia &amp; Pacific</a> or <a href="/feeds/region-americas.xml">the Americas</a>. The <a href="/feeds/corrections.xml">corrections feed</a> lists entries that were changed or removed. Any filtered view can be shared with the "Copy link to this view" button.</li>
         <li>Incidents are tagged, where they apply, with the six grave violations against children used by the UN's Monitoring and Reporting Mechanism (Security Council resolution 1612): killing and maiming; recruitment and use; rape and other sexual violence; attacks on schools and hospitals; abduction; and denial of humanitarian access. An attack on a school or hospital is tagged whether or not a child was harmed. These tags mark open-source leads for follow-up, not UN-verified cases. Names of child victims are never recorded or published.</li>
         <li>Each report is screened for violations of international humanitarian, human rights or criminal law. Ordinary crime, politics and military operations against combatants are excluded.</li>
         <li>Reports of the same event are merged into one incident with a permanent ID (VW-year-number), so later reports and corrections attach to the same entry.</li>
@@ -279,7 +281,7 @@
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(done, fallback); else fallback(); }
   let feeds = null;
   function rssLink() { const a = $('rss'), l = $('fl').value, g = $('fg').value; const c = feeds && feeds.countries && feeds.countries[l];
-    if (l && c) { a.href = c; a.textContent = 'RSS feed: ' + short(l); } else if (g) { a.href = '/feeds/children.xml'; a.textContent = 'RSS feed: children'; } else { a.href = '/feed.xml'; a.textContent = 'RSS feed'; } }
+    if (l && c) { a.href = c; a.textContent = 'RSS feed: ' + short(l); } else if (g) { a.href = '/feeds/children.xml'; a.textContent = 'RSS feed: children'; } else if (['High', 'Critical'].includes($('fp').value)) { a.href = '/feeds/high-critical.xml'; a.textContent = 'RSS feed: High and Critical'; } else { a.href = '/feed.xml'; a.textContent = 'RSS feed'; } }
   // the bar above the graphics names the filters in use and clears them, so nobody has to go down to the log to get back
   let zoomOut = () => {};
   function graphicsBar(n) {

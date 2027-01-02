@@ -1,0 +1,2056 @@
+{
+ "changes": [
+  {
+   "id": "VW-2026-1033",
+   "at": "2027-01-02T11:29:19.000Z",
+   "kind": "changed",
+   "location": "Bulgaria",
+   "changes": [
+    "location"
+   ]
+  },
+  {
+   "id": "VW-2026-3067",
+   "at": "2027-01-02T11:16:29.000Z",
+   "kind": "changed",
+   "location": "Niger",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2027-0091",
+   "at": "2027-01-02T09:04:13.000Z",
+   "kind": "removed",
+   "location": "Nigeria",
+   "changes": [
+    "Entries are taken off when they are duplicates, outside our scope, based on old events or could put someone at risk"
+   ]
+  },
+  {
+   "id": "VW-2027-0095",
+   "at": "2027-01-02T08:46:58.000Z",
+   "kind": "changed",
+   "location": "Colombia",
+   "changes": [
+    "Children reported killed: 1 (was not stated)",
+    "location"
+   ]
+  },
+  {
+   "id": "VW-2027-0090",
+   "at": "2027-01-02T08:46:58.000Z",
+   "kind": "changed",
+   "location": "Libya",
+   "changes": [
+    "Date of incident: 2026-12-29 (was not stated)"
+   ]
+  },
+  {
+   "id": "VW-2027-0085",
+   "at": "2027-01-02T08:46:58.000Z",
+   "kind": "changed",
+   "location": "Pakistan",
+   "changes": [
+    "Date of incident: 2026-12-24 (was not stated)"
+   ]
+  },
+  {
+   "id": "VW-2027-0073",
+   "at": "2027-01-02T08:24:34.000Z",
+   "kind": "changed",
+   "location": "Iran",
+   "changes": [
+    "Reported killed: 6-8 (was 2)",
+    "Reported injured: 68 (was 20)",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2027-0071",
+   "at": "2027-01-02T08:19:29.000Z",
+   "kind": "changed",
+   "location": "Iran",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5689",
+   "at": "2027-01-02T07:05:28.000Z",
+   "kind": "changed",
+   "location": "Mexico",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2027-0026",
+   "at": "2027-01-02T07:05:28.000Z",
+   "kind": "changed",
+   "location": "Russia",
+   "changes": [
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5611",
+   "at": "2027-01-02T07:05:03.000Z",
+   "kind": "changed",
+   "location": "India",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5785",
+   "at": "2027-01-02T07:04:50.000Z",
+   "kind": "changed",
+   "location": "Cuba",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2027-0057",
+   "at": "2027-01-02T06:02:42.000Z",
+   "kind": "changed",
+   "location": "Bangladesh",
+   "changes": [
+    "Reported killed: 6 (was 1)",
+    "Reported injured: 20 (was 10)",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2027-0031",
+   "at": "2027-01-02T06:02:42.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "Reported injured: 19+ (was not stated)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2027-0009",
+   "at": "2027-01-02T06:02:42.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "Reported killed: 10-11 (was 10)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5785",
+   "at": "2027-01-01T19:48:19.000Z",
+   "kind": "changed",
+   "location": "Cuba",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2027-0006",
+   "at": "2027-01-01T18:01:42.000Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "Reported killed: 7 (was 1)",
+    "Reported injured: 1 (was not stated)",
+    "Children reported killed: 2 (was not stated)",
+    "Children reported injured: 1 (was not stated)",
+    "Priority: High (was Medium)",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5991",
+   "at": "2027-01-01T18:01:42.000Z",
+   "kind": "changed",
+   "location": "Sudan",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5785",
+   "at": "2027-01-01T18:01:42.000Z",
+   "kind": "changed",
+   "location": "Cuba",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-6037",
+   "at": "2027-01-01T18:01:42.000Z",
+   "kind": "changed",
+   "location": "DR Congo",
+   "changes": [
+    "Status: Unverified lead (was Confirmed by an analyst)"
+   ]
+  },
+  {
+   "id": "VW-2026-6008",
+   "at": "2027-01-01T18:01:42.000Z",
+   "kind": "changed",
+   "location": "Colombia",
+   "changes": [
+    "Priority: High (was Medium)",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5954",
+   "at": "2027-01-01T18:01:42.000Z",
+   "kind": "changed",
+   "location": "United Arab Emirates",
+   "changes": [
+    "Status: Unverified lead (was Confirmed by an analyst)"
+   ]
+  },
+  {
+   "id": "VW-2026-5477",
+   "at": "2027-01-01T18:01:42.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5949",
+   "at": "2027-01-01T13:39:17.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "Children reported injured: 5-16 (was 5)",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5950",
+   "at": "2027-01-01T13:39:17.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "location",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5809",
+   "at": "2027-01-01T13:39:17.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5615",
+   "at": "2027-01-01T13:39:17.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5712",
+   "at": "2027-01-01T13:39:17.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "Reported injured: 21-40 (was 21)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5638",
+   "at": "2027-01-01T13:39:17.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5477",
+   "at": "2027-01-01T13:39:17.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5159",
+   "at": "2027-01-01T13:39:17.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5785",
+   "at": "2027-01-01T10:50:23.000Z",
+   "kind": "changed",
+   "location": "Cuba",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2027-6081",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Bulgaria",
+   "now": "VW-2027-0030",
+   "changes": [
+    "The same report is now listed as VW-2027-0030"
+   ]
+  },
+  {
+   "id": "VW-2027-6079",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Romania",
+   "now": "VW-2027-0028",
+   "changes": [
+    "The same report is now listed as VW-2027-0028"
+   ]
+  },
+  {
+   "id": "VW-2027-6080",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Romania",
+   "now": "VW-2027-0029",
+   "changes": [
+    "The same report is now listed as VW-2027-0029"
+   ]
+  },
+  {
+   "id": "VW-2027-6073",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Cambodia",
+   "now": "VW-2027-0022",
+   "changes": [
+    "The same report is now listed as VW-2027-0022"
+   ]
+  },
+  {
+   "id": "VW-2027-6060",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Yemen",
+   "now": "VW-2027-0009",
+   "changes": [
+    "The same report is now listed as VW-2027-0009"
+   ]
+  },
+  {
+   "id": "VW-2027-6057",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Palestine (Gaza)",
+   "now": "VW-2027-0006",
+   "changes": [
+    "The same report is now listed as VW-2027-0006"
+   ]
+  },
+  {
+   "id": "VW-2027-6053",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Palestine (Gaza)",
+   "now": "VW-2027-0002",
+   "changes": [
+    "The same report is now listed as VW-2027-0002"
+   ]
+  },
+  {
+   "id": "VW-2027-6052",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Palestine (Gaza)",
+   "now": "VW-2027-0001",
+   "changes": [
+    "The same report is now listed as VW-2027-0001"
+   ]
+  },
+  {
+   "id": "VW-2027-6058",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Yemen",
+   "now": "VW-2027-0007",
+   "changes": [
+    "The same report is now listed as VW-2027-0007"
+   ]
+  },
+  {
+   "id": "VW-2027-6055",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Palestine (Gaza)",
+   "now": "VW-2027-0004",
+   "changes": [
+    "The same report is now listed as VW-2027-0004"
+   ]
+  },
+  {
+   "id": "VW-2027-6076",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Mexico",
+   "now": "VW-2027-0025",
+   "changes": [
+    "The same report is now listed as VW-2027-0025"
+   ]
+  },
+  {
+   "id": "VW-2027-6059",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Yemen",
+   "now": "VW-2027-0008",
+   "changes": [
+    "The same report is now listed as VW-2027-0008"
+   ]
+  },
+  {
+   "id": "VW-2027-6054",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Palestine (Gaza)",
+   "now": "VW-2027-0003",
+   "changes": [
+    "The same report is now listed as VW-2027-0003"
+   ]
+  },
+  {
+   "id": "VW-2027-6062",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Sudan",
+   "now": "VW-2027-0011",
+   "changes": [
+    "The same report is now listed as VW-2027-0011"
+   ]
+  },
+  {
+   "id": "VW-2027-6069",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Palestine (West Bank)",
+   "now": "VW-2027-0018",
+   "changes": [
+    "The same report is now listed as VW-2027-0018"
+   ]
+  },
+  {
+   "id": "VW-2027-6064",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Myanmar",
+   "now": "VW-2027-0013",
+   "changes": [
+    "The same report is now listed as VW-2027-0013"
+   ]
+  },
+  {
+   "id": "VW-2027-6063",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Myanmar",
+   "now": "VW-2027-0012",
+   "changes": [
+    "The same report is now listed as VW-2027-0012"
+   ]
+  },
+  {
+   "id": "VW-2027-6056",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Palestine (Gaza)",
+   "now": "VW-2027-0005",
+   "changes": [
+    "The same report is now listed as VW-2027-0005"
+   ]
+  },
+  {
+   "id": "VW-2027-6078",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Paraguay",
+   "now": "VW-2027-0027",
+   "changes": [
+    "The same report is now listed as VW-2027-0027"
+   ]
+  },
+  {
+   "id": "VW-2027-6066",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Afghanistan",
+   "now": "VW-2027-0015",
+   "changes": [
+    "The same report is now listed as VW-2027-0015"
+   ]
+  },
+  {
+   "id": "VW-2027-6061",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Sudan",
+   "now": "VW-2027-0010",
+   "changes": [
+    "The same report is now listed as VW-2027-0010"
+   ]
+  },
+  {
+   "id": "VW-2027-6077",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Russia",
+   "now": "VW-2027-0026",
+   "changes": [
+    "The same report is now listed as VW-2027-0026"
+   ]
+  },
+  {
+   "id": "VW-2027-6074",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Dominican Republic",
+   "now": "VW-2027-0023",
+   "changes": [
+    "The same report is now listed as VW-2027-0023"
+   ]
+  },
+  {
+   "id": "VW-2027-6075",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Brazil",
+   "now": "VW-2027-0024",
+   "changes": [
+    "The same report is now listed as VW-2027-0024"
+   ]
+  },
+  {
+   "id": "VW-2027-6065",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "DR Congo",
+   "now": "VW-2027-0014",
+   "changes": [
+    "The same report is now listed as VW-2027-0014"
+   ]
+  },
+  {
+   "id": "VW-2027-6067",
+   "at": "2027-01-01T09:27:56.000Z",
+   "kind": "removed",
+   "location": "Nigeria",
+   "now": "VW-2027-0016",
+   "changes": [
+    "The same report is now listed as VW-2027-0016"
+   ]
+  },
+  {
+   "id": "VW-2026-5785",
+   "at": "2027-01-01T09:18:21.000Z",
+   "kind": "changed",
+   "location": "Cuba",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-6008",
+   "at": "2027-01-01T09:18:21.000Z",
+   "kind": "changed",
+   "location": "Colombia",
+   "changes": [
+    "Priority: Medium (was High)",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-6018",
+   "at": "2027-01-01T09:18:21.000Z",
+   "kind": "changed",
+   "location": "Colombia",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5282",
+   "at": "2027-01-01T09:18:21.000Z",
+   "kind": "changed",
+   "location": "Iraq",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-3067",
+   "at": "2027-01-01T09:13:45.000Z",
+   "kind": "changed",
+   "location": "Niger",
+   "changes": [
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-6037",
+   "at": "2027-01-01T08:51:41.000Z",
+   "kind": "changed",
+   "location": "DR Congo",
+   "changes": [
+    "Status: Confirmed by an analyst (was Unverified lead)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5953",
+   "at": "2027-01-01T08:51:41.000Z",
+   "kind": "changed",
+   "location": "Iran",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5954",
+   "at": "2027-01-01T08:51:41.000Z",
+   "kind": "changed",
+   "location": "United Arab Emirates",
+   "changes": [
+    "Status: Confirmed by an analyst (was Unverified lead)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5654",
+   "at": "2027-01-01T07:12:51.000Z",
+   "kind": "changed",
+   "location": "Philippines",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5783",
+   "at": "2027-01-01T07:12:51.000Z",
+   "kind": "changed",
+   "location": "India",
+   "changes": [
+    "Priority: High (was Medium)",
+    "perpetrator",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5743",
+   "at": "2027-01-01T06:01:59.000Z",
+   "kind": "changed",
+   "location": "Ethiopia",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5991",
+   "at": "2027-01-01T06:01:59.000Z",
+   "kind": "changed",
+   "location": "Sudan",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5785",
+   "at": "2026-12-31T18:58:22.000Z",
+   "kind": "changed",
+   "location": "Cuba",
+   "changes": [
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5993",
+   "at": "2026-12-31T18:03:36.000Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "Reported injured: 3-4 (was 3)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5991",
+   "at": "2026-12-31T18:03:36.000Z",
+   "kind": "changed",
+   "location": "Sudan",
+   "changes": [
+    "Reported killed: 1-3 (was 3)",
+    "Children reported injured: 1 (was not stated)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5302",
+   "at": "2026-12-31T18:03:36.000Z",
+   "kind": "changed",
+   "location": "Mozambique",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5949",
+   "at": "2026-12-31T18:03:36.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "Reported killed: 2-7 (was 1-7)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5921",
+   "at": "2026-12-31T18:03:36.000Z",
+   "kind": "changed",
+   "location": "Cuba",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5995",
+   "at": "2026-12-31T18:03:36.000Z",
+   "kind": "changed",
+   "location": "Lebanon",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5948",
+   "at": "2026-12-31T18:03:36.000Z",
+   "kind": "changed",
+   "location": "Russia",
+   "changes": [
+    "Reported killed: 15-23 (was 15-18)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5931",
+   "at": "2026-12-31T18:03:36.000Z",
+   "kind": "changed",
+   "location": "Nigeria",
+   "changes": [
+    "Reported injured: 6 (was 6+)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5990",
+   "at": "2026-12-31T18:03:36.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5809",
+   "at": "2026-12-31T18:03:36.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5717",
+   "at": "2026-12-31T18:03:36.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported killed: 4 (was 3)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5743",
+   "at": "2026-12-31T18:03:36.000Z",
+   "kind": "changed",
+   "location": "Ethiopia",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5617",
+   "at": "2026-12-31T18:03:36.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported killed: 3 (was 2)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-0503",
+   "at": "2026-12-31T13:38:55.000Z",
+   "kind": "changed",
+   "location": "Russia",
+   "changes": [
+    "location"
+   ]
+  },
+  {
+   "id": "VW-2026-5838",
+   "at": "2026-12-31T13:38:55.000Z",
+   "kind": "changed",
+   "location": "Palestine (West Bank)",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5197",
+   "at": "2026-12-31T13:38:55.000Z",
+   "kind": "changed",
+   "location": "Mali",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-4388",
+   "at": "2026-12-31T13:38:55.000Z",
+   "kind": "changed",
+   "location": "Türkiye",
+   "changes": [
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5763",
+   "at": "2026-12-31T13:34:18.000Z",
+   "kind": "changed",
+   "location": "Bangladesh",
+   "changes": [
+    "Reported injured: 85-100 (was not stated)",
+    "perpetrator",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5672",
+   "at": "2026-12-31T13:34:18.000Z",
+   "kind": "changed",
+   "location": "Bangladesh",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5410",
+   "at": "2026-12-31T13:34:18.000Z",
+   "kind": "changed",
+   "location": "Myanmar",
+   "changes": [
+    "location",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5447",
+   "at": "2026-12-31T13:34:18.000Z",
+   "kind": "removed",
+   "location": "Myanmar",
+   "changes": [
+    "Entries are taken off when they are duplicates, outside our scope, based on old events or could put someone at risk"
+   ]
+  },
+  {
+   "id": "VW-2026-5241",
+   "at": "2026-12-31T13:34:18.000Z",
+   "kind": "changed",
+   "location": "Myanmar",
+   "changes": [
+    "Reported killed: 3-5 (was 3-7)",
+    "Reported injured: 2-3 (was 2)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5368",
+   "at": "2026-12-31T13:34:18.000Z",
+   "kind": "changed",
+   "location": "Myanmar",
+   "changes": [
+    "Date of incident: 2026-12-20 (was 2026-12)",
+    "location",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5142",
+   "at": "2026-12-31T13:34:18.000Z",
+   "kind": "changed",
+   "location": "Bangladesh",
+   "changes": [
+    "Children reported injured: 1 (was not stated)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5091",
+   "at": "2026-12-31T13:34:18.000Z",
+   "kind": "changed",
+   "location": "Myanmar",
+   "changes": [
+    "Reported injured: 1 (was not stated)",
+    "Date of incident: 2026-12-18 (was 2026-12)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5991",
+   "at": "2026-12-31T13:11:50.000Z",
+   "kind": "changed",
+   "location": "Sudan",
+   "changes": [
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-3067",
+   "at": "2026-12-31T11:15:35.000Z",
+   "kind": "changed",
+   "location": "Niger",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5991",
+   "at": "2026-12-31T09:27:46.000Z",
+   "kind": "changed",
+   "location": "Sudan",
+   "changes": [
+    "Reported killed: 3 (was 1)",
+    "Reported injured: 18 (was not stated)"
+   ]
+  },
+  {
+   "id": "VW-2026-5948",
+   "at": "2026-12-31T08:49:26.000Z",
+   "kind": "changed",
+   "location": "Russia",
+   "changes": [
+    "Children reported killed: 1 (was not stated)"
+   ]
+  },
+  {
+   "id": "VW-2026-5958",
+   "at": "2026-12-31T08:49:26.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported injured: 0 (was not stated)"
+   ]
+  },
+  {
+   "id": "VW-2026-5956",
+   "at": "2026-12-31T08:49:26.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Children reported injured: 3-4 (was not stated)"
+   ]
+  },
+  {
+   "id": "VW-2026-5912",
+   "at": "2026-12-31T08:49:26.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported injured: 3-7 (was ?-7)"
+   ]
+  },
+  {
+   "id": "VW-2026-5973",
+   "at": "2026-12-31T08:49:26.000Z",
+   "kind": "changed",
+   "location": "Azerbaijan",
+   "changes": [
+    "location"
+   ]
+  },
+  {
+   "id": "VW-2026-5964",
+   "at": "2026-12-31T08:49:26.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "location"
+   ]
+  },
+  {
+   "id": "VW-2026-5801",
+   "at": "2026-12-31T08:49:26.000Z",
+   "kind": "changed",
+   "location": "Ethiopia",
+   "changes": [
+    "Reported injured: 4 (was not stated)",
+    "Date of incident: 2026-12-28 (was 2026-12)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5836",
+   "at": "2026-12-31T08:42:16.000Z",
+   "kind": "changed",
+   "location": "India",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5763",
+   "at": "2026-12-31T08:42:16.000Z",
+   "kind": "changed",
+   "location": "Bangladesh",
+   "changes": [
+    "Reported killed: 10 (was 6-10)",
+    "Date of incident: 2026-12-28 (was 2026-12)",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5899",
+   "at": "2026-12-31T08:42:16.000Z",
+   "kind": "changed",
+   "location": "Myanmar",
+   "changes": [
+    "Reported killed: 7 (was 5-7)",
+    "location",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5810",
+   "at": "2026-12-31T08:42:16.000Z",
+   "kind": "changed",
+   "location": "Afghanistan",
+   "changes": [
+    "Date of incident: 2026-12-27 (was 2026-12)"
+   ]
+  },
+  {
+   "id": "VW-2026-5786",
+   "at": "2026-12-31T08:42:16.000Z",
+   "kind": "changed",
+   "location": "India",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5736",
+   "at": "2026-12-31T08:42:16.000Z",
+   "kind": "changed",
+   "location": "Myanmar",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5787",
+   "at": "2026-12-31T08:42:16.000Z",
+   "kind": "changed",
+   "location": "Philippines",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5473",
+   "at": "2026-12-31T08:42:16.000Z",
+   "kind": "changed",
+   "location": "Pakistan",
+   "changes": [
+    "Reported killed: 22-27 (was 13-27)",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5382",
+   "at": "2026-12-31T08:42:16.000Z",
+   "kind": "changed",
+   "location": "Afghanistan",
+   "changes": [
+    "Date of incident: 2026-12-23 (was 2026-12)",
+    "location",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5485",
+   "at": "2026-12-31T08:42:16.000Z",
+   "kind": "changed",
+   "location": "Pakistan",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5607",
+   "at": "2026-12-31T07:19:04.000Z",
+   "kind": "changed",
+   "location": "United States",
+   "changes": [
+    "perpetrator",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5949",
+   "at": "2026-12-31T06:06:32.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "Reported killed: 1-7 (was not stated)",
+    "Reported injured: 42-60 (was 10-42)",
+    "Date of incident: 2026-12-30 (was 2026-12)",
+    "Priority: High (was Medium)",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5962",
+   "at": "2026-12-31T06:06:32.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported injured: 1 (was 0)"
+   ]
+  },
+  {
+   "id": "VW-2026-5948",
+   "at": "2026-12-31T06:06:32.000Z",
+   "kind": "changed",
+   "location": "Russia",
+   "changes": [
+    "Reported killed: 15-18 (was 10)",
+    "Reported injured: 40 (was 20-29)",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5931",
+   "at": "2026-12-31T06:06:32.000Z",
+   "kind": "changed",
+   "location": "Nigeria",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5955",
+   "at": "2026-12-31T06:06:32.000Z",
+   "kind": "changed",
+   "location": "Sudan",
+   "changes": [
+    "Reported killed: 1 (was not stated)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5950",
+   "at": "2026-12-31T06:06:32.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "Children reported killed: 8 (was not stated)",
+    "Date of incident: 2026-12-30 (was 2026-12)",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5785",
+   "at": "2026-12-31T00:56:49.000Z",
+   "kind": "changed",
+   "location": "Cuba",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5785",
+   "at": "2026-12-30T18:56:07.000Z",
+   "kind": "changed",
+   "location": "Cuba",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-3067",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Niger",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-0762",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "Date of incident: not stated (was 2026-11-16)",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5915",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported injured: 3-7 (was 6)",
+    "Children reported injured: 1 (was not stated)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5914",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5302",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Mozambique",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5809",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "Children reported injured: 3 (was not stated)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5926",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Iran",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5931",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Nigeria",
+   "changes": [
+    "Reported killed: 7-10 (was not stated)",
+    "Reported injured: 6+ (was not stated)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5912",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported injured: ?-7 (was 3)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5840",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "United Arab Emirates",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5763",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Bangladesh",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5820",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "South Sudan",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5616",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Saudi Arabia",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5615",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5666",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5203",
+   "at": "2026-12-30T18:07:06.000Z",
+   "kind": "changed",
+   "location": "Iran",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5714",
+   "at": "2026-12-30T13:30:18.000Z",
+   "kind": "changed",
+   "location": "Nigeria",
+   "changes": [
+    "Reported killed: 4-10 (was 8-10)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5922",
+   "at": "2026-12-30T13:30:18.000Z",
+   "kind": "removed",
+   "location": "Nigeria",
+   "changes": [
+    "Entries are taken off when they are duplicates, outside our scope, based on old events or could put someone at risk"
+   ]
+  },
+  {
+   "id": "VW-2026-5577",
+   "at": "2026-12-30T13:30:18.000Z",
+   "kind": "changed",
+   "location": "Nigeria",
+   "changes": [
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5548",
+   "at": "2026-12-30T13:30:18.000Z",
+   "kind": "changed",
+   "location": "Nigeria",
+   "changes": [
+    "Date of incident: 2026-12-23 (was 2026-12)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5384",
+   "at": "2026-12-30T13:30:18.000Z",
+   "kind": "changed",
+   "location": "Nigeria",
+   "changes": [
+    "Date of incident: 2026-12-21 (was 2026-12)",
+    "location",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5350",
+   "at": "2026-12-30T13:30:18.000Z",
+   "kind": "changed",
+   "location": "Nigeria",
+   "changes": [
+    "Date of incident: 2026-12-21 (was 2026-12)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5234",
+   "at": "2026-12-30T13:30:18.000Z",
+   "kind": "changed",
+   "location": "Kenya",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-3067",
+   "at": "2026-12-30T11:15:52.000Z",
+   "kind": "changed",
+   "location": "Niger",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5913",
+   "at": "2026-12-30T08:53:48.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "Children reported killed: 1 (was not stated)",
+    "Children reported injured: 1 (was not stated)"
+   ]
+  },
+  {
+   "id": "VW-2026-5916",
+   "at": "2026-12-30T08:53:48.000Z",
+   "kind": "changed",
+   "location": "Sudan",
+   "changes": [
+    "Children reported injured: 2 (was not stated)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5895",
+   "at": "2026-12-30T08:53:48.000Z",
+   "kind": "changed",
+   "location": "Russia",
+   "changes": [
+    "Date of incident: 2026-12-22 (was 2026-12)"
+   ]
+  },
+  {
+   "id": "VW-2026-5880",
+   "at": "2026-12-30T08:53:48.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "location"
+   ]
+  },
+  {
+   "id": "VW-2026-5888",
+   "at": "2026-12-30T08:53:48.000Z",
+   "kind": "changed",
+   "location": "Central African Republic",
+   "changes": [
+    "Date of incident: 2026-12-26 (was 2026-12)",
+    "location"
+   ]
+  },
+  {
+   "id": "VW-2026-5728",
+   "at": "2026-12-30T08:53:48.000Z",
+   "kind": "changed",
+   "location": "Pakistan",
+   "changes": [
+    "Date of incident: 2026-12-26 (was 2026-12)",
+    "perpetrator",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5785",
+   "at": "2026-12-30T08:47:25.000Z",
+   "kind": "changed",
+   "location": "Cuba",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5915",
+   "at": "2026-12-30T08:44:23.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported injured: 6 (was 3)",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5942",
+   "at": "2026-12-30T07:31:30.000Z",
+   "kind": "changed",
+   "location": "Burundi",
+   "changes": [
+    "perpetrator",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5612",
+   "at": "2026-12-30T07:31:30.000Z",
+   "kind": "changed",
+   "location": "Thailand",
+   "changes": [
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5785",
+   "at": "2026-12-30T07:04:53.000Z",
+   "kind": "changed",
+   "location": "Cuba",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5600",
+   "at": "2026-12-30T07:04:32.000Z",
+   "kind": "changed",
+   "location": "Thailand",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5878",
+   "at": "2026-12-30T06:00:53.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported killed: 1 (was not stated)",
+    "Reported injured: 5 (was not stated)",
+    "location"
+   ]
+  },
+  {
+   "id": "VW-2026-5809",
+   "at": "2026-12-30T06:00:53.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "Reported killed: 3-37 (was 3-28)",
+    "Reported injured: 11-12 (was 11)"
+   ]
+  },
+  {
+   "id": "VW-2026-5785",
+   "at": "2026-12-30T00:55:01.000Z",
+   "kind": "changed",
+   "location": "Cuba",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5877",
+   "at": "2026-12-29T20:12:52.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported killed: 2 (was 2-3)",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5790",
+   "at": "2026-12-29T20:12:52.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5717",
+   "at": "2026-12-29T20:12:52.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5590",
+   "at": "2026-12-29T20:12:52.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported injured: 13 (was 13-14)",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5417",
+   "at": "2026-12-29T20:12:52.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported killed: 7+ (was 6-7)",
+    "Reported injured: 30+ (was 10-14)",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5418",
+   "at": "2026-12-29T20:12:52.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported killed: 17+ (was 15+)",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5332",
+   "at": "2026-12-29T20:12:52.000Z",
+   "kind": "changed",
+   "location": "Russia",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5111",
+   "at": "2026-12-29T20:12:52.000Z",
+   "kind": "changed",
+   "location": "Russia",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-4811",
+   "at": "2026-12-29T20:12:52.000Z",
+   "kind": "changed",
+   "location": "Russia",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-4566",
+   "at": "2026-12-29T20:12:52.000Z",
+   "kind": "changed",
+   "location": "Russia",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-4458",
+   "at": "2026-12-29T20:12:52.000Z",
+   "kind": "changed",
+   "location": "Russia",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5785",
+   "at": "2026-12-29T18:54:37.000Z",
+   "kind": "changed",
+   "location": "Cuba",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5715",
+   "at": "2026-12-29T18:06:13.000Z",
+   "kind": "changed",
+   "location": "Palestine (Gaza)",
+   "changes": [
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5763",
+   "at": "2026-12-29T18:05:54.000Z",
+   "kind": "changed",
+   "location": "Bangladesh",
+   "changes": [
+    "Reported killed: 6-10 (was 6-7)"
+   ]
+  },
+  {
+   "id": "VW-2026-4843",
+   "at": "2026-12-29T18:05:54.000Z",
+   "kind": "changed",
+   "location": "South Sudan",
+   "changes": [
+    "Reported killed: 35-1004 (was not stated)",
+    "Reported injured: 19+ (was not stated)"
+   ]
+  },
+  {
+   "id": "VW-2026-5809",
+   "at": "2026-12-29T18:04:51.000Z",
+   "kind": "changed",
+   "location": "Yemen",
+   "changes": [
+    "Reported killed: 3-28 (was 3)"
+   ]
+  },
+  {
+   "id": "VW-2026-5835",
+   "at": "2026-12-29T18:04:51.000Z",
+   "kind": "changed",
+   "location": "Nigeria",
+   "changes": [
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5844",
+   "at": "2026-12-29T18:04:51.000Z",
+   "kind": "changed",
+   "location": "Nigeria",
+   "changes": [
+    "Reported killed: 2-3 (was 2)"
+   ]
+  },
+  {
+   "id": "VW-2026-5717",
+   "at": "2026-12-29T13:36:04.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported killed: 3 (was 1-3)",
+    "Reported injured: 29 (was 26)",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5718",
+   "at": "2026-12-29T13:36:04.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported killed: 2 (was 1-2)",
+    "Reported injured: 4 (was not stated)",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5617",
+   "at": "2026-12-29T13:36:04.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported injured: 4+ (was 1+)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5590",
+   "at": "2026-12-29T13:36:04.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Date of incident: 2026-12-26 (was 2026-12-25)",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5531",
+   "at": "2026-12-29T13:36:04.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5417",
+   "at": "2026-12-29T13:36:04.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5376",
+   "at": "2026-12-29T13:36:04.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5377",
+   "at": "2026-12-29T13:36:04.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported killed: 7 (was 6-7)",
+    "Children reported killed: 2 (was not stated)",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5380",
+   "at": "2026-12-29T13:36:04.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5342",
+   "at": "2026-12-29T13:36:04.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Children reported injured: 1 (was not stated)"
+   ]
+  },
+  {
+   "id": "VW-2026-5313",
+   "at": "2026-12-29T13:36:04.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-4914",
+   "at": "2026-12-29T13:36:04.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Children reported injured: 2 (was 1-2)"
+   ]
+  },
+  {
+   "id": "VW-2026-5874",
+   "at": "2026-12-29T12:33:28.000Z",
+   "kind": "changed",
+   "location": "Argentina",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-3067",
+   "at": "2026-12-29T11:09:25.000Z",
+   "kind": "changed",
+   "location": "Niger",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-3067",
+   "at": "2026-12-29T11:00:12.000Z",
+   "kind": "changed",
+   "location": "Niger",
+   "changes": [
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-3067",
+   "at": "2026-12-29T10:57:41.000Z",
+   "kind": "changed",
+   "location": "Niger",
+   "changes": [
+    "Priority: High (was Medium)",
+    "perpetrator",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-4815",
+   "at": "2026-12-29T10:57:41.000Z",
+   "kind": "removed",
+   "location": "Niger",
+   "changes": [
+    "Entries are taken off when they are duplicates, outside our scope, based on old events or could put someone at risk"
+   ]
+  },
+  {
+   "id": "VW-2026-5835",
+   "at": "2026-12-29T09:53:37.000Z",
+   "kind": "changed",
+   "location": "Nigeria",
+   "changes": [
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5840",
+   "at": "2026-12-29T08:50:45.000Z",
+   "kind": "changed",
+   "location": "United Arab Emirates",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5845",
+   "at": "2026-12-29T08:50:45.000Z",
+   "kind": "changed",
+   "location": "Palestine (West Bank)",
+   "changes": [
+    "location"
+   ]
+  },
+  {
+   "id": "VW-2026-5810",
+   "at": "2026-12-29T08:50:45.000Z",
+   "kind": "changed",
+   "location": "Afghanistan",
+   "changes": [
+    "location",
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5827",
+   "at": "2026-12-29T08:50:45.000Z",
+   "kind": "changed",
+   "location": "Brazil",
+   "changes": [
+    "Date of incident: 2026-12-15 (was not stated)",
+    "location"
+   ]
+  },
+  {
+   "id": "VW-2026-5854",
+   "at": "2026-12-29T08:50:45.000Z",
+   "kind": "changed",
+   "location": "Iran",
+   "changes": [
+    "location"
+   ]
+  },
+  {
+   "id": "VW-2026-5663",
+   "at": "2026-12-29T08:50:45.000Z",
+   "kind": "changed",
+   "location": "Sudan",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5795",
+   "at": "2026-12-29T08:50:45.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "Reported injured: 1 (was not stated)"
+   ]
+  },
+  {
+   "id": "VW-2026-5736",
+   "at": "2026-12-29T08:50:45.000Z",
+   "kind": "changed",
+   "location": "Myanmar",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2026-5721",
+   "at": "2026-12-29T08:50:45.000Z",
+   "kind": "changed",
+   "location": "Ukraine",
+   "changes": [
+    "location"
+   ]
+  },
+  {
+   "id": "VW-2026-5600",
+   "at": "2026-12-29T07:27:44.000Z",
+   "kind": "changed",
+   "location": "Thailand",
+   "changes": [
+    "perpetrator",
+    "caveats",
+    "headline"
+   ]
+  },
+  {
+   "id": "VW-2026-5611",
+   "at": "2026-12-29T07:27:44.000Z",
+   "kind": "changed",
+   "location": "India",
+   "changes": [
+    "caveats"
+   ]
+  }
+ ]
+}
