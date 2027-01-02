@@ -6,7 +6,16 @@
 <description>New incidents reported in Ukraine. Most entries are unverified leads, not findings.</description>
 <language>en-gb</language>
 <atom:link href="https://violationswatch.org/feeds/ukraine.xml" rel="self" type="application/rss+xml"/>
-<pubDate>Fri, 01 Jan 2027 16:53:00 GMT</pubDate>
+<pubDate>Sat, 02 Jan 2027 01:37:00 GMT</pubDate>
+<item>
+<title>Russian attack on residential buildings in Sumy overnight into 2 Jan hits a multi-storey block in the Zarichnyi district and houses on the edge of the community, injuring three people, including a teenager (Ukrinform, NV)</title>
+<link>https://violationswatch.org/#VW-2027-0094</link>
+<guid isPermaLink="false">VW-2027-0094</guid>
+<pubDate>Sat, 02 Jan 2027 01:37:00 GMT</pubDate>
+<category>Ukraine</category>
+<category>Air / drone / artillery strike</category>
+<description>Unverified lead (Medium priority). Sumy, Sumy Oblast, Ukraine. Types: Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 3 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Ukrainian outlets citing local officials; weapon not stated in the summaries. 2 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2027-0094</description>
+</item>
 <item>
 <title>Russian FPV drone strikes a civilian car in Sloviansk, Donetsk Oblast, on the morning of 1 Jan, the second day of the ceasefire, killing a man and injuring two women (NV)</title>
 <link>https://violationswatch.org/#VW-2027-0040</link>
@@ -576,16 +585,6 @@
 <category>Killing of civilians</category>
 <category>Air / drone / artillery strike</category>
 <description>Unverified lead (High priority). Izium and Lozova districts, Kharkiv, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 3-4 killed, 2-3 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Regional day total from the Kharkiv Oblast governor and State Emergency Service (Ukrainian officials); Censor.NET gives 3 killed and 2 injured. May include the 26 Dec Kharkiv petrol-station strike (VW-2026-5620). 6 sources. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5719</description>
-</item>
-<item>
-<title>Russian forces carry out 542 strikes on 44 settlements in Zaporizhzhia Oblast over the day to 27 Dec, killing one person and injuring 12, including a child, the regional administration says (LB.ua)</title>
-<link>https://violationswatch.org/#VW-2026-5720</link>
-<guid isPermaLink="false">VW-2026-5720</guid>
-<pubDate>Sun, 27 Dec 2026 05:45:00 GMT</pubDate>
-<category>Ukraine</category>
-<category>Killing of civilians</category>
-<category>Air / drone / artillery strike</category>
-<description>Unverified lead (Medium priority). Zaporizhzhia, Ukraine. Types: Killing of civilians, Air / drone / artillery strike. Alleged perpetrator: Russian armed forces. Reported casualties: 1 killed, 12 injured. Grave violations against children: Killing and maiming. Disputed or caveats: Regional day total from the Zaporizhzhia Oblast administration (Ukrainian officials). 1 source. Original reports and legal frameworks: https://violationswatch.org/#VW-2026-5720</description>
 </item>
 </channel>
 </rss>
