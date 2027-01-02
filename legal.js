@@ -38,9 +38,8 @@ const VW_SCOPED = {
   },
   Qatar: {
     linked: (r, ts) => ts.includes('Air / drone / artillery strike') && /\b(Iran|IRGC)/.test(r.perpetrator || ''),
-    conflict: {location: 'Qatar', context: 'iac', system: 'arab', schoolOnly: true, note: 'Missile and drone attacks by Iran during its international armed conflict with the United States and Israel; the laws of war apply to armed force between states, even a single attack (common Article 2 of the Geneva Conventions). Qatar says it is not a party to that war. It is a party to the Arab Charter on Human Rights'}
+    conflict: {location: 'Qatar', context: 'iac', system: 'arab', note: 'Missile and drone attacks by Iran during its international armed conflict with the United States and Israel; the laws of war apply to armed force between states, even a single attack (common Article 2 of the Geneva Conventions). Qatar says it is not a party to that war. It is a party to the Arab Charter on Human Rights'}
   },
-  // schoolOnly: a school building was hit and no report says children were there, so the box must not say that they were (schoolHit below).
   // Strikes in Iraq that reports tie to the Iran war. Who attacked is often not established, so the conflict stays open.
   Iraq: {
     linked: (r, ts) => ts.includes('Air / drone / artillery strike') && /US and Israeli|\b(Iranian (armed )?forces|IRGC)/.test(r.perpetrator || ''),
@@ -80,7 +79,16 @@ const VW_SCOPED = {
 // Indicative legal frameworks: the same lookup the project's private dashboard uses (week_legal).
 // Input: incidents (types '; '-joined, category 'violation'), legal_types rows, legal_contexts rows.
 window.VWLegal = (incidents, legalTypes, legalContexts) => {
-    const schoolHit = (r, c) => c.schoolOnly && r.children !== true && String(r.grave_violations || '') === 'attacks_schools_hospitals' && /school/i.test(r.headline); // incident pages don't carry sh_target
+    // Does the headline's child word mean children were affected? 'yes', 'place' (a school or a children's hospital was hit, but the entry does not
+    // record children there) or null. The children field decides first. "Student", "minor damage" or a nearby school are not enough (Sara's yes, 2 Jan 2027).
+    const CHILD_PLACE = /child(?:ren)?[\u2019']s (?:\w+ )?(?:hospital|sanatorium|school|facility|clinic|centre|center)/gi;
+    const CHILD_WORD = /child|infant|baby|babies|girls|boys|newborn|kids|school ?(?:students|pupils)|\bminors\b|\b(?:a|an?other|one|the) minor\b(?! \w*(?:injur|damag|wound|material))/i;
+    const childRole = (r) => {
+      const h = r.headline || '';
+      if (!CHILD.test(h) || r.children === false) return null;
+      if (r.children === true || CHILD_WORD.test(h.replace(CHILD_PLACE, '').replace(/children and grandchildren/gi, ''))) return 'yes';
+      return h.search(CHILD_PLACE) >= 0 || (/school/i.test(h) && (r.grave_violations || []).includes('attacks_schools_hospitals')) ? 'place' : null;
+    };
     const T = new Map(legalTypes.map((r) => [r.type, r]));
     const C = new Map(legalContexts.map((r) => [r.location, r]));
     const CHILD = /child|children|school|student|minor|infant|baby|babies|girls|boys|newborn|kids/i;
@@ -165,7 +173,7 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
       const words = rows.some((x) => x.type === 'Statements & incitement');
       rows.forEach((x) => { let w = c.unlinked && UNLINKED_WHY[x.type] ? UNLINKED_WHY[x.type] : mode === 'hr' && HR_WHY[x.type] ? HR_WHY[x.type] : x.why;
         if (w && words && x.type === 'Children involved') w = w.replace('Children are reported among those affected', 'The statement concerns children');
-        if (w && x.type === 'Children involved' && schoolHit(r, c)) w = w.replace('Children are reported among those affected, so their special protection is added', 'A school was reportedly hit. No report says that children were present or hurt; the rules on their special protection are listed because of whom a school serves');
+        if (w && x.type === 'Children involved' && childRole(r) === 'place') w = w.replace('Children are reported among those affected, so their special protection is added', 'A school or another place for children was reportedly hit. This entry does not record children as present or hurt; the rules on their special protection are listed because of whom such a place serves');
         if (w) s.push(pick(w, c.context)); });
       if (c.maritime) s.push(SEA_WHY);
       const p = r.perpetrator ? (said ? 'The speaker, ' : 'The alleged perpetrator, ') + String(r.perpetrator).replace(/\.$/, '') + ',' : null;
@@ -189,12 +197,12 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
     const SYS = {africa: 'africa', europe: 'europe', americas: 'americas', arab: 'arab'};
     return incidents.filter((r) => r.category === 'violation').map((r) => {
       const ts = String(r.types || '').split('; ').filter(Boolean);
-      if (CHILD.test(r.headline)) ts.push('Children involved');
+      const child = childRole(r);
+      if (child) ts.push('Children involved');
       const rows = ts.map((t) => T.get(t)).filter(Boolean)
-        // the child-specific war crimes cover acts such as recruitment, not words
-        .map((x) => x.type === 'Children involved' && ts.includes('Statements & incitement') ? {...x, icl: ''} : x);
+        // the child-specific war crimes cover acts such as recruitment, not words or damage to a school
+        .map((x) => x.type === 'Children involved' && (child === 'place' || ts.includes('Statements & incitement')) ? {...x, icl: ''} : x);
       const sc = VW_SCOPED[r.location], c = (sc && (sc.linked(r, ts) ? sc.conflict : sc.otherwise)) || C.get(r.location) || {context: 'unknown', system: 'none', note: 'Location not in the lookup: check context'};
-      if (schoolHit(r, c)) rows.forEach((x, i) => { if (x.type === 'Children involved') rows[i] = {...x, icl: ''}; }); // that war crime is child recruitment
       const mode = window.VWCivicMode(ts.filter((t) => t !== 'Children involved'), r.killed_min > 0 || r.killed_max > 0, r.actor_type, c.context);
       const cihl = group(uniq(rows.map((x) => x.cihl))), iac = uniq(rows.map((x) => x.iac)), niac = uniq(rows.map((x) => x.niac));
       const tRefs = c.context === 'iac' ? iac : (c.context === 'niac' || c.context === 'contested') ? niac : c.context === 'none' ? [] : [...iac, ...niac]; // contested = whether a NIAC exists
