@@ -1,6 +1,24 @@
 {
  "changes": [
   {
+   "id": "VW-2027-0081",
+   "at": "2027-01-02T14:12:24.946Z",
+   "kind": "changed",
+   "location": "Israel",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
+   "id": "VW-2027-0079",
+   "at": "2027-01-02T14:12:24.946Z",
+   "kind": "changed",
+   "location": "Iraq",
+   "changes": [
+    "caveats"
+   ]
+  },
+  {
    "id": "VW-2027-0006",
    "at": "2027-01-02T13:34:06.327Z",
    "kind": "changed",
