@@ -1,6 +1,16 @@
 {
  "all": "/feed.xml",
+ "high_critical": "/feeds/high-critical.xml",
  "children": "/feeds/children.xml",
+ "corrections": "/feeds/corrections.xml",
+ "regions": {
+  "Eastern Africa and the Great Lakes": "/feeds/region-eastern-africa.xml",
+  "West, Central and Southern Africa": "/feeds/region-west-central-southern-africa.xml",
+  "Middle East and North Africa": "/feeds/region-middle-east-north-africa.xml",
+  "Europe and Central Asia": "/feeds/region-europe-central-asia.xml",
+  "Asia and the Pacific": "/feeds/region-asia-pacific.xml",
+  "Americas": "/feeds/region-americas.xml"
+ },
  "countries": {
   "Afghanistan": "/feeds/afghanistan.xml",
   "Albania": "/feeds/albania.xml",
