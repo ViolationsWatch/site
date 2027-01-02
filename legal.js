@@ -85,8 +85,9 @@ window.VWLegal = (incidents, legalTypes, legalContexts) => {
     const CHILD_WORD = /child|infant|baby|babies|girls|boys|newborn|kids|school ?(?:students|pupils)|\bminors\b|\b(?:a|an?other|one|the) minor\b(?! \w*(?:injur|damag|wound|material))/i;
     const childRole = (r) => {
       const h = r.headline || '';
+      if (r.children === true) return 'yes';
       if (!CHILD.test(h) || r.children === false) return null;
-      if (r.children === true || CHILD_WORD.test(h.replace(CHILD_PLACE, '').replace(/children and grandchildren/gi, ''))) return 'yes';
+      if (CHILD_WORD.test(h.replace(CHILD_PLACE, '').replace(/children and grandchildren/gi, ''))) return 'yes';
       return h.search(CHILD_PLACE) >= 0 || (/school/i.test(h) && (r.grave_violations || []).includes('attacks_schools_hospitals')) ? 'place' : null;
     };
     const T = new Map(legalTypes.map((r) => [r.type, r]));
