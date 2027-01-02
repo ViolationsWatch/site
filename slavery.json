@@ -331,7 +331,7 @@
    "how": "Promises of jobs or university places, made through social media, agents and visa consultancies",
    "control": "Recruiting agents first, then Russia's armed forces, as alleged by Indian officials and families in press reports",
    "made": "Combat roles, which relatives say were against their wishes",
-   "leave": "Some passports were reportedly taken. India's government says 140 of 325 recruits have returned and 122 are still there",
+   "leave": "Some passports were reportedly taken. India's government says 140 of 325 recruits have returned and 122 are still there. About 43 families began a sit-in in Delhi on 1 January to ask for their return",
    "says": "India's government, and relatives in a Supreme Court case. Russia says the men signed contracts, and some reportedly joined willingly"
   },
   "VW-2026-5612": {
@@ -422,11 +422,12 @@
    "says": "The workers, reported by local media. The employer blames the residents for the state of the housing. An inquiry is expected"
   },
   "VW-2026-5689": {
-   "how": "Job adverts on social media, with work in construction or private security reported, and high pay",
    "control": "Recruiters first, then Russia's armed forces, according to families and Mexican authorities",
-   "made": "Fighting in Ukraine, according to families",
-   "leave": "Passports were taken on arrival, according to a US report cited by Mexico News Daily. Mexico has asked Russia for help finding the recruits",
-   "says": "Families, reported by Mexico's president. According to the president, the Russian embassy says private companies do the recruiting, not the Russian government"
+   "how": "Job adverts on social media, with work in construction or private security reported, and high pay",
+   "leave": "Passports were taken on arrival, Ukraine's embassy and press reports say. Mexico has asked Russia for help finding the recruits",
+   "made": "Army training and then fighting in Ukraine, according to families",
+   "says": "Families, reported by Mexico's president. According to the president, the Russian embassy says private companies do the recruiting, not the Russian government",
+   "refuse": "Threats and physical abuse for those who would not sign, Infobae reports. Ukraine's embassy also says families were threatened"
   },
   "VW-2026-5690": {
    "how": "False job offers abroad, according to the EU's ambassador to Honduras",
@@ -970,16 +971,6 @@
    "age": "No. He is a young adult",
    "says": "His mother. The authorities in Zacatecas treat him as a suspect in the attack. A UN committee had asked Mexico on 4 December to search for him"
   },
-  "VW-2027-6077": {
-   "how": "They went to Russia for construction and other work on 17 October 2026, on money their families borrowed. After leaving an unpaid factory job, they say, local men won their trust and handed them to the army",
-   "control": "First a factory that did not pay them, then Russia's armed forces, according to the men and their families",
-   "made": "Factory work without pay, then army training",
-   "leave": "They have asked India to get them out. Their families fear one will soon be sent to the front",
-   "property": "They were not paid for about 48 days of factory work, one report says",
-   "long": "About a month in the army by the end of December, one family says",
-   "age": "No. Both are described as young men",
-   "says": "The two men and their families. No response from Russia or India is reported"
-  },
   "VW-2027-6078": {
    "how": "A businessman offered her work as a cook and him work at a sawmill, for about 8,500 reais a month together. The couple say the jobs did not exist",
    "control": "The people running a rural property in Paraguay, who are not named",
@@ -989,6 +980,79 @@
    "long": "About eight months, she says",
    "age": "No. Both are adults",
    "says": "The couple, in a newspaper interview. Brazil's Federal Police had not confirmed the operation, and no response from the accused is reported"
+  },
+  "VW-2027-0100": {
+   "how": "Not known. Investigators have not said what the group was told or offered",
+   "control": "Two Russian men, as alleged by Ugandan investigators",
+   "made": "Nothing yet. Investigators suspect they were to be taken to Russia for work linked to the war",
+   "leave": "Not stated. One of the men was stopped at the airport with 56 or 57 of their passports, reports say",
+   "long": "About two weeks in a rented house in Entebbe, reports say",
+   "says": "Ugandan investigators, in Nile Post and other reports. No response from the accused is reported"
+  },
+  "VW-2027-0101": {
+   "how": "A stranger online offered well-paid work at sea in Guangxi, in southern China. He was put on a speedboat, and armed men took over, the reports say",
+   "control": "The bosses of a scam compound in Cambodia, who are not named, according to the family and Chinese media",
+   "leave": "No. He was out of contact for months and called his mother in November 2026. He was freed after investigators traced him, and was home on 10 December",
+   "property": "He was sold to the compound, one report says",
+   "refuse": "Not stated. He had scars from beatings, The Star reports",
+   "long": "More than 500 days, from July 2025 to late 2026",
+   "age": "No. He was 19 when he was taken",
+   "says": "His family, in Chinese media reports repeated by the South China Morning Post, The Star and CTS. No response from the accused is reported"
+  },
+  "VW-2027-0102": {
+   "how": "Messages on social media and by phone promising a lot of money, or ordinary work such as driving. Some were forced through extortion, the security secretary says",
+   "control": "Criminal groups, which are not named, according to the security secretary",
+   "made": "Killings and drug sales, he says",
+   "refuse": "They are threatened if they do not follow orders, he says",
+   "property": "Some said they were not paid or given food, he says",
+   "age": "Yes. All are said to be aged 14 to 17",
+   "says": "Cajeme's security secretary, in local news reports. No response from the accused is reported"
+  },
+  "VW-2027-0103": {
+   "how": "False job offers with high pay, said to be for a short time. One man disappeared after a job interview in Colima, his sister says",
+   "control": "Factions of the Sinaloa Cartel and their allies, according to families and El Universal",
+   "made": "Training with weapons, then fighting for one faction against another, families say",
+   "leave": "Two young men told relatives by phone that they wanted to leave, the families say. Neither has come home",
+   "refuse": "Not stated. One man asked his sister to withdraw her complaint because being searched for would make things worse",
+   "long": "Months, in the cases described",
+   "age": "Yes. One boy was 14. Reports of missing people aged 15 to 19 from other states rose from 3 in 2019 to 42 in 2025",
+   "says": "Families and an El Universal investigation made with the Global Initiative Against Transnational Organized Crime. No response from the accused is reported"
+  },
+  "VW-2027-0104": {
+   "how": "An advance payment and a spoken promise. One worker says a middleman offered him 50,000 rupees for six months",
+   "control": "Kiln owners and other employers, according to workers and the labour department",
+   "made": "Shaping bricks from about 3 am to 9 pm, and sometimes midnight, in one worker's account",
+   "leave": "He says he was beaten when he tried to leave and told to say he was working willingly",
+   "property": "Pay was set by the owner's ledger weeks later. He says he was moved between labour camps, and paid 50,000 rupees to get his wife out of a kiln",
+   "says": "One worker and the labour department's figures, in The Hindu. No response from the accused is reported"
+  },
+  "VW-2027-0105": {
+   "how": "Advances of 10,000 to 60,000 rupees to the families, arranged through two agents, the workers say",
+   "control": "The kiln and its owner, according to the workers",
+   "made": "Making bricks for 16 to 18 hours a day, the workers say. The Probe reports that 22 of 26 children were made to work",
+   "leave": "Cameras and guards watched them and they were kept from leaving, the workers say. Authorities brought out 46 people on 4 February 2025",
+   "refuse": "Beatings and abuse, including of children who refused to work or asked for pay, the workers say",
+   "property": "No wages were paid, according to the workers, and the employer kept their belongings",
+   "long": "Five months for one family. One man says 16 years",
+   "age": "Yes. The children mentioned are aged from 4 or 5 to 17",
+   "says": "The workers, in The Probe, and a campaign group. The district says they were not bonded. No response from the kiln's owner is reported"
+  },
+  "VW-2027-0106": {
+   "how": "Online offers of work in Russia, such as building work, or promises of jobs behind the lines, the reports say. Some were already in Russia",
+   "control": "Recruiters first, then Russia's armed forces, according to Amnesty International and the US State Department",
+   "made": "Fighting in Ukraine. One prisoner told Amnesty International he was promised a support role and sent to a combat zone after about 20 days of training",
+   "leave": "Amnesty International describes passports and phones taken and threats against people who tried to leave, among foreign recruits in general",
+   "says": "Amnesty International, the US State Department and a Cuban exile group. Cuba denies any role. No new response from Russia is reported"
+  },
+  "VW-2027-0026": {
+   "age": "No. Both are adults",
+   "control": "First a factory that did not pay them, then Russia's armed forces, according to the men and their families",
+   "how": "They went to Russia for construction and other work on 17 October 2026, on money their families borrowed. After leaving an unpaid factory job, they say, local men won their trust and handed them to the army",
+   "leave": "They have asked India to get them out. In a video one says he is in Ukraine's Donetsk region and expects to be sent to the front within days",
+   "long": "About a month in the army by the end of December, one family says",
+   "made": "Factory work without pay, then army training",
+   "property": "They were not paid for about 48 days of factory work, one report says",
+   "says": "The two men, in videos, and their families. No response from Russia or India is reported"
   }
  },
  "places": {
@@ -1698,6 +1762,69 @@
    "lat": -22.22,
    "lon": -54.81,
    "precision": "town"
+  },
+  "entebbe": {
+   "name": "Entebbe",
+   "country": "Uganda",
+   "lat": 0.05,
+   "lon": 32.46,
+   "precision": "town"
+  },
+  "fangchenggang": {
+   "name": "Fangchenggang, Guangxi",
+   "country": "China",
+   "lat": 21.69,
+   "lon": 108.35,
+   "precision": "town"
+  },
+  "vietnam": {
+   "name": "Vietnam",
+   "country": "Vietnam",
+   "lat": 16.0,
+   "lon": 107.8,
+   "precision": "country"
+  },
+  "jalisco": {
+   "name": "Jalisco",
+   "country": "Mexico",
+   "lat": 20.6,
+   "lon": -103.7,
+   "precision": "region"
+  },
+  "durango": {
+   "name": "Durango",
+   "country": "Mexico",
+   "lat": 24.6,
+   "lon": -104.9,
+   "precision": "region"
+  },
+  "saharanpur": {
+   "name": "Saharanpur district",
+   "country": "India",
+   "lat": 29.97,
+   "lon": 77.55,
+   "precision": "district"
+  },
+  "muzaffarnagar": {
+   "name": "Muzaffarnagar district",
+   "country": "India",
+   "lat": 29.47,
+   "lon": 77.7,
+   "precision": "district"
+  },
+  "moga": {
+   "name": "Moga district",
+   "country": "India",
+   "lat": 30.82,
+   "lon": 75.17,
+   "precision": "district"
+  },
+  "cuba": {
+   "name": "Cuba",
+   "country": "Cuba",
+   "lat": 21.5,
+   "lon": -79.5,
+   "precision": "country"
   }
  },
  "routes": {
@@ -2430,17 +2557,6 @@
    "text": "He took a bus from Hermosillo to the bus station in Tlaquepaque, where contact was lost. He was arrested in Zacatecas five weeks later, and no source says how he got there",
    "source": "Infobae and El Imparcial"
   },
-  "VW-2027-6077": {
-   "title": "India to Russia, then the army",
-   "legs": [
-    [
-     "india",
-     "russia"
-    ]
-   ],
-   "text": "The men left Hoshiarpur district for Russia on 17 October. The factory and the training site are not named, and their families fear they will be sent to the front",
-   "source": "Punjabi Jagran"
-  },
   "VW-2027-6078": {
    "title": "Brazil to Paraguay and back",
    "legs": [
@@ -2459,6 +2575,105 @@
    ],
    "text": "They say they travelled from Roraima to Pedro Juan Caballero and then the Asunción area before reaching a rural property, which is not named. He is reported to have got back to Brazil at Dourados, and she joined him there",
    "source": "A Gazeta do Acre"
+  },
+  "VW-2027-0100": {
+   "title": "Burundi to Uganda, with Russia the suspected goal",
+   "legs": [
+    [
+     "burundi",
+     "entebbe"
+    ],
+    [
+     "entebbe",
+     "russia",
+     "hoped"
+    ]
+   ],
+   "text": "Most of the group came from Burundi, and investigators suspect they crossed into Uganda away from official border posts. The passports were reportedly to go to Cairo for Russian visas",
+   "source": "Nile Post"
+  },
+  "VW-2027-0101": {
+   "title": "China to Vietnam, then Cambodia",
+   "legs": [
+    [
+     "china",
+     "fangchenggang"
+    ],
+    [
+     "fangchenggang",
+     "vietnam"
+    ],
+    [
+     "vietnam",
+     "cambodia"
+    ]
+   ],
+   "text": "From Zhejiang to the coast at Fangchenggang in Guangxi, then by speedboat to Vietnam and on to Cambodia. The places in Vietnam and Cambodia are not named",
+   "source": "The Star and CTS"
+  },
+  "VW-2027-0103": {
+   "title": "Jalisco and Durango to Sinaloa",
+   "legs": [
+    [
+     "jalisco",
+     "zacatecas"
+    ],
+    [
+     "zacatecas",
+     "sinaloa"
+    ],
+    [
+     "durango",
+     "sinaloa"
+    ]
+   ],
+   "text": "Recruits from Jalisco are taken to training camps in the mountains of Zacatecas and then to southern Sinaloa, El Universal reports. People from Durango were last located in the same part of Sinaloa",
+   "source": "El Universal"
+  },
+  "VW-2027-0105": {
+   "title": "Uttar Pradesh to Punjab, India",
+   "legs": [
+    [
+     "saharanpur",
+     "moga"
+    ],
+    [
+     "muzaffarnagar",
+     "moga"
+    ]
+   ],
+   "text": "From villages in Saharanpur and Muzaffarnagar districts to a brick kiln in Moga district. How they travelled is not stated",
+   "source": "The Probe"
+  },
+  "VW-2027-0106": {
+   "title": "Cuba to Russia, then the front",
+   "legs": [
+    [
+     "cuba",
+     "russia"
+    ],
+    [
+     "russia",
+     "front"
+    ]
+   ],
+   "text": "From Cuba to Moscow, and for some on to the front. The stops between are not named",
+   "source": "CiberCuba and Kyiv Post"
+  },
+  "VW-2027-0026": {
+   "legs": [
+    [
+     "india",
+     "russia"
+    ],
+    [
+     "russia",
+     "front"
+    ]
+   ],
+   "source": "Punjabi Jagran and NDTV",
+   "text": "The men left Hoshiarpur district for Russia on 17 October. The factory and the training site are not named. In a video one says he is now in Ukraine's Donetsk region",
+   "title": "India to Russia, then the army"
   }
  },
  "records": {
