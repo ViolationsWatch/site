@@ -80,7 +80,7 @@ const VW_SCOPED = {
 // Indicative legal frameworks: the same lookup the project's private dashboard uses (week_legal).
 // Input: incidents (types '; '-joined, category 'violation'), legal_types rows, legal_contexts rows.
 window.VWLegal = (incidents, legalTypes, legalContexts) => {
-    const schoolHit = (r, c) => c.schoolOnly && r.children !== true && (r.sh_target || []).includes('school');
+    const schoolHit = (r, c) => c.schoolOnly && r.children !== true && String(r.grave_violations || '') === 'attacks_schools_hospitals' && /school/i.test(r.headline); // incident pages don't carry sh_target
     const T = new Map(legalTypes.map((r) => [r.type, r]));
     const C = new Map(legalContexts.map((r) => [r.location, r]));
     const CHILD = /child|children|school|student|minor|infant|baby|babies|girls|boys|newborn|kids/i;
