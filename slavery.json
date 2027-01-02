@@ -937,7 +937,7 @@
    "age": "Unclear. One report calls them minors and the other calls them young people",
    "says": "Colombian prosecutors. No response from the accused is reported"
   },
-  "VW-2027-6073": {
+  "VW-2027-0022": {
    "how": "Posts on WeChat about people making fast money in South-East Asia, when he was out of work, AP reports",
    "control": "Unnamed bosses and managers of the compound, according to his account",
    "made": "Finding targets for romance and cryptocurrency scams, in shifts of more than 12 hours",
@@ -947,7 +947,7 @@
    "long": "At least a month, until mid-January 2026. The exact length is not stated",
    "says": "The man, in an AP and Frontline investigation that used his chat logs and work files. No response from the compound's bosses is reported"
   },
-  "VW-2027-6074": {
+  "VW-2027-0023": {
    "how": "One network is accused of recruiting foreign women with false job offers",
    "control": "Several networks, according to national investigators. None is named",
    "made": "Sexual exploitation and forced labour, investigators allege",
@@ -955,7 +955,7 @@
    "age": "Yes. 13 children were found in San Cristóbal province in alleged forced labour. Their ages are not given",
    "says": "National investigators, as part of Operation Deepfield, in which 14 Latin American countries together report 255 people freed and 155 detained. No response from those detained is reported"
   },
-  "VW-2027-6075": {
+  "VW-2027-0024": {
    "how": "False offers of well-paid work, such as casino or call centre jobs, with travel costs paid",
    "control": "Recruiters in Brazil and the people running the sites, according to investigators. Three Brazilians and a Chinese national were charged in May 2026, and one more suspect was arrested in the later operation",
    "made": "Online fraud, in some cases tied to betting platforms",
@@ -963,7 +963,7 @@
    "refuse": "Threats and physical assault, the Federal Police say. One newspaper reports torture",
    "says": "Brazil's Federal Police and prosecutors. No response from the accused is reported"
   },
-  "VW-2027-6076": {
+  "VW-2027-0025": {
    "how": "A WhatsApp offer of a security job said to be with the state electricity company, at 8,000 pesos a week, with the bus fare paid",
    "control": "Not known. His mother believes a criminal group recruited him by force",
    "leave": "Not known. He lost contact with his family on 25 November, hours after reaching the bus station, and was found when he was arrested on 30 December",
@@ -971,7 +971,7 @@
    "age": "No. He is a young adult",
    "says": "His mother. The authorities in Zacatecas treat him as a suspect in the attack. A UN committee had asked Mexico on 4 December to search for him"
   },
-  "VW-2027-6078": {
+  "VW-2027-0027": {
    "how": "A businessman offered her work as a cook and him work at a sawmill, for about 8,500 reais a month together. The couple say the jobs did not exist",
    "control": "The people running a rural property in Paraguay, who are not named",
    "made": "Heavy manual work, including carrying loads on their backs",
@@ -2512,7 +2512,7 @@
    "text": "Investigators say she was moved from Hyderabad through Jamshoro and Shahdadkot to Garhi Khairo, where she was freed. The dashed line shows where they say she was being taken",
    "source": "24NewsHD"
   },
-  "VW-2027-6073": {
+  "VW-2027-0022": {
    "title": "China to Cambodia",
    "legs": [
     [
@@ -2523,7 +2523,7 @@
    "text": "He flew from China and says a colleague told him he was sold twice on the way. The stops and the town in Cambodia are not named",
    "source": "Associated Press"
   },
-  "VW-2027-6075": {
+  "VW-2027-0024": {
    "title": "Brazil to scam sites in South-East Asia",
    "legs": [
     [
@@ -2542,7 +2542,7 @@
    "text": "Brazilians were sent mainly to the Philippines and Cambodia, the Federal Police say. One newspaper reports flights to Bangkok and then a car to a remote site near the border. The sites are not named",
    "source": "Brazil's Federal Police and Gazeta do Povo"
   },
-  "VW-2027-6076": {
+  "VW-2027-0025": {
    "title": "Sonora to Jalisco, then Zacatecas",
    "legs": [
     [
@@ -2557,7 +2557,7 @@
    "text": "He took a bus from Hermosillo to the bus station in Tlaquepaque, where contact was lost. He was arrested in Zacatecas five weeks later, and no source says how he got there",
    "source": "Infobae and El Imparcial"
   },
-  "VW-2027-6078": {
+  "VW-2027-0027": {
    "title": "Brazil to Paraguay and back",
    "legs": [
     [
